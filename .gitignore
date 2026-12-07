@@ -1,0 +1,29 @@
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini
+__MACOSX/
+
+# Microsoft Office / WPS temporary files
+~$*
+*.tmp
+*.temp
+*.bak
+*.swp
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Sensitive information and local-only audit materials
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+secrets.json
+/期末考试.pdf
+/资料清单_SHA256.csv
+/课程PPT/01_引言.pptx
+/补充资料/课堂录音转写.txt
