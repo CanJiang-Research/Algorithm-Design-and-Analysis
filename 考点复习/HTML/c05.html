@@ -1,0 +1,1071 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>图算法 · 算法设计与分析</title><link rel="stylesheet" href="assets/katex.min.css"><link rel="stylesheet" href="assets/book.css"></head>
+<body class="chapter"><header class="mast"><div class="bar">
+<a class="brand" href="index.html" aria-label="算法设计与分析首页"><svg viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#af1e21"/><path d="M16 25Q11 22 5 23V8Q11 7 16 10Q21 7 27 8V23Q21 22 16 25ZM16 10V25" stroke="white" stroke-width="1.9" stroke-linejoin="round"/><path d="M9 13L12 14M9 17L12 18" stroke="#ffda4a" stroke-linecap="round" stroke-width="2"/></svg><span>算法设计与分析</span></a><span class="ch-name">05　图算法</span>
+<div class="search"><input type="search" placeholder="搜索题号、算法或年份" aria-label="搜索整本讲义" autocomplete="off" id="find"><div id="results" hidden></div></div>
+<details class="print-menu"><summary aria-label="打印选项" title="打印"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM16 11.5h2"/></svg></summary><div><button data-print="full">打印本章讲义</button><button data-print="exercise">打印本章练习</button></div></details></div></header>
+<dialog id="toc" aria-label="本章目录"><div class="toc-title"><b>图算法</b><button id="dismiss" aria-label="关闭目录">×</button></div><nav><h3>本章内容</h3><a href="#intro" class="">概念</a><a href="#f05" class="">公式导读</a><a href="#l051" class="">5.1　用松弛和前驱表还原路线</a><a href="#l052" class="">5.2　点权、过路费和负权边改变了什么</a><a href="#l053" class="">5.3　负边问题按哪种次序计算</a><a href="#l054" class="">5.4　最小生成树的两种选边顺序</a><a href="#l055" class="">5.5　树上的约束为何能一次遍历解决</a><a href="#recall" class="">考前速记</a><h3>习题详解</h3><a href="#q0502" class="">1　用 Dijkstra 求单源最短路并记录前驱</a><a href="#q0503" class="">2　扫描讲义中的七点最短路</a><a href="#q0501" class="">3　同时有点权和边权的最短路</a><a href="#q0504" class="">4　有过路费限制的最短路</a><a href="#q0505" class="">5　用 Bellman-Ford 处理负边</a><a href="#q0506" class="">6　用 SPFA 求最短路与检测负环</a><a href="#q0507" class="">7　负权边是否一定不能用 Floyd</a><a href="#q0508" class="">8　用并查集合并与查询集合</a><a href="#q0509" class="">9　用 Kruskal 手算七点图</a><a href="#q0510" class="">10　用 Prim 从顶点零逐步扩张</a><a href="#q0511" class="">11　相邻点不能同色的树上最多能有几个黑点</a><a href="#q0512" class="">12　用树的重心最小化最大连通块</a></nav></dialog>
+<main><div class="chapter-top"><div class="eyebrow">第 5 章　 /　5 节课　·　12 组题解</div><h1>图算法</h1><p>怎样区分最短路线和总造价最低的路网？</p></div>
+<nav class="chapter-nav" aria-label="本章分区"><a href="#intro" class="">概念</a><a href="#lessons" class="">知识学习</a><a href="#practice" class="">习题详解</a><button type="button" data-menu>本章目录 <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M7 5h10M7 10h10M7 15h10M3 5h.2M3 10h.2M3 15h.2"/></svg></button></nav>
+<section class="part concept"><h2 class="major" id="intro"><span>01</span>概念</h2><p class="definition">图用顶点表示对象，用边表示对象之间的关系。边上的数叫权重。它可以表示路程、时间或造价，具体含义由题目决定。</p><h3 id="pre">预备课 · 图、路径与队列</h3>
+<p>把四个车站 <span class="math" data-tex="s">s</span>、<span class="math" data-tex="a">a</span>、<span class="math" data-tex="b">b</span>、<span class="math" data-tex="t">t</span> 画成圆点，允许乘车的方向画成箭头。圆点叫顶点，箭头叫有向边。沿着箭头从一个点走到另一个点是一条路径。边上的数字可以是里程，也可以是通行容量，先看单位。</p>
+<p>只数乘车次数时，用先到先出的队列。令 <span class="math" data-tex="s">s</span> 连到 <span class="math" data-tex="a">a</span>、<span class="math" data-tex="b">b</span>，<span class="math" data-tex="a">a</span> 和 <span class="math" data-tex="b">b</span> 又都能到 <span class="math" data-tex="t">t</span>。开始时队列只有 <span class="math" data-tex="s">s</span>，取出 <span class="math" data-tex="s">s</span> 后队尾追加 <span class="math" data-tex="a">a</span>、<span class="math" data-tex="b">b</span>，记为走了 1 步。再取 <span class="math" data-tex="a">a</span>，第一次遇见 <span class="math" data-tex="t">t</span>，把它标为 2 步并入队。取 <span class="math" data-tex="b">b</span> 虽也能到 <span class="math" data-tex="t">t</span>，但它已有标记。最后 <span class="math" data-tex="t">t</span> 出队。这样一层一层走称为广度优先搜索（BFS）。每点入队一次，每条出边检查一次，用邻接表花 <span class="math" data-tex="O(V+E)">O(V+E)</span> 时间。</p>
+<div class="quiz"><strong>若直接车要 20 分钟，换一次只需 8 分钟，最少乘车次数是否就最快？</strong><div class="line"><button data-choice="0">是，直达总是最快</button><button data-choice="1">不是，边权不同</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>BFS 的层数只数边数。求总分钟数需要把每段的时间相加。</p>
+</div></div><p>给三个城市 <span class="math" data-tex="A">A</span>、<span class="math" data-tex="B">B</span>、<span class="math" data-tex="C">C</span> 修路，AB 和 AC 长 2，BC 长 1。若希望从 <span class="math" data-tex="A">A</span> 到每座城市都最快，保留两条长度为 2 的直达路。若希望三座城市互通且总造价最低，只要保留 AB 和 BC，花费 3。此时 <span class="math" data-tex="A">A</span> 到 <span class="math" data-tex="C">C</span> 要走 3，已经比直达更远。</p>
+<p>前一个目标决定<strong>最短路树</strong>，要求从源点出发到每个可达点都走最短的路。后一个目标决定<strong>最小生成树</strong>，要求用最小的总边权连接全部顶点。两种算法都可能每轮加入一个点，但“这个点对应的数字代表什么”完全不同。</p>
+<p>把图记为 <span class="math" data-tex="G=(V,E)">G=(V,E)</span>，下文用 <span class="math" data-tex="n">n</span> 表示顶点数，<span class="math" data-tex="m">m</span> 表示边数。邻接表保存每个点能直接到达的邻居及边权，空间 <span class="math" data-tex="O(n+m)">O(n+m)</span>。无向边通常在两个方向各存一次。邻接矩阵占 <span class="math" data-tex="O(n^{2})">O(n^{2})</span>，适合频繁查询某一对点的直接代价。初始化距离时，不可达用无穷表示，零权边本身是合法的。</p>
+<div class="note"><p>课件 05 第 19–45 页的并查集、生成树与 Dijkstra，课件 10 第 24–25 页的 Bellman–Ford，课件 04 第 71 页，以及扫描资料中的最短路和树题。</p>
+</div></section>
+<section class="part study"><h2 class="major" id="lessons"><span>02</span>知识学习</h2><article class="lesson formula-guide" id="f05"><h3><span>公式导读</span>最小值 · 用一条新路更新距离</h3>
+<div class="task"><strong>试着先算</strong><p>从起点到甲，当前知道一条长 8 的路。后来发现到乙只需 3，从乙到甲再走 2。现在该记几？</p>
+</div>
+<p>距离表 <span class="math" data-tex="d">d</span> 记下目前已知的最短走法。新方案要先走到乙，再走一条乙到甲的边。这两段连续走，所以做加法。</p>
+<div class="formula" data-tex="\min(8,\,3+2)=5">\min(8,\,3+2)=5</div>
+<details class="answer" open=""><summary>把数字换成符号</summary><p>min 的读法是“从候选中挑最小的”。用 <span class="math" data-tex="u">u</span> 表示已经走到的点，<span class="math" data-tex="v">v</span> 表示正要更新的点，<span class="math" data-tex="w(u,v)">w(u,v)</span> 表示连接它们的边长。这里 <span class="math" data-tex="u">u</span> 对应乙，<span class="math" data-tex="v">v</span> 对应甲。</p>
+<div class="formula" data-tex="\text{新候选}=d(u)+w(u,v)">\text{新候选}=d(u)+w(u,v)</div><div class="formula" data-tex="d(v)\gets \min\{d(v),\,d(u)+w(u,v)\}">d(v)\gets \min\{d(v),\,d(u)+w(u,v)\}</div><p>左箭头读作“把算出的结果写回左边”。先读右边的旧距离，比较之后再改左边。同时记下甲的前驱是乙，才能沿前驱找回路径。这一操作叫松弛。Dijkstra 要求边权非负，才能放心地把最小候选定下来。</p>
+</details>
+<div class="quiz"><strong>若后来经过丙走到甲共需 7，甲的记录该改为 7 吗？</strong><div class="line"><button data-choice="0">要，用最新路线</button><button data-choice="1">不用，保留 5</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>旧路线仍然可走，7 比 5 大，没有改善，前驱也应保留。</p>
+</div></div></article><article class="lesson" id="l051"><h3><span>5.1</span>用松弛和前驱表还原路线</h3>
+<div class="meta">资料定位　05 p.41–47</div>
+<h4 id="l051-guess">先猜一次</h4>
+<div class="quiz"><strong>到 <span class="math" data-tex="a">a</span> 直接花 5，经 <span class="math" data-tex="b">b</span> 要 2 加 1，先看到 5 能否就定下来？</strong><div class="line"><button data-choice="0">直接边一定最短</button><button data-choice="1">不能，先看成本 2 的 <span class="math" data-tex="b">b</span></button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>距离表里的 5 只是一条已知走法。经 <span class="math" data-tex="b">b</span> 得到 3 后要把前驱一起改为 <span class="math" data-tex="b">b</span>，否则最后报出的路径与距离不符。</p>
+</div></div>
+<h4 id="l051-demo">纸上推一遍</h4>
+<div class="lab" data-lab="dij" aria-label="逐步推演，左右方向键也能切换"></div>
+<h4 id="l051-read">从例子推到规则</h4>
+<p>假设知道一条从 <span class="math" data-tex="s">s</span> 到 <span class="math" data-tex="u">u</span> 长 4 的路，边 <span class="math" data-tex="u\to v">u\to v</span> 长 3，就得到一条到 <span class="math" data-tex="v">v</span> 长 7 的候选。若旧记录是 10，改成 7，并写下 <span class="math" data-tex="v">v</span> 的前驱是 <span class="math" data-tex="u">u</span>。这一步叫<strong>松弛</strong>。每次成功改写后，记录仍对应一条真实走法。路径未知的点不能拿无穷标记直接参与加法。</p>
+<p>用一张小有向图手推。边有 <span class="math" data-tex="s\to a">s\to a</span> 长 5、<span class="math" data-tex="s\to b">s\to b</span> 长 2、<span class="math" data-tex="b\to a">b\to a</span> 长 1、<span class="math" data-tex="b\to t">b\to t</span> 长 8、<span class="math" data-tex="a\to t">a\to t</span> 长 3。Dijkstra 从未确定的点中取暂定距离最小者，用它的出边更新邻点。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>刚处理的点</th>
+<th style="text-align:right"><span class="math" data-tex="d[a]">d[a]</span></th>
+<th style="text-align:right"><span class="math" data-tex="d[b]">d[b]</span></th>
+<th style="text-align:right"><span class="math" data-tex="d[t]">d[t]</span></th>
+<th>发生改变的前驱</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math" data-tex="s">s</span></td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right"><span class="math" data-tex="\infty ">\infty </span></td>
+<td><span class="math" data-tex="a">a</span>、<span class="math" data-tex="b">b</span> 来自 <span class="math" data-tex="s">s</span></td>
+</tr>
+<tr>
+<td><span class="math" data-tex="b">b</span></td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">10</td>
+<td><span class="math" data-tex="a">a</span>、<span class="math" data-tex="t">t</span> 都改为来自 <span class="math" data-tex="b">b</span></td>
+</tr>
+<tr>
+<td><span class="math" data-tex="a">a</span></td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">6</td>
+<td><span class="math" data-tex="t">t</span> 改为来自 <span class="math" data-tex="a">a</span></td>
+</tr>
+<tr>
+<td><span class="math" data-tex="t">t</span></td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">6</td>
+<td>无</td>
+</tr>
+</tbody>
+</table></div>
+<p>沿前驱从 <span class="math" data-tex="t">t</span> 回读，得到 <span class="math" data-tex="t">t</span>、<span class="math" data-tex="a">a</span>、<span class="math" data-tex="b">b</span>、<span class="math" data-tex="s">s</span>，翻转后是 <span class="math" data-tex="s\to b\to a\to t">s\to b\to a\to t</span>。第一次把 <span class="math" data-tex="t">t</span> 加入候选时还有 10，直到它以有效的最小距离被取出，才适合提前结束。</p>
+<p>为什么出队时就能确定？若存在一条更短路，沿它从 <span class="math" data-tex="s">s</span> 出发找第一个尚未确定的点。它的前驱早已确定，因此这条路到该点的前缀已经参加过松弛。边权非负，前缀代价不会比整条路更大，这与本轮取到的候选已经最小矛盾。顺序扫描选点用 <span class="math" data-tex="O(n^{2}+m)">O(n^{2}+m)</span>，稀疏图常用最小堆。</p>
+<h4 id="l051-method">把推理写成步骤</h4>
+<pre>初始源距离 0，其余无穷，前驱为空
+反复取暂定距离最小的未确定点，若无穷则停止
+遍历它的出边，改短时同时更新前驱
+终点确定后逆读前驱，翻转输出</pre>
+<p>若存在更短路线，沿它第一个未确定点的暂定值早就不超过该路线的总长，这与所选点最小矛盾。这里用了边非负。数组选点 <span class="math" data-tex="O(V^{2}+E)">O(V^{2}+E)</span>，邻接表与距离表 <span class="math" data-tex="O(V+E)">O(V+E)</span>。</p>
+<h4 id="l051-check">例题导读</h4>
+<div class="task"><strong>示例　用 Dijkstra 求单源最短路并记录前驱</strong><p>边为 <span class="math" data-tex="0\to 1(10)">0\to 1(10)</span>、<span class="math" data-tex="0\to 3(30)">0\to 3(30)</span>、<span class="math" data-tex="0\to 4(100)">0\to 4(100)</span>、<span class="math" data-tex="1\to 2(50)">1\to 2(50)</span>、<span class="math" data-tex="3\to 2(20)">3\to 2(20)</span>、<span class="math" data-tex="2\to 4(10)">2\to 4(10)</span>。求 0 到 4 的最短路线。</p>
+<p><strong>先试一步</strong>　先处理 0 的所有出边，写下下一次应确定的点。</p>
+</div>
+<details class="answer"><summary>核对这一小步</summary><p>1 的距离是 10，先确定它。它给 2 的候选为 60，之后 3 又把它改为 50，最后 4 由 100 变为 60。</p>
+</details></article><article class="lesson" id="l052"><h3><span>5.2</span>点权、过路费和负权边改变了什么</h3>
+<div class="meta">资料定位　04 p.71；05 p.41–47</div>
+<h4 id="l052-guess">先猜一次</h4>
+<div class="quiz"><strong>两条路到同一点，较短的已用光过路费，较长的还能交费。可以只留短路吗？</strong><div class="line"><button data-choice="1">不能，剩余预算影响后续</button><button data-choice="0">可以，到同一点只留最近的</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>若终点前还要交一次费，短路走不下去。把已用预算加到节点编号中，才能比较同样限制下的距离。</p>
+</div></div>
+<h4 id="l052-read">从例子推到规则</h4>
+<p>点权也计入长度时，规定每次进入 <span class="math" data-tex="v">v</span> 同时收取 <span class="math" data-tex="w(v)">w(v)</span>，有向弧的新费用就是边长加终点点权。源点没有进入动作，初始值要设成 <span class="math" data-tex="w(s)">w(s)</span>。这样逐步展开恰好每走过一条边算一次边费，每到一个点算一次点费。</p>
+<p>若还要满足过路费预算，同一顶点可能出现“路程短、余钱少”和“路程长、余钱多”两种记录。假设到 <span class="math" data-tex="a">a</span> 最短走 2 公里却只剩 1 元，另一路走 4 公里剩 5 元，下一站要交 3 元。若只保留最短的 2 公里，就会误报无路。把状态扩展成 (顶点,余额)，路长用于比较，费用用于更新余额。题面要求付费前严格多于费用时，转移条件就是余额大于费用。</p>
+<p>若边长允许负值，Dijkstra 的前缀论证失效。例如 <span class="math" data-tex="s\to a">s\to a</span> 为 2，<span class="math" data-tex="s\to b">s\to b</span> 为 5，<span class="math" data-tex="b\to a">b\to a</span> 为 <span class="math" data-tex="-6">-6</span>。经 <span class="math" data-tex="b">b</span> 到 <span class="math" data-tex="a">a</span> 的代价是 <span class="math" data-tex="-1">-1</span>，不能在看到 2 时提前确定 <span class="math" data-tex="a">a</span>。此时需要允许一个点在后续轮次再次改进。</p>
+<h4 id="l052-method">把推理写成步骤</h4>
+<pre>有整数预算 R 时，把顶点按剩余钱数拆成多份
+起点扣费后入队，每条边先检查能否支付下一点
+符合题意的严格不等式才扣钱并更新距离
+终点可能有多份记录，取其中最短</pre>
+<p>两条可接续的路只有在顶点和钱包状态一致时才可直接比较。至多 <span class="math" data-tex="V(R+1)">V(R+1)</span> 个状态，按需生成邻边可省掉展开后的边表。非负路长时可在状态图上做最短路。</p>
+<h4 id="l052-check">例题导读</h4>
+<div class="task"><strong>示例　同时有点权和边权的最短路</strong><p>无向图的边和点都有非负权，路径长度为沿途所有点和边的权重之和。求 <span class="math" data-tex="s">s</span> 到 <span class="math" data-tex="t">t</span> 的最短距离。</p>
+<p><strong>先试一步</strong>　一条只含两个点的路径，点权 2 和 5，边权 3。总花费应该是多少？</p>
+</div>
+<details class="answer"><summary>核对这一小步</summary><p>结果 10。把到达点的费用并入每条进入它的边，再给源点单独记 2。若给每条边同时加两个端点，经过中间点时会重复计费。</p>
+</details></article><article class="lesson" id="l053"><h3><span>5.3</span>负边问题按哪种次序计算</h3>
+<div class="meta">资料定位　10 p.24–25</div>
+<h4 id="l053-guess">先猜一次</h4>
+<div class="quiz"><strong>边 <span class="math" data-tex="s">s</span> 到 <span class="math" data-tex="a">a</span> 长 1，到 <span class="math" data-tex="b">b</span> 长 3，<span class="math" data-tex="b">b</span> 到 <span class="math" data-tex="a">a</span> 长 <span class="math" data-tex="-5">-5</span>。先锁定 <span class="math" data-tex="a">a</span> 有什么后果？</strong><div class="line"><button data-choice="0">没有影响</button><button data-choice="1">错过长度 <span class="math" data-tex="-2">-2</span> 的绕路</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>负边会推翻已确定的结论。允许重复松弛时，第 <span class="math" data-tex="k">k</span> 轮至少覆盖所有不超过 <span class="math" data-tex="k">k</span> 条边的路径。再多一轮仍可改进则要排查可达负环。</p>
+</div></div>
+<h4 id="l053-read">从例子推到规则</h4>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>阶段的含义</th>
+<th>常用范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bellman–Ford</td>
+<td>用上一轮的副本扩展一条边，第 <span class="math" data-tex="k">k</span> 轮得到至多 <span class="math" data-tex="k">k</span> 条边的最小代价</td>
+<td>单源、负边、限制边数</td>
+</tr>
+<tr>
+<td>SPFA</td>
+<td>只把刚有改进、需要再检查出边的点放进队列</td>
+<td>队列形式的松弛，最坏仍可能很慢</td>
+</tr>
+<tr>
+<td>Floyd</td>
+<td>第 <span class="math" data-tex="k">k</span> 轮允许前 <span class="math" data-tex="k">k</span> 个点作为中转点</td>
+<td>一次求所有点对的距离</td>
+</tr>
+</tbody>
+</table></div>
+<p>没有可达负环时，可以从最短走法中删去重复顶点间的非负环，保留至多 <span class="math" data-tex="n-1">n-1</span> 条边。Bellman–Ford 最多扫描 <span class="math" data-tex="n-1">n-1</span> 轮，时间 <span class="math" data-tex="O(nm)">O(nm)</span>。额外一轮仍可从有限距离严格改进，说明有源点可达的负环。检查全图时，可以加一个到所有点的零权超级源。负环只会让那些能进入该环、又能从环走到目的地的点对失去有限最短值。</p>
+<p>Floyd 的核心更新是 <span class="math" data-tex="D[i,j]=\min (D[i,j],D[i,k]+D[k,j])">D[i,j]=\min (D[i,j],D[i,k]+D[k,j])</span>。<span class="math" data-tex="k">k</span> 在最外层，因为内层每个点对都要使用“上一阶段允许的中转点”这一共同前提。时间 <span class="math" data-tex="O(n^{3})">O(n^{3})</span>，空间 <span class="math" data-tex="O(n^{2})">O(n^{2})</span>。最终若 <span class="math" data-tex="D[k,k]&lt;0">D[k,k]&lt;0</span>，就要检查哪些点对能经过这个负环。</p>
+<h4 id="l053-method">把推理写成步骤</h4>
+<pre>单源距离初始化后，最多做 V−1 轮
+每轮遍历所有边，只从有限距离出发尝试改短
+若整轮无改进就结束，否则最后额外检查一轮
+仍可改进说明存在从源可达的负环</pre>
+<p>无可达负环时，删去绕圈不会更贵，简单路径至多 <span class="math" data-tex="V-1">V-1</span> 条边。每轮至少覆盖多一条边的路径。时间 <span class="math" data-tex="O(VE)">O(VE)</span>，距离与前驱额外 <span class="math" data-tex="O(V)">O(V)</span>。</p>
+<h4 id="l053-check">例题导读</h4>
+<div class="task"><strong>示例　用 Bellman-Ford 处理负边</strong><p>给有向边 <span class="math" data-tex="st=6">st=6</span>、<span class="math" data-tex="sy=7">sy=7</span>、<span class="math" data-tex="tx=5">tx=5</span>、<span class="math" data-tex="ty=8">ty=8</span>、<span class="math" data-tex="tz=-4">tz=-4</span>、<span class="math" data-tex="xt=-2">xt=-2</span>、<span class="math" data-tex="yx=-3">yx=-3</span>、<span class="math" data-tex="yz=9">yz=9</span>、<span class="math" data-tex="zs=2">zs=2</span>、<span class="math" data-tex="zx=7">zx=7</span>。求从 <span class="math" data-tex="s">s</span> 出发的最短距离。</p>
+<p><strong>先试一步</strong>　从 <span class="math" data-tex="s">s</span> 到 <span class="math" data-tex="y">y</span> 再到 <span class="math" data-tex="x">x</span>，当前路径费用是多少？</p>
+</div>
+<details class="answer"><summary>核对这一小步</summary><p>7 加上 <span class="math" data-tex="-3">-3</span> 为 4。再经过 <span class="math" data-tex="x">x</span> 到 <span class="math" data-tex="t">t</span> 的 <span class="math" data-tex="-2">-2</span>，可以把 <span class="math" data-tex="t">t</span> 从 6 降到 2。负边使首次找到的路径不能直接定案。</p>
+</details></article><article class="lesson" id="l054"><h3><span>5.4</span>最小生成树的两种选边顺序</h3>
+<div class="meta">资料定位　05 p.19–40</div>
+<h4 id="l054-guess">先猜一次</h4>
+<div class="quiz"><strong>三角形边长 2、3、4。最小生成树要留下全部三条边吗？</strong><div class="line"><button data-choice="1">只取 2 和 3</button><button data-choice="0">三条都要</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>树要连通又无环。第三条只会闭环。并查集用于判断两端是否已经连通，它记录的是分组，不保存最短距离。</p>
+</div></div>
+<h4 id="l054-read">从例子推到规则</h4>
+<p>将顶点分成两侧，连接两侧的边叫跨割边。若当前已选边都不跨这个割，可以安全加入其中一条最轻跨割边。取一棵包含已选边的最优树，若它没有这条边，把边加进去就产生一个环。环上必有另一条边跨回原侧，删掉那条边后仍连通，费用不会增加。</p>
+<p>Kruskal 把全部边按权重排列，每次看端点是否已经连通。并查集让这一检查很快。每个集合是一棵有根树，查找时沿父指针找到代表，返回途中把路径上的点接到根上。合并时把较小的树挂到较大的树下。若两端的根已经相同，这条边会造成环，应跳过。总开销通常由排序的 <span class="math" data-tex="O(m \log  m)">O(m \log  m)</span> 决定。</p>
+<p>Prim 从一个点出发扩展连通区域。对每个树外点 <span class="math" data-tex="v">v</span>，保留从树内接入 <span class="math" data-tex="v">v</span> 的最低<strong>单边费用</strong>。沿 <span class="math" data-tex="u\to v">u\to v</span> 更新时，Prim 比较 <span class="math" data-tex="w(u,v)">w(u,v)</span>，Dijkstra 比较 <span class="math" data-tex="d[u]+w(u,v)">d[u]+w(u,v)</span>。把章首三城的例子代入，看 <span class="math" data-tex="B">B</span> 加入以后 <span class="math" data-tex="C">C</span> 的记录是变为 1 还是仍为 2，就能检查自己写的是哪种算法。图不连通时不存在覆盖所有点的一棵生成树。</p>
+<h4 id="l054-method">把推理写成步骤</h4>
+<pre>Kruskal 先让每个顶点各成一个集合
+按边权非降序扫描，端点同组就跳过
+不同组就记边并合并，取满 V−1 条即停
+若扫描结束仍不够，报告不连通</pre>
+<p>最轻跨边可替换生成树中穿越同一割的边，代价不增。排序 <span class="math" data-tex="O(E \log  E)">O(E \log  E)</span>，并查集维护集合代表，额外 <span class="math" data-tex="O(V)">O(V)</span>，还要保留输入边表。</p>
+<h4 id="l054-check">例题导读</h4>
+<div class="task"><strong>示例　用并查集合并与查询集合</strong><p>集合 <span class="math" data-tex="S_{1}=\{0,6,7,8\}">S_{1}=\{0,6,7,8\}</span>，<span class="math" data-tex="S_{2}=\{1,4,9\}">S_{2}=\{1,4,9\}</span>，如何合并并快速回答两个元素是否同组？</p>
+<p><strong>先试一步</strong>　合并集合前先找到 6 和 4 各自的根。</p>
+</div>
+<details class="answer"><summary>核对这一小步</summary><p>根可能由实现选择。连接根以后 6 和 4 应同组，若只改一个非根的父亲，可能把原集合的一部分留在外面。</p>
+</details></article><article class="lesson" id="l055"><h3><span>5.5</span>树上的约束为何能一次遍历解决</h3>
+<div class="meta">资料定位　04 p.70；2017 Q6</div>
+<h4 id="l055-guess">先猜一次</h4>
+<div class="quiz"><strong>相邻必须异色的连通树，根选黑后还能自由选孩子颜色吗？</strong><div class="line"><button data-choice="0">每个孩子还能自由选</button><button data-choice="1">不能，整层交替确定</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>一棵树从根到任何节点只有一条简单路径，距离的奇偶决定颜色。只禁黑黑相邻时，白点的孩子仍有选择，必须分别求两种状态。</p>
+</div></div>
+<h4 id="l055-read">从例子推到规则</h4>
+<p>树中两点间只有一条简单路径。若要求相邻颜色必须不同，固定根的颜色后每条边都会翻转一次。将偶数深度和奇数深度的点分成两组，人数较多的一组涂黑即可。若只禁止黑黑相邻，父子都白也合法，就需改用选根与不选根的树形动态规划。</p>
+<p>求重心时要先算完孩子再算父亲。设 <span class="math" data-tex="\mathrm{size}[u]">\mathrm{size}[u]</span> 是以 <span class="math" data-tex="u">u</span> 为根的子树点数，删除 <span class="math" data-tex="u">u</span> 后，每个孩子子树各成一块，另外还有父亲方向的 <span class="math" data-tex="n-\mathrm{size}[u]">n-\mathrm{size}[u]</span> 个点。若一棵九点树中 <span class="math" data-tex="u">u</span> 的孩子子树大小为 2、3，那么 <span class="math" data-tex="\mathrm{size}[u]=6">\mathrm{size}[u]=6</span>，父亲方向还剩 3，最大块是 3。对每个点计算这个最大值，再取其中最小的，整棵树只需 <span class="math" data-tex="O(n)">O(n)</span> 时间。</p>
+<h4 id="l055-method">把推理写成步骤</h4>
+<pre>二染色时，根涂黑并放入队列
+取出顶点时给未访问邻居涂相反色，统计两色数量
+同色相邻即矛盾；遍历完取较大颜色类</pre>
+<p>树上唯一路径强制每个点的颜色。交换全部颜色就是另一种方案。每个顶点入队一次、每条边看两次，树上时间与额外空间都是 <span class="math" data-tex="O(n)">O(n)</span>。</p>
+<h4 id="l055-check">例题导读</h4>
+<div class="task"><strong>示例　相邻点不能同色的树上最多能有几个黑点</strong><p>以 <span class="math" data-tex="r">r</span> 为根的树，每个节点涂黑或白，相邻节点颜色必须不同。求黑点尽可能多的着色方案。</p>
+<p><strong>先试一步</strong>　以任意一点为根，把与它相距一条边和两条边的点分堆。</p>
+</div>
+<details class="answer"><summary>核对这一小步</summary><p>相邻必须异色，奇偶层的分组一旦确定就只能整体换色。若把白白相邻也当成可行，得到的是另一道树上独立集题。</p>
+</details></article><div class="checkpoint"><h3>学完先自测</h3><div class="quiz"><strong>起点到甲的已知距离为 3，到乙为 9。甲到乙的边长 4。松弛后乙的距离和前驱是什么？</strong><div class="line"><button data-choice="0">4，前驱为甲</button><button data-choice="1">7，前驱为甲</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>边长 4 只代表后半程。先到甲已走 3，因此新候选是 <span class="math" data-tex="3+4=7">3+4=7</span>，比旧值 9 短，距离与前驱一起更新。</p>
+</div></div></div><details class="recap" id="recall"><summary>考前速记与易错点</summary><h4 id="prompt">从题设辨认解法</h4>
+<h5>用松弛和前驱表还原路线</h5>
+<p>距离表里的 5 只是一条已知走法。经 <span class="math" data-tex="b">b</span> 得到 3 后要把前驱一起改为 <span class="math" data-tex="b">b</span>，否则最后报出的路径与距离不符。</p>
+<h5>点权、过路费和负权边改变了什么</h5>
+<p>若终点前还要交一次费，短路走不下去。把已用预算加到节点编号中，才能比较同样限制下的距离。</p>
+<h5>负边问题按哪种次序计算</h5>
+<p>负边会推翻已确定的结论。允许重复松弛时，第 <span class="math" data-tex="k">k</span> 轮至少覆盖所有不超过 <span class="math" data-tex="k">k</span> 条边的路径。再多一轮仍可改进则要排查可达负环。</p>
+<h5>最小生成树的两种选边顺序</h5>
+<p>树要连通又无环。第三条只会闭环。并查集用于判断两端是否已经连通，它记录的是分组，不保存最短距离。</p>
+<h5>树上的约束为何能一次遍历解决</h5>
+<p>一棵树从根到任何节点只有一条简单路径，距离的奇偶决定颜色。只禁黑黑相邻时，白点的孩子仍有选择，必须分别求两种状态。</p>
+<h4 id="write">合上笔记，写四句话</h4>
+<p>写清输入限制和要返回的结果，列出关键步骤，证明每一步没有漏掉合法解，最后数清时间和额外空间。遇到指定方法的题，优先满足原卷要求。</p></details></section><section class="part problems"><h2 class="major" id="practice"><span>03</span>习题详解</h2><div class="problem-options noPrint"><span>共 12 题，按知识点排列</span><button id="test-mode" type="button" aria-pressed="false">只看题目</button></div><article class="problem" id="q0502" data-q="0502">
+<div class="q-src">原题 05-02　·　课件练习　·　课件 05 第 43–45 页 · 扫描资料第 7 页</div><div class="task statement" id="q0502-task"><h3><span>题目 1</span>用 Dijkstra 求单源最短路并记录前驱</h3><p>边为 <span class="math" data-tex="0\to 1(10)">0\to 1(10)</span>、<span class="math" data-tex="0\to 3(30)">0\to 3(30)</span>、<span class="math" data-tex="0\to 4(100)">0\to 4(100)</span>、<span class="math" data-tex="1\to 2(50)">1\to 2(50)</span>、<span class="math" data-tex="3\to 2(20)">3\to 2(20)</span>、<span class="math" data-tex="2\to 4(10)">2\to 4(10)</span>。求 0 到 4 的最短路线。</p></div><div class="think task"><b>先想一步</b><p>先处理 0 的所有出边，写下下一次应确定的点。</p>
+</div>
+<div class="workings">
+<section class="analysis" id="q0502-analysis"><h4>题目分析</h4><p>Dijkstra 在非负边权图上求单源最短路。暂定距离是目前已找到的路径长度，确定的距离则不会被后续路径改小。</p><p>每轮找未确定点中距离最小的 <span class="math" data-tex="u">u</span>，尝试用到 <span class="math" data-tex="u">u</span> 的距离加边权来改进邻点。</p><p>每轮找未确定点中距离最小的 <span class="math" data-tex="u">u</span>，尝试用到 <span class="math" data-tex="u">u</span> 的距离加边权来改进邻点。只有真的改短时才把前驱一并改成 <span class="math" data-tex="u">u</span>。非负边保证绕到其他未确定点再回来不会更短。</p></section>
+<section class="solution" id="q0502-solution"><h4>解答</h4><div id="q0502-try"></div><p>从 0 直接到 4 得 100。经 1 到 2 先得到 60，随后经 3 到 2 可改成 50，因此 2 的前驱也要从 1 改为 3。最后检查 <span class="math" data-tex="2\to 4">2\to 4</span>，不能在第一次见到终点时就停。</p>
+<h5>核对刚才那一步</h5>
+<p>1 的距离是 10，先确定它。它给 2 的候选为 60，之后 3 又把它改为 50，最后 4 由 100 变为 60。</p>
+<div class="written" id="q0502-exam"><h5>卷面参考答案</h5><p>初值 <span class="math" data-tex="d[0]=0">d[0]=0</span>。弹出 0 后得到 1、3、4 的距离 10、30、100。弹出 1 把 2 更新到 60。弹出 3 把 2 改到 50。弹出 2 把 4 改到 60。最终按编号的距离为 <strong><span class="math" data-tex="[0,10,50,30,60]">[0,10,50,30,60]</span></strong>。沿前驱 <span class="math" data-tex="4\gets 2\gets 3\gets 0">4\gets 2\gets 3\gets 0</span> 反读得到 <span class="math" data-tex="0\to 3\to 2\to 4">0\to 3\to 2\to 4</span>。稠密图用数组每轮扫描最小值为 <span class="math" data-tex="O(V^{2})">O(V^{2})</span>。</p></div></section>
+<details class="answer" id="q0502-program"><summary>完整 C++17 程序与运行结果</summary><p>Graph 是邻接表类型。返回距离表与前驱，未访问到的距离为 INF。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>Graph g{{{1, 10}, {3, 30}, {4, 100}}, {{2, 50}}, {{4, 10}}, {{2, 20}}, {}};
+    auto [dist, parent] = dijkstra(g, 0);
+    cout &lt;&lt; dist[4] &lt;&lt; endl;
+    vi path;
+    for (int x = 4; x != -1; x = parent[x]) path.push_back(x);
+    reverse(path.begin(), path.end());
+    show(path);</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;algorithm&gt;
+#include &lt;iostream&gt;
+#include &lt;iterator&gt;
+#include &lt;utility&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+using ll = long long;
+constexpr ll INF = 1LL &lt;&lt; 60;
+using vi = vector&lt;int&gt;;
+using vl = vector&lt;ll&gt;;
+using pii = pair&lt;int, int&gt;;
+
+using Graph = vector&lt;vector&lt;pii&gt;&gt;;
+
+pair&lt;vl, vi&gt; dijkstra(const Graph&amp; g, int s) {
+    int n = g.size();
+    vl d(n, INF);
+    vi pre(n, -1), done(n);
+    d[s] = 0;
+    for (int k = 0; k &lt; n; k++) {
+        int u = -1;
+        for (int i = 0; i &lt; n; i++)
+            if (!done[i] &amp;&amp; (u &lt; 0 || d[i] &lt; d[u])) u = i;
+        if (u &lt; 0 || d[u] == INF) break;
+        done[u] = 1;
+        for (auto [v, w] : g[u])
+            if (d[u] + w &lt; d[v]) {
+                d[v] = d[u] + w;
+                pre[v] = u;
+            }
+    }
+    return {d, pre};
+}
+
+template &lt;class Range&gt; void show(const Range&amp; row) {
+    bool first = true;
+    for (const auto&amp; x : row) {
+        if (!first) cout &lt;&lt; ' ';
+        cout &lt;&lt; x;
+        first = false;
+    }
+    cout &lt;&lt; '\n';
+}
+
+int main() {
+    Graph g{{{1, 10}, {3, 30}, {4, 100}}, {{2, 50}}, {{4, 10}}, {{2, 20}}, {}};
+    auto [dist, parent] = dijkstra(g, 0);
+    cout &lt;&lt; dist[4] &lt;&lt; endl;
+    vi path;
+    for (int x = 4; x != -1; x = parent[x]) path.push_back(x);
+    reverse(path.begin(), path.end());
+    show(path);
+    return 0;
+}
+</code></pre><h5>运行结果</h5><pre>60
+0 3 2 4
+</pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>dijkstra({{{1, 10}, {3, 30}, {4, 100}}, {{2, 50}}, {{4, 10}}, {{2, 20}}, {}}, 0).first[4] == 60</pre></details>
+<details class="transfer" id="q0502-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>起点到甲的已知距离为 3，到乙为 9。甲到乙的边长 4。松弛后乙的距离和前驱是什么？</strong><div class="line"><button data-choice="0">4，前驱为甲</button><button data-choice="1">7，前驱为甲</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>边长 4 只代表后半程。先到甲已走 3，因此新候选是 <span class="math" data-tex="3+4=7">3+4=7</span>，比旧值 9 短，距离与前驱一起更新。</p>
+</div></div></details>
+</div></article><article class="problem" id="q0503" data-q="0503">
+<div class="q-src">原题 05-03　·　补充练习　·　扫描资料第 36 页</div><div class="task statement" id="q0503-task"><h3><span>题目 2</span>扫描讲义中的七点最短路</h3><p>源点为 0。有向边 01、02、04、06、15、16、23、34、45、56 的权依次为 13、8、30、32、9、7、5、6、2、17，求各点距离。</p></div><div class="think task"><b>先想一步</b><p>找出第一个能把到 3 距离降到 13 的中间点。</p>
+</div>
+<div class="workings">
+<section class="analysis" id="q0503-analysis"><h4>题目分析</h4><p>最短路树记录从同一源到各点的最短路线。相同的暂定距离可能产生多种合法处理顺序，但不会改变距离表。</p><p>手算时给每个点留一列，确定一点就写一行。</p><p>手算时给每个点留一列，确定一点就写一行。只更新由本轮确定点出发的有向边。没有改变的值照抄。遇到并列可先处理编号小的点，并在表旁写明规则。</p></section>
+<section class="solution" id="q0503-solution"><h4>解答</h4><div id="q0503-try"></div><p>从 0 出发，2 以距离 8 最早确定。通过 <span class="math" data-tex="2\to 3">2\to 3</span> 得到 13，刚好与 1 并列。沿 <span class="math" data-tex="1\to 6">1\to 6</span> 能把 32 降到 20，沿 <span class="math" data-tex="3\to 4">3\to 4</span> 能把 30 降到 19。两条改进互不依赖。</p>
+<h5>核对刚才那一步</h5>
+<p>先取 2。后来 1 和 3 的距离相同，交换两者的处理顺序仍要得到相同最短距离，不能用前驱唯一性来验算。</p>
+<div class="written" id="q0503-exam"><h5>卷面参考答案</h5><p>先确定 2，把 3 改为 13。1、3 同为 13，可先确定 1，将 5、6 更新至 22、20。再由 3 将 4 更新至 19，4 把 5 改为 21。6、5 依次确定，距离向量 <strong><span class="math" data-tex="[0,13,8,13,19,21,20]">[0,13,8,13,19,21,20]</span></strong>，去 5 走 <span class="math" data-tex="0\to 2\to 3\to 4\to 5">0\to 2\to 3\to 4\to 5</span>。</p></div></section>
+<details class="answer" id="q0503-program"><summary>完整 C++17 程序与运行结果</summary><p>使用 dijkstra，数据直接写入函数。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>show(sevenDistances());</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;iostream&gt;
+#include &lt;utility&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+using ll = long long;
+constexpr ll INF = 1LL &lt;&lt; 60;
+using vi = vector&lt;int&gt;;
+using vl = vector&lt;ll&gt;;
+using pii = pair&lt;int, int&gt;;
+
+using Graph = vector&lt;vector&lt;pii&gt;&gt;;
+
+pair&lt;vl, vi&gt; dijkstra(const Graph&amp; g, int s) {
+    int n = g.size();
+    vl d(n, INF);
+    vi pre(n, -1), done(n);
+    d[s] = 0;
+    for (int k = 0; k &lt; n; k++) {
+        int u = -1;
+        for (int i = 0; i &lt; n; i++)
+            if (!done[i] &amp;&amp; (u &lt; 0 || d[i] &lt; d[u])) u = i;
+        if (u &lt; 0 || d[u] == INF) break;
+        done[u] = 1;
+        for (auto [v, w] : g[u])
+            if (d[u] + w &lt; d[v]) {
+                d[v] = d[u] + w;
+                pre[v] = u;
+            }
+    }
+    return {d, pre};
+}
+
+vl sevenDistances() {
+    Graph g = {{{1, 13}, {2, 8}, {4, 30}, {6, 32}},
+               {{5, 9}, {6, 7}},
+               {{3, 5}},
+               {{4, 6}},
+               {{5, 2}},
+               {{6, 17}},
+               {}};
+    return dijkstra(g, 0).first;
+}
+
+template &lt;class Range&gt; void show(const Range&amp; row) {
+    bool first = true;
+    for (const auto&amp; x : row) {
+        if (!first) cout &lt;&lt; ' ';
+        cout &lt;&lt; x;
+        first = false;
+    }
+    cout &lt;&lt; '\n';
+}
+
+int main() {
+    show(sevenDistances());
+    return 0;
+}
+</code></pre><h5>运行结果</h5><pre>0 13 8 13 19 21 20
+</pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>sevenDistances() == vl({0, 13, 8, 13, 19, 21, 20})</pre></details>
+<details class="transfer" id="q0503-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>图上从起点到终点有两条同长的最短路，和答案册给出的路线不同，一定算错了吗？</strong><div class="line"><button data-choice="1">不一定，逐边验算并核对最短距离</button><button data-choice="0">一定，前驱表应该唯一</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>若起终点正确、每段都有边且总长等于已证实的最短距离，这条路也最优。题目另有平局规则时还要核对规则。</p>
+</div></div></details>
+</div></article><article class="problem" id="q0501" data-q="0501">
+<div class="q-src">原题 05-01　·　历年试题 · 按原意重述　·　2018 秋 Q6 · 10 分 · 课件 05 第 41–47 页</div><div class="task statement" id="q0501-task"><h3><span>题目 3</span>同时有点权和边权的最短路</h3><p>无向图的边和点都有非负权，路径长度为沿途所有点和边的权重之和。求 <span class="math" data-tex="s">s</span> 到 <span class="math" data-tex="t">t</span> 的最短距离。</p>
+<p><strong>原题要求</strong>　起点、终点、中间点和边都要计费，题设权值非负。没有指定具体算法。</p></div><div class="think task"><b>先想一步</b><p>一条只含两个点的路径，点权 2 和 5，边权 3。总花费应该是多少？</p>
+</div>
+<div class="workings">
+<section class="analysis" id="q0501-analysis"><h4>题目分析</h4><p>路径有点权和边权时，每走一步都会经过一条边并到达一个新位置。点的费用要在进入或离开时统一结算一次。</p><p>非负权保证当前距离最小的未确定点可以永久定值。</p><p>约定进入顶点时收费。把 <span class="math" data-tex="u">u</span> 到 <span class="math" data-tex="v">v</span> 的路费和 <span class="math" data-tex="v">v</span> 的点费合并到同一条有向弧，反向走则收 <span class="math" data-tex="u">u</span> 的点费。源点没有进入动作，所以初始值必须单独包含源点费用。</p></section>
+<section class="solution" id="q0501-solution"><h4>解答</h4><div id="q0501-try"></div><p>在 <span class="math" data-tex="s\to a\to t">s\to a\to t</span> 上逐项展开应得到点 <span class="math" data-tex="s">s</span>、边 sa、点 <span class="math" data-tex="a">a</span>、边 at、点 <span class="math" data-tex="t">t</span> 五项。若给每条边都加上两端点权，<span class="math" data-tex="a">a</span> 会被算两次。先验证只有起点一个点的情形，最容易发现初始化错误。</p>
+<h5>核对刚才那一步</h5>
+<p>结果 10。把到达点的费用并入每条进入它的边，再给源点单独记 2。若给每条边同时加两个端点，经过中间点时会重复计费。</p>
+<div class="written" id="q0501-exam"><h5>卷面参考答案</h5><p>每条无向边 uv 拆成两条有向弧。<span class="math" data-tex="u\to v">u\to v</span> 费用 <span class="math" data-tex="w(uv)+w(v)">w(uv)+w(v)</span>，<span class="math" data-tex="v\to u">v\to u</span> 费用 <span class="math" data-tex="w(uv)+w(u)">w(uv)+w(u)</span>。初始化 <span class="math" data-tex="\mathrm{dist}[s]=w(s)">\mathrm{dist}[s]=w(s)</span>，其他为 <span class="math" data-tex="+\infty ">+\infty </span>。用最小堆弹出距离最小者，跳过过期项，若经 <span class="math" data-tex="u">u</span> 到 <span class="math" data-tex="v">v</span> 更短则更新 <span class="math" data-tex="\mathrm{dist}[v]">\mathrm{dist}[v]</span>，记录前驱并入堆。</p>
+<p>每走一步只支付边和新到顶点，起点已单独计费。例如 <span class="math" data-tex="s">s</span>、<span class="math" data-tex="a">a</span>、<span class="math" data-tex="t">t</span> 点权 2、3、1，sa、at 边权 1、2，走这条路的总成本为 <span class="math" data-tex="2+4+3=">2+4+3=</span><strong>9</strong>。当 <span class="math" data-tex="s=t">s=t</span> 时直接得起点权。</p>
+<p>所有弧权非负，若最先弹出的未确定点还能更短，那条路径离开已确定集合的第一步早已给出更小的候选，矛盾。带位置索引的堆时间 <span class="math" data-tex="O((V+E) \log  V)">O((V+E) \log  V)</span>，额外空间 <span class="math" data-tex="O(V)">O(V)</span>。示例使用允许重复入堆的优先队列，在弹出时跳过旧距离，最多产生 <span class="math" data-tex="O(E+1)">O(E+1)</span> 条记录，时间 <span class="math" data-tex="O(V+(E+1) \log (E+2))">O(V+(E+1) \log (E+2))</span>，额外空间 <span class="math" data-tex="O(V+E)">O(V+E)</span>。</p></div></section>
+<details class="answer" id="q0501-program"><summary>完整 C++17 程序与运行结果</summary><p><span class="math" data-tex="g[u]">g[u]</span> 存 (邻点,边长)，无向边存两次。输入每个点的权重，含起点和终点。不可达为 INF。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>Graph g{{{1, 1}}, {{0, 1}, {2, 2}}, {{1, 2}}};
+    cout &lt;&lt; vertexDistance(g, {2, 3, 1}, 0, 2) &lt;&lt; endl;</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;functional&gt;
+#include &lt;iostream&gt;
+#include &lt;queue&gt;
+#include &lt;utility&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+using ll = long long;
+constexpr ll INF = 1LL &lt;&lt; 60;
+using vl = vector&lt;ll&gt;;
+using pii = pair&lt;int, int&gt;;
+
+using Graph = vector&lt;vector&lt;pii&gt;&gt;;
+
+ll vertexDistance(const Graph&amp; g, const vl&amp; w, int s, int t) {
+    using Item = pair&lt;ll, int&gt;;
+    priority_queue&lt;Item, vector&lt;Item&gt;, greater&lt;Item&gt;&gt; q;
+    vl d(g.size(), INF);
+    d[s] = w[s];
+    q.emplace(d[s], s);
+    while (!q.empty()) {
+        auto [cost, u] = q.top();
+        q.pop();
+        if (cost != d[u]) continue;
+        if (u == t) return cost;
+        for (auto [v, len] : g[u])
+            if (cost + len + w[v] &lt; d[v]) {
+                d[v] = cost + len + w[v];
+                q.emplace(d[v], v);
+            }
+    }
+    return INF;
+}
+
+int main() {
+    Graph g{{{1, 1}}, {{0, 1}, {2, 2}}, {{1, 2}}};
+    cout &lt;&lt; vertexDistance(g, {2, 3, 1}, 0, 2) &lt;&lt; endl;
+    return 0;
+}
+</code></pre><h5>运行结果</h5><pre>9
+</pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>vertexDistance({{{1, 3}}, {{0, 3}}}, {2, 4}, 0, 1) == 9</pre></details>
+<details class="transfer" id="q0501-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>一条路只有起点和终点，点权分别是 2 和 3，边权 4。要求所有经过的点和边都计费，路长是多少？</strong><div class="line"><button data-choice="1">9</button><button data-choice="0">7</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>起点本身也收费。初始距离先填 2，沿边走一步再加 4 和终点的 3，得到 9。</p>
+</div></div></details>
+</div></article><article class="problem" id="q0504" data-q="0504">
+<div class="q-src">原题 05-04　·　课件练习　·　课件 04 第 71 页 · 课件 04e 第 71 页</div><div class="task statement" id="q0504-task"><h3><span>题目 4</span>有过路费限制的最短路</h3><p>无向图每条边长 <span class="math" data-tex="t(e)">t(e)</span>，每个顶点收 <span class="math" data-tex="r(v)">r(v)</span> 元，起始有 <span class="math" data-tex="R">R</span> 元。经过顶点时身上的钱必须严格大于费用。求 <span class="math" data-tex="s">s</span> 到 <span class="math" data-tex="d">d</span> 的最短可行路程。</p></div><div class="think task"><b>先想一步</b><p>如果钱包恰有 5，顶点收费也是 5，允许经过吗？</p>
+</div>
+<div class="workings">
+<section class="analysis" id="q0504-analysis"><h4>题目分析</h4><p>资源受限最短路同时考虑路程和可用余额。同一个顶点带不同余额到达，接下来能走的边可能不同。</p><p>到同一顶点时剩余预算不同，后面能走的路也不同。</p><p>把每个顶点按余额分层。边长计入目标距离，过路费从余额中扣除。只在支付条件成立时向下一状态连边。终点可能出现在多个余额层，要在所有可达层中选距离最小的。</p></section>
+<section class="solution" id="q0504-solution"><h4>解答</h4><div id="q0504-try"></div><p>路长 3、目的地收费 2，题意要求支付前余额严格大于 2。带 2 元无法进入，带 3 元则能到达且余 1 元。这个边界例子能检验程序是否误用了大于等于。</p>
+<h5>核对刚才那一步</h5>
+<p>严格大于才行。用大于等于会额外放行余额为零的路径。记录余额后，还要在起点按题目约定扣费。</p>
+<div class="written" id="q0504-exam"><h5>卷面参考答案</h5><p>设费用和预算为非负整数，路长非负。建状态 <span class="math" data-tex="(u,b)">(u,b)</span> 表示到 <span class="math" data-tex="u">u</span> 后剩 <span class="math" data-tex="b">b</span> 元。若 <span class="math" data-tex="b&gt;r(v)">b&gt;r(v)</span>，从 <span class="math" data-tex="(u,b)">(u,b)</span> 向 <span class="math" data-tex="(v,b-r(v))">(v,b-r(v))</span> 连边，长度 <span class="math" data-tex="t(u,v)">t(u,v)</span>。无向边两向处理。</p>
+<p>若起点也收费，先检验 <span class="math" data-tex="R&gt;r(s)">R&gt;r(s)</span>，从 <span class="math" data-tex="(s,R-r(s))">(s,R-r(s))</span> 出发。若起点免费则从 <span class="math" data-tex="(s,R)">(s,R)</span> 出发。跑 Dijkstra，答案是所有 <span class="math" data-tex="(d,b)">(d,b)</span> 的最小距离，不可达报无解。若题意允许恰好付完，把 &gt; 换为 ≥。</p>
+<p>例如到 <span class="math" data-tex="u">u</span> 的短路只剩 1 元、长路剩 5 元，下个点收费 2 元，只有长路能走。每条状态路径都精确记录扣费，反过来每条可行路线也能映到状态图。堆实现时间 <span class="math" data-tex="O((R+1)(V+E) \log ((R+1)V))">O((R+1)(V+E) \log ((R+1)V))</span>，按需生成邻边可省建图空间。</p>
+<p>代码把每种余额都视作独立状态。堆中条目为 (路程,顶点,余额)，因此相同顶点的不同余额不会互相覆盖。</p></div></section>
+<details class="answer" id="q0504-program"><summary>完整 C++17 程序与运行结果</summary><p>Graph 为邻接表。默认起点免费，chargeStart 为真则先支付起点。无可行路线返回 INF。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>Graph g{{{1, 3}}, {{0, 3}}};
+    for (int money : {2, 3}) {
+        ll d = tollRoute(g, {0, 2}, money, 0, 1);
+        if (d == INF)
+            cout &lt;&lt; "无解" &lt;&lt; endl;
+        else
+            cout &lt;&lt; d &lt;&lt; endl;
+    }</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;functional&gt;
+#include &lt;iostream&gt;
+#include &lt;queue&gt;
+#include &lt;tuple&gt;
+#include &lt;utility&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+using ll = long long;
+constexpr ll INF = 1LL &lt;&lt; 60;
+using vi = vector&lt;int&gt;;
+using vl = vector&lt;ll&gt;;
+using pii = pair&lt;int, int&gt;;
+using Matrix = vector&lt;vl&gt;;
+
+using Graph = vector&lt;vector&lt;pii&gt;&gt;;
+
+ll tollRoute(const Graph&amp; g, const vi&amp; fee, int R, int s, int t,
+             bool chargeStart = false) {
+    Matrix d(g.size(), vl(R + 1, INF));
+    if (chargeStart) {
+        if (R &lt;= fee[s]) return INF;
+        R -= fee[s];
+    }
+    using State = tuple&lt;ll, int, int&gt;;
+    priority_queue&lt;State, vector&lt;State&gt;, greater&lt;State&gt;&gt; q;
+    q.emplace(0, s, R);
+    d[s][R] = 0;
+    while (!q.empty()) {
+        auto [x, u, b] = q.top();
+        q.pop();
+        if (d[u][b] != x) continue;
+        if (u == t) return x;
+        for (auto [v, w] : g[u])
+            if (b &gt; fee[v]) {
+                int k = b - fee[v];
+                if (x + w &lt; d[v][k]) {
+                    d[v][k] = x + w;
+                    q.emplace(x + w, v, k);
+                }
+            }
+    }
+    return INF;
+}
+
+int main() {
+    Graph g{{{1, 3}}, {{0, 3}}};
+    for (int money : {2, 3}) {
+        ll d = tollRoute(g, {0, 2}, money, 0, 1);
+        if (d == INF)
+            cout &lt;&lt; "无解" &lt;&lt; endl;
+        else
+            cout &lt;&lt; d &lt;&lt; endl;
+    }
+    return 0;
+}
+</code></pre><h5>运行结果</h5><pre>无解
+3
+</pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>tollRoute({{{1, 3}}, {}}, {0, 2}, 2, 0, 1) == INF</pre></details>
+<details class="transfer" id="q0504-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>过路条件是身上的钱必须严格大于费用。还剩 5 元，下一站收费 5 元，能去吗？</strong><div class="line"><button data-choice="0">能，付完刚好为零</button><button data-choice="1">不能</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>把条件中的“严格”保留下来。余额等于费用时不满足大于关系。若程序只排除余额小于费用的情况，就会误放行。</p>
+</div></div></details>
+</div></article><article class="problem" id="q0505" data-q="0505">
+<div class="q-src">原题 05-05　·　课件练习　·　课件 10 第 24–25 页 · 扫描资料第 7 页</div><div class="task statement" id="q0505-task"><h3><span>题目 5</span>用 Bellman-Ford 处理负边</h3><p>给有向边 <span class="math" data-tex="st=6">st=6</span>、<span class="math" data-tex="sy=7">sy=7</span>、<span class="math" data-tex="tx=5">tx=5</span>、<span class="math" data-tex="ty=8">ty=8</span>、<span class="math" data-tex="tz=-4">tz=-4</span>、<span class="math" data-tex="xt=-2">xt=-2</span>、<span class="math" data-tex="yx=-3">yx=-3</span>、<span class="math" data-tex="yz=9">yz=9</span>、<span class="math" data-tex="zs=2">zs=2</span>、<span class="math" data-tex="zx=7">zx=7</span>。求从 <span class="math" data-tex="s">s</span> 出发的最短距离。</p></div><div class="think task"><b>先想一步</b><p>从 <span class="math" data-tex="s">s</span> 到 <span class="math" data-tex="y">y</span> 再到 <span class="math" data-tex="x">x</span>，当前路径费用是多少？</p>
+</div>
+<div class="workings">
+<section class="analysis" id="q0505-analysis"><h4>题目分析</h4><p>负权边可能让较晚发现的路线改进较早访问的点。Bellman–Ford 按允许使用的边数逐轮放宽路径。</p><p>每轮允许多走一条边，第 <span class="math" data-tex="V">V</span> 轮还能改善时检查负环。</p><p>第零轮只有源点可达。每轮保留旧值，同时尝试在旧路径末尾接一条边。若用旧表读、新表写，轮数就和最多允许的边数一致。没有可达负环时，总能选出不重复顶点的最短路线。</p></section>
+<section class="solution" id="q0505-solution"><h4>解答</h4><div id="q0505-try"></div><p><span class="math" data-tex="s">s</span> 到 <span class="math" data-tex="t">t</span> 直接花 6。沿 <span class="math" data-tex="s\to y\to x\to t">s\to y\to x\to t</span> 却只需 <span class="math" data-tex="7-3-2=2">7-3-2=2</span>。这个改进要到第三轮才出现，第四轮才能继续从 <span class="math" data-tex="t">t</span> 走到 <span class="math" data-tex="z">z</span>。若把 <span class="math" data-tex="t">t</span> 在第一轮就永久确定，会漏掉后续改进。</p>
+<h5>核对刚才那一步</h5>
+<p>7 加上 <span class="math" data-tex="-3">-3</span> 为 4。再经过 <span class="math" data-tex="x">x</span> 到 <span class="math" data-tex="t">t</span> 的 <span class="math" data-tex="-2">-2</span>，可以把 <span class="math" data-tex="t">t</span> 从 6 降到 2。负边使首次找到的路径不能直接定案。</p>
+<div class="written" id="q0505-exam"><h5>卷面参考答案</h5><p>初值 <span class="math" data-tex="d[s]=0">d[s]=0</span>，其他 <span class="math" data-tex="+\infty ">+\infty </span>。重复 <span class="math" data-tex="V-1">V-1</span> 轮扫描所有边 uv，若 <span class="math" data-tex="d[u]">d[u]</span> 有限就尝试用 <span class="math" data-tex="d[u]+w(uv)">d[u]+w(uv)</span> 降低 <span class="math" data-tex="d[v]">d[v]</span>，无变化可停。用上一轮的副本更新时，每轮后 <span class="math" data-tex="d">d</span> 依次是至多再多用一条边的最短距离。</p>
+<p>按 <span class="math" data-tex="(s,t,x,y,z)">(s,t,x,y,z)</span> 顺序，第一轮 <span class="math" data-tex="(0,6,\infty ,7,\infty )">(0,6,\infty ,7,\infty )</span>，第二轮 <span class="math" data-tex="(0,6,4,7,2)">(0,6,4,7,2)</span>，第三轮 <span class="math" data-tex="(0,2,4,7,2)">(0,2,4,7,2)</span>，第四轮 <strong><span class="math" data-tex="(0,2,4,7,-2)">(0,2,4,7,-2)</span></strong>。到 <span class="math" data-tex="z">z</span> 走 <span class="math" data-tex="s\to y\to x\to t\to z">s\to y\to x\to t\to z</span>。</p>
+<p>没有可达负环时可删环取简单最短路，至多 <span class="math" data-tex="V-1">V-1</span> 条边。若再扫描仍可严格改善，就存在源点可达的负环。时间 <span class="math" data-tex="O(VE)">O(VE)</span>，额外空间 <span class="math" data-tex="O(V)">O(V)</span>。若题目另限最多 <span class="math" data-tex="k">k</span> 条边，就用副本恰好迭代 <span class="math" data-tex="k">k</span> 轮。</p></div></section>
+<details class="answer" id="q0505-program"><summary>完整 C++17 程序与运行结果</summary><p>每条边为 (起点,终点,权重)。逐轮用旧表松弛，有源点可达的负环时返回 nullopt。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>auto d = bellman(5,
+                     {{0, 1, 6},
+                      {0, 3, 7},
+                      {1, 2, 5},
+                      {1, 3, 8},
+                      {1, 4, -4},
+                      {2, 1, -2},
+                      {3, 2, -3},
+                      {3, 4, 9},
+                      {4, 0, 2},
+                      {4, 2, 7}},
+                     0);
+    if (d)
+        show(*d);
+    else
+        cout &lt;&lt; "存在可达负环" &lt;&lt; endl;</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;algorithm&gt;
+#include &lt;iostream&gt;
+#include &lt;iterator&gt;
+#include &lt;optional&gt;
+#include &lt;tuple&gt;
+#include &lt;utility&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+using ll = long long;
+constexpr ll INF = 1LL &lt;&lt; 60;
+using vl = vector&lt;ll&gt;;
+
+optional&lt;vl&gt; bellman(int n, const vector&lt;tuple&lt;int, int, int&gt;&gt;&amp; edges, int s) {
+    vl d(n, INF);
+    d[s] = 0;
+    for (int k = 1; k &lt;= n; k++) {
+        vl next = d;
+        for (auto [u, v, w] : edges)
+            if (d[u] != INF) next[v] = min(next[v], d[u] + w);
+        if (next == d) return d;
+        if (k == n) return nullopt;
+        d.swap(next);
+    }
+    return d;
+}
+
+template &lt;class Range&gt; void show(const Range&amp; row) {
+    bool first = true;
+    for (const auto&amp; x : row) {
+        if (!first) cout &lt;&lt; ' ';
+        cout &lt;&lt; x;
+        first = false;
+    }
+    cout &lt;&lt; '\n';
+}
+
+int main() {
+    auto d = bellman(5,
+                     {{0, 1, 6},
+                      {0, 3, 7},
+                      {1, 2, 5},
+                      {1, 3, 8},
+                      {1, 4, -4},
+                      {2, 1, -2},
+                      {3, 2, -3},
+                      {3, 4, 9},
+                      {4, 0, 2},
+                      {4, 2, 7}},
+                     0);
+    if (d)
+        show(*d);
+    else
+        cout &lt;&lt; "存在可达负环" &lt;&lt; endl;
+    return 0;
+}
+</code></pre><h5>运行结果</h5><pre>0 2 4 7 -2
+</pre></details>
+<details class="transfer" id="q0505-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>图中一个负环与源点完全不连通，做单源最短路时能仅凭它判定所有答案都不存在吗？</strong><div class="line"><button data-choice="1">不能</button><button data-choice="0">能</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>从源点出发永远进不了这个环。只有能从源点到达负环、再从环到达目标时，才可通过反复绕圈无限降低该目标的路径代价。</p>
+</div></div></details>
+</div></article><article class="problem" id="q0506" data-q="0506">
+<div class="q-src">原题 05-06　·　补充练习　·　扫描资料第 8 页</div><div class="task statement" id="q0506-task"><h3><span>题目 6</span>用 SPFA 求最短路与检测负环</h3><p>含负权的有向图中，怎样用队列松弛求单源最短路？若要查整张图有无负环，如何初始化？</p></div><div class="think task"><b>先想一步</b><p>画一个与起点不连通的负环，单源初始化能发现它吗？</p>
+</div>
+<div class="workings">
+<section class="analysis" id="q0506-analysis"><h4>题目分析</h4><p>SPFA 用队列保存距离刚被改小、出边可能需要重新检查的顶点。一个点出队后仍可能再次入队。</p><p>只有距离变小的点才需要再次检查它的出边。</p><p>距离没有变化时，重复扫描其出边不会带来新结果。松弛成功后给邻点排队，并用在队标记避免重复排入。负环检测要记录这次改进所代表的路径边数，和节点当前排在队列的什么位置无关。</p></section>
+<section class="solution" id="q0506-solution"><h4>解答</h4><div id="q0506-try"></div><p>设 0 孤立，<span class="math" data-tex="1\to 2">1\to 2</span> 权重 <span class="math" data-tex="-2">-2</span>，<span class="math" data-tex="2\to 1">2\to 1</span> 权重 1。绕一圈花 <span class="math" data-tex="-1">-1</span>，能无限降低距离。从 0 开始却看不到这两条边。若问题问全图是否有负环，必须让每个连通部分都能被检查。</p>
+<h5>核对刚才那一步</h5>
+<p>若环中距离始终为无穷就不会进入队列。检测全图时可增设零边超级源，或让所有点初值为零并入队。</p>
+<div class="written" id="q0506-exam"><h5>卷面参考答案</h5><p><span class="math" data-tex="\mathrm{dist}[s]=0">\mathrm{dist}[s]=0</span>，其余 <span class="math" data-tex="+\infty ">+\infty </span>，<span class="math" data-tex="s">s</span> 入队。弹出 <span class="math" data-tex="u">u</span> 并清除在队标记。若 <span class="math" data-tex="\mathrm{dist}[u]+w(u,v)&lt;\mathrm{dist}[v]">\mathrm{dist}[u]+w(u,v)&lt;\mathrm{dist}[v]</span> 就更新 <span class="math" data-tex="\mathrm{dist}[v]">\mathrm{dist}[v]</span>，令 <span class="math" data-tex="\mathrm{len}[v]=\mathrm{len}[u]+1">\mathrm{len}[v]=\mathrm{len}[u]+1</span> 表示该次改进路径的边数。若 <span class="math" data-tex="v">v</span> 未在队列就入队。</p>
+<p>当改进路径达到 <span class="math" data-tex="V">V</span> 条边时出现重复顶点。严格改善说明其中出现负环，应终止并报告。仅从 <span class="math" data-tex="s">s</span> 出发只能发现可达负环。要检测全图，等价于添零权超级源，把所有点初距设 0 并全部入队。例 <span class="math" data-tex="A\to B">A\to B</span> 为 <span class="math" data-tex="-3">-3</span>，<span class="math" data-tex="B\to A">B\to A</span> 为 1，绕一圈会下降 2。无负环且队空时所有边均不能松弛，距离最优。常用最坏时间界 <span class="math" data-tex="O(VE)">O(VE)</span>，空间 <span class="math" data-tex="O(V+E)">O(V+E)</span>。</p></div></section>
+<details class="answer" id="q0506-program"><summary>完整 C++17 程序与运行结果</summary><p>Graph 为邻接表。<span class="math" data-tex="s\ge 0">s\ge 0</span> 时求单源最短路，<span class="math" data-tex="s=-1">s=-1</span> 时从所有点同时出发检验全图负环。发现负环返回 nullopt。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>auto d = spfa({{}, {{2, -2}}, {{1, 1}}}, -1);
+    if (d)
+        show(*d);
+    else
+        cout &lt;&lt; "存在负环" &lt;&lt; endl;</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;iostream&gt;
+#include &lt;optional&gt;
+#include &lt;queue&gt;
+#include &lt;utility&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+using ll = long long;
+constexpr ll INF = 1LL &lt;&lt; 60;
+using vi = vector&lt;int&gt;;
+using vl = vector&lt;ll&gt;;
+using pii = pair&lt;int, int&gt;;
+
+using Graph = vector&lt;vector&lt;pii&gt;&gt;;
+
+optional&lt;vl&gt; spfa(const Graph&amp; g, int s) {
+    int n = g.size();
+    vi len(n), in(n);
+    vl d(n, INF);
+    queue&lt;int&gt; q;
+    for (int i = 0; i &lt; n; i++)
+        if (s &lt; 0 || i == s) {
+            q.push(i);
+            in[i] = 1;
+            d[i] = 0;
+        }
+    while (!q.empty()) {
+        int u = q.front();
+        q.pop();
+        in[u] = 0;
+        for (auto [v, w] : g[u])
+            if (d[u] + w &lt; d[v]) {
+                d[v] = d[u] + w;
+                len[v] = len[u] + 1;
+                if (len[v] &gt;= n) return nullopt;
+                if (!in[v]) {
+                    in[v] = 1;
+                    q.push(v);
+                }
+            }
+    }
+    return d;
+}
+
+template &lt;class Range&gt; void show(const Range&amp; row) {
+    bool first = true;
+    for (const auto&amp; x : row) {
+        if (!first) cout &lt;&lt; ' ';
+        cout &lt;&lt; x;
+        first = false;
+    }
+    cout &lt;&lt; '\n';
+}
+
+int main() {
+    auto d = spfa({{}, {{2, -2}}, {{1, 1}}}, -1);
+    if (d)
+        show(*d);
+    else
+        cout &lt;&lt; "存在负环" &lt;&lt; endl;
+    return 0;
+}
+</code></pre><h5>运行结果</h5><pre>存在负环
+</pre></details>
+<details class="transfer" id="q0506-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>顶点甲已经出队，队里还有别的顶点。后来经另一条边发现到甲的更短路径，算法是否应允许甲再次入队？</strong><div class="line"><button data-choice="0">不允许，一个顶点只能出队一次</button><button data-choice="1">应允许，距离改善还可能影响后继</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>队内标记只防止同一时刻反复排队。出队后清除标记，后续处理其他顶点时若找到更短的路径，就需要再传播一次。</p>
+</div></div></details>
+</div></article><article class="problem" id="q0507" data-q="0507">
+<div class="q-src">原题 05-07　·　历年试题 · 按原意重述　·　2020 南京 Q1b · 2 分 · 扫描资料第 8 页</div><div class="task statement" id="q0507-task"><h3><span>题目 7</span>负权边是否一定不能用 Floyd</h3><p>判断“Floyd 算法不可求带负权图的最短路径”，并说明适用条件。</p>
+<p><strong>原题要求</strong>　判断并说明负权边与负环的区别。</p></div><div class="think task"><b>先想一步</b><p>两点间只有一条权为 <span class="math" data-tex="-1">-1</span> 的单向边，存在最短路吗？</p>
+</div>
+<div class="workings">
+<section class="analysis" id="q0507-analysis"><h4>题目分析</h4><p>Floyd 把“路径中间允许出现哪些点”作为阶段。加入一个新中转点后，每对端点都可能得到更短路线。</p><p>最外层循环枚举本轮刚允许经过的中转点。</p><p>允许经过 <span class="math" data-tex="k">k</span> 时，比较原距离和 <span class="math" data-tex="i\to k">i\to k</span>、<span class="math" data-tex="k\to j">k\to j</span> 两段之和。让 <span class="math" data-tex="k">k</span> 位于最外层，才能保证更新前这两段已考虑此前全部中转点。若任一段不可达，不能拿无穷标记去参与普通加减。</p></section>
+<section class="solution" id="q0507-solution"><h4>解答</h4><div id="q0507-try"></div><p><span class="math" data-tex="0\to 2">0\to 2</span> 直接长 4，经 1 的两边长 <span class="math" data-tex="-2">-2</span> 和 3，合计 1。这个有负边的无环例子已经推翻“负边一定不能用”。若某点能经负环回到自身，反复绕圈才会使相关最短值无下界。</p>
+<h5>核对刚才那一步</h5>
+<p>存在，边本身就是最短路。要让距离无下界，需要能从起点进入负环，绕任意次后又能走到所问终点。</p>
+<div class="written" id="q0507-exam"><h5>卷面参考答案</h5><p><strong>错</strong>。<span class="math" data-tex="D[i,i]">D[i,i]</span> 先设 0，其他为 <span class="math" data-tex="+\infty ">+\infty </span>，用直接边取最小值。按 <span class="math" data-tex="k">k</span>、<span class="math" data-tex="i">i</span>、<span class="math" data-tex="j">j</span> 三重循环，在两段可达时令 <span class="math" data-tex="D[i,j]=\min (D[i,j],D[i,k]+D[k,j])">D[i,j]=\min (D[i,j],D[i,k]+D[k,j])</span>。允许的中转点从前 <span class="math" data-tex="k-1">k-1</span> 个增加到前 <span class="math" data-tex="k">k</span> 个，最优路线要么不用 <span class="math" data-tex="k">k</span>，要么在 <span class="math" data-tex="k">k</span> 处分成两条已有的路径。</p>
+<p>例 <span class="math" data-tex="A\to B=4">A\to B=4</span>，<span class="math" data-tex="B\to C=-2">B\to C=-2</span>，<span class="math" data-tex="A\to C=5">A\to C=5</span>，通过 <span class="math" data-tex="B">B</span> 得 <strong>2</strong>。最终若 <span class="math" data-tex="D[k,k]&lt;0">D[k,k]&lt;0</span>，能从 <span class="math" data-tex="i">i</span> 到 <span class="math" data-tex="k">k</span> 再到 <span class="math" data-tex="j">j</span> 的点对没有有限最短距离。时间 <span class="math" data-tex="O(V^{3})">O(V^{3})</span>，空间 <span class="math" data-tex="O(V^{2})">O(V^{2})</span>。普通无向负边可来回走成负环，要特别说明。</p></div></section>
+<details class="answer" id="q0507-program"><summary>完整 C++17 程序与运行结果</summary><p>判断题先写理由。此函数额外验证负边，输入矩阵对角线为 0，无边为 INF。负环能影响的点对标为 <span class="math" data-tex="-\mathrm{INF}">-\mathrm{INF}</span>。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>auto d = floyd({{0, -2, 4}, {INF, 0, 3}, {INF, INF, 0}});
+    cout &lt;&lt; d[0][2] &lt;&lt; endl;</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;algorithm&gt;
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+using ll = long long;
+constexpr ll INF = 1LL &lt;&lt; 60;
+using vl = vector&lt;ll&gt;;
+using Matrix = vector&lt;vl&gt;;
+
+Matrix floyd(Matrix d) {
+    int n = d.size();
+    for (int k = 0; k &lt; n; k++)
+        for (int i = 0; i &lt; n; i++)
+            if (d[i][k] &lt; INF)
+                for (int j = 0; j &lt; n; j++)
+                    if (d[k][j] &lt; INF)
+                        d[i][j] = max(-INF, min(d[i][j], d[i][k] + d[k][j]));
+    for (int k = 0; k &lt; n; k++)
+        if (d[k][k] &lt; 0)
+            for (int i = 0; i &lt; n; i++)
+                if (d[i][k] != INF)
+                    for (int j = 0; j &lt; n; j++)
+                        if (d[k][j] != INF) d[i][j] = -INF;
+    return d;
+}
+
+int main() {
+    auto d = floyd({{0, -2, 4}, {INF, 0, 3}, {INF, INF, 0}});
+    cout &lt;&lt; d[0][2] &lt;&lt; endl;
+    return 0;
+}
+</code></pre><h5>运行结果</h5><pre>1
+</pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>floyd({{0, -2, 4}, {INF, 0, 3}, {INF, INF, 0}})[0][2] == 1</pre></details>
+<details class="transfer" id="q0507-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>有向边甲→乙长 3，乙→丙长 <span class="math" data-tex="-2">-2</span>，甲→丙长 5，没有其他边。Floyd 能得到甲到丙的最短距离吗？</strong><div class="line"><button data-choice="1">能，结果为 1</button><button data-choice="0">不能，出现了负边</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>让乙作为中间点时，经乙的候选距离 <span class="math" data-tex="3-2=1">3-2=1</span>，小于直达的 5。图中没有负环，单条负边不妨碍这次更新。</p>
+</div></div></details>
+</div></article><article class="problem" id="q0508" data-q="0508">
+<div class="q-src">原题 05-08　·　课件练习　·　课件 05 第 19–26 页 · 扫描资料第 34 页</div><div class="task statement" id="q0508-task"><h3><span>题目 8</span>用并查集合并与查询集合</h3><p>集合 <span class="math" data-tex="S_{1}=\{0,6,7,8\}">S_{1}=\{0,6,7,8\}</span>，<span class="math" data-tex="S_{2}=\{1,4,9\}">S_{2}=\{1,4,9\}</span>，如何合并并快速回答两个元素是否同组？</p></div><div class="think task"><b>先想一步</b><p>合并集合前先找到 6 和 4 各自的根。</p>
+</div>
+<div class="workings">
+<section class="analysis" id="q0508-analysis"><h4>题目分析</h4><p>并查集维护互不相交的集合。每棵树的根代表一个集合，判断两元素是否同组只需比较它们的根。</p><p>根代表连通分量，合并前先找到两边的根。</p><p>合并前顺着父指针找到两棵树的根，根相同就不再连接。小树挂到大树下能限制高度，查找时再把沿途节点直接连到根，后续查询会更短。</p></section>
+<section class="solution" id="q0508-solution"><h4>解答</h4><div id="q0508-try"></div><p>先分别把 6、7、8 连入 0 所在集合，把 4、9 连入 1 所在集合。查询 7 和 9 得到不同根。只连接两棵树的根，再查询就已同组，不必把第一组每个元素重新编号。</p>
+<h5>核对刚才那一步</h5>
+<p>根可能由实现选择。连接根以后 6 和 4 应同组，若只改一个非根的父亲，可能把原集合的一部分留在外面。</p>
+<div class="written" id="q0508-exam"><h5>卷面参考答案</h5><p>初始每个元素为根，父数组用负数存根的集合大小。<span class="math" data-tex="\mathrm{find}(x)">\mathrm{find}(x)</span> 沿父指针到负值处，回程把路径上的节点直接指向根。<span class="math" data-tex="\mathrm{union}(x,y)">\mathrm{union}(x,y)</span> 取两根，若不同则小树挂到大树，并把大小相加。</p>
+<p>若两根是 0、4，合并前 <span class="math" data-tex="\mathrm{parent}[0]=-4">\mathrm{parent}[0]=-4</span>、<span class="math" data-tex="\mathrm{parent}[4]=-3">\mathrm{parent}[4]=-3</span>，合并后 <span class="math" data-tex="\mathrm{parent}[0]=-7">\mathrm{parent}[0]=-7</span>、<span class="math" data-tex="\mathrm{parent}[4]=0">\mathrm{parent}[4]=0</span>。于是 <span class="math" data-tex="\mathrm{find}(8)=\mathrm{find}(9)=0">\mathrm{find}(8)=\mathrm{find}(9)=0</span>。同根等价于两者间已有连接。初始化 <span class="math" data-tex="O(n)">O(n)</span>，按大小合并加路径压缩，<span class="math" data-tex="m">m</span> 次操作总计 <span class="math" data-tex="O(n+mα(n))">O(n+mα(n))</span>，空间 <span class="math" data-tex="O(n)">O(n)</span>，<span class="math" data-tex="α">α</span> 为反阿克曼函数。</p></div></section>
+<details class="answer" id="q0508-program"><summary>完整 C++17 程序与运行结果</summary><p>先对每组的首元素与其余元素执行 join，再用 same 查询。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>DSU u(10);
+    for (int v : {6, 7, 8}) u.join(0, v);
+    for (int v : {4, 9}) u.join(1, v);
+    cout &lt;&lt; boolalpha &lt;&lt; u.same(7, 9) &lt;&lt; endl;
+    u.join(0, 1);
+    cout &lt;&lt; u.same(7, 9) &lt;&lt; endl;</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;iostream&gt;
+#include &lt;iterator&gt;
+#include &lt;numeric&gt;
+#include &lt;utility&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+using vi = vector&lt;int&gt;;
+
+struct DSU {
+    vi p, size;
+
+    explicit DSU(int n) : p(n), size(n, 1) { iota(p.begin(), p.end(), 0); }
+
+    int root(int u) { return p[u] == u ? u : p[u] = root(p[u]); }
+
+    bool same(int u, int v) { return root(u) == root(v); }
+
+    bool join(int u, int v) {
+        u = root(u);
+        v = root(v);
+        if (u == v) return false;
+        if (size[u] &lt; size[v]) swap(u, v);
+        p[v] = u;
+        size[u] += size[v];
+        return true;
+    }
+};
+
+int main() {
+    DSU u(10);
+    for (int v : {6, 7, 8}) u.join(0, v);
+    for (int v : {4, 9}) u.join(1, v);
+    cout &lt;&lt; boolalpha &lt;&lt; u.same(7, 9) &lt;&lt; endl;
+    u.join(0, 1);
+    cout &lt;&lt; u.same(7, 9) &lt;&lt; endl;
+    return 0;
+}
+</code></pre><h5>运行结果</h5><pre>false
+true
+</pre></details>
+<details class="transfer" id="q0508-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>并查集已合并 1 与 2、2 与 3。此时再次合并 1 和 3，连通分量数怎么变？</strong><div class="line"><button data-choice="0">减少一个</button><button data-choice="1">保持不变</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>1 和 3 沿着 2 已经相连，查找代表元会得到相同结果。只有合并两个不同集合时，分量数才减少。</p>
+</div></div></details>
+</div></article><article class="problem" id="q0509" data-q="0509">
+<div class="q-src">原题 05-09　·　课件练习　·　课件 05 第 27–40 页 · 扫描资料第 35 页 · 扫描资料第 36 页</div><div class="task statement" id="q0509-task"><h3><span>题目 9</span>用 Kruskal 手算七点图</h3><p>无向图的边与权为 <span class="math" data-tex="05(10)">05(10)</span>、<span class="math" data-tex="23(12)">23(12)</span>、<span class="math" data-tex="16(14)">16(14)</span>、<span class="math" data-tex="12(16)">12(16)</span>、<span class="math" data-tex="36(18)">36(18)</span>、<span class="math" data-tex="34(22)">34(22)</span>、<span class="math" data-tex="46(24)">46(24)</span>、<span class="math" data-tex="45(25)">45(25)</span>、<span class="math" data-tex="01(28)">01(28)</span>。求最小生成树。</p></div><div class="think task"><b>先想一步</b><p>从权 10 的边开始，先连四条最轻的边。</p>
+</div>
+<div class="workings">
+<section class="analysis" id="q0509-analysis"><h4>题目分析</h4><p>最小生成树用恰好 <span class="math" data-tex="V-1">V-1</span> 条边连通全部顶点且总权最小。Kruskal 从孤立点开始，每次选择连接不同分量的最轻边。</p><p>按边权从小到大，只接通不同连通分量。</p><p>若候选边两端已经连通，再加它会形成环。若分属两块，它是当前能跨出其中一个分量的最轻边之一。可在某棵最优树中换掉跨同一切分的较重边，保持连通且不增加费用。</p></section>
+<section class="solution" id="q0509-solution"><h4>解答</h4><div id="q0509-try"></div><p>依次收下权重 10、12、14、16 的边后，顶点 3 已可沿 <span class="math" data-tex="3\to 2\to 1\to 6">3\to 2\to 1\to 6</span> 到达 6。因此权重 18 的边虽然排在下一位，也不能收。继续挑到七点间恰有六条树边为止。</p>
+<h5>核对刚才那一步</h5>
+<p>此时 3 经 2、1 可到 6。再取 36 会闭环，因此跳过。连通七点只需接受六条边，扫描次数却可能多于六次。</p>
+<div class="written" id="q0509-exam"><h5>卷面参考答案</h5><p>排序后以并查集维护分量。前四条 05、23、16、12 都取。36 的两端已由 3–2–1–6 相连，跳过。取 34。46 成环跳过。取 45，七点已有六条边，停止。总权 <strong><span class="math" data-tex="10+12+14+16+22+25=99">10+12+14+16+22+25=99</span></strong>。</p>
+<p>每条被选边都是当前某分量与外界之间的最轻边之一。若某棵最优树没有它，加上它后形成环，删去环上另一条跨同一割的边，不会变贵。归纳得最优。时间 <span class="math" data-tex="O(E \log  E)">O(E \log  E)</span>，并查集 <span class="math" data-tex="O(V)">O(V)</span> 空间。若结束不足 <span class="math" data-tex="V-1">V-1</span> 条说明不连通。</p></div></section>
+<details class="answer" id="q0509-program"><summary>完整 C++17 程序与运行结果</summary><p>调用 DSU。输入为 (边权,端点,端点)，返回总权和选中的边。不连通返回 nullopt。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>auto tree = kruskal(7, {{10, 0, 5},
+                            {12, 2, 3},
+                            {14, 1, 6},
+                            {16, 1, 2},
+                            {18, 3, 6},
+                            {22, 3, 4},
+                            {24, 4, 6},
+                            {25, 4, 5},
+                            {28, 0, 1}});
+    if (!tree) {
+        cout &lt;&lt; "不连通" &lt;&lt; endl;</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;algorithm&gt;
+#include &lt;iostream&gt;
+#include &lt;iterator&gt;
+#include &lt;numeric&gt;
+#include &lt;optional&gt;
+#include &lt;tuple&gt;
+#include &lt;utility&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+using ll = long long;
+using vi = vector&lt;int&gt;;
+using pii = pair&lt;int, int&gt;;
+
+struct DSU {
+    vi p, size;
+
+    explicit DSU(int n) : p(n), size(n, 1) { iota(p.begin(), p.end(), 0); }
+
+    int root(int u) { return p[u] == u ? u : p[u] = root(p[u]); }
+
+    bool same(int u, int v) { return root(u) == root(v); }
+
+    bool join(int u, int v) {
+        u = root(u);
+        v = root(v);
+        if (u == v) return false;
+        if (size[u] &lt; size[v]) swap(u, v);
+        p[v] = u;
+        size[u] += size[v];
+        return true;
+    }
+};
+
+optional&lt;pair&lt;ll, vector&lt;pii&gt;&gt;&gt; kruskal(int n, vector&lt;tuple&lt;int, int, int&gt;&gt; edges) {
+    sort(edges.begin(), edges.end());
+    DSU d(n);
+    ll sum = 0;
+    vector&lt;pii&gt; tree;
+    for (auto [w, u, v] : edges)
+        if (d.join(u, v)) {
+            tree.emplace_back(u, v);
+            sum += w;
+        }
+    if (int(tree.size()) != n - 1) return nullopt;
+    return pair{sum, tree};
+}
+
+int main() {
+    auto tree = kruskal(7, {{10, 0, 5},
+                            {12, 2, 3},
+                            {14, 1, 6},
+                            {16, 1, 2},
+                            {18, 3, 6},
+                            {22, 3, 4},
+                            {24, 4, 6},
+                            {25, 4, 5},
+                            {28, 0, 1}});
+    if (!tree) {
+        cout &lt;&lt; "不连通" &lt;&lt; endl;
+        return 0;
+    }
+    cout &lt;&lt; tree-&gt;first &lt;&lt; endl;
+    for (auto [u, v] : tree-&gt;second) cout &lt;&lt; u &lt;&lt; " " &lt;&lt; v &lt;&lt; endl;
+    return 0;
+}
+</code></pre><h5>运行结果</h5><pre>99
+0 5
+2 3
+1 6
+1 2
+3 4
+4 5
+</pre></details>
+<details class="transfer" id="q0509-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>三角形的三条边权为 1、2、3。Kruskal 已选权值 1 和 2 的边，还要选 3 吗？</strong><div class="line"><button data-choice="1">不用</button><button data-choice="0">要，三条边都能连接顶点</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>三点已连通，第三条边会闭合环。三点的生成树只需要两条边，总权重为 3。</p>
+</div></div></details>
+</div></article><article class="problem" id="q0510" data-q="0510">
+<div class="q-src">原题 05-10　·　补充练习　·　期末考试分析 · 扫描资料第 9 页</div><div class="task statement" id="q0510-task"><h3><span>题目 10</span>用 Prim 从顶点零逐步扩张</h3><p>用 Prim 处理扫描资料中的七点图。边与权为 <span class="math" data-tex="05(10)">05(10)</span>、<span class="math" data-tex="23(12)">23(12)</span>、<span class="math" data-tex="16(14)">16(14)</span>、<span class="math" data-tex="12(16)">12(16)</span>、<span class="math" data-tex="36(18)">36(18)</span>、<span class="math" data-tex="34(22)">34(22)</span>、<span class="math" data-tex="46(24)">46(24)</span>、<span class="math" data-tex="45(25)">45(25)</span>、<span class="math" data-tex="01(28)">01(28)</span>。</p></div><div class="think task"><b>先想一步</b><p>从顶点 0 出发，用笔划出当前已选点与外部的分界。</p>
+</div>
+<div class="workings">
+<section class="analysis" id="q0510-analysis"><h4>题目分析</h4><p>Prim 始终维护一棵连通的局部树，每轮只从树内到树外的边中挑最轻的一条。</p><p>始终从已经连好的点出发，只比较下一条边的权重。</p><p>给每个树外点记一条接入树的最便宜边。新点入树后，用它的出边更新其他点的接入成本。这里比较的是一条边的权重，不能像求最短路那样累加从起点到当前点的距离。</p></section>
+<section class="solution" id="q0510-solution"><h4>解答</h4><div id="q0510-try"></div><p>从 0 开始能选 05 或 01，先选权重 10 的 05。此时 23 虽然只重 12，却与当前树没有相接。真正可选的是 54 与 01，先把 4 接进来，再重新比较跨边。</p>
+<h5>核对刚才那一步</h5>
+<p>第一条可取 05。随后只能比较跨越分界的边，即使 23 更短，若两端都未加入就不能取。最终总权重可用另一种生成树算法复核。</p>
+<div class="written" id="q0510-exam"><h5>卷面参考答案</h5><p>从 0 出发。对每个外部点保存它接到树上的最小边权及对应端点。每轮取最小者加入，再更新新点的邻居。依次取 <strong>05、54、43、32、21、16</strong>，总权 <span class="math" data-tex="10+25+22+12+16+14=">10+25+22+12+16+14=</span><strong>99</strong>。</p>
+<p>每次选的都是树内与树外这一割上最轻的边，可用换边证明安全。邻接矩阵 <span class="math" data-tex="O(V^{2})">O(V^{2})</span>，邻接表配索引堆 <span class="math" data-tex="O((E+V) \log  V)">O((E+V) \log  V)</span>。与 Dijkstra 容易混淆之处在于 Prim 更新用 <span class="math" data-tex="w(u,v)">w(u,v)</span>，无需加源点到 <span class="math" data-tex="u">u</span> 的路径长度。</p></div></section>
+<details class="answer" id="q0510-program"><summary>完整 C++17 程序与运行结果</summary><p>Graph 为邻接表，无向边存两次。返回总权及加入顺序，不连通返回 nullopt。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>Graph g(7);
+    vector&lt;tuple&lt;int, int, int&gt;&gt; edges{{10, 0, 5}, {12, 2, 3}, {14, 1, 6},
+                                       {16, 1, 2}, {18, 3, 6}, {22, 3, 4},
+                                       {24, 4, 6}, {25, 4, 5}, {28, 0, 1}};
+    for (auto [w, u, v] : edges) {
+        g[u].emplace_back(v, w);
+        g[v].emplace_back(u, w);
+    }
+    auto tree = prim(g);
+    if (!tree) {
+        cout &lt;&lt; "不连通" &lt;&lt; endl;</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;functional&gt;
+#include &lt;iostream&gt;
+#include &lt;optional&gt;
+#include &lt;queue&gt;
+#include &lt;tuple&gt;
+#include &lt;utility&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+using ll = long long;
+using vi = vector&lt;int&gt;;
+using pii = pair&lt;int, int&gt;;
+
+using Graph = vector&lt;vector&lt;pii&gt;&gt;;
+
+optional&lt;pair&lt;ll, vector&lt;pii&gt;&gt;&gt; prim(const Graph&amp; g) {
+    using E = tuple&lt;int, int, int&gt;;
+    priority_queue&lt;E, vector&lt;E&gt;, greater&lt;E&gt;&gt; q;
+    q.emplace(0, 0, -1);
+    vi used(g.size());
+    ll sum = 0;
+    vector&lt;pii&gt; tree;
+    while (!q.empty()) {
+        auto [w, u, p] = q.top();
+        q.pop();
+        if (used[u]) continue;
+        used[u] = 1;
+        sum += w;
+        if (p &gt;= 0) tree.emplace_back(p, u);
+        for (auto [v, c] : g[u])
+            if (!used[v]) q.emplace(c, v, u);
+    }
+    if (tree.size() + 1 != g.size()) return nullopt;
+    return pair{sum, tree};
+}
+
+int main() {
+    Graph g(7);
+    vector&lt;tuple&lt;int, int, int&gt;&gt; edges{{10, 0, 5}, {12, 2, 3}, {14, 1, 6},
+                                       {16, 1, 2}, {18, 3, 6}, {22, 3, 4},
+                                       {24, 4, 6}, {25, 4, 5}, {28, 0, 1}};
+    for (auto [w, u, v] : edges) {
+        g[u].emplace_back(v, w);
+        g[v].emplace_back(u, w);
+    }
+    auto tree = prim(g);
+    if (!tree) {
+        cout &lt;&lt; "不连通" &lt;&lt; endl;
+        return 0;
+    }
+    cout &lt;&lt; tree-&gt;first &lt;&lt; endl;
+    for (auto [u, v] : tree-&gt;second) cout &lt;&lt; u &lt;&lt; " " &lt;&lt; v &lt;&lt; endl;
+    return 0;
+}
+</code></pre><h5>运行结果</h5><pre>99
+0 5
+5 4
+4 3
+3 2
+2 1
+1 6
+</pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>prim({{{1, 2}}, {{0, 2}}})-&gt;first == 2</pre></details>
+<details class="transfer" id="q0510-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>Prim 已选顶点集合为 {甲,乙}。甲到丙的权为 5，乙到丙为 2，丙到丁为 1。可选跨界边只有前两条，下一条选谁？</strong><div class="line"><button data-choice="0">丙到丁</button><button data-choice="1">乙到丙</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>丙和丁都在树外，权 1 的边暂时接不到已有的树。先在横跨边界的候选中取权值 2 的边。</p>
+</div></div></details>
+</div></article><article class="problem" id="q0511" data-q="0511">
+<div class="q-src">原题 05-11　·　历年试题 · 按原意重述　·　2017 秋 Q6 · 15 分 · 课件 04 第 70 页 · 扫描资料第 9 页</div><div class="task statement" id="q0511-task"><h3><span>题目 11</span>相邻点不能同色的树上最多能有几个黑点</h3><p>以 <span class="math" data-tex="r">r</span> 为根的树，每个节点涂黑或白，相邻节点颜色必须不同。求黑点尽可能多的着色方案。</p>
+<p><strong>原题要求</strong>　原题要求相邻点异色，并最大化黑点数。父子同为白色也违反题意。</p></div><div class="think task"><b>先想一步</b><p>以任意一点为根，把与它相距一条边和两条边的点分堆。</p>
+</div>
+<div class="workings">
+<section class="analysis" id="q0511-analysis"><h4>题目分析</h4><p>树上相邻点必须异色时，一旦固定根的颜色，沿每条边翻转一次颜色就决定了所有点。</p><p>连通树的根颜色一旦确定，所有节点的颜色就都确定了。</p><p>树上任意两点之间只有一条简单路径。每个点若距根偶数条边就与根同色，奇数条则相反。一次遍历把点分成两个数组，将人数较多的一组涂黑即可。</p></section>
+<section class="solution" id="q0511-solution"><h4>解答</h4><div id="q0511-try"></div><p>根 0 和孩子 1、2 构成的小树中，根黑得到一个黑点，根白得到两个。若试图让父亲和孩子都白来腾出其他黑点，就违反了本题的双向限制。输出时应给出选中的整组节点。</p>
+<h5>核对刚才那一步</h5>
+<p>相邻必须异色，奇偶层的分组一旦确定就只能整体换色。若把白白相邻也当成可行，得到的是另一道树上独立集题。</p>
+<div class="written" id="q0511-exam"><h5>卷面参考答案</h5><p>从根 BFS 或 DFS，根深度 0。每走一条树边就翻转颜色，分别统计偶数层 <span class="math" data-tex="E">E</span>、奇数层 <span class="math" data-tex="O">O</span> 的节点数。较大的一组全部涂黑，另一组涂白，答案 <strong><span class="math" data-tex="\max (E,O)">\max (E,O)</span></strong>。</p>
+<p>树中根到每点路径唯一，沿途必须交替。因此任选根色后只有一种合法结果，交换两色就是第二种，取大已穷尽。若根有四个叶孩子，选孩子黑得 4。单节点得 1。时间 <span class="math" data-tex="O(V+E)=O(n)">O(V+E)=O(n)</span>，空间 <span class="math" data-tex="O(n)">O(n)</span>。</p>
+<p>另一种题设允许白白相邻，只有两个黑点不能相邻。此时可用树形动态规划，黑色状态取 1 加上所有孩子的白色状态，白色状态取所有孩子两种状态中较大值之和。一般无向图要逐连通分量染色，若检查到同色边便说明不是二分图。</p></div></section>
+<details class="answer" id="q0511-program"><summary>完整 C++17 程序与运行结果</summary><p>输入树的邻接表和根。返回所有黑点编号，剩余点染白。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>show(blackNodes({{1, 2}, {0}, {0}}, 0));</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;iostream&gt;
+#include &lt;queue&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+using vi = vector&lt;int&gt;;
+
+vi blackNodes(const vector&lt;vi&gt;&amp; g, int root) {
+    vi color(g.size(), -1), part[2];
+    queue&lt;int&gt; q;
+    q.push(root);
+    color[root] = 0;
+    while (!q.empty()) {
+        int u = q.front();
+        q.pop();
+        part[color[u]].push_back(u);
+        for (int v : g[u])
+            if (color[v] &lt; 0) {
+                color[v] = color[u] ^ 1;
+                q.push(v);
+            }
+    }
+    return part[0].size() &gt;= part[1].size() ? part[0] : part[1];
+}
+
+template &lt;class Range&gt; void show(const Range&amp; row) {
+    bool first = true;
+    for (const auto&amp; x : row) {
+        if (!first) cout &lt;&lt; ' ';
+        cout &lt;&lt; x;
+        first = false;
+    }
+    cout &lt;&lt; '\n';
+}
+
+int main() {
+    show(blackNodes({{1, 2}, {0}, {0}}, 0));
+    return 0;
+}
+</code></pre><h5>运行结果</h5><pre>1 2
+</pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>blackNodes({{1, 2}, {0}, {0}}, 0) == vi({1, 2})</pre></details>
+<details class="transfer" id="q0511-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>一棵星形树有一个中心和四个叶子，要求相邻顶点颜色不同。最多能涂几个黑点？</strong><div class="line"><button data-choice="1">4 个</button><button data-choice="0">3 个</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>中心涂白，四个叶子全部涂黑。反过来中心涂黑，叶子只能全白。比较这两种二染色即可。</p>
+</div></div></details>
+</div></article><article class="problem" id="q0512" data-q="0512">
+<div class="q-src">原题 05-12　·　补充练习　·　扫描资料第 5 页 · 扫描资料第 6 页</div><div class="task statement" id="q0512-task"><h3><span>题目 12</span>用树的重心最小化最大连通块</h3><p>给一棵 <span class="math" data-tex="n">n</span> 点树，删除某顶点及其关联边，计算能获得的最小的最大连通块大小，并指出该点。</p></div><div class="think task"><b>先想一步</b><p>在四点链上删一个端点和删一个中间点，分别剩多大的最大块？</p>
+</div>
+<div class="workings">
+<section class="analysis" id="q0512-analysis"><h4>题目分析</h4><p>树的重心使删除它后最大连通块的点数最少。它衡量的是分块大小，与按最长距离选树中心的目标不同。</p><p>删掉一个点之后，最大的连通块越小越好。</p><p>随便选根，先递归求完孩子的子树大小。删除 <span class="math" data-tex="u">u</span> 会分离出每棵孩子子树，还会留下所有不在 <span class="math" data-tex="u">u</span> 子树中的点。最后一块的大小可以直接用总点数减去 <span class="math" data-tex="u">u</span> 的子树大小。</p></section>
+<section class="solution" id="q0512-solution"><h4>解答</h4><div id="q0512-try"></div><p>在 1 到 5 的链上以 1 为根，删除 4 后孩子方向只有点 5，父亲方向却有三个点。若漏掉父亲方向，会误以为靠近叶子的点更理想。删除 3 才把两边都控制在两个点。</p>
+<h5>核对刚才那一步</h5>
+<p>删端点剩 3，删中间点剩 2。遍历每个候选时，除了孩子对应的块，还要算父亲方向剩下的点数。</p>
+<div class="written" id="q0512-exam"><h5>卷面参考答案</h5><p>任选根做一次后序 DFS。<span class="math" data-tex="\mathrm{size}[u]=1+\sum \mathrm{size}[v]">\mathrm{size}[u]=1+\sum \mathrm{size}[v]</span>，<span class="math" data-tex="v">v</span> 是孩子。删去 <span class="math" data-tex="u">u</span> 后，每个孩子子树形成一块，父亲方向还剩 <span class="math" data-tex="n-\mathrm{size}[u]">n-\mathrm{size}[u]</span> 个点。因此 <span class="math" data-tex="\mathrm{score}[u]=\max (n-\mathrm{size}[u]">\mathrm{score}[u]=\max (n-\mathrm{size}[u]</span>,所有孩子的 size)。对所有 <span class="math" data-tex="u">u</span> 取最小，空项视作 0。</p>
+<p>例链 1–2–3–4–5 各点得分为 4、3、2、3、4，重心为 <strong>3</strong>，最大块为 2。每条边只遍历常数次，时间与空间 <span class="math" data-tex="O(n)">O(n)</span>。常见漏项是没有计算父亲方向。</p></div></section>
+<details class="answer" id="q0512-program"><summary>完整 C++17 程序与运行结果</summary><p>输入非空无向树，返回 (删除后的最大块大小,重心下标)。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>auto [largest, v] = centroid({{1}, {0, 2}, {1, 3}, {2, 4}, {3}});
+    cout &lt;&lt; largest &lt;&lt; " " &lt;&lt; v + 1 &lt;&lt; endl;</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;algorithm&gt;
+#include &lt;iostream&gt;
+#include &lt;utility&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+using vi = vector&lt;int&gt;;
+using pii = pair&lt;int, int&gt;;
+
+pii centroid(const vector&lt;vi&gt;&amp; g) {
+    int n = g.size();
+    pii best{n, 0};
+    auto dfs = [&amp;](auto&amp;&amp; self, int u, int p) -&gt; int {
+        int size = 1, big = 0;
+        for (int v : g[u])
+            if (v != p) {
+                int k = self(self, v, u);
+                size += k;
+                big = max(big, k);
+            }
+        best = min(best, pii{max(big, n - size), u});
+        return size;
+    };
+    dfs(dfs, 0, -1);
+    return best;
+}
+
+int main() {
+    auto [largest, v] = centroid({{1}, {0, 2}, {1, 3}, {2, 4}, {3}});
+    cout &lt;&lt; largest &lt;&lt; " " &lt;&lt; v + 1 &lt;&lt; endl;
+    return 0;
+}
+</code></pre><h5>运行结果</h5><pre>2 3
+</pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>centroid({{1}, {0, 2}, {1}}) == pii(1, 1)</pre></details>
+<details class="transfer" id="q0512-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>一条链依次是 1、2、3、4、5。删掉顶点 3 后，剩余最大连通块有几个顶点？</strong><div class="line"><button data-choice="0">4 个</button><button data-choice="1">2 个</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>删掉 3 后留下两块，分别是 <span class="math" data-tex="\{1,2\}">\{1,2\}</span> 和 <span class="math" data-tex="\{4,5\}">\{4,5\}</span>。目标看最大的一块，不能把两个互不连通的部分相加。</p>
+</div></div></details>
+</div></article></section><nav class="finish"><a href="index.html" class="">← 回到首页</a><a href="c06.html" class="">下一章　搜索与分支限界 →</a></nav></main>
+<script src="assets/katex.min.js"></script><script src="assets/index.js"></script><script src="assets/demos.js"></script><script src="assets/more.js"></script>
+<script src="assets/book.js"></script></body></html>

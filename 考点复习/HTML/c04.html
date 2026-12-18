@@ -1,0 +1,2226 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>网络流与匹配 · 算法设计与分析</title><link rel="stylesheet" href="assets/katex.min.css"><link rel="stylesheet" href="assets/book.css"></head>
+<body class="chapter"><header class="mast"><div class="bar">
+<a class="brand" href="index.html" aria-label="算法设计与分析首页"><svg viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#af1e21"/><path d="M16 25Q11 22 5 23V8Q11 7 16 10Q21 7 27 8V23Q21 22 16 25ZM16 10V25" stroke="white" stroke-width="1.9" stroke-linejoin="round"/><path d="M9 13L12 14M9 17L12 18" stroke="#ffda4a" stroke-linecap="round" stroke-width="2"/></svg><span>算法设计与分析</span></a><span class="ch-name">04　网络流与匹配</span>
+<div class="search"><input type="search" placeholder="搜索题号、算法或年份" aria-label="搜索整本讲义" autocomplete="off" id="find"><div id="results" hidden></div></div>
+<details class="print-menu"><summary aria-label="打印选项" title="打印"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM16 11.5h2"/></svg></summary><div><button data-print="full">打印本章讲义</button><button data-print="exercise">打印本章练习</button></div></details></div></header>
+<dialog id="toc" aria-label="本章目录"><div class="toc-title"><b>网络流与匹配</b><button id="dismiss" aria-label="关闭目录">×</button></div><nav><h3>本章内容</h3><a href="#intro" class="">概念</a><a href="#f04" class="">公式导读</a><a href="#l041" class="">4.1　手算一份流并检查守恒</a><a href="#l042" class="">4.2　反向边究竟改变了哪条原边</a><a href="#flow" class="">演示　撤回一单位流量，重新分配</a><a href="#l043" class="">4.3　找到增广路之后怎样证明已经最大</a><a href="#l044" class="">4.4　从一句业务限制推导一条边</a><a href="#l045" class="">4.5　从最大流转到匹配、路径覆盖与隔离</a><a href="#l046" class="">4.6　费用流怎样同时管数量和总价</a><a href="#recall" class="">考前速记</a><h3>习题详解</h3><a href="#q0401" class="">1　怎样手算残余网络</a><a href="#q0403" class="">2　2015 春卷逐边标注流量</a><a href="#q0402" class="">3　为什么反向边不能漏</a><a href="#q0404" class="">4　2015 秋卷最大流</a><a href="#q0405" class="">5　2016 秋卷改变水平边容量</a><a href="#q0406" class="">6　2017 秋卷两条方向相反的对角线</a><a href="#q0407" class="">7　作业与工人的排班</a><a href="#q0408" class="">8　雅思题库组卷</a><a href="#q0409" class="">9　多工人加工多种零件的最短工期</a><a href="#q0410" class="">10　羊和庄稼之间的最少围栏</a><a href="#q0411" class="">11　用交替路调整已有配对</a><a href="#q0412" class="">12　网格金币与最少机器人</a><a href="#q0413" class="">13　手算最小费用最大流</a><a href="#q0414" class="">14　出租车就近派单的反例与最优解</a><a href="#q0415" class="">15　有合同下限的库存利润</a></nav></dialog>
+<main><div class="chapter-top"><div class="eyebrow">第 4 章　 /　6 节课　·　15 组题解</div><h1>网络流与匹配</h1><p>每条路都有运量上限，最多能送出多少货物？</p></div>
+<nav class="chapter-nav" aria-label="本章分区"><a href="#intro" class="">概念</a><a href="#lessons" class="">知识学习</a><a href="#practice" class="">习题详解</a><button type="button" data-menu>本章目录 <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M7 5h10M7 10h10M7 15h10M3 5h.2M3 10h.2M3 15h.2"/></svg></button></nav>
+<section class="part concept"><h2 class="major" id="intro"><span>01</span>概念</h2><p class="definition">网络流用有方向的边表示通道。容量是最多能通过多少，流量是已经通过多少。除起点和终点外，一个点流入的总量应当等于流出的总量。</p><p>想象两条生产线共用一台包装机。两条线每小时各能做 8 件，包装机一小时只能处理 10 件。把产能简单相加会得到 16，但真正能交付的最多是 10。网络流就是用有方向的边表示可以怎样输送，用容量限制每个环节最多能通过多少单位。</p>
+<p>将供给端记为源点 <span class="math" data-tex="s">s</span>，需求端记为汇点 <span class="math" data-tex="t">t</span>。原边 <span class="math" data-tex="u\to v">u\to v</span> 的容量记 <span class="math" data-tex="c(u,v)">c(u,v)</span>，当前流量记 <span class="math" data-tex="f(u,v)">f(u,v)</span>。一份<strong>可行流</strong>必须同时满足两个条件。</p>
+<ul>
+<li><strong>容量约束</strong>要求每条原边都有 <span class="math" data-tex="0\le f(u,v)\le c(u,v)">0\le f(u,v)\le c(u,v)</span>。边上标 <span class="math" data-tex="3/5">3/5</span> 通常表示已经用 3、最多用 5。费用流中若采用另一套标注，要先写清每个数的含义。</li>
+<li><strong>流量守恒</strong>要求除 <span class="math" data-tex="s">s</span>、<span class="math" data-tex="t">t</span> 外，每个顶点的流入总和等于流出总和。中间点不能凭空产生流量，也不能把流量藏起来。</li>
+</ul>
+<p>流的值是源点的总流出减总流入，也等于汇点的净流入。历年题有指向源点的原边，逐边填表时不能漏掉。<strong>最大流</strong>追求尽可能大的流值。<strong>最小割</strong>追求用尽可能小的总容量切断从 <span class="math" data-tex="s">s</span> 到 <span class="math" data-tex="t">t</span> 的所有走法。两者可以互相证明最优。</p>
+<div class="note"><p>课件 10 第 3–28 页，MSC 第 2 段末尾的网络流建模提示，期末考试分析第 5.4 节，以及历年最大流、排班、组卷、围栏和派单题。</p>
+</div></section>
+<section class="part study"><h2 class="major" id="lessons"><span>02</span>知识学习</h2><article class="lesson formula-guide" id="f04"><h3><span>公式导读</span>反向边 · 剩余容量里为什么有减法</h3>
+<div class="task"><strong>试着先算</strong><p>从甲到乙的管道一次最多运 7 箱，目前安排了 5 箱。如果允许修改这份计划，还能加几箱？最多撤几箱？</p>
+</div>
+<p>用 <span class="math" data-tex="c">c</span> 记容量上限，<span class="math" data-tex="f">f</span> 记当前计划中的箱数。增加箱子不能超出上限，撤销箱子不能超过已经安排的数量。两种余量分别写在残余图的两个方向上。先假设原图只有这一条边。</p>
+<div class="formula" data-tex="7-5=2,\qquad 5-0=5">7-5=2,\qquad 5-0=5</div>
+<details class="answer" open=""><summary>把数字换成符号</summary><p>甲到乙还能增加 2。乙到甲的反向箭头上写 5，表示最多能取消原来的 5。这条箭头并不要求货物真的倒着运输。</p>
+<div class="formula" data-tex="r_{\text{正向}}(u,v)=c(u,v)-f(u,v)">r_{\text{正向}}(u,v)=c(u,v)-f(u,v)</div><div class="formula" data-tex="r_{\text{反向}}(v,u)=f(u,v)">r_{\text{反向}}(v,u)=f(u,v)</div><p>若整条增广路决定撤销这条边上的 2 箱，原计划从 5 改成 3。于是可增加数量变成 4，可撤销数量变成 3。把两数相加，始终等于这条原边的 7。</p>
+</details>
+<div class="quiz"><strong>第一次安排时一箱都没有送，反向能撤多少？</strong><div class="line"><button data-choice="0">7 箱</button><button data-choice="1">0 箱</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>只有已经安排过的量能撤回。此时数字 7 属于正向余量。</p>
+</div></div></article><article class="lesson" id="l041"><h3><span>4.1</span>手算一份流并检查守恒</h3>
+<div class="meta">资料定位　10 p.3–5</div>
+<h4 id="l041-guess">先猜一次</h4>
+<div class="quiz"><strong>源点送出 7，又收到回流 2，真正送往外部多少？</strong><div class="line"><button data-choice="0">7</button><button data-choice="1">5</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>把所有中间点的流量等式相加，内部管道的出入会抵消。只剩源和汇的净量。图上有回到源点的边时，逐边表格里不能把它漏掉。</p>
+</div></div>
+<h4 id="l041-read">从例子推到规则</h4>
+<p>先看五条有向边。令 <span class="math" data-tex="s\to a">s\to a</span>、<span class="math" data-tex="s\to b">s\to b</span>、<span class="math" data-tex="a\to t">a\to t</span>、<span class="math" data-tex="b\to t">b\to t</span> 的容量都为 2，另有 <span class="math" data-tex="a\to b">a\to b</span> 容量 1。试着先走中间这条路 <span class="math" data-tex="s\to a\to b\to t">s\to a\to b\to t</span>。它能送的量由沿途最小容量决定，最多 1。把每次动作写成一行，列始终对应原图中的边。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>动作</th>
+<th style="text-align:right"><span class="math" data-tex="s\to a">s\to a</span></th>
+<th style="text-align:right"><span class="math" data-tex="s\to b">s\to b</span></th>
+<th style="text-align:right"><span class="math" data-tex="a\to b">a\to b</span></th>
+<th style="text-align:right"><span class="math" data-tex="a\to t">a\to t</span></th>
+<th style="text-align:right"><span class="math" data-tex="b\to t">b\to t</span></th>
+<th style="text-align:right">总流量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>初始</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>沿 <span class="math" data-tex="s\to a\to b\to t">s\to a\to b\to t</span> 送 1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>沿 <span class="math" data-tex="s\to a\to t">s\to a\to t</span> 送 1</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>沿 <span class="math" data-tex="s\to b\to t">s\to b\to t</span> 送 1</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">3</td>
+</tr>
+</tbody>
+</table></div>
+<p>最后一行里，<span class="math" data-tex="a">a</span> 收到 2，分别往 <span class="math" data-tex="b">b</span> 和 <span class="math" data-tex="t">t</span> 各送 1。<span class="math" data-tex="b">b</span> 从 <span class="math" data-tex="s">s</span> 和 <span class="math" data-tex="a">a</span> 各收 1，给 <span class="math" data-tex="t">t</span> 送 2。两点都守恒。可是 <span class="math" data-tex="s">s</span> 还能往 <span class="math" data-tex="b">b</span> 送 1，<span class="math" data-tex="a">a</span> 也还能往 <span class="math" data-tex="t">t</span> 送 1，中间只差一步从 <span class="math" data-tex="b">b</span> 回到 <span class="math" data-tex="a">a</span>。</p>
+<h4 id="l041-method">把推理写成步骤</h4>
+<pre>每条原边登记容量与当前流量
+依次对边的起点减流量，终点加流量
+中间点的余额须全为 0，源汇应互为相反数
+汇点余额给出流量</pre>
+<p>每条边只看一次，检查容量、守恒和总量共 <span class="math" data-tex="O(V+E)">O(V+E)</span> 时间，余额表 <span class="math" data-tex="O(V)">O(V)</span>。通过这些检查只说明可行，要证明最大还需割或无增广路。</p>
+<h4 id="l041-check">例题导读</h4>
+<div class="task"><strong>示例　怎样手算残余网络</strong><p>源点为 <span class="math" data-tex="s">s</span>，汇点为 <span class="math" data-tex="t">t</span>，中间点为 <span class="math" data-tex="a">a</span>、<span class="math" data-tex="b">b</span>、<span class="math" data-tex="c">c</span>、<span class="math" data-tex="d">d</span>。容量为 <span class="math" data-tex="sa=16">sa=16</span>、<span class="math" data-tex="sc=13">sc=13</span>、<span class="math" data-tex="ca=4">ca=4</span>、<span class="math" data-tex="ab=12">ab=12</span>、<span class="math" data-tex="bc=9">bc=9</span>、<span class="math" data-tex="cd=14">cd=14</span>、<span class="math" data-tex="db=7">db=7</span>、<span class="math" data-tex="bt=20">bt=20</span>、<span class="math" data-tex="dt=4">dt=4</span>。求从 <span class="math" data-tex="s">s</span> 到 <span class="math" data-tex="t">t</span> 的最大流。下文 sa 表示有向边 <span class="math" data-tex="s\to a">s\to a</span>。</p>
+<p><strong>先试一步</strong>　从 <span class="math" data-tex="s">s</span> 走到 <span class="math" data-tex="a">a</span>、<span class="math" data-tex="b">b</span>、<span class="math" data-tex="t">t</span>，这条路能先送多少？</p>
+</div>
+<details class="answer"><summary>核对这一小步</summary><p>容量依次是 16、12、20，最小值 12。改完要为 ba 留出 12 的撤回额度。只抄原图剩余容量会丢掉后续改道机会。</p>
+</details></article><article class="lesson" id="l042"><h3><span>4.2</span>反向边究竟改变了哪条原边</h3>
+<div class="meta">资料定位　10 p.4–9</div>
+<h4 id="l042-guess">先猜一次</h4>
+<div class="quiz"><strong>一条容量 5 的边已送 3。沿反向最多能退多少？</strong><div class="line"><button data-choice="1">3</button><button data-choice="0">2</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>2 是尚可增加的数量，已经安排的 3 才是能撤回的额度。两个数相加仍为这条原边的容量。若另有一条反向原边，要分开记两本账。</p>
+</div></div>
+<h4 id="l042-read">从例子推到规则</h4>
+<p>对已经使用 <span class="math" data-tex="f">f</span> 的一条原边 <span class="math" data-tex="u\to v">u\to v</span>，<strong>残余网络</strong>记录两种允许的修改。顺着原方向还能追加 <span class="math" data-tex="c-f">c-f</span>，沿反方向最多能撤回 <span class="math" data-tex="f">f</span>。撤回只修改对应的原边流量。若原图恰好还有一条独立的 <span class="math" data-tex="v\to u">v\to u</span>，它也有自己的容量和残余记录，不能混写。</p>
+<p>接上面的表，<span class="math" data-tex="a\to b">a\to b</span> 已送 1，所以残余图出现 <span class="math" data-tex="b\to a">b\to a</span>，容量为 1。这时可以沿 <span class="math" data-tex="s\to b\to a\to t">s\to b\to a\to t</span> 再增广 1。</p>
+<ol>
+<li><span class="math" data-tex="s\to b">s\to b</span> 的流量从 1 变为 2。</li>
+<li><span class="math" data-tex="b\to a">b\to a</span> 走的是撤销动作，原边 <span class="math" data-tex="a\to b">a\to b</span> 从 1 退回 0。</li>
+<li><span class="math" data-tex="a\to t">a\to t</span> 从 1 变为 2。其余两条原边不动。</li>
+</ol>
+<p>最终五列是 <span class="math" data-tex="[2,2,0,2,2]">[2,2,0,2,2]</span>，总共送到 4。可以把它理解为先前由 <span class="math" data-tex="a">a</span> 交给 <span class="math" data-tex="b">b</span> 的那 1 个单位现在由 <span class="math" data-tex="s">s</span> 直接交给 <span class="math" data-tex="b">b</span>，<span class="math" data-tex="a">a</span> 腾出的 1 个单位就送往 <span class="math" data-tex="t">t</span>。每个中间点仍旧守恒。</p>
+<h4 id="l042-method">把推理写成步骤</h4>
+<pre>给每条原边保留正反两个操作，初始反向额度为 0
+每次沿残余路径求最小额度
+扣除走过的额度，并加到配对的反向操作上
+原流只在走原方向时增加，逆向时减少</pre>
+<p>配对动作保持两份额度之和为原容量。路径中间每点净变化为零，源净流出增加瓶颈值。若路径含 <span class="math" data-tex="k">k</span> 条边，更新一次花 <span class="math" data-tex="O(k)">O(k)</span>，总存储 <span class="math" data-tex="O(V+E)">O(V+E)</span>。</p>
+<h4 id="l042-check">例题导读</h4>
+<div class="task"><strong>示例　为什么反向边不能漏</strong><p>四点图有 sa、sc、ac、at、ct 五条边，容量均为 100。若第一条路选 <span class="math" data-tex="s\to a\to c\to t">s\to a\to c\to t</span>，是否只能得到 100？</p>
+<p><strong>先试一步</strong>　首条路送满后，按原边顺序写出还有余额的两条出口与入口。</p>
+</div>
+<details class="answer"><summary>核对这一小步</summary><p>起点还能到 <span class="math" data-tex="c">c</span>，<span class="math" data-tex="a">a</span> 还能到终点。把原来 <span class="math" data-tex="a">a</span> 给 <span class="math" data-tex="c">c</span> 的 100 退掉，就能把两处连起来，最后两条短路各送 100。</p>
+</details></article><article class="lesson" id="flow"><h3><span>完整演示</span>撤回一单位流量，重新分配</h3>
+<p>想象从仓库 <span class="math" data-tex="s">s</span> 向商店 <span class="math" data-tex="t">t</span> 送箱子，<span class="math" data-tex="a">a</span>、<span class="math" data-tex="b">b</span> 只是中转站。<span class="math" data-tex="s">s</span> 到 <span class="math" data-tex="a">a</span>、<span class="math" data-tex="s">s</span> 到 <span class="math" data-tex="b">b</span>、<span class="math" data-tex="a">a</span> 到 <span class="math" data-tex="t">t</span>、<span class="math" data-tex="b">b</span> 到 <span class="math" data-tex="t">t</span> 每条路最多送 2 箱，<span class="math" data-tex="a">a</span> 到 <span class="math" data-tex="b">b</span> 只能送 1 箱。中转站不存货，进入几箱就要送出几箱，这叫流量守恒。</p>
+<p>我们在纸上调整运输方案。已安排的量叫流量，允许通过的上限叫容量。原图 <span class="math" data-tex="1/2">1/2</span> 表示容量 2，已安排 1。残余图把“再安排一份”和“撤回一份”都画成可做的动作，数字表示还能改多少。这张操作图叫残余图，数值为零的动作不画。</p>
+<div class="quiz"><strong><span class="math" data-tex="a \to  b">a \to  b</span> 容量 1，已经安排 1，现在哪个动作合法？</strong><div class="line"><button data-choice="1">撤回 1</button><button data-choice="0">再增加 1</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>已用满就不能再加。撤销旧安排的额度恰好是当前流量。</p>
+</div></div>
+<h4 id="flow-path">先故意绕一次远路</h4>
+<p>从源点到汇点，每段都允许继续调整的路叫增广路。沿路必须改变同样的数量，否则中转站会多出或少掉货。因此能改变的最大数量由最窄的那一段决定。这里人为指定选路顺序，专门观察撤销动作。按边数最少选路的 BFS 会先走两段的短路。</p>
+<div class="lab" data-lab="flow" aria-label="逐步推演，左右方向键也能切换"></div>
+<h4 id="flow-why">为什么撤销一份还能让总量增加</h4>
+<details class="answer"><summary>送到 3 以后再看这份账</summary><p>原安排中，<span class="math" data-tex="a">a</span> 收到 2，自己直接给 <span class="math" data-tex="t">t</span> 一份，另一份交给 <span class="math" data-tex="b">b</span>。<span class="math" data-tex="b">b</span> 收到 <span class="math" data-tex="s">s</span> 的 1 和 <span class="math" data-tex="a">a</span> 的 1，共向 <span class="math" data-tex="t">t</span> 送 2。现在 <span class="math" data-tex="s">s</span> 多给 <span class="math" data-tex="b">b</span> 一份，<span class="math" data-tex="b">b</span> 不需要 <span class="math" data-tex="a">a</span> 的货了。<span class="math" data-tex="a">a</span> 可以把省下的这一份直接交给 <span class="math" data-tex="t">t</span>。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>原边</th>
+<th style="text-align:right">旧安排</th>
+<th style="text-align:right">变动</th>
+<th style="text-align:right">新安排</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math" data-tex="s \to  b">s \to  b</span></td>
+<td style="text-align:right">1</td>
+<td style="text-align:right"><span class="math" data-tex="+1">+1</span></td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td><span class="math" data-tex="a \to  b">a \to  b</span></td>
+<td style="text-align:right">1</td>
+<td style="text-align:right"><span class="math" data-tex="-1">-1</span></td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td><span class="math" data-tex="a \to  t">a \to  t</span></td>
+<td style="text-align:right">1</td>
+<td style="text-align:right"><span class="math" data-tex="+1">+1</span></td>
+<td style="text-align:right">2</td>
+</tr>
+</tbody>
+</table></div>
+<p>其余边保持原值。中间点仍各收 2、送 2。源多送 1，汇多收 1，流量从 3 增到 4。</p>
+</details>
+<p>一条原边最多能补上容量与已用量之差，最多能撤掉已经用了的量。两类动作各有额度。</p>
+<div class="formula" data-tex="r_{\rm forward}=c(u,v)-f(u,v),\qquad r_{\rm reverse}=f(u,v)">r_{\rm forward}=c(u,v)-f(u,v),\qquad r_{\rm reverse}=f(u,v)</div>
+<p>这两个数都非负。沿正残余路取最小额度，正向就加，反向就减，于是每一条原边都在许可范围内。对中间点，路径上进出各一次，净变化为零。若原来两个方向就各有一条边，要为两条原边分别记录，防止把撤回和新增混在一起。</p>
+<h4 id="flow-cut">用一道切口证明没有更大答案</h4>
+<p>把 <span class="math" data-tex="s">s</span> 单独放在左边，其他点全在右边。任何送到 <span class="math" data-tex="t">t</span> 的货都要跨过去，两条出口容量合计 4。因此 4 是上界。演示中的流恰好达到它，既给出了可行方案，也证明了最优。</p>
+<p>一般地，停止时把残余图中从 <span class="math" data-tex="s">s</span> 还能到达的点收进集合 <span class="math" data-tex="S">S</span>。若 <span class="math" data-tex="t">t</span> 不在里面，从 <span class="math" data-tex="S">S</span> 出去的原边都已饱和，反着进入 <span class="math" data-tex="S">S</span> 的原边流量必为零，否则会有新的可达点。对 <span class="math" data-tex="S">S</span> 内各点的流量等式求和，内部边一进一出抵消，净流量就等于这个割的容量。</p>
+<pre>输入有向图、源 s、汇 t 和非负整数容量，所有原流量置零
+只要残余图里还找得到从 s 到 t 的路
+    取沿路最小残余量
+    正向加、反向减，更新这两种操作的剩余额度
+返回净流量、各原边流量以及仍可达的点集</pre>
+<p>每次用邻接表找路至多扫描所有点和边，花 <span class="math" data-tex="O(V+E)">O(V+E)</span> 时间。容量为整数，每轮至少增加 1，若最大流为 <span class="math" data-tex="F">F</span>，连末次查找共至多 <span class="math" data-tex="F+1">F+1</span> 次。总时间 <span class="math" data-tex="O((V+E)(F+1))">O((V+E)(F+1))</span>，空间 <span class="math" data-tex="O(V+E)">O(V+E)</span>。</p>
+<div class="quiz"><strong>只把 <span class="math" data-tex="a \to  b">a \to  b</span> 的容量改为 0，最大流会怎样？</strong><div class="line"><button data-choice="0">降到 3</button><button data-choice="1">仍为 4</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>两条短路 <span class="math" data-tex="s \to  a \to  t">s \to  a \to  t</span> 和 <span class="math" data-tex="s \to  b \to  t">s \to  b \to  t</span> 各送 2，源点割仍为 4。改变的是第一步能否绕路。</p>
+</div></div></article><article class="lesson" id="l043"><h3><span>4.3</span>找到增广路之后怎样证明已经最大</h3>
+<div class="meta">资料定位　10 p.10–21</div>
+<h4 id="l043-guess">先猜一次</h4>
+<div class="quiz"><strong>找到一份流量 7 的方案，又找到容量 7 的割，还要试所有其他走法吗？</strong><div class="line"><button data-choice="0">必须枚举路径</button><button data-choice="1">不用，上下界相遇</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>可行流证明至少能送 7，任何送法都必须跨过这个割，证明至多能送 7。若割容量为 9，只能把范围缩到 7 至 9，尚不能定论。</p>
+</div></div>
+<h4 id="l043-read">从例子推到规则</h4>
+<p>Ford–Fulkerson 从零流开始，反复在正残余容量的边上寻找一条 <span class="math" data-tex="s">s</span> 到 <span class="math" data-tex="t">t</span> 的路，沿路取最小剩余量作为本次增量。整数容量时，每次正增量至少为 1。若一次找路花 <span class="math" data-tex="O(E)">O(E)</span>，最大流为 <span class="math" data-tex="F">F</span>，常用时间界是 <span class="math" data-tex="O(EF)">O(EF)</span>。当容量很大，反复经过小瓶颈可能很慢。Edmonds–Karp 用 BFS 每次挑边数最少的增广路，时间 <span class="math" data-tex="O(VE^{2})">O(VE^{2})</span>。</p>
+<p>找不到增广路时，从 <span class="math" data-tex="s">s</span> 沿所有正残余边走一遍，把能到的点组成 <span class="math" data-tex="S">S</span>。<span class="math" data-tex="t">t</span> 一定不在 <span class="math" data-tex="S">S</span>。此时从 <span class="math" data-tex="S">S</span> 指向外面的原边都已满，否则还可以过去。从外面指向 <span class="math" data-tex="S">S</span> 的原边都没有正流，否则能沿它的反向边过去。将 <span class="math" data-tex="S">S</span> 内部各点的守恒式相加，内部边正负抵消，得到流值恰好等于所有正向跨边的容量和。</p>
+<p>任何流都不可能超过任一割的容量。上面的网络取 <span class="math" data-tex="S=\{s\}">S=\{s\}</span> 就得到上界 <span class="math" data-tex="2+2=4">2+2=4</span>，而我们确实送到了 4。这是考试时很短的最优性证明。写出可行流、源侧集合、正向割边和容量之和即可。</p>
+<h4 id="l043-method">把推理写成步骤</h4>
+<pre>残余图从源点做广度优先搜索
+能到汇点就沿前驱增广，再重新搜索
+到不了时，把可达点集合记为 S
+只加原图由 S 指向外面的边的容量</pre>
+<p>所有向外原边都满，所有向内原边都为零，否则还能到达新点。割容量恰等于流量。最后这次查割是 <span class="math" data-tex="O(V+E)">O(V+E)</span>，每轮用最少边增广的完整算法时间 <span class="math" data-tex="O(VE^{2})">O(VE^{2})</span>，空间 <span class="math" data-tex="O(V+E)">O(V+E)</span>。</p>
+<h4 id="l043-check">例题导读</h4>
+<div class="task"><strong>示例　2015 秋卷最大流</strong><p>左上、右上、左下、右下分别为 <span class="math" data-tex="a">a</span>、<span class="math" data-tex="b">b</span>、<span class="math" data-tex="c">c</span>、<span class="math" data-tex="d">d</span>。源点是 <span class="math" data-tex="s">s</span>，汇点是 <span class="math" data-tex="t">t</span>。容量依次为 <span class="math" data-tex="sa=2">sa=2</span>、<span class="math" data-tex="sc=7">sc=7</span>、<span class="math" data-tex="cs=1">cs=1</span>、<span class="math" data-tex="ca=3">ca=3</span>、<span class="math" data-tex="ab=4">ab=4</span>、<span class="math" data-tex="bc=4">bc=4</span>、<span class="math" data-tex="cd=3">cd=3</span>、<span class="math" data-tex="bd=2">bd=2</span>、<span class="math" data-tex="db=3">db=3</span>、<span class="math" data-tex="bt=4">bt=4</span>、<span class="math" data-tex="dt=4">dt=4</span>。求最大流与一种流法。</p>
+<p><strong>先试一步</strong>　找到 cs 和 sc，想一想它们能否直接当作同一边的两种写法。</p>
+</div>
+<details class="answer"><summary>核对这一小步</summary><p>它们有各自的容量。最终总流按源净流出核对，用同一份边表同时检查容量和中间点守恒，得到 7。</p>
+</details></article><article class="lesson" id="l044"><h3><span>4.4</span>从一句业务限制推导一条边</h3>
+<div class="meta">资料定位　10 p.22–28；2020 Q4</div>
+<h4 id="l044-guess">先猜一次</h4>
+<div class="quiz"><strong>同一工人同一天可以做两项任务吗？如果不行，在哪道出口限为 1？</strong><div class="line"><button data-choice="1">工人和日期组成的点</button><button data-choice="0">工人的总出口限为 1</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>只给人限 1 会把他不同天的工作也禁止。只有工人总工时上限又不能防止同一天冲突。把每个独立资源变成一个出口才能精确限制。</p>
+</div></div>
+<h4 id="l044-demo">纸上推一遍</h4>
+<div class="lab" data-lab="model" aria-label="逐步推演，左右方向键也能切换"></div>
+<h4 id="l044-read">从例子推到规则</h4>
+<p>建图之前先写“一个流量单位代表什么”。若一单位代表选入一道试题，沿一条路径就要同时占用一个类别名额和一次题目使用机会。若一单位代表一个工人工作一天，路径就必须说明日期和工人。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>现实约束</th>
+<th>图里如何表示</th>
+<th>删除它会放进什么错误方案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>每类最多 <span class="math" data-tex="k">k</span> 题</td>
+<td><span class="math" data-tex="s\to ">s\to </span>类别，容量 <span class="math" data-tex="k">k</span></td>
+<td>同类超额</td>
+</tr>
+<tr>
+<td>只有属于该类的题能占用名额</td>
+<td>类别→题目，仅对合法关系连边</td>
+<td>错误分类</td>
+</tr>
+<tr>
+<td>每题只能入选一次</td>
+<td>题目<span class="math" data-tex="\to t">\to t</span>，容量 1</td>
+<td>一道多标签题被重复选取</td>
+</tr>
+<tr>
+<td>一名工人同一天只能工作一次</td>
+<td>工人日期<span class="math" data-tex="\to t">\to t</span>，容量 1</td>
+<td>同一天被派往两个地方</td>
+</tr>
+<tr>
+<td>一项作业同一天至多推进一天</td>
+<td>作业→作业日期，容量 1</td>
+<td>同一天被重复计算工作天数</td>
+</tr>
+</tbody>
+</table></div>
+<p>整数容量从零开始增广可得到整数流。因此证明建模正确时要写两个方向。先说明每个合法方案都能沿网络送出要求的流量，再说明怎样从流量为 1 的边读出合法方案。若每选一题会同时占用所有标签的名额，一条经过一个类别的流就无法表达这个约束，需另列每类的零一变量限制。</p>
+<p>要求最短完工时间时，把未知工期先固定成 <span class="math" data-tex="T">T</span>，每名工人的容量设为 <span class="math" data-tex="T">T</span>。若最大流等于总需求，说明 <span class="math" data-tex="T">T</span> 天可做完。延长工期不会让已有分配失效，所以可在整数时间上二分第一个可行值。</p>
+<h4 id="l044-method">把推理写成步骤</h4>
+<pre>组卷时先约定一题只归入一类
+源连每类，容量等于配额；每类连所属题，容量 1
+各题到汇容量 1，求到要求流量或无增广路
+沿有流量的类别到题目边读出方案</pre>
+<p>输入为整数容量，整单位增广能把路径直接解读成选题。合法选择也能反写为流。目标 <span class="math" data-tex="m">m</span> 道时至多 <span class="math" data-tex="m">m</span> 次成功增广，朴素实现花 <span class="math" data-tex="O((m+1)(V+E))">O((m+1)(V+E))</span>，建图空间 <span class="math" data-tex="O(V+E)">O(V+E)</span>。</p>
+<h4 id="l044-check">例题导读</h4>
+<div class="task"><strong>示例　作业与工人的排班</strong><p><span class="math" data-tex="n">n</span> 个作业各需 <span class="math" data-tex="D">D</span> 天，<span class="math" data-tex="m">m</span> 个工人各有 <span class="math" data-tex="T">T</span> 个上班日，每个作业只有指定的 <span class="math" data-tex="N">N</span> 名工人能做。判断能否完成所有作业。</p>
+<p><strong>先试一步</strong>　一个作业需两天，两名工人都只在周一有空，能否完成？</p>
+</div>
+<details class="answer"><summary>核对这一小步</summary><p>若每天至多推进一天，则只有一个有效日期。若允许两人同日并行就可以完成。两种解释决定作业与日期之间是否要再限流。</p>
+</details></article><article class="lesson" id="l045"><h3><span>4.5</span>从最大流转到匹配、路径覆盖与隔离</h3>
+<div class="meta">资料定位　10 p.19–23；2021 原 Q8</div>
+<h4 id="l045-guess">先猜一次</h4>
+<div class="quiz"><strong>三颗金币可以按顺序全部捡起，串成一路需要几次连接？</strong><div class="line"><button data-choice="0">三次</button><button data-choice="1">两次</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>起初每枚单独一条链，接一次减少一条。一个点可以既有前驱又有后继，所以在匹配图里各建一份副本，两个角色各最多使用一次。</p>
+</div></div>
+<h4 id="l045-read">从例子推到规则</h4>
+<p><strong>匹配。</strong> 在源点和左侧每个对象之间、右侧每个对象和汇点之间各放一条容量 1 的边。允许配对的对象之间也连容量 1。原来已有配对时，增广路会交替经过未匹配边和匹配边。翻转后，中间每个对象仍有一个伙伴，两个原本空闲的端点各得到一个伙伴，匹配数增加 1。</p>
+<p><strong>路径覆盖。</strong> 机器人只能向右、向下走，金币 <span class="math" data-tex="i">i</span> 可以在金币 <span class="math" data-tex="j">j</span> 之前捡到的条件是两个坐标都不减。将每枚金币复制为“可接后继”和“可接前驱”两个位置，求最大匹配。先假想 <span class="math" data-tex="K">K</span> 枚金币各用一台机器人，每连成一对前后关系就少一条链。坐标和沿边严格增加，连接不会闭环，所以结果是 <span class="math" data-tex="K">K</span> 减匹配数。</p>
+<p><strong>隔离。</strong> 围栏题要断开羊与庄稼的所有通路。相邻格之间允许双向走，建两条方向相反、容量各为 1 的原边。跨割时只计一个方向，恰好收费一次。把源点与羊、庄稼与汇点用大容量边连接，容量取全部内部边界数加 1 即可。这样切断这些强制关系比封掉全部边界还贵。</p>
+<h4 id="l045-method">把推理写成步骤</h4>
+<pre>将每枚金币各做一份出发点和到达点
+逐对检查能否单调到达，能则连从左到右的边
+求最大匹配，匹配边记作后继
+从无前驱金币出发读出各条链</pre>
+<p>坐标不可逆保证不会出现有向环。每加一条合法连接就少一条链。<span class="math" data-tex="K">K</span> 枚金币建边 <span class="math" data-tex="O(K^{2})">O(K^{2})</span>，逐个起点找增广路最多 <span class="math" data-tex="O(K^{3})">O(K^{3})</span>，空间 <span class="math" data-tex="O(K^{2})">O(K^{2})</span>。</p>
+<h4 id="l045-check">例题导读</h4>
+<div class="task"><strong>示例　羊和庄稼之间的最少围栏</strong><p><span class="math" data-tex="n\times m">n\times m</span> 方格各为羊、庄稼或空地。羊能上下左右走。外围围栏已建，问在内部公共边界加最少多少段围栏能隔离全部羊与庄稼？</p>
+<p><strong>先试一步</strong>　画两个相邻格，一个羊一个庄稼。隔开它们要切几条公共边？</p>
+</div>
+<details class="answer"><summary>核对这一小步</summary><p>只需 1 段。双向各连容量 1，割只数从源侧到汇侧的方向。超级边容量要足够大，避免用切断羊的入口来冒充围栏。</p>
+</details></article><article class="lesson" id="l046"><h3><span>4.6</span>费用流怎样同时管数量和总价</h3>
+<div class="meta">资料定位　10 p.24–28</div>
+<h4 id="l046-guess">先猜一次</h4>
+<div class="quiz"><strong>发送 1 件付 7，撤回这项安排时费用要记多少？</strong><div class="line"><button data-choice="1"><span class="math" data-tex="-7">-7</span></button><button data-choice="0">仍是 7</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>撤回等于退掉旧费用，先前的花费不能再记一次。若新路花 5，撤旧换新总变化为 <span class="math" data-tex="-2">-2</span>。费用可能为负，选最短路算法时也要相应调整。</p>
+</div></div>
+<h4 id="l046-read">从例子推到规则</h4>
+<p>给每条原边再加一个单位费用 <span class="math" data-tex="w">w</span>。使用 <span class="math" data-tex="f">f</span> 个单位产生 fw 的成本，撤回时退回费用，因此反向边的单位费用是 <span class="math" data-tex="-w">-w</span>。即使原费用都非负，残余图也可能出现负费用边。初始无负费用环时，逐次选费用最低的增广路，可用 Bellman–Ford 处理这些负边。</p>
+<p>派车时，每个乘客必须有车，要求送满乘客人数这么多单位，再比较距离总和。库存题则允许不买多余商品，进货、仓储用正费用，销售用负费用。若合同要求至少卖两件，每件进价高于售价，就只应满足最低交付量。最大流量、固定流量下的最小费用和允许放弃亏损交易的最大利润，三种目标要分别建模。</p>
+<h4 id="l046-method">把推理写成步骤</h4>
+<pre>对每条边登记容量、单价和负单价的反向边
+从零流开始，在无负环的残余图中找最低费用路径
+按瓶颈和未满足需求的较小者增广，累加数量乘单价
+达到目标或无路时停止，逐条原边复算费用</pre>
+<p>最短增广保持当前流值下的费用最优，否则流量差可拆出更便宜的路或负费用环。若用 Bellman–Ford 求路，整数总量 <span class="math" data-tex="F">F</span> 时至多 <span class="math" data-tex="F">F</span> 次成功增广，每轮 <span class="math" data-tex="O(VE)">O(VE)</span>，存图 <span class="math" data-tex="O(V+E)">O(V+E)</span>。有下界时须先解决可行性。</p>
+<h4 id="l046-check">例题导读</h4>
+<div class="task"><strong>示例　手算最小费用最大流</strong><p>上点 <span class="math" data-tex="a">a</span>、下点 <span class="math" data-tex="b">b</span>。边按 (容量,费用) 标注，<span class="math" data-tex="sa=(5,2)">sa=(5,2)</span>，<span class="math" data-tex="sb=(2,6)">sb=(2,6)</span>，<span class="math" data-tex="ab=(1,3)">ab=(1,3)</span>，<span class="math" data-tex="at=(2,7)">at=(2,7)</span>，<span class="math" data-tex="bt=(4,1)">bt=(4,1)</span>。先最大化流量，再最小化费用。</p>
+<p><strong>先试一步</strong>　给 <span class="math" data-tex="s">s</span> 经 <span class="math" data-tex="a">a</span>、<span class="math" data-tex="b">b</span> 到 <span class="math" data-tex="t">t</span> 的每条边分别抄出容量和费用。</p>
+</div>
+<details class="answer"><summary>核对这一小步</summary><p>数量由容量的最小值决定，单价按费用求和。第一份花 6，后面两份各 7、另两份各 9，合计 38。</p>
+</details></article><div class="checkpoint"><h3>学完先自测</h3><div class="quiz"><strong>原边 <span class="math" data-tex="a\to b">a\to b</span> 上已有 1，沿残余边 <span class="math" data-tex="b\to a">b\to a</span> 增广 1。更新后的原边流量是多少？</strong><div class="line"><button data-choice="0">2</button><button data-choice="1">0</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>这一步把先前送出的 1 撤回。只有沿原方向增加时才做加法。修改原图后还要核对中间点的流入流出。</p>
+</div></div></div><details class="recap" id="recall"><summary>考前速记与易错点</summary><h4 id="prompt">从题设辨认解法</h4>
+<h5>手算一份流并检查守恒</h5>
+<p>把所有中间点的流量等式相加，内部管道的出入会抵消。只剩源和汇的净量。图上有回到源点的边时，逐边表格里不能把它漏掉。</p>
+<h5>反向边究竟改变了哪条原边</h5>
+<p>2 是尚可增加的数量，已经安排的 3 才是能撤回的额度。两个数相加仍为这条原边的容量。若另有一条反向原边，要分开记两本账。</p>
+<h5>找到增广路之后怎样证明已经最大</h5>
+<p>可行流证明至少能送 7，任何送法都必须跨过这个割，证明至多能送 7。若割容量为 9，只能把范围缩到 7 至 9，尚不能定论。</p>
+<h5>从一句业务限制推导一条边</h5>
+<p>只给人限 1 会把他不同天的工作也禁止。只有工人总工时上限又不能防止同一天冲突。把每个独立资源变成一个出口才能精确限制。</p>
+<h5>从最大流转到匹配、路径覆盖与隔离</h5>
+<p>起初每枚单独一条链，接一次减少一条。一个点可以既有前驱又有后继，所以在匹配图里各建一份副本，两个角色各最多使用一次。</p>
+<h5>费用流怎样同时管数量和总价</h5>
+<p>撤回等于退掉旧费用，先前的花费不能再记一次。若新路花 5，撤旧换新总变化为 <span class="math" data-tex="-2">-2</span>。费用可能为负，选最短路算法时也要相应调整。</p>
+<h4 id="write">合上笔记，写四句话</h4>
+<p>写清输入限制和要返回的结果，列出关键步骤，证明每一步没有漏掉合法解，最后数清时间和额外空间。遇到指定方法的题，优先满足原卷要求。</p></details></section><section class="part problems"><h2 class="major" id="practice"><span>03</span>习题详解</h2><div class="problem-options noPrint"><span>共 15 题，按知识点排列</span><button id="test-mode" type="button" aria-pressed="false">只看题目</button></div><article class="problem" id="q0401" data-q="0401">
+<div class="q-src">原题 04-01　·　课件练习　·　课件 10 第 3–18 页</div><div class="task statement" id="q0401-task"><h3><span>题目 1</span>怎样手算残余网络</h3><p>源点为 <span class="math" data-tex="s">s</span>，汇点为 <span class="math" data-tex="t">t</span>，中间点为 <span class="math" data-tex="a">a</span>、<span class="math" data-tex="b">b</span>、<span class="math" data-tex="c">c</span>、<span class="math" data-tex="d">d</span>。容量为 <span class="math" data-tex="sa=16">sa=16</span>、<span class="math" data-tex="sc=13">sc=13</span>、<span class="math" data-tex="ca=4">ca=4</span>、<span class="math" data-tex="ab=12">ab=12</span>、<span class="math" data-tex="bc=9">bc=9</span>、<span class="math" data-tex="cd=14">cd=14</span>、<span class="math" data-tex="db=7">db=7</span>、<span class="math" data-tex="bt=20">bt=20</span>、<span class="math" data-tex="dt=4">dt=4</span>。求从 <span class="math" data-tex="s">s</span> 到 <span class="math" data-tex="t">t</span> 的最大流。下文 sa 表示有向边 <span class="math" data-tex="s\to a">s\to a</span>。</p></div><div class="think task"><b>先想一步</b><p>从 <span class="math" data-tex="s">s</span> 走到 <span class="math" data-tex="a">a</span>、<span class="math" data-tex="b">b</span>、<span class="math" data-tex="t">t</span>，这条路能先送多少？</p>
+</div>
+<div class="workings">
+<section class="analysis" id="q0401-analysis"><h4>题目分析</h4><p>流量受两类约束。每条边不能超过容量，每个中间点流入和流出必须相等。残余容量表示当前方案还能怎样调整。</p><p>一组可行流给出下界，一个等值割给出上界。两者相等即可停笔。</p><p>沿一条路增加的流必须同时通过路上每条边，所以一次只能加到最窄处。加完后正向余量减少、反向余量增加。要证明已经最大，可把源汇分开，求所有从源侧跨向汇侧的原边容量之和作为上界。</p></section>
+<section class="solution" id="q0401-solution"><h4>解答</h4><div id="q0401-try"></div><p>先试上路 <span class="math" data-tex="s\to a\to b\to t">s\to a\to b\to t</span>，容量依次为 16、12、20，只能送 12。下路到 <span class="math" data-tex="t">t</span> 的最后一条边只有 4，但到达 <span class="math" data-tex="d">d</span> 的流还可以经 <span class="math" data-tex="b">b</span> 转出去。要检查这条绕路能否利用 bt 的剩余容量。</p>
+<h5>核对刚才那一步</h5>
+<p>容量依次是 16、12、20，最小值 12。改完要为 ba 留出 12 的撤回额度。只抄原图剩余容量会丢掉后续改道机会。</p>
+<div class="written" id="q0401-exam"><h5>卷面参考答案</h5><p>每条原边 <span class="math" data-tex="u\to v">u\to v</span> 容量 <span class="math" data-tex="C">C</span>、已有流 <span class="math" data-tex="f">f</span>，正向剩 <span class="math" data-tex="C-f">C-f</span>，反向可退 <span class="math" data-tex="f">f</span>。若原网络还包含独立的逆向边，将它单独记录。由零流开始，在剩余容量为正的边上找 <span class="math" data-tex="s">s</span> 到 <span class="math" data-tex="t">t</span> 的路径，沿途最小剩余量就是瓶颈。正向加上瓶颈，反向则从对应原边扣掉同样的流量。</p>
+<ol>
+<li><span class="math" data-tex="s\to a\to b\to t">s\to a\to b\to t</span> 加 12，ab 用完。</li>
+<li><span class="math" data-tex="s\to c\to d\to t">s\to c\to d\to t</span> 加 4，dt 用完。</li>
+<li><span class="math" data-tex="s\to c\to d\to b\to t">s\to c\to d\to b\to t</span> 加 7，db 用完。</li>
+</ol>
+<p>总流 <strong>23</strong>。从 <span class="math" data-tex="s">s</span> 侧集合 <span class="math" data-tex="\{s,a,c,d\}">\{s,a,c,d\}</span> 指向外部的边为 ab、db、dt，容量 <span class="math" data-tex="12+7+4=23">12+7+4=23</span>。反过来的 bc 不计入割。流量达到割容量，证明最优。</p>
+<p>整数容量下，每次至少增 1，Ford–Fulkerson 常用界 <span class="math" data-tex="O(EF)">O(EF)</span>，<span class="math" data-tex="F">F</span> 为最大流值。用 BFS 选边数最少的增广路即 Edmonds–Karp，时间 <span class="math" data-tex="O(VE^{2})">O(VE^{2})</span>，空间 <span class="math" data-tex="O(V+E)">O(V+E)</span>。</p></div></section>
+<details class="answer" id="q0401-program"><summary>完整 C++17 程序与运行结果</summary><p>Flow 保存残余网络。add 返回原边编号，used 读回流量。用成对边区分反向残量和反方向的原边。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>auto [value, flow] = exampleFlow();
+    cout &lt;&lt; value &lt;&lt; endl;
+    show(flow);</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;algorithm&gt;
+#include &lt;iostream&gt;
+#include &lt;queue&gt;
+#include &lt;string&gt;
+#include &lt;utility&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+using ll = long long;
+constexpr ll INF = 1LL &lt;&lt; 60;
+using vi = vector&lt;int&gt;;
+using vl = vector&lt;ll&gt;;
+
+struct Flow {
+    struct Edge {
+        int to;
+        ll cap;
+    };
+
+    vector&lt;Edge&gt; e;
+    vector&lt;vi&gt; g;
+
+    explicit Flow(int n) : g(n) {}
+
+    int add(int u, int v, ll cap) {
+        int k = e.size();
+        g[u].push_back(k);
+        g[v].push_back(k + 1);
+        e.push_back({v, cap});
+        e.push_back({u, 0});
+        return k;
+    }
+
+    ll used(int id) const { return e[id ^ 1].cap; }
+
+    void send(int id, ll f) {
+        e[id].cap -= f;
+        e[id ^ 1].cap += f;
+    }
+
+    ll run(int s, int t, ll limit = INF) {
+        ll value = 0;
+        while (value &lt; limit) {
+            vi pre(g.size(), -1);
+            queue&lt;int&gt; q;
+            q.push(s);
+            pre[s] = -2;
+            while (!q.empty() &amp;&amp; pre[t] == -1) {
+                int u = q.front();
+                q.pop();
+                for (int k : g[u]) {
+                    int v = e[k].to;
+                    if (e[k].cap &gt; 0 &amp;&amp; pre[v] == -1) {
+                        pre[v] = k;
+                        q.push(v);
+                    }
+                }
+            }
+            if (pre[t] == -1) break;
+            ll f = limit - value;
+            for (int v = t; v != s; v = e[pre[v] ^ 1].to) f = min(f, e[pre[v]].cap);
+            for (int v = t; v != s; v = e[pre[v] ^ 1].to) send(pre[v], f);
+            value += f;
+        }
+        return value;
+    }
+};
+
+// 顶点依次编码为 s,a,b,c,d,t。按输入边顺序返回流量。
+pair&lt;ll, vl&gt; examFlow(const vector&lt;pair&lt;string, int&gt;&gt;&amp; edges) {
+    string name = "sabcdt";
+    Flow g(6);
+    vi ids;
+    for (auto [uv, c] : edges)
+        ids.push_back(g.add(name.find(uv[0]), name.find(uv[1]), c));
+    ll total = g.run(0, 5);
+    vl values;
+    for (int id : ids) values.push_back(g.used(id));
+    return {total, values};
+}
+
+pair&lt;ll, vl&gt; exampleFlow() {
+    return examFlow({{"sa", 16},
+                     {"sc", 13},
+                     {"ca", 4},
+                     {"ab", 12},
+                     {"bc", 9},
+                     {"cd", 14},
+                     {"db", 7},
+                     {"bt", 20},
+                     {"dt", 4}});
+}
+
+template &lt;class Range&gt; void show(const Range&amp; row) {
+    bool first = true;
+    for (const auto&amp; x : row) {
+        if (!first) cout &lt;&lt; ' ';
+        cout &lt;&lt; x;
+        first = false;
+    }
+    cout &lt;&lt; '\n';
+}
+
+int main() {
+    auto [value, flow] = exampleFlow();
+    cout &lt;&lt; value &lt;&lt; endl;
+    show(flow);
+    return 0;
+}
+</code></pre><h5>运行结果</h5><pre>23
+12 11 0 12 0 11 7 19 4
+</pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>exampleFlow().first == 23</pre></details>
+<details class="transfer" id="q0401-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>一条原边容量 7，已有流量 5，原图中没有反向边。现在正向可增多少，反向可撤多少？</strong><div class="line"><button data-choice="0">正向 5，反向 2</button><button data-choice="1">正向 2，反向 5</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>正向最多再用 <span class="math" data-tex="7-5=2">7-5=2</span>。反向表示撤掉已有流量，最多撤 5。把两种操作分开看就不会弄反。</p>
+</div></div></details>
+</div></article><article class="problem" id="q0403" data-q="0403">
+<div class="q-src">原题 04-03　·　历年试题 · 按原意重述　·　2015 春 Q3 · 15 分</div><div class="task statement" id="q0403-task"><h3><span>题目 2</span>2015 春卷逐边标注流量</h3><p>左上、右上、左下、右下分别记为 <span class="math" data-tex="a">a</span>、<span class="math" data-tex="b">b</span>、<span class="math" data-tex="c">c</span>、<span class="math" data-tex="d">d</span>。边 sa 表示从源点 <span class="math" data-tex="s">s</span> 到 <span class="math" data-tex="a">a</span> 的有向边，<span class="math" data-tex="t">t</span> 为汇点。完整容量如下，求最大流及各边流量。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>边</th>
+<th style="text-align:right">sa</th>
+<th style="text-align:right">sc</th>
+<th style="text-align:right">cs</th>
+<th style="text-align:right">ca</th>
+<th style="text-align:right">ab</th>
+<th style="text-align:right">bc</th>
+<th style="text-align:right">cd</th>
+<th style="text-align:right">bd</th>
+<th style="text-align:right">db</th>
+<th style="text-align:right">bt</th>
+<th style="text-align:right">dt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>容量</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">2</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>原题要求</strong>　求最大流值，并标明每条边的流量。</p></div><div class="think task"><b>先想一步</b><p>从表里找出所有接到 <span class="math" data-tex="t">t</span> 的边，先估计总出口。</p>
+</div>
+<div class="workings">
+<section class="analysis" id="q0403-analysis"><h4>题目分析</h4><p>逐边标流需要区分容量、实际流和剩余容量。有向图中两个方向的原边各有独立的容量限制。</p><p>先把各边实际流置零。</p><p>先把各边实际流置零。每找到一条增广路，就在沿途原边记同样的增量。最后逐点核对入流与出流，源的净流出还必须等于汇的净流入。没有用到的边要明确填 0。</p></section>
+<section class="solution" id="q0403-solution"><h4>解答</h4><div id="q0403-try"></div><p>从 <span class="math" data-tex="a">a</span> 往右只有 ab 可送 2，所以即使 sa 容量为 3 也用不完。把 <span class="math" data-tex="a">a</span> 和 <span class="math" data-tex="s">s</span> 放在同侧，看看剩余哪些边从这个集合流出。反方向的 cs 和 ca 不会增加这个上界。</p>
+<h5>核对刚才那一步</h5>
+<p>再按解答每一列检查中间点的入流和出流。容量表只说上限，流量表须实际可行，等值的割才是最大性证明。</p>
+<div class="written" id="q0403-exam"><h5>卷面参考答案</h5><p>先 <span class="math" data-tex="s\to a\to b\to t">s\to a\to b\to t</span> 加 2，后 <span class="math" data-tex="s\to c\to d\to t">s\to c\to d\to t</span> 加 2。按表头顺序，流量为 <strong><span class="math" data-tex="[2,2,0,0,2,0,2,0,0,2,2]">[2,2,0,0,2,0,2,0,0,2,2]</span></strong>。总流 <strong>4</strong>。取源侧 <span class="math" data-tex="\{s,a\}">\{s,a\}</span>，仅 sc 和 ab 从内到外，割容量 <span class="math" data-tex="2+2=4">2+2=4</span>。尽管 <span class="math" data-tex="s">s</span> 总出容量有 5，<span class="math" data-tex="a">a</span> 往右只能送 2。</p></div></section>
+<details class="answer" id="q0403-program"><summary>完整 C++17 程序与运行结果</summary><p>调用 examFlow，返回最大流值和题设顺序的逐边流量。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>auto [value, flow] = flowSpring15();
+    cout &lt;&lt; value &lt;&lt; endl;
+    show(flow);</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;algorithm&gt;
+#include &lt;iostream&gt;
+#include &lt;queue&gt;
+#include &lt;string&gt;
+#include &lt;utility&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+using ll = long long;
+constexpr ll INF = 1LL &lt;&lt; 60;
+using vi = vector&lt;int&gt;;
+using vl = vector&lt;ll&gt;;
+
+struct Flow {
+    struct Edge {
+        int to;
+        ll cap;
+    };
+
+    vector&lt;Edge&gt; e;
+    vector&lt;vi&gt; g;
+
+    explicit Flow(int n) : g(n) {}
+
+    int add(int u, int v, ll cap) {
+        int k = e.size();
+        g[u].push_back(k);
+        g[v].push_back(k + 1);
+        e.push_back({v, cap});
+        e.push_back({u, 0});
+        return k;
+    }
+
+    ll used(int id) const { return e[id ^ 1].cap; }
+
+    void send(int id, ll f) {
+        e[id].cap -= f;
+        e[id ^ 1].cap += f;
+    }
+
+    ll run(int s, int t, ll limit = INF) {
+        ll value = 0;
+        while (value &lt; limit) {
+            vi pre(g.size(), -1);
+            queue&lt;int&gt; q;
+            q.push(s);
+            pre[s] = -2;
+            while (!q.empty() &amp;&amp; pre[t] == -1) {
+                int u = q.front();
+                q.pop();
+                for (int k : g[u]) {
+                    int v = e[k].to;
+                    if (e[k].cap &gt; 0 &amp;&amp; pre[v] == -1) {
+                        pre[v] = k;
+                        q.push(v);
+                    }
+                }
+            }
+            if (pre[t] == -1) break;
+            ll f = limit - value;
+            for (int v = t; v != s; v = e[pre[v] ^ 1].to) f = min(f, e[pre[v]].cap);
+            for (int v = t; v != s; v = e[pre[v] ^ 1].to) send(pre[v], f);
+            value += f;
+        }
+        return value;
+    }
+};
+
+// 顶点依次编码为 s,a,b,c,d,t。按输入边顺序返回流量。
+pair&lt;ll, vl&gt; examFlow(const vector&lt;pair&lt;string, int&gt;&gt;&amp; edges) {
+    string name = "sabcdt";
+    Flow g(6);
+    vi ids;
+    for (auto [uv, c] : edges)
+        ids.push_back(g.add(name.find(uv[0]), name.find(uv[1]), c));
+    ll total = g.run(0, 5);
+    vl values;
+    for (int id : ids) values.push_back(g.used(id));
+    return {total, values};
+}
+
+pair&lt;ll, vl&gt; flowSpring15() {
+    return examFlow({{"sa", 3},
+                     {"sc", 2},
+                     {"cs", 1},
+                     {"ca", 3},
+                     {"ab", 2},
+                     {"bc", 1},
+                     {"cd", 3},
+                     {"bd", 2},
+                     {"db", 3},
+                     {"bt", 3},
+                     {"dt", 2}});
+}
+
+template &lt;class Range&gt; void show(const Range&amp; row) {
+    bool first = true;
+    for (const auto&amp; x : row) {
+        if (!first) cout &lt;&lt; ' ';
+        cout &lt;&lt; x;
+        first = false;
+    }
+    cout &lt;&lt; '\n';
+}
+
+int main() {
+    auto [value, flow] = flowSpring15();
+    cout &lt;&lt; value &lt;&lt; endl;
+    show(flow);
+    return 0;
+}
+</code></pre><h5>运行结果</h5><pre>4
+2 2 0 0 2 0 2 0 0 2 2
+</pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>flowSpring15().first == 4</pre></details>
+<details class="transfer" id="q0403-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>某中间点收到两路流量 3 和 2，已知向外一条边流出 4，另一条边该标多少？</strong><div class="line"><button data-choice="0">5</button><button data-choice="1">1</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>中间点不能凭空产生或储存流量。流入合计 5，已有 4 从第一条边出去，余下 1 从第二条边出去。</p>
+</div></div></details>
+</div></article><article class="problem" id="q0402" data-q="0402">
+<div class="q-src">原题 04-02　·　课件练习　·　课件 10 第 4–7 页</div><div class="task statement" id="q0402-task"><h3><span>题目 3</span>为什么反向边不能漏</h3><p>四点图有 sa、sc、ac、at、ct 五条边，容量均为 100。若第一条路选 <span class="math" data-tex="s\to a\to c\to t">s\to a\to c\to t</span>，是否只能得到 100？</p></div><div class="think task"><b>先想一步</b><p>首条路送满后，按原边顺序写出还有余额的两条出口与入口。</p>
+</div>
+<div class="workings">
+<section class="analysis" id="q0402-analysis"><h4>题目分析</h4><p>残余反向边记录某条原边上可撤销的流。沿反向边走一个单位，等价于把原方向先前送出的一个单位收回。</p><p>调整流量时，先给每条原边画一条反向记录。</p><p>调整流量时，先给每条原边画一条反向记录。若 <span class="math" data-tex="a\to c">a\to c</span> 原有流 100，就允许从 <span class="math" data-tex="c\to a">c\to a</span> 退回至多 100。这样可以更改中间接法，同时保留起点和终点附近已经使用的容量。</p></section>
+<section class="solution" id="q0402-solution"><h4>解答</h4><div id="q0402-try"></div><p>第一条路用完 sa 与 ct，剩下 sc 能从源点出发，at 能进入汇点。把两段接起来只差 <span class="math" data-tex="c">c</span> 到 <span class="math" data-tex="a">a</span> 这一步。将旧流的 ac 取消，<span class="math" data-tex="a">a</span> 收到的流改走 at，<span class="math" data-tex="c">c</span> 则接收从 <span class="math" data-tex="s">s</span> 新来的流。</p>
+<h5>核对刚才那一步</h5>
+<p>起点还能到 <span class="math" data-tex="c">c</span>，<span class="math" data-tex="a">a</span> 还能到终点。把原来 <span class="math" data-tex="a">a</span> 给 <span class="math" data-tex="c">c</span> 的 100 退掉，就能把两处连起来，最后两条短路各送 100。</p>
+<div class="written" id="q0402-exam"><h5>卷面参考答案</h5><p>还能走 <span class="math" data-tex="s\to c\to a\to t">s\to c\to a\to t</span>。其中 <span class="math" data-tex="c\to a">c\to a</span> 是 ac 的残余反向边，表示退回先前的 100。最终 sa、at、sc、ct 各流 100，ac 流 0，总量 <strong>200</strong>，等于源点出边总容量。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th style="text-align:right">sa</th>
+<th style="text-align:right">sc</th>
+<th style="text-align:right">ac</th>
+<th style="text-align:right">at</th>
+<th style="text-align:right">ct</th>
+<th style="text-align:right">总流量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>初始</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>沿 <span class="math" data-tex="s\to a\to c\to t">s\to a\to c\to t</span> 增广</td>
+<td style="text-align:right">100</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">100</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">100</td>
+<td style="text-align:right">100</td>
+</tr>
+<tr>
+<td>沿 <span class="math" data-tex="s\to c\to a\to t">s\to c\to a\to t</span> 增广</td>
+<td style="text-align:right">100</td>
+<td style="text-align:right">100</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">100</td>
+<td style="text-align:right">100</td>
+<td style="text-align:right">200</td>
+</tr>
+</tbody>
+</table></div>
+<p>检查第二次调整，<span class="math" data-tex="c">c</span> 多了 100 的新流入，同时少了 100 来自 <span class="math" data-tex="a">a</span> 的旧流入，送到 <span class="math" data-tex="t">t</span> 的量没有变。<span class="math" data-tex="a">a</span> 收到的 100 改为直达 <span class="math" data-tex="t">t</span>。反向边修改的是已有分配，不会凭空新增一条原图中的管道。</p></div></section>
+<details class="answer" id="q0402-program"><summary>完整 C++17 程序与运行结果</summary><p>调用 Flow，先强制送出第一条路径，再在残余网络中寻找新增流量。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>cout &lt;&lt; cancelExample() &lt;&lt; endl;</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;algorithm&gt;
+#include &lt;iostream&gt;
+#include &lt;queue&gt;
+#include &lt;string&gt;
+#include &lt;utility&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+using ll = long long;
+constexpr ll INF = 1LL &lt;&lt; 60;
+using vi = vector&lt;int&gt;;
+using vl = vector&lt;ll&gt;;
+
+struct Flow {
+    struct Edge {
+        int to;
+        ll cap;
+    };
+
+    vector&lt;Edge&gt; e;
+    vector&lt;vi&gt; g;
+
+    explicit Flow(int n) : g(n) {}
+
+    int add(int u, int v, ll cap) {
+        int k = e.size();
+        g[u].push_back(k);
+        g[v].push_back(k + 1);
+        e.push_back({v, cap});
+        e.push_back({u, 0});
+        return k;
+    }
+
+    ll used(int id) const { return e[id ^ 1].cap; }
+
+    void send(int id, ll f) {
+        e[id].cap -= f;
+        e[id ^ 1].cap += f;
+    }
+
+    ll run(int s, int t, ll limit = INF) {
+        ll value = 0;
+        while (value &lt; limit) {
+            vi pre(g.size(), -1);
+            queue&lt;int&gt; q;
+            q.push(s);
+            pre[s] = -2;
+            while (!q.empty() &amp;&amp; pre[t] == -1) {
+                int u = q.front();
+                q.pop();
+                for (int k : g[u]) {
+                    int v = e[k].to;
+                    if (e[k].cap &gt; 0 &amp;&amp; pre[v] == -1) {
+                        pre[v] = k;
+                        q.push(v);
+                    }
+                }
+            }
+            if (pre[t] == -1) break;
+            ll f = limit - value;
+            for (int v = t; v != s; v = e[pre[v] ^ 1].to) f = min(f, e[pre[v]].cap);
+            for (int v = t; v != s; v = e[pre[v] ^ 1].to) send(pre[v], f);
+            value += f;
+        }
+        return value;
+    }
+};
+
+// 顶点依次编码为 s,a,b,c,d,t。按输入边顺序返回流量。
+pair&lt;ll, vl&gt; examFlow(const vector&lt;pair&lt;string, int&gt;&gt;&amp; edges) {
+    string name = "sabcdt";
+    Flow g(6);
+    vi ids;
+    for (auto [uv, c] : edges)
+        ids.push_back(g.add(name.find(uv[0]), name.find(uv[1]), c));
+    ll total = g.run(0, 5);
+    vl values;
+    for (int id : ids) values.push_back(g.used(id));
+    return {total, values};
+}
+
+ll cancelExample() {
+    Flow g(4);
+    int sa = g.add(0, 1, 100), ac = g.add(1, 2, 100), ct = g.add(2, 3, 100);
+    g.add(0, 2, 100);
+    g.add(1, 3, 100);
+    for (int id : {sa, ac, ct}) g.send(id, 100);
+    return 100 + g.run(0, 3);
+}
+
+int main() {
+    cout &lt;&lt; cancelExample() &lt;&lt; endl;
+    return 0;
+}
+</code></pre><h5>运行结果</h5><pre>200
+</pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>cancelExample() == 200</pre></details>
+<details class="transfer" id="q0402-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>原边 <span class="math" data-tex="a\to b">a\to b</span> 上已有 1，沿残余边 <span class="math" data-tex="b\to a">b\to a</span> 增广 1。更新后的原边流量是多少？</strong><div class="line"><button data-choice="1">0</button><button data-choice="0">2</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>这一步把先前送出的 1 撤回。只有沿原方向增加时才做加法。修改原图后还要核对中间点的流入流出。</p>
+</div></div></details>
+</div></article><article class="problem" id="q0404" data-q="0404">
+<div class="q-src">原题 04-04　·　历年试题 · 按原意重述　·　2015 秋 Q4 · 15 分</div><div class="task statement" id="q0404-task"><h3><span>题目 4</span>2015 秋卷最大流</h3><p>左上、右上、左下、右下分别为 <span class="math" data-tex="a">a</span>、<span class="math" data-tex="b">b</span>、<span class="math" data-tex="c">c</span>、<span class="math" data-tex="d">d</span>。源点是 <span class="math" data-tex="s">s</span>，汇点是 <span class="math" data-tex="t">t</span>。容量依次为 <span class="math" data-tex="sa=2">sa=2</span>、<span class="math" data-tex="sc=7">sc=7</span>、<span class="math" data-tex="cs=1">cs=1</span>、<span class="math" data-tex="ca=3">ca=3</span>、<span class="math" data-tex="ab=4">ab=4</span>、<span class="math" data-tex="bc=4">bc=4</span>、<span class="math" data-tex="cd=3">cd=3</span>、<span class="math" data-tex="bd=2">bd=2</span>、<span class="math" data-tex="db=3">db=3</span>、<span class="math" data-tex="bt=4">bt=4</span>、<span class="math" data-tex="dt=4">dt=4</span>。求最大流与一种流法。</p>
+<p><strong>原题要求</strong>　写出最大流值和一种可行流。不同增广顺序可能产生不同的逐边流量。</p></div><div class="think task"><b>先想一步</b><p>找到 cs 和 sc，想一想它们能否直接当作同一边的两种写法。</p>
+</div>
+<div class="workings">
+<section class="analysis" id="q0404-analysis"><h4>题目分析</h4><p>最大流与最小割可以相互验证。一条可行流给出能达到的数值，一个割给出无法超过的数值，两者相等就证明最优。</p><p>将节点按左右分成两组。</p><p>将节点按左右分成两组。任一条从源到汇的路径总要从左跨到右，所有正向跨边的容量之和限制净流量。还要检查左侧内部是否能把流量送到这些跨边的起点。</p></section>
+<section class="solution" id="q0404-solution"><h4>解答</h4><div id="q0404-try"></div><p>ab 能送 4，sa 却只有 2。剩下的 2 可以从 <span class="math" data-tex="s">s</span> 先到 <span class="math" data-tex="c">c</span> 再转到 <span class="math" data-tex="a">a</span>。此时 sc 还需承担下路 cd 的 3，合计 5 没有超过 7。把这几条内部转运边写全才能得到合法流。</p>
+<h5>核对刚才那一步</h5>
+<p>它们有各自的容量。最终总流按源净流出核对，用同一份边表同时检查容量和中间点守恒，得到 7。</p>
+<div class="written" id="q0404-exam"><h5>卷面参考答案</h5><p><span class="math" data-tex="s\to a\to b\to t">s\to a\to b\to t</span> 加 2，<span class="math" data-tex="s\to c\to a\to b\to t">s\to c\to a\to b\to t</span> 加 2，再从 <span class="math" data-tex="s\to c\to d\to t">s\to c\to d\to t</span> 加 3。非零流为 <span class="math" data-tex="sa=2">sa=2</span>、<span class="math" data-tex="sc=5">sc=5</span>、<span class="math" data-tex="ca=2">ca=2</span>、<span class="math" data-tex="ab=4">ab=4</span>、<span class="math" data-tex="cd=3">cd=3</span>、<span class="math" data-tex="bt=4">bt=4</span>、<span class="math" data-tex="dt=3">dt=3</span>，其余为 0。总流 <strong>7</strong>。取源侧 <span class="math" data-tex="\{s,a,c\}">\{s,a,c\}</span>，割边 ab、cd 总容量 <span class="math" data-tex="4+3=7">4+3=7</span>。</p></div></section>
+<details class="answer" id="q0404-program"><summary>完整 C++17 程序与运行结果</summary><p>调用 examFlow，返回最大流值和题设顺序的逐边流量。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>auto [value, flow] = flowFall15();
+    cout &lt;&lt; value &lt;&lt; endl;
+    show(flow);</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;algorithm&gt;
+#include &lt;iostream&gt;
+#include &lt;queue&gt;
+#include &lt;string&gt;
+#include &lt;utility&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+using ll = long long;
+constexpr ll INF = 1LL &lt;&lt; 60;
+using vi = vector&lt;int&gt;;
+using vl = vector&lt;ll&gt;;
+
+struct Flow {
+    struct Edge {
+        int to;
+        ll cap;
+    };
+
+    vector&lt;Edge&gt; e;
+    vector&lt;vi&gt; g;
+
+    explicit Flow(int n) : g(n) {}
+
+    int add(int u, int v, ll cap) {
+        int k = e.size();
+        g[u].push_back(k);
+        g[v].push_back(k + 1);
+        e.push_back({v, cap});
+        e.push_back({u, 0});
+        return k;
+    }
+
+    ll used(int id) const { return e[id ^ 1].cap; }
+
+    void send(int id, ll f) {
+        e[id].cap -= f;
+        e[id ^ 1].cap += f;
+    }
+
+    ll run(int s, int t, ll limit = INF) {
+        ll value = 0;
+        while (value &lt; limit) {
+            vi pre(g.size(), -1);
+            queue&lt;int&gt; q;
+            q.push(s);
+            pre[s] = -2;
+            while (!q.empty() &amp;&amp; pre[t] == -1) {
+                int u = q.front();
+                q.pop();
+                for (int k : g[u]) {
+                    int v = e[k].to;
+                    if (e[k].cap &gt; 0 &amp;&amp; pre[v] == -1) {
+                        pre[v] = k;
+                        q.push(v);
+                    }
+                }
+            }
+            if (pre[t] == -1) break;
+            ll f = limit - value;
+            for (int v = t; v != s; v = e[pre[v] ^ 1].to) f = min(f, e[pre[v]].cap);
+            for (int v = t; v != s; v = e[pre[v] ^ 1].to) send(pre[v], f);
+            value += f;
+        }
+        return value;
+    }
+};
+
+// 顶点依次编码为 s,a,b,c,d,t。按输入边顺序返回流量。
+pair&lt;ll, vl&gt; examFlow(const vector&lt;pair&lt;string, int&gt;&gt;&amp; edges) {
+    string name = "sabcdt";
+    Flow g(6);
+    vi ids;
+    for (auto [uv, c] : edges)
+        ids.push_back(g.add(name.find(uv[0]), name.find(uv[1]), c));
+    ll total = g.run(0, 5);
+    vl values;
+    for (int id : ids) values.push_back(g.used(id));
+    return {total, values};
+}
+
+pair&lt;ll, vl&gt; flowFall15() {
+    return examFlow({{"sa", 2},
+                     {"sc", 7},
+                     {"cs", 1},
+                     {"ca", 3},
+                     {"ab", 4},
+                     {"bc", 4},
+                     {"cd", 3},
+                     {"bd", 2},
+                     {"db", 3},
+                     {"bt", 4},
+                     {"dt", 4}});
+}
+
+template &lt;class Range&gt; void show(const Range&amp; row) {
+    bool first = true;
+    for (const auto&amp; x : row) {
+        if (!first) cout &lt;&lt; ' ';
+        cout &lt;&lt; x;
+        first = false;
+    }
+    cout &lt;&lt; '\n';
+}
+
+int main() {
+    auto [value, flow] = flowFall15();
+    cout &lt;&lt; value &lt;&lt; endl;
+    show(flow);
+    return 0;
+}
+</code></pre><h5>运行结果</h5><pre>7
+2 5 0 2 4 0 3 0 0 4 3
+</pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>flowFall15().first == 7</pre></details>
+<details class="transfer" id="q0404-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>一条增广路的三段剩余容量依次为 4、1、3。沿这条路一次最多增加多少？</strong><div class="line"><button data-choice="1">1</button><button data-choice="0">8</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>同一份新增流量必须通过全部三段。第二段只剩 1，其他边再宽也无法绕过这个瓶颈。</p>
+</div></div></details>
+</div></article><article class="problem" id="q0405" data-q="0405">
+<div class="q-src">原题 04-05　·　历年试题 · 按原意重述　·　2016 秋 Q8 · 15 分</div><div class="task statement" id="q0405-task"><h3><span>题目 5</span>2016 秋卷改变水平边容量</h3><p>左上 <span class="math" data-tex="a">a</span>、右上 <span class="math" data-tex="b">b</span>、左下 <span class="math" data-tex="c">c</span>、右下 <span class="math" data-tex="d">d</span>。容量 <span class="math" data-tex="sa=2">sa=2</span>、<span class="math" data-tex="sc=7">sc=7</span>、<span class="math" data-tex="cs=1">cs=1</span>、<span class="math" data-tex="ca=3">ca=3</span>、<span class="math" data-tex="ab=4">ab=4</span>、<span class="math" data-tex="bc=4">bc=4</span>、<span class="math" data-tex="cd=2">cd=2</span>、<span class="math" data-tex="bd=2">bd=2</span>、<span class="math" data-tex="db=3">db=3</span>、<span class="math" data-tex="bt=4">bt=4</span>、<span class="math" data-tex="dt=4">dt=4</span>。给出一种最大流。</p>
+<p><strong>原题要求</strong>　给出最大流值和一种实现该值的流法。</p></div><div class="think task"><b>先想一步</b><p>和前一张图对照，先看 cd 的新上限。</p>
+</div>
+<div class="workings">
+<section class="analysis" id="q0405-analysis"><h4>题目分析</h4><p>一条边容量改变后，旧的流可能不再可行。重新求值时，可以先检查这条边是否处在原来的紧割上。</p><p>若一个割中只有一条正向边容量减少 1，整个割的上界也恰少 1。</p><p>若一个割中只有一条正向边容量减少 1，整个割的上界也恰少 1。但最大流是否正好少 1，还要看能否构造达到新上界的流。用路径分解能精确找出要减少的那部分流量。</p></section>
+<section class="solution" id="q0405-solution"><h4>解答</h4><div id="q0405-try"></div><p>上路 ab 仍是 4，下路 cd 变为 2。让经过 cd 的那条路少送 1 时，sc 和 dt 上对应的流也要一起减少。只修改中间那一条边会破坏 <span class="math" data-tex="c">c</span> 与 <span class="math" data-tex="d">d</span> 的守恒。</p>
+<h5>核对刚才那一步</h5>
+<p>cd 从 3 缩到 2。旧流若用了 3 已不可行。重新比较切口和可行流，值降到 6，不能照抄上一题的边表。</p>
+<div class="written" id="q0405-exam"><h5>卷面参考答案</h5><p>沿 <span class="math" data-tex="s\to a\to b\to t">s\to a\to b\to t</span>、<span class="math" data-tex="s\to c\to a\to b\to t">s\to c\to a\to b\to t</span>、<span class="math" data-tex="s\to c\to d\to t">s\to c\to d\to t</span> 各送 2。非零流 <span class="math" data-tex="sa=2">sa=2</span>、<span class="math" data-tex="sc=4">sc=4</span>、<span class="math" data-tex="ca=2">ca=2</span>、<span class="math" data-tex="ab=4">ab=4</span>、<span class="math" data-tex="cd=2">cd=2</span>、<span class="math" data-tex="bt=4">bt=4</span>、<span class="math" data-tex="dt=2">dt=2</span>，其余为 0。源侧 <span class="math" data-tex="\{s,a,c\}">\{s,a,c\}</span> 的割容量 <span class="math" data-tex="4+2=">4+2=</span><strong>6</strong>，恰好送满。</p></div></section>
+<details class="answer" id="q0405-program"><summary>完整 C++17 程序与运行结果</summary><p>调用 examFlow，返回最大流值和题设顺序的逐边流量。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>auto [value, flow] = flowFall16();
+    cout &lt;&lt; value &lt;&lt; endl;
+    show(flow);</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;algorithm&gt;
+#include &lt;iostream&gt;
+#include &lt;queue&gt;
+#include &lt;string&gt;
+#include &lt;utility&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+using ll = long long;
+constexpr ll INF = 1LL &lt;&lt; 60;
+using vi = vector&lt;int&gt;;
+using vl = vector&lt;ll&gt;;
+
+struct Flow {
+    struct Edge {
+        int to;
+        ll cap;
+    };
+
+    vector&lt;Edge&gt; e;
+    vector&lt;vi&gt; g;
+
+    explicit Flow(int n) : g(n) {}
+
+    int add(int u, int v, ll cap) {
+        int k = e.size();
+        g[u].push_back(k);
+        g[v].push_back(k + 1);
+        e.push_back({v, cap});
+        e.push_back({u, 0});
+        return k;
+    }
+
+    ll used(int id) const { return e[id ^ 1].cap; }
+
+    void send(int id, ll f) {
+        e[id].cap -= f;
+        e[id ^ 1].cap += f;
+    }
+
+    ll run(int s, int t, ll limit = INF) {
+        ll value = 0;
+        while (value &lt; limit) {
+            vi pre(g.size(), -1);
+            queue&lt;int&gt; q;
+            q.push(s);
+            pre[s] = -2;
+            while (!q.empty() &amp;&amp; pre[t] == -1) {
+                int u = q.front();
+                q.pop();
+                for (int k : g[u]) {
+                    int v = e[k].to;
+                    if (e[k].cap &gt; 0 &amp;&amp; pre[v] == -1) {
+                        pre[v] = k;
+                        q.push(v);
+                    }
+                }
+            }
+            if (pre[t] == -1) break;
+            ll f = limit - value;
+            for (int v = t; v != s; v = e[pre[v] ^ 1].to) f = min(f, e[pre[v]].cap);
+            for (int v = t; v != s; v = e[pre[v] ^ 1].to) send(pre[v], f);
+            value += f;
+        }
+        return value;
+    }
+};
+
+// 顶点依次编码为 s,a,b,c,d,t。按输入边顺序返回流量。
+pair&lt;ll, vl&gt; examFlow(const vector&lt;pair&lt;string, int&gt;&gt;&amp; edges) {
+    string name = "sabcdt";
+    Flow g(6);
+    vi ids;
+    for (auto [uv, c] : edges)
+        ids.push_back(g.add(name.find(uv[0]), name.find(uv[1]), c));
+    ll total = g.run(0, 5);
+    vl values;
+    for (int id : ids) values.push_back(g.used(id));
+    return {total, values};
+}
+
+pair&lt;ll, vl&gt; flowFall16() {
+    return examFlow({{"sa", 2},
+                     {"sc", 7},
+                     {"cs", 1},
+                     {"ca", 3},
+                     {"ab", 4},
+                     {"bc", 4},
+                     {"cd", 2},
+                     {"bd", 2},
+                     {"db", 3},
+                     {"bt", 4},
+                     {"dt", 4}});
+}
+
+template &lt;class Range&gt; void show(const Range&amp; row) {
+    bool first = true;
+    for (const auto&amp; x : row) {
+        if (!first) cout &lt;&lt; ' ';
+        cout &lt;&lt; x;
+        first = false;
+    }
+    cout &lt;&lt; '\n';
+}
+
+int main() {
+    auto [value, flow] = flowFall16();
+    cout &lt;&lt; value &lt;&lt; endl;
+    show(flow);
+    return 0;
+}
+</code></pre><h5>运行结果</h5><pre>6
+2 4 0 2 4 0 2 0 0 4 2
+</pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>flowFall16().first == 6</pre></details>
+<details class="transfer" id="q0405-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>一份可行流中源点流出 8，另有一条原边向源点送回 1。当前流值是多少？</strong><div class="line"><button data-choice="0">8</button><button data-choice="1">7</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>流值按净流出计。流出 8 减去流入 1，得到 7。检查汇点的净流入也应得到 7。</p>
+</div></div></details>
+</div></article><article class="problem" id="q0406" data-q="0406">
+<div class="q-src">原题 04-06　·　历年试题 · 按原意重述　·　2017 秋 Q8 · 15 分</div><div class="task statement" id="q0406-task"><h3><span>题目 6</span>2017 秋卷两条方向相反的对角线</h3><p>设 <span class="math" data-tex="s">s</span> 为源、<span class="math" data-tex="t">t</span> 为汇，按起点与终点的顺序记录有向边。容量 <span class="math" data-tex="sa=13">sa=13</span>、<span class="math" data-tex="sc=9">sc=9</span>、<span class="math" data-tex="cs=2">cs=2</span>、<span class="math" data-tex="ac=7">ac=7</span>、<span class="math" data-tex="ca=5">ca=5</span>、<span class="math" data-tex="ab=4">ab=4</span>、<span class="math" data-tex="ad=3">ad=3</span>、<span class="math" data-tex="bc=1">bc=1</span>、<span class="math" data-tex="cd=3">cd=3</span>、<span class="math" data-tex="bd=2">bd=2</span>、<span class="math" data-tex="db=3">db=3</span>、<span class="math" data-tex="bt=9">bt=9</span>、<span class="math" data-tex="dt=8">dt=8</span>。求最大流和流法。</p>
+<p><strong>原题要求</strong>　给出最大流值和一种流法。注意原网络同时含相反方向的边。</p></div><div class="think task"><b>先想一步</b><p>列出 <span class="math" data-tex="a">a</span> 和 <span class="math" data-tex="d">d</span> 之间、<span class="math" data-tex="b">b</span> 和 <span class="math" data-tex="c">c</span> 之间实际允许的方向。</p>
+</div>
+<div class="workings">
+<section class="analysis" id="q0406-analysis"><h4>题目分析</h4><p>有向割只累计从源侧出发、终点落在汇侧的原边。反向跨越的边会把流送回去，不能当作向前的通道。</p><p>给每个顶点标上所属一侧，逐条检查边的起点和终点。</p><p>给每个顶点标上所属一侧，逐条检查边的起点和终点。两端都在同侧则跳过。跨边按方向分别列出，再检查通往汇点的边是否足以接纳总流。</p></section>
+<section class="solution" id="q0406-solution"><h4>解答</h4><div id="q0406-try"></div><p>在 <span class="math" data-tex="\{s,a,c\}">\{s,a,c\}</span> 与 <span class="math" data-tex="\{b,d,t\}">\{b,d,t\}</span> 之间，斜边 ad 增加 3 的正向容量，bc 却指回源侧。汇侧的 <span class="math" data-tex="d">d</span> 会同时收到 ad 和 cd 的流，合计 6，需要再与 dt 的容量 8 比较。</p>
+<h5>核对刚才那一步</h5>
+<p>原图含 ad 与 bc。把斜线交叉处当成新节点会凭空添加换线机会。按原端点检查后可行流与割均为 10。</p>
+<div class="written" id="q0406-exam"><h5>卷面参考答案</h5><p><span class="math" data-tex="s\to a\to b\to t">s\to a\to b\to t</span> 送 4，<span class="math" data-tex="s\to a\to d\to t">s\to a\to d\to t</span> 送 3，<span class="math" data-tex="s\to c\to d\to t">s\to c\to d\to t</span> 送 3。非零流 <span class="math" data-tex="sa=7">sa=7</span>、<span class="math" data-tex="sc=3">sc=3</span>、<span class="math" data-tex="ab=4">ab=4</span>、<span class="math" data-tex="ad=3">ad=3</span>、<span class="math" data-tex="cd=3">cd=3</span>、<span class="math" data-tex="bt=4">bt=4</span>、<span class="math" data-tex="dt=6">dt=6</span>。源侧 <span class="math" data-tex="\{s,a,c\}">\{s,a,c\}</span> 只有 ab、ad、cd 三条正向割边，容量 <span class="math" data-tex="4+3+3=">4+3+3=</span><strong>10</strong>。从 <span class="math" data-tex="b">b</span> 指向 <span class="math" data-tex="c">c</span> 的 1 不增加割容量。</p></div></section>
+<details class="answer" id="q0406-program"><summary>完整 C++17 程序与运行结果</summary><p>调用 examFlow，返回最大流值和题设顺序的逐边流量。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>auto [value, flow] = flowFall17();
+    cout &lt;&lt; value &lt;&lt; endl;
+    show(flow);</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;algorithm&gt;
+#include &lt;iostream&gt;
+#include &lt;queue&gt;
+#include &lt;string&gt;
+#include &lt;utility&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+using ll = long long;
+constexpr ll INF = 1LL &lt;&lt; 60;
+using vi = vector&lt;int&gt;;
+using vl = vector&lt;ll&gt;;
+
+struct Flow {
+    struct Edge {
+        int to;
+        ll cap;
+    };
+
+    vector&lt;Edge&gt; e;
+    vector&lt;vi&gt; g;
+
+    explicit Flow(int n) : g(n) {}
+
+    int add(int u, int v, ll cap) {
+        int k = e.size();
+        g[u].push_back(k);
+        g[v].push_back(k + 1);
+        e.push_back({v, cap});
+        e.push_back({u, 0});
+        return k;
+    }
+
+    ll used(int id) const { return e[id ^ 1].cap; }
+
+    void send(int id, ll f) {
+        e[id].cap -= f;
+        e[id ^ 1].cap += f;
+    }
+
+    ll run(int s, int t, ll limit = INF) {
+        ll value = 0;
+        while (value &lt; limit) {
+            vi pre(g.size(), -1);
+            queue&lt;int&gt; q;
+            q.push(s);
+            pre[s] = -2;
+            while (!q.empty() &amp;&amp; pre[t] == -1) {
+                int u = q.front();
+                q.pop();
+                for (int k : g[u]) {
+                    int v = e[k].to;
+                    if (e[k].cap &gt; 0 &amp;&amp; pre[v] == -1) {
+                        pre[v] = k;
+                        q.push(v);
+                    }
+                }
+            }
+            if (pre[t] == -1) break;
+            ll f = limit - value;
+            for (int v = t; v != s; v = e[pre[v] ^ 1].to) f = min(f, e[pre[v]].cap);
+            for (int v = t; v != s; v = e[pre[v] ^ 1].to) send(pre[v], f);
+            value += f;
+        }
+        return value;
+    }
+};
+
+// 顶点依次编码为 s,a,b,c,d,t。按输入边顺序返回流量。
+pair&lt;ll, vl&gt; examFlow(const vector&lt;pair&lt;string, int&gt;&gt;&amp; edges) {
+    string name = "sabcdt";
+    Flow g(6);
+    vi ids;
+    for (auto [uv, c] : edges)
+        ids.push_back(g.add(name.find(uv[0]), name.find(uv[1]), c));
+    ll total = g.run(0, 5);
+    vl values;
+    for (int id : ids) values.push_back(g.used(id));
+    return {total, values};
+}
+
+pair&lt;ll, vl&gt; flowFall17() {
+    return examFlow({{"sa", 13},
+                     {"sc", 9},
+                     {"cs", 2},
+                     {"ac", 7},
+                     {"ca", 5},
+                     {"ab", 4},
+                     {"ad", 3},
+                     {"bc", 1},
+                     {"cd", 3},
+                     {"bd", 2},
+                     {"db", 3},
+                     {"bt", 9},
+                     {"dt", 8}});
+}
+
+template &lt;class Range&gt; void show(const Range&amp; row) {
+    bool first = true;
+    for (const auto&amp; x : row) {
+        if (!first) cout &lt;&lt; ' ';
+        cout &lt;&lt; x;
+        first = false;
+    }
+    cout &lt;&lt; '\n';
+}
+
+int main() {
+    auto [value, flow] = flowFall17();
+    cout &lt;&lt; value &lt;&lt; endl;
+    show(flow);
+    return 0;
+}
+</code></pre><h5>运行结果</h5><pre>10
+7 3 0 0 0 4 3 0 3 0 0 4 6
+</pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>flowFall17().first == 10</pre></details>
+<details class="transfer" id="q0406-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>原图有两条独立边 <span class="math" data-tex="a\to b">a\to b</span> 和 <span class="math" data-tex="b\to a">b\to a</span>，容量分别为 5 和 3，现有流量分别为 2 和 0。从 <span class="math" data-tex="b">b</span> 向 <span class="math" data-tex="a">a</span> 总共还可调整多少？</strong><div class="line"><button data-choice="1">5</button><button data-choice="0">3</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>可以撤回第一条边的 2，还可使用第二条边的 3。还原答案时要分清哪个动作改变了哪条原边。</p>
+</div></div></details>
+</div></article><article class="problem" id="q0407" data-q="0407">
+<div class="q-src">原题 04-07　·　历年试题 · 按原意重述　·　2020 南京 Q4 · 15 分</div><div class="task statement" id="q0407-task"><h3><span>题目 7</span>作业与工人的排班</h3><p><span class="math" data-tex="n">n</span> 个作业各需 <span class="math" data-tex="D">D</span> 天，<span class="math" data-tex="m">m</span> 个工人各有 <span class="math" data-tex="T">T</span> 个上班日，每个作业只有指定的 <span class="math" data-tex="N">N</span> 名工人能做。判断能否完成所有作业。 每个工人的可上班日期从给定日期中取，每个工人每天至多做一个作业。</p></div><p><strong>作答提示</strong>　原题要求判定可行性，未指定必须用网络流。写清你采用的作业并行约定。</p><div class="think task"><b>先想一步</b><p>一个作业需两天，两名工人都只在周一有空，能否完成？</p>
+</div>
+<div class="workings">
+<section class="analysis" id="q0407-analysis"><h4>题目分析</h4><p>排班建模要让一个流量单位对应一次真实的工作安排。一个作业需要若干天，一个工人每天只有一次出勤机会。</p><p>需求边要全部饱和，共用资源的限制应由同一条边承担。</p><p>把人数限制与日期限制分开。若只建工人节点，总工时虽够，两项工作仍可能争同一天。建立“工人和日期”节点可限制当天只能用一次，再建立“作业和日期”节点可限制同一作业同日不能重复推进。</p></section>
+<section class="solution" id="q0407-solution"><h4>解答</h4><div id="q0407-try"></div><p>用两名工人都只能周一上班、作业需要两天来测试模型。只要两个人日就能完成时答案为可行，若必须分两天则不可行。先在答卷上说明所用假设，再决定是否保留作业日期层。</p>
+<h5>核对刚才那一步</h5>
+<p>若每天至多推进一天，则只有一个有效日期。若允许两人同日并行就可以完成。两种解释决定作业与日期之间是否要再限流。</p>
+<div class="written" id="q0407-exam"><h5>卷面参考答案</h5><p>按每个工人每天只能做一个作业，作业可分日接续、每天最多推进一天来建图。先为所有实际工作日去重。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>边</th>
+<th style="text-align:right">容量</th>
+<th>约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>源点 → 作业 <span class="math" data-tex="i">i</span></td>
+<td style="text-align:right"><span class="math" data-tex="D">D</span></td>
+<td>每个作业需要 <span class="math" data-tex="D">D</span> 天</td>
+</tr>
+<tr>
+<td>作业 i → (作业 <span class="math" data-tex="i">i</span>,日期 d)</td>
+<td style="text-align:right">1</td>
+<td>同一作业每天至多一次</td>
+</tr>
+<tr>
+<td>(作业 <span class="math" data-tex="i,d) \to  (">i,d) \to  (</span>工人 j,d)</td>
+<td style="text-align:right">1</td>
+<td><span class="math" data-tex="j">j</span> 合格且当天上班才连</td>
+</tr>
+<tr>
+<td>(工人 j,d) → 汇点</td>
+<td style="text-align:right">1</td>
+<td>同一工人当天不能分身</td>
+</tr>
+</tbody>
+</table></div>
+<p>最大流等于 nD 当且仅当可行。排班表可逐日送流，反过来整数流的每条单位路径就是一项排班。读中间流量为 1 的边可恢复方案。设建图后有 <span class="math" data-tex="V'">V'</span>、<span class="math" data-tex="E'">E'</span>，整数增广至多 nD 次，时间 <span class="math" data-tex="O(nD\cdot E')">O(nD\cdot E')</span>，空间 <span class="math" data-tex="O(V'+E')">O(V'+E')</span>。</p>
+<p><strong>原题的歧义</strong>　若 <span class="math" data-tex="D">D</span> 仅指总人日、允许多人同日推进，删掉作业日期层，直接连工人日期。若要求同一人全程负责且不要求连续，可把工人容量设成 <span class="math" data-tex="\lfloor T/D\rfloor ">\lfloor T/D\rfloor </span>，作业需求改成 1。若还要求连续，则需枚举合格连续时间段并检查冲突。例如两人都只在周一上班，一个作业需两天，按人日可做，按不同日不可做。</p>
+<p>下方代码按工人日期和作业日期建立索引。用有序映射去重时，每次查找、插入还需 <span class="math" data-tex="O(\log  V')">O(\log  V')</span> 时间。</p></div></section>
+<details class="answer" id="q0407-program"><summary>完整 C++17 程序与运行结果</summary><p><span class="math" data-tex="\mathrm{can}[i]">\mathrm{can}[i]</span> 给出能做作业 <span class="math" data-tex="i">i</span> 的工人，<span class="math" data-tex="\mathrm{days}[j]">\mathrm{days}[j]</span> 给出工人 <span class="math" data-tex="j">j</span> 可工作的日期。先去重，每项作业一天至多推进一次。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>cout &lt;&lt; boolalpha &lt;&lt; feasibleJobs({{0, 1}}, {{1}, {2}}, 2) &lt;&lt; endl;</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;algorithm&gt;
+#include &lt;iostream&gt;
+#include &lt;iterator&gt;
+#include &lt;map&gt;
+#include &lt;queue&gt;
+#include &lt;utility&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+using ll = long long;
+constexpr ll INF = 1LL &lt;&lt; 60;
+using vi = vector&lt;int&gt;;
+using pii = pair&lt;int, int&gt;;
+
+struct Flow {
+    struct Edge {
+        int to;
+        ll cap;
+    };
+
+    vector&lt;Edge&gt; e;
+    vector&lt;vi&gt; g;
+
+    explicit Flow(int n) : g(n) {}
+
+    int add(int u, int v, ll cap) {
+        int k = e.size();
+        g[u].push_back(k);
+        g[v].push_back(k + 1);
+        e.push_back({v, cap});
+        e.push_back({u, 0});
+        return k;
+    }
+
+    ll used(int id) const { return e[id ^ 1].cap; }
+
+    void send(int id, ll f) {
+        e[id].cap -= f;
+        e[id ^ 1].cap += f;
+    }
+
+    ll run(int s, int t, ll limit = INF) {
+        ll value = 0;
+        while (value &lt; limit) {
+            vi pre(g.size(), -1);
+            queue&lt;int&gt; q;
+            q.push(s);
+            pre[s] = -2;
+            while (!q.empty() &amp;&amp; pre[t] == -1) {
+                int u = q.front();
+                q.pop();
+                for (int k : g[u]) {
+                    int v = e[k].to;
+                    if (e[k].cap &gt; 0 &amp;&amp; pre[v] == -1) {
+                        pre[v] = k;
+                        q.push(v);
+                    }
+                }
+            }
+            if (pre[t] == -1) break;
+            ll f = limit - value;
+            for (int v = t; v != s; v = e[pre[v] ^ 1].to) f = min(f, e[pre[v]].cap);
+            for (int v = t; v != s; v = e[pre[v] ^ 1].to) send(pre[v], f);
+            value += f;
+        }
+        return value;
+    }
+};
+
+// 顶点依次编码为 s,a,b,c,d,t。按输入边顺序返回流量。
+
+bool feasibleJobs(const vector&lt;vi&gt;&amp; can, const vector&lt;vi&gt;&amp; days, int D) {
+    int n = can.size(), next = n + 2;
+    map&lt;pii, int&gt; worker, job;
+    for (int j = 0; j &lt; int(days.size()); j++)
+        for (int date : days[j])
+            if (!worker.count({j, date})) worker[{j, date}] = next++;
+    vector&lt;pii&gt; links;
+    for (int i = 0; i &lt; n; i++)
+        for (int j : can[i])
+            for (int date : days[j]) {
+                if (!job.count({i, date})) job[{i, date}] = next++;
+                links.emplace_back(job[{i, date}], worker[{j, date}]);
+            }
+    Flow g(next);
+    int s = n, t = n + 1;
+    for (int i = 0; i &lt; n; i++) g.add(s, i, D);
+    for (auto [key, v] : job) g.add(key.first, v, 1);
+    for (auto [u, v] : links) g.add(u, v, 1);
+    for (auto entry : worker) g.add(entry.second, t, 1);
+    return g.run(s, t) == ll(n) * D;
+}
+
+int main() {
+    cout &lt;&lt; boolalpha &lt;&lt; feasibleJobs({{0, 1}}, {{1}, {2}}, 2) &lt;&lt; endl;
+    return 0;
+}
+</code></pre><h5>运行结果</h5><pre>true
+</pre></details>
+<details class="transfer" id="q0407-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>某作业需要两个工日，只有周一可以做。两名合格工人周一都有空。能否完成取决于什么？</strong><div class="line"><button data-choice="0">只取决于工人总数</button><button data-choice="1">同一作业能否在同一天由多人同时加工</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>允许并行时两人各贡献一个工日。若每天只能完成一个工日，就要给作业与日期的组合加容量 1，排班结果会改变。</p>
+</div></div></details>
+</div></article><article class="problem" id="q0408" data-q="0408">
+<div class="q-src">原题 04-08　·　历年试题 · 按原意重述　·　2024–2025-2 Q6 · 15 分</div><div class="task statement" id="q0408-task"><h3><span>题目 8</span>雅思题库组卷</h3><p>题库有 <span class="math" data-tex="n">n</span> 题，每题可能有多个类别。取 <span class="math" data-tex="m">m</span> 道不同题，每类至多 <span class="math" data-tex="k">k</span> 道。题目明确要求用网络流给出组卷方案。</p>
+<p><strong>原题要求</strong>　原题明确指定网络流，并要求给出取题方案、思路与时间复杂度。</p></div><div class="think task"><b>先想一步</b><p>写下甲属两类、乙只属第一类时，两道题如何分别占用一个配额。</p>
+</div>
+<div class="workings">
+<section class="analysis" id="q0408-analysis"><h4>题目分析</h4><p>组卷问题同时限制每类可用名额和每道题的使用次数。整数流可以把一个配额指派给一道实际入选题。</p><p>先把一个单位流解释为“由某类提供一个名额，选中一道属于该类的题”。</p><p>先把一个单位流解释为“由某类提供一个名额，选中一道属于该类的题”。一类能发出多个单位，一道题只能向汇点送出一个单位。同一道题即使从多个类别可达，也不会重复入选。</p></section>
+<section class="solution" id="q0408-solution"><h4>解答</h4><div id="q0408-try"></div><p>两类 <span class="math" data-tex="A">A</span>、<span class="math" data-tex="B">B</span> 各限一题，题 1 同属 <span class="math" data-tex="A">A</span>、<span class="math" data-tex="B">B</span>，题 2 只属 <span class="math" data-tex="A">A</span>。若先让 <span class="math" data-tex="A">A</span> 取题 1，<span class="math" data-tex="B">B</span> 就没有选择，应该调整为 <span class="math" data-tex="A">A</span> 取 2、<span class="math" data-tex="B">B</span> 取 1。若题 1 同时扣两个名额，这个方案会失效，必须说明计数口径。</p>
+<h5>核对刚才那一步</h5>
+<p>甲归第二类，乙归第一类。若甲同时消耗两类配额，乙就超限。必须先说明一种题目的计数规则，不能只写多连几条边。</p>
+<div class="written" id="q0408-exam"><h5>卷面参考答案</h5><p>按每题只占用一个类别配额的解释，每道入选题指定一个所属类别计入配额。源点连每个类别容量 <span class="math" data-tex="k">k</span>。类别连它包含的各道题容量 1。每道题连汇点容量 1。流量到 <span class="math" data-tex="m">m</span> 即可停，读出类别到题目流为 1 的边。</p>
+<p>例 <span class="math" data-tex="A">A</span> 类有题 1、2，<span class="math" data-tex="B">B</span> 类只有题 1，<span class="math" data-tex="m=2">m=2</span>、<span class="math" data-tex="k=1">k=1</span>。把 <span class="math" data-tex="A">A</span> 分给题 2、<span class="math" data-tex="B">B</span> 分给题 1 可选满。题目到汇的容量禁止重复使用。每套合法方案与 <span class="math" data-tex="m">m</span> 单位整数流互相转换。若有 <span class="math" data-tex="c">c</span> 类、<span class="math" data-tex="L">L</span> 条隶属关系，建图 <span class="math" data-tex="O(n+c+L)">O(n+c+L)</span>，普通增广求到 <span class="math" data-tex="m">m</span> 的时间 <span class="math" data-tex="O(m(n+c+L))">O(m(n+c+L))</span>。</p>
+<p><strong>计数约定很重要</strong>　若选一题会同时占用它的全部类别配额，上述例子就无解。此时须为每题设一个 0/1 变量，要求每个类别内变量和 <span class="math" data-tex="\le k">\le k</span>、所有变量和为 <span class="math" data-tex="m">m</span>，可回溯枚举或做整数规划。普通单路径流只扣一个类别。</p></div></section>
+<details class="answer" id="q0408-program"><summary>完整 C++17 程序与运行结果</summary><p><span class="math" data-tex="\mathrm{groups}[c]">\mathrm{groups}[c]</span> 为类别 <span class="math" data-tex="c">c</span> 中的题号，题号从 0 到 <span class="math" data-tex="n-1">n-1</span>。每题仅归入一个类别，返回 (类别,题号) 列表。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>auto paper = makePaper(2, {{0, 1}, {0}}, 2, 1);
+    if (!paper) {
+        cout &lt;&lt; "无解" &lt;&lt; endl;</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;algorithm&gt;
+#include &lt;array&gt;
+#include &lt;iostream&gt;
+#include &lt;optional&gt;
+#include &lt;queue&gt;
+#include &lt;utility&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+using ll = long long;
+constexpr ll INF = 1LL &lt;&lt; 60;
+using vi = vector&lt;int&gt;;
+using pii = pair&lt;int, int&gt;;
+
+struct Flow {
+    struct Edge {
+        int to;
+        ll cap;
+    };
+
+    vector&lt;Edge&gt; e;
+    vector&lt;vi&gt; g;
+
+    explicit Flow(int n) : g(n) {}
+
+    int add(int u, int v, ll cap) {
+        int k = e.size();
+        g[u].push_back(k);
+        g[v].push_back(k + 1);
+        e.push_back({v, cap});
+        e.push_back({u, 0});
+        return k;
+    }
+
+    ll used(int id) const { return e[id ^ 1].cap; }
+
+    void send(int id, ll f) {
+        e[id].cap -= f;
+        e[id ^ 1].cap += f;
+    }
+
+    ll run(int s, int t, ll limit = INF) {
+        ll value = 0;
+        while (value &lt; limit) {
+            vi pre(g.size(), -1);
+            queue&lt;int&gt; q;
+            q.push(s);
+            pre[s] = -2;
+            while (!q.empty() &amp;&amp; pre[t] == -1) {
+                int u = q.front();
+                q.pop();
+                for (int k : g[u]) {
+                    int v = e[k].to;
+                    if (e[k].cap &gt; 0 &amp;&amp; pre[v] == -1) {
+                        pre[v] = k;
+                        q.push(v);
+                    }
+                }
+            }
+            if (pre[t] == -1) break;
+            ll f = limit - value;
+            for (int v = t; v != s; v = e[pre[v] ^ 1].to) f = min(f, e[pre[v]].cap);
+            for (int v = t; v != s; v = e[pre[v] ^ 1].to) send(pre[v], f);
+            value += f;
+        }
+        return value;
+    }
+};
+
+// 顶点依次编码为 s,a,b,c,d,t。按输入边顺序返回流量。
+
+optional&lt;vector&lt;pii&gt;&gt; makePaper(int n, const vector&lt;vi&gt;&amp; groups, int m, int k) {
+    int c = groups.size(), s = c + n, t = s + 1;
+    Flow g(t + 1);
+    vector&lt;array&lt;int, 3&gt;&gt; refs;
+    for (int i = 0; i &lt; c; i++) {
+        g.add(s, i, k);
+        for (int j : groups[i]) refs.push_back({i, j, g.add(i, c + j, 1)});
+    }
+    for (int j = 0; j &lt; n; j++) g.add(c + j, t, 1);
+    if (g.run(s, t, m) &lt; m) return nullopt;
+    vector&lt;pii&gt; paper;
+    for (auto [i, j, id] : refs)
+        if (g.used(id)) paper.emplace_back(i, j);
+    return paper;
+}
+
+int main() {
+    auto paper = makePaper(2, {{0, 1}, {0}}, 2, 1);
+    if (!paper) {
+        cout &lt;&lt; "无解" &lt;&lt; endl;
+        return 0;
+    }
+    for (auto [i, j] : *paper) cout &lt;&lt; i &lt;&lt; " " &lt;&lt; j &lt;&lt; endl;
+    return 0;
+}
+</code></pre><h5>运行结果</h5><pre>0 1
+1 0
+</pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>makePaper(2, {{0, 1}, {0}}, 2, 1)-&gt;size() == 2</pre></details>
+<details class="transfer" id="q0408-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>一道题同时有听力和写作标签，规定选中时两个类别都要计数。让它向其中一类发送一单位流够吗？</strong><div class="line"><button data-choice="1">不够，会漏记另一个标签</button><button data-choice="0">够，流量保证题目不重复</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>一单位流分配给一类只表达任选一个归属。两个额度都被占用是另一种限制。要先向出题人说明采用的计数规则。</p>
+</div></div></details>
+</div></article><article class="problem" id="q0409" data-q="0409">
+<div class="q-src">原题 04-09　·　修订删除 · 补充练习　·　2021 秋 原 Q9（修订删除，仅作补充） · 扫描资料第 29 页</div><div class="task statement" id="q0409-task"><h3><span>题目 9</span>多工人加工多种零件的最短工期</h3><p>第 <span class="math" data-tex="j">j</span> 类零件有 <span class="math" data-tex="t_{j}">t_{j}</span> 个，每个用时 1，可独立加工。工人 <span class="math" data-tex="i">i</span> 只能加工类型集合 <span class="math" data-tex="S_{i}">S_{i}</span>，一次做一个。如何分配使最后一人结束得最早？</p></div><div class="think task"><b>先想一步</b><p>先假设最后一人必须在第 3 个时间单位内做完，给每人限制多少件？</p>
+</div>
+<div class="workings">
+<section class="analysis" id="q0409-analysis"><h4>题目分析</h4><p>最小化最后完工时刻等价于寻找最小的可行工期。给定工期后，工人的处理能力变为一个明确的容量。</p><p>允许工期越长越容易完成，二分第一个可行值。</p><p>试一个工期 <span class="math" data-tex="T">T</span>，每人最多加工 <span class="math" data-tex="T">T</span> 件。源边限制每人的总工作量，中间边只连能加工的种类，末边限制每类需求。若当前工期可行，同一份分配在更长工期下仍可行，适合二分答案。</p></section>
+<section class="solution" id="q0409-solution"><h4>解答</h4><div id="q0409-try"></div><p>两类各需 2 件，只有第一名工人能做第二类。工期 1 总共只能做 2 件，必定不够。工期 2 时让第一人全做第二类，第二人做第一类，刚好完成。最后一次可行判定的边流量就是分工。</p>
+<h5>核对刚才那一步</h5>
+<p>每件耗时 1，所以每人最多 3 件。3 可行则 4 一定可行，反过来不一定。二分寻找首个可行时间，不能丢掉成功的中点。</p>
+<div class="written" id="q0409-exam"><h5>卷面参考答案</h5><p>总件数 <span class="math" data-tex="M=\sum t_{j}">M=\sum t_{j}</span>，工人 <span class="math" data-tex="n">n</span> 个。若某个正需求类型无人会做则无解，<span class="math" data-tex="M=0">M=0</span> 直接返回 0。试工期 <span class="math" data-tex="H">H</span>，源点→类型 <span class="math" data-tex="j">j</span> 容量 <span class="math" data-tex="t_{j}">t_{j}</span>，类型 <span class="math" data-tex="j\to ">j\to </span>合格工人 <span class="math" data-tex="i">i</span> 容量 <span class="math" data-tex="t_{j}">t_{j}</span>，工人 <span class="math" data-tex="i\to ">i\to </span>汇点容量 <span class="math" data-tex="H">H</span>。</p>
+<p>流量 <span class="math" data-tex="M">M</span> 等价于全部零件分配完且每人至多 <span class="math" data-tex="H">H</span> 件。整数流直接给出每类分给每人的数量，各人顺序加工即可。<span class="math" data-tex="H">H</span> 增大只会放宽限制，在 <span class="math" data-tex="[\lceil M/n\rceil ,M]">[\lceil M/n\rceil ,M]</span> 二分，成功收右界，失败使左界为中点加一。保存最小可行流方案。时间 O(log(M+1)·T流)，使用 Edmonds–Karp 一次 <span class="math" data-tex="O(VE^{2})">O(VE^{2})</span>。例中负载 3、5、7 的方案工期为 7，但最优性还要检查更短工期。</p></div></section>
+<details class="answer" id="q0409-program"><summary>完整 C++17 程序与运行结果</summary><p>输入各类数量和每个工人的可加工种类。返回最短工期和工人×种类分配表，不可行时返回 nullopt。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>auto ans = workTime({2, 2}, {{0, 1}, {0}});
+    if (!ans) {
+        cout &lt;&lt; "无解" &lt;&lt; endl;</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;algorithm&gt;
+#include &lt;array&gt;
+#include &lt;iostream&gt;
+#include &lt;iterator&gt;
+#include &lt;numeric&gt;
+#include &lt;optional&gt;
+#include &lt;queue&gt;
+#include &lt;utility&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+using ll = long long;
+constexpr ll INF = 1LL &lt;&lt; 60;
+using vi = vector&lt;int&gt;;
+using vl = vector&lt;ll&gt;;
+using Matrix = vector&lt;vl&gt;;
+
+struct Flow {
+    struct Edge {
+        int to;
+        ll cap;
+    };
+
+    vector&lt;Edge&gt; e;
+    vector&lt;vi&gt; g;
+
+    explicit Flow(int n) : g(n) {}
+
+    int add(int u, int v, ll cap) {
+        int k = e.size();
+        g[u].push_back(k);
+        g[v].push_back(k + 1);
+        e.push_back({v, cap});
+        e.push_back({u, 0});
+        return k;
+    }
+
+    ll used(int id) const { return e[id ^ 1].cap; }
+
+    void send(int id, ll f) {
+        e[id].cap -= f;
+        e[id ^ 1].cap += f;
+    }
+
+    ll run(int s, int t, ll limit = INF) {
+        ll value = 0;
+        while (value &lt; limit) {
+            vi pre(g.size(), -1);
+            queue&lt;int&gt; q;
+            q.push(s);
+            pre[s] = -2;
+            while (!q.empty() &amp;&amp; pre[t] == -1) {
+                int u = q.front();
+                q.pop();
+                for (int k : g[u]) {
+                    int v = e[k].to;
+                    if (e[k].cap &gt; 0 &amp;&amp; pre[v] == -1) {
+                        pre[v] = k;
+                        q.push(v);
+                    }
+                }
+            }
+            if (pre[t] == -1) break;
+            ll f = limit - value;
+            for (int v = t; v != s; v = e[pre[v] ^ 1].to) f = min(f, e[pre[v]].cap);
+            for (int v = t; v != s; v = e[pre[v] ^ 1].to) send(pre[v], f);
+            value += f;
+        }
+        return value;
+    }
+};
+
+// 顶点依次编码为 s,a,b,c,d,t。按输入边顺序返回流量。
+
+optional&lt;pair&lt;ll, Matrix&gt;&gt; workTime(const vl&amp; need, const vector&lt;vi&gt;&amp; skills) {
+    int m = skills.size(), n = need.size(), s = m + n, t = s + 1;
+    ll total = accumulate(need.begin(), need.end(), 0LL);
+    Matrix plan(m, vl(n));
+    auto ok = [&amp;](ll days, bool save) {
+        Flow g(t + 1);
+        vector&lt;array&lt;int, 3&gt;&gt; ref;
+        for (int i = 0; i &lt; m; i++) {
+            g.add(s, i, days);
+            for (int j : skills[i]) ref.push_back({i, j, g.add(i, m + j, need[j])});
+        }
+        for (int j = 0; j &lt; n; j++) g.add(m + j, t, need[j]);
+        if (g.run(s, t) != total) return false;
+        if (save)
+            for (auto [i, j, id] : ref) plan[i][j] += g.used(id);
+        return true;
+    };
+    ll l = 0, r = total;
+    while (l &lt; r) {
+        ll mid = (l + r) / 2;
+        if (ok(mid, false))
+            r = mid;
+        else
+            l = mid + 1;
+    }
+    if (!ok(l, true)) return nullopt;
+    return pair{l, plan};
+}
+
+template &lt;class Range&gt; void show(const Range&amp; row) {
+    bool first = true;
+    for (const auto&amp; x : row) {
+        if (!first) cout &lt;&lt; ' ';
+        cout &lt;&lt; x;
+        first = false;
+    }
+    cout &lt;&lt; '\n';
+}
+
+int main() {
+    auto ans = workTime({2, 2}, {{0, 1}, {0}});
+    if (!ans) {
+        cout &lt;&lt; "无解" &lt;&lt; endl;
+        return 0;
+    }
+    cout &lt;&lt; ans-&gt;first &lt;&lt; endl;
+    for (const auto&amp; row : ans-&gt;second) show(row);
+    return 0;
+}
+</code></pre><h5>运行结果</h5><pre>2
+0 2
+2 0
+</pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>workTime({2, 2}, {{0, 1}, {0}})-&gt;first == 2</pre></details>
+<details class="transfer" id="q0409-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>假设每个工人每小时做一件，允许空闲。已经找到 5 小时完成的分配，能确定 6 小时也可行吗？</strong><div class="line"><button data-choice="0">不能</button><button data-choice="1">能</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>把原来的 5 小时安排照搬，再空出一小时。可行性随着给定时长增加而保持，这正是可以二分最短工期的原因。</p>
+</div></div></details>
+</div></article><article class="problem" id="q0410" data-q="0410">
+<div class="q-src">原题 04-10　·　历年试题 · 按原意重述　·　2021 秋 有效 Q7 / 原 Q8 · 12 分</div><div class="task statement" id="q0410-task"><h3><span>题目 10</span>羊和庄稼之间的最少围栏</h3><p><span class="math" data-tex="n\times m">n\times m</span> 方格各为羊、庄稼或空地。羊能上下左右走。外围围栏已建，问在内部公共边界加最少多少段围栏能隔离全部羊与庄稼？</p>
+<p><strong>原题要求</strong>　写出算法思路、过程和复杂度。最小割是可选的建模方法。</p></div><div class="think task"><b>先想一步</b><p>画两个相邻格，一个羊一个庄稼。隔开它们要切几条公共边？</p>
+</div>
+<div class="workings">
+<section class="analysis" id="q0410-analysis"><h4>题目分析</h4><p>最小割可以表达“花最小代价断开两组区域”。方格作为顶点，可穿过的公共边界作为连接，修围栏就相当于切断连接。</p><p>把不能分开的点用大容量边绑住，把能建围栏的边赋单位容量。</p><p>格子间可双向行走，要用两条方向相反的边。再让所有羊格固定在源侧、庄稼格固定在汇侧。固定关系的容量只需比封掉全部内部边界的代价更大，这样最小割就不会去切它。</p></section>
+<section class="solution" id="q0410-solution"><h4>解答</h4><div id="q0410-try"></div><p>一行羊、空地、庄稼只需切开任一处边界。若把两个方向都计入割费用，会误算成 2。空地无需预先指定属于哪侧，求割时会自动选出成本更低的分法。</p>
+<h5>核对刚才那一步</h5>
+<p>只需 1 段。双向各连容量 1，割只数从源侧到汇侧的方向。超级边容量要足够大，避免用切断羊的入口来冒充围栏。</p>
+<div class="written" id="q0410-exam"><h5>卷面参考答案</h5><p>每格建点，内部公共边界共 <span class="math" data-tex="B=n(m-1)+m(n-1)">B=n(m-1)+m(n-1)</span>。每对相邻格连两条反向的容量 1 边。源点到每个羊格、每个庄稼格到汇点各连容量 <span class="math" data-tex="B+1">B+1</span> 的边。求最大流。</p>
+<p>在最终残余图从源点出发，标记可达格。在可达与不可达的相邻格间建围栏。两条相反边只有一条从源侧指向汇侧，每条公共边界恰算一次。</p>
+<p><strong>证明</strong>　把所有边界都封上最多花 <span class="math" data-tex="B">B</span>，不会选大容量边。故羊在源侧，庄稼在汇侧。任何这样的割都能阻止羊通过。反过来，按修好围栏后羊能到达的格子划分，所有跨界边必已修围栏，割代价不会超出该方案。最大流等于最小割。</p>
+<p>示例一行“羊、空、庄稼”只需 <strong>1</strong> 段。无羊或无庄稼时为 0。图大小 <span class="math" data-tex="O(nm)">O(nm)</span>，单位增广至多 <span class="math" data-tex="B">B</span> 次，可得 <span class="math" data-tex="O((nm)^{2})">O((nm)^{2})</span> 时间、<span class="math" data-tex="O(nm)">O(nm)</span> 空间。</p></div></section>
+<details class="answer" id="q0410-program"><summary>完整 C++17 程序与运行结果</summary><p>用 <span class="math" data-tex="S">S</span> 表示羊、<span class="math" data-tex="C">C</span> 表示庄稼、点号表示空地。每条相邻边双向各建容量 1，割只收一个方向的费用。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>cout &lt;&lt; fences({"S.C"}) &lt;&lt; endl;</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;algorithm&gt;
+#include &lt;iostream&gt;
+#include &lt;queue&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+using ll = long long;
+constexpr ll INF = 1LL &lt;&lt; 60;
+using vi = vector&lt;int&gt;;
+
+struct Flow {
+    struct Edge {
+        int to;
+        ll cap;
+    };
+
+    vector&lt;Edge&gt; e;
+    vector&lt;vi&gt; g;
+
+    explicit Flow(int n) : g(n) {}
+
+    int add(int u, int v, ll cap) {
+        int k = e.size();
+        g[u].push_back(k);
+        g[v].push_back(k + 1);
+        e.push_back({v, cap});
+        e.push_back({u, 0});
+        return k;
+    }
+
+    ll used(int id) const { return e[id ^ 1].cap; }
+
+    void send(int id, ll f) {
+        e[id].cap -= f;
+        e[id ^ 1].cap += f;
+    }
+
+    ll run(int s, int t, ll limit = INF) {
+        ll value = 0;
+        while (value &lt; limit) {
+            vi pre(g.size(), -1);
+            queue&lt;int&gt; q;
+            q.push(s);
+            pre[s] = -2;
+            while (!q.empty() &amp;&amp; pre[t] == -1) {
+                int u = q.front();
+                q.pop();
+                for (int k : g[u]) {
+                    int v = e[k].to;
+                    if (e[k].cap &gt; 0 &amp;&amp; pre[v] == -1) {
+                        pre[v] = k;
+                        q.push(v);
+                    }
+                }
+            }
+            if (pre[t] == -1) break;
+            ll f = limit - value;
+            for (int v = t; v != s; v = e[pre[v] ^ 1].to) f = min(f, e[pre[v]].cap);
+            for (int v = t; v != s; v = e[pre[v] ^ 1].to) send(pre[v], f);
+            value += f;
+        }
+        return value;
+    }
+};
+
+// 顶点依次编码为 s,a,b,c,d,t。按输入边顺序返回流量。
+
+ll fences(const vector&lt;string&gt;&amp; grid) {
+    int n = grid.size(), m = grid.at(0).size(), s = n * m, t = s + 1;
+    Flow g(t + 1);
+    auto link = [&amp;](int u, int v) {
+        g.add(u, v, 1);
+        g.add(v, u, 1);
+    };
+    for (int i = 0; i &lt; n; i++)
+        for (int j = 0; j &lt; m; j++) {
+            int v = i * m + j;
+            if (grid[i][j] == 'S') g.add(s, v, INF);
+            if (grid[i][j] == 'C') g.add(v, t, INF);
+            if (i) link(v, v - m);
+            if (j) link(v, v - 1);
+        }
+    return g.run(s, t);
+}
+
+int main() {
+    cout &lt;&lt; fences({"S.C"}) &lt;&lt; endl;
+    return 0;
+}
+</code></pre><h5>运行结果</h5><pre>1
+</pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>fences({"S.C"}) == 1</pre></details>
+<details class="transfer" id="q0410-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>一行只有三个格子，依次是羊、空地、庄稼，外围已围好。内部最少加几段围栏？</strong><div class="line"><button data-choice="1">1 段</button><button data-choice="0">2 段</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>从羊到庄稼只有一条连续通路。切断两条公共边中的任意一条就够，完全不加则仍能到达。</p>
+</div></div></details>
+</div></article><article class="problem" id="q0411" data-q="0411">
+<div class="q-src">原题 04-11　·　课件练习　·　课件 10 第 26–28 页 · 扫描资料第 10 页</div><div class="task statement" id="q0411-task"><h3><span>题目 11</span>用交替路调整已有配对</h3><p>左侧 1、2、3，右侧 4、5、6。允许边 14、15、25、26、34。已有 14、25，求最大匹配。</p></div><div class="think task"><b>先想一步</b><p>从未匹配的 3 出发，右侧 4 已被谁占用？</p>
+</div>
+<div class="workings">
+<section class="analysis" id="q0411-analysis"><h4>题目分析</h4><p>二分匹配要求每个点至多参与一对。增广路从一个空闲点出发，交替使用未选边和已选边，最后到达对侧空闲点。</p><p>沿未匹配边和匹配边交替走，翻转后多配一对。</p><p>给路径上各边的选中状态取反。每个中间顶点失去一个旧搭档并得到一个新搭档，两个端点各多出一个搭档。由于未选边恰好多一条，匹配数增加 1。</p></section>
+<section class="solution" id="q0411-solution"><h4>解答</h4><div id="q0411-try"></div><p>左侧 3 只能找 4，4 已与 1 配好。沿旧边退到 1，还可试 5。5 又占用，就退到 2，最后发现空闲的 6。把整条链写出来后统一翻转，不能直接抢走 4 就停止。</p>
+<h5>核对刚才那一步</h5>
+<p>先从 4 返回 1，再到 5，沿原匹配回到 2，最后到 6。翻转后 34、15、26 互不冲突，三对已达上限。</p>
+<div class="written" id="q0411-exam"><h5>卷面参考答案</h5><p>从空闲左点 3 走 <span class="math" data-tex="3\to 4\to 1\to 5\to 2\to 6">3\to 4\to 1\to 5\to 2\to 6</span>。删除旧边 14、25，加入 <strong>34、15、26</strong>，达到左侧点数上限 3。</p>
+<p>实现时遍历每个左点，用递增轮次号区分本轮访问标记。对相邻右点 <span class="math" data-tex="v">v</span>，若本轮没访问过就标记，若 <span class="math" data-tex="v">v</span> 空闲或其原搭档可递归另找去处，就更新 <span class="math" data-tex="\mathrm{match}[v]">\mathrm{match}[v]</span> 并返回成功。每轮至多扫 <span class="math" data-tex="E">E</span> 条边，时间 O(|左侧|·E)，空间 <span class="math" data-tex="O(V+E)">O(V+E)</span>。</p>
+<p>若仍存在更大匹配，两匹配的对称差分成交替环和交替路径。其中至少一条路径多用更大匹配的一条边，恰是可增广路。因此找不到增广路时已经最大。若将左点换成牛，右点换成一头牛可入住的牛舍，每间牛舍至多分配给一头牛，仍可直接使用这个模型。</p></div></section>
+<details class="answer" id="q0411-program"><summary>完整 C++17 程序与运行结果</summary><p>两侧分别从 0 编号。返回每个右点的左侧伙伴，<span class="math" data-tex="-1">-1</span> 表示尚未匹配。可传入一组合法初始配对。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>vi mate = augmentPairs({{0, 1}, {1, 2}, {0}}, 3, {0, 1, -1});
+    for (int j = 0; j &lt; 3; j++) cout &lt;&lt; mate[j] + 1 &lt;&lt; " - " &lt;&lt; j + 4 &lt;&lt; endl;</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+using vi = vector&lt;int&gt;;
+
+vi augmentPairs(const vector&lt;vi&gt;&amp; g, int right, vi mate = {}) {
+    if (mate.empty()) mate.assign(right, -1);
+    vi taken(g.size()), seen(right, -1);
+    for (int u : mate)
+        if (u &gt;= 0) taken[u] = 1;
+    for (int start = 0; start &lt; int(g.size()); start++)
+        if (!taken[start]) {
+            auto findPath = [&amp;](auto&amp;&amp; self, int u) -&gt; bool {
+                for (int v : g[u])
+                    if (seen[v] != start) {
+                        seen[v] = start;
+                        if (mate[v] &lt; 0 || self(self, mate[v])) {
+                            mate[v] = u;
+                            return true;
+                        }
+                    }
+                return false;
+            };
+            findPath(findPath, start);
+        }
+    return mate;
+}
+
+int main() {
+    vi mate = augmentPairs({{0, 1}, {1, 2}, {0}}, 3, {0, 1, -1});
+    for (int j = 0; j &lt; 3; j++) cout &lt;&lt; mate[j] + 1 &lt;&lt; " - " &lt;&lt; j + 4 &lt;&lt; endl;
+    return 0;
+}
+</code></pre><h5>运行结果</h5><pre>3 - 4
+1 - 5
+2 - 6
+</pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>augmentPairs({{0, 1}, {1, 2}, {0}}, 3, {0, 1, -1}) == vi({2, 0, 1})</pre></details>
+<details class="transfer" id="q0411-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>甲可选 1 或 2，乙只能选 1。已配甲和 1，能把乙也配上吗？</strong><div class="line"><button data-choice="0">不能，乙唯一的位置已经用掉</button><button data-choice="1">可以，把甲改配 2</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>沿乙到 1、1 回到甲、甲到 2 的交替路翻转配对。删去一对又加入两对，匹配数净增 1。</p>
+</div></div></details>
+</div></article><article class="problem" id="q0412" data-q="0412">
+<div class="q-src">原题 04-12　·　历年试题 · 按原意重述　·　2020 南京 Q7 · 15 分</div><div class="task statement" id="q0412-task"><h3><span>题目 12</span>网格金币与最少机器人</h3><p><span class="math" data-tex="n\times n">n\times n</span> 网格上有 <span class="math" data-tex="K">K</span> 枚金币，每个有金币的格子放一枚。机器人从左上到右下，只能向右或向下走。求收完全部金币的最少机器人数量。取 <span class="math" data-tex="8\times 8">8\times 8</span> 网格，行列从 1 开始。10 枚金币分别在 <span class="math" data-tex="(2,6)">(2,6)</span>、<span class="math" data-tex="(3,3)">(3,3)</span>、<span class="math" data-tex="(3,8)">(3,8)</span>、<span class="math" data-tex="(4,4)">(4,4)</span>、<span class="math" data-tex="(4,6)">(4,6)</span>、<span class="math" data-tex="(5,3)">(5,3)</span>、<span class="math" data-tex="(5,6)">(5,6)</span>、<span class="math" data-tex="(6,8)">(6,8)</span>、<span class="math" data-tex="(8,6)">(8,6)</span>、<span class="math" data-tex="(8,7)">(8,7)</span>。</p>
+<p><strong>原题要求</strong>　求所需机器人的最小数量。原题未指定必须用匹配算法。</p></div><div class="think task"><b>先想一步</b><p>两枚金币能否在一次行走中连续拾取，看哪两个坐标关系？</p>
+</div>
+<div class="workings">
+<section class="analysis" id="q0412-analysis"><h4>题目分析</h4><p>只向右和向下移动时，按访问顺序看到的金币行列坐标都不会减小。一台机器人能收集的一串金币就是这个偏序下的一条链。</p><p>把机器人一次能依次捡到的金币串成一条链。</p><p>先假想每枚金币单用一台机器人。若把一条链的末尾接到另一条的开头，就省下一台。每枚金币最多接一个后继、一个前驱，因此拆成左右两个副本做匹配。横纵至少一项严格增大保证不会接成环。</p></section>
+<section class="solution" id="q0412-solution"><h4>解答</h4><div id="q0412-try"></div><p>例如 <span class="math" data-tex="(2,6)">(2,6)</span> 能接 <span class="math" data-tex="(3,8)">(3,8)</span>，却不能接 <span class="math" data-tex="(4,4)">(4,4)</span>，因为列必须倒退。再找一组三枚彼此都接不上的金币，得到至少三台的下界。构造出三条完整链就能独立验证匹配结果。</p>
+<h5>核对刚才那一步</h5>
+<p>行列都不能后退。合并十个单点需要七条匹配连接才能剩三条链。若画出的三条路线有逆向移动，仍不算可行证据。</p>
+<div class="written" id="q0412-exam"><h5>卷面参考答案</h5><p>把金币作为顶点。若两枚不同金币满足 <span class="math" data-tex="r_{i}\le r_{j}">r_{i}\le r_{j}</span> 且 <span class="math" data-tex="c_{i}\le c_{j}">c_{i}\le c_{j}</span>，就可以先捡 <span class="math" data-tex="i">i</span> 后捡 <span class="math" data-tex="j">j</span>。为每枚金币建左右副本，对所有这样的有序对连 <span class="math" data-tex="i">i</span>左<span class="math" data-tex="\to j">\to j</span>右。求最大二分匹配 <span class="math" data-tex="M">M</span>，答案 <strong><span class="math" data-tex="K-M">K-M</span></strong>。</p>
+<p>每条匹配边把两段合并成一段。每个点最多一个前驱和后继，坐标和严格增大，不会形成环。反过来若 <span class="math" data-tex="k">k</span> 台机器人覆盖全部金币，每枚分给其中一台，按每台的收集顺序连邻接金币得到 <span class="math" data-tex="K-k">K-k</span> 条匹配边。每条链都可向两端补走到起点、终点。路线可以交叉。</p>
+<p><strong>坐标验证</strong>　从 1 开始数行列，以下三条链可覆盖 10 枚金币。</p>
+<ul>
+<li><span class="math" data-tex="(2,6) \to  (3,8) \to  (6,8)">(2,6) \to  (3,8) \to  (6,8)</span></li>
+<li><span class="math" data-tex="(3,3) \to  (4,4) \to  (4,6) \to  (5,6) \to  (8,6) \to  (8,7)">(3,3) \to  (4,4) \to  (4,6) \to  (5,6) \to  (8,6) \to  (8,7)</span></li>
+<li><span class="math" data-tex="(5,3)">(5,3)</span></li>
+</ul>
+<p><span class="math" data-tex="(3,8)">(3,8)</span>、<span class="math" data-tex="(4,4)">(4,4)</span>、<span class="math" data-tex="(5,3)">(5,3)</span> 两两都不能由同一台收集，所以下界也为 <strong>3</strong>。建图 <span class="math" data-tex="O(K^{2})">O(K^{2})</span>，普通增广匹配最坏 <span class="math" data-tex="O(K^{3})">O(K^{3})</span>，空间 <span class="math" data-tex="O(K^{2})">O(K^{2})</span>。没有金币时答 0。</p>
+<p>对给出的 10 个坐标，最大匹配数为 7，故所求数量为 <span class="math" data-tex="10-7=3">10-7=3</span>。</p></div></section>
+<details class="answer" id="q0412-program"><summary>完整 C++17 程序与运行结果</summary><p>输入各不相同的金币坐标，调用 augmentPairs。返回每台机器人按顺序捡取的金币下标，链数就是机器人数量。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>vector&lt;pii&gt; coin{{2, 6}, {3, 3}, {3, 8}, {4, 4}, {4, 6},
+                     {5, 3}, {5, 6}, {6, 8}, {8, 6}, {8, 7}};
+    auto paths = robots(coin);
+    cout &lt;&lt; paths.size() &lt;&lt; endl;
+    for (const auto&amp; path : paths) {
+        for (int i : path) cout &lt;&lt; "(" &lt;&lt; coin[i].first &lt;&lt; "," &lt;&lt; coin[i].second &lt;&lt; ")";
+        cout &lt;&lt; endl;
+    }</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;iostream&gt;
+#include &lt;iterator&gt;
+#include &lt;utility&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+using vi = vector&lt;int&gt;;
+using pii = pair&lt;int, int&gt;;
+
+vi augmentPairs(const vector&lt;vi&gt;&amp; g, int right, vi mate = {}) {
+    if (mate.empty()) mate.assign(right, -1);
+    vi taken(g.size()), seen(right, -1);
+    for (int u : mate)
+        if (u &gt;= 0) taken[u] = 1;
+    for (int start = 0; start &lt; int(g.size()); start++)
+        if (!taken[start]) {
+            auto findPath = [&amp;](auto&amp;&amp; self, int u) -&gt; bool {
+                for (int v : g[u])
+                    if (seen[v] != start) {
+                        seen[v] = start;
+                        if (mate[v] &lt; 0 || self(self, mate[v])) {
+                            mate[v] = u;
+                            return true;
+                        }
+                    }
+                return false;
+            };
+            findPath(findPath, start);
+        }
+    return mate;
+}
+
+vector&lt;vi&gt; robots(const vector&lt;pii&gt;&amp; coin) {
+    int n = coin.size();
+    vector&lt;vi&gt; g(n), chains;
+    for (int i = 0; i &lt; n; i++)
+        for (int j = 0; j &lt; n; j++)
+            if (i != j &amp;&amp; coin[i].first &lt;= coin[j].first &amp;&amp;
+                coin[i].second &lt;= coin[j].second)
+                g[i].push_back(j);
+    auto pre = augmentPairs(g, n);
+    vi next(n, -1);
+    for (int i = 0; i &lt; n; i++)
+        if (pre[i] &gt;= 0) next[pre[i]] = i;
+    for (int i = 0; i &lt; n; i++)
+        if (pre[i] &lt; 0) {
+            vi chain;
+            for (int j = i; j &gt;= 0; j = next[j]) chain.push_back(j);
+            chains.push_back(chain);
+        }
+    return chains;
+}
+
+int main() {
+    vector&lt;pii&gt; coin{{2, 6}, {3, 3}, {3, 8}, {4, 4}, {4, 6},
+                     {5, 3}, {5, 6}, {6, 8}, {8, 6}, {8, 7}};
+    auto paths = robots(coin);
+    cout &lt;&lt; paths.size() &lt;&lt; endl;
+    for (const auto&amp; path : paths) {
+        for (int i : path) cout &lt;&lt; "(" &lt;&lt; coin[i].first &lt;&lt; "," &lt;&lt; coin[i].second &lt;&lt; ")";
+        cout &lt;&lt; endl;
+    }
+    return 0;
+}
+</code></pre><h5>运行结果</h5><pre>3
+(2,6)(3,8)(6,8)
+(3,3)(4,4)(4,6)(5,6)(8,6)
+(5,3)(8,7)
+</pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>robots({{2, 6}, {3, 8}, {6, 8}, {3, 3}, {4, 4}, {4, 6}, {5, 6}, {8, 6}, {8, 7}, {5, 3}}).size() == 3</pre></details>
+<details class="transfer" id="q0412-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>金币只在 <span class="math" data-tex="(1,2)">(1,2)</span> 和 <span class="math" data-tex="(2,1)">(2,1)</span>。机器人只能向右或向下移动，一个机器人能收完吗？</strong><div class="line"><button data-choice="1">不能，要两个</button><button data-choice="0">能，两个点只隔两步</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>从第一个点去第二个点需要向左，从第二个去第一个需要向上。两个点无法按允许方向串在同一条路径中。</p>
+</div></div></details>
+</div></article><article class="problem" id="q0413" data-q="0413">
+<div class="q-src">原题 04-13　·　课件练习　·　课件 10 第 19–23 页</div><div class="task statement" id="q0413-task"><h3><span>题目 13</span>手算最小费用最大流</h3><p>上点 <span class="math" data-tex="a">a</span>、下点 <span class="math" data-tex="b">b</span>。边按 (容量,费用) 标注，<span class="math" data-tex="sa=(5,2)">sa=(5,2)</span>，<span class="math" data-tex="sb=(2,6)">sb=(2,6)</span>，<span class="math" data-tex="ab=(1,3)">ab=(1,3)</span>，<span class="math" data-tex="at=(2,7)">at=(2,7)</span>，<span class="math" data-tex="bt=(4,1)">bt=(4,1)</span>。先最大化流量，再最小化费用。</p></div><div class="think task"><b>先想一步</b><p>给 <span class="math" data-tex="s">s</span> 经 <span class="math" data-tex="a">a</span>、<span class="math" data-tex="b">b</span> 到 <span class="math" data-tex="t">t</span> 的每条边分别抄出容量和费用。</p>
+</div>
+<div class="workings">
+<section class="analysis" id="q0413-analysis"><h4>题目分析</h4><p>最小费用最大流先比较送达的流量，只在流量相同时比较总费用。每条边产生的费用为单位费用乘实际流量。</p><p>先写必须送多少流，再把每单位流的成本或收益写在边上。</p><p>增广时按路径上各边单位费用之和找最便宜的路线，再按沿途最小剩余容量决定能送几单位。撤销旧流应退回先前付过的费用，所以反向边单位费用要取负值。</p></section>
+<section class="solution" id="q0413-solution"><h4>解答</h4><div id="q0413-try"></div><p>经过 <span class="math" data-tex="a">a</span>、<span class="math" data-tex="b">b</span> 的路线单价 6，比直接经 <span class="math" data-tex="b">b</span> 的 7 和直接经 <span class="math" data-tex="a">a</span> 的 9 都便宜，但中间 ab 只有 1 的容量。先送这一个单位，再看两条直接路线还可送多少，最后按各自流量计费。</p>
+<h5>核对刚才那一步</h5>
+<p>数量由容量的最小值决定，单价按费用求和。第一份花 6，后面两份各 7、另两份各 9，合计 38。</p>
+<div class="written" id="q0413-exam"><h5>卷面参考答案</h5><p>依次找残余图最便宜的 <span class="math" data-tex="s">s</span> 到 <span class="math" data-tex="t">t</span> 路。经 <span class="math" data-tex="a,b">a,b</span> 送 1 单位，单价 <span class="math" data-tex="2+3+1=6">2+3+1=6</span>。经 <span class="math" data-tex="b">b</span> 送 2 单位，单价 7。经 <span class="math" data-tex="a">a</span> 送 2 单位，单价 9。总流 <strong>5</strong>，总费用 <strong>38</strong>。割 <span class="math" data-tex="\{s,a\}">\{s,a\}</span> 向外有 sb、ab、at，容量 <span class="math" data-tex="2+1+2=5">2+1+2=5</span>，三条都必须饱和，余边流量也由守恒确定。</p>
+<p>每次增广正向容量减少，反向容量增加，反向单位费用取负，允许撤销前一步。初始无负费用环时，每轮用 Bellman–Ford 找最短增广路，整数流量 <span class="math" data-tex="F">F</span> 下常用时间界 <span class="math" data-tex="O(\mathrm{FVE})">O(\mathrm{FVE})</span>。</p></div></section>
+<details class="answer" id="q0413-program"><summary>完整 C++17 程序与运行结果</summary><p>CostFlow 实现逐次最短增广路算法。初始网络无负费用环。run 返回实际送达流量和最小总费用，used 可读回各边实际流量。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>auto [flow, cost] = freight();
+    cout &lt;&lt; flow &lt;&lt; " " &lt;&lt; cost &lt;&lt; endl;</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;algorithm&gt;
+#include &lt;iostream&gt;
+#include &lt;utility&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+using ll = long long;
+constexpr ll INF = 1LL &lt;&lt; 60;
+using vi = vector&lt;int&gt;;
+using vl = vector&lt;ll&gt;;
+
+struct CostFlow {
+    struct Edge {
+        int u, v;
+        ll cap, cost;
+    };
+
+    int n;
+    vector&lt;Edge&gt; e;
+
+    explicit CostFlow(int n) : n(n) {}
+
+    int add(int u, int v, ll c, ll w) {
+        int id = e.size();
+        e.push_back({u, v, c, w});
+        e.push_back({v, u, 0, -w});
+        return id;
+    }
+
+    ll used(int id) const { return e[id ^ 1].cap; }
+
+    pair&lt;ll, ll&gt; run(int s, int t, ll limit = INF) {
+        ll f = 0, cost = 0;
+        while (f &lt; limit) {
+            vl d(n, INF);
+            vi pre(n, -1);
+            d[s] = 0;
+            for (int r = 1; r &lt; n; r++) {
+                bool changed = false;
+                for (int i = 0; i &lt; int(e.size()); i++) {
+                    auto [u, v, c, w] = e[i];
+                    if (c &gt; 0 &amp;&amp; d[u] != INF &amp;&amp; d[u] + w &lt; d[v]) {
+                        pre[v] = i;
+                        d[v] = d[u] + w;
+                        changed = true;
+                    }
+                }
+                if (!changed) break;
+            }
+            if (pre[t] &lt; 0) break;
+            ll delta = limit - f;
+            for (int v = t; v != s; v = e[pre[v]].u) delta = min(delta, e[pre[v]].cap);
+            for (int v = t; v != s; v = e[pre[v]].u) {
+                int i = pre[v];
+                e[i].cap -= delta;
+                e[i ^ 1].cap += delta;
+            }
+            f += delta;
+            cost += d[t] * delta;
+        }
+        return {f, cost};
+    }
+};
+
+pair&lt;ll, ll&gt; freight() {
+    CostFlow g(4);
+    g.add(0, 1, 5, 2);
+    g.add(0, 2, 2, 6);
+    g.add(1, 2, 1, 3);
+    g.add(1, 3, 2, 7);
+    g.add(2, 3, 4, 1);
+    return g.run(0, 3);
+}
+
+int main() {
+    auto [flow, cost] = freight();
+    cout &lt;&lt; flow &lt;&lt; " " &lt;&lt; cost &lt;&lt; endl;
+    return 0;
+}
+</code></pre><h5>运行结果</h5><pre>5 38
+</pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>freight() == make_pair(5LL, 38LL)</pre></details>
+<details class="transfer" id="q0413-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>一条边每单位费用 6，撤销之前经过它的两单位流量，总费用如何变化？</strong><div class="line"><button data-choice="0">增加 12</button><button data-choice="1">减少 12</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>撤销时原来的费用也被退回，因此残余反向边的单位费用是 <span class="math" data-tex="-6">-6</span>。两单位总共减少 12。</p>
+</div></div></details>
+</div></article><article class="problem" id="q0414" data-q="0414">
+<div class="q-src">原题 04-14　·　历年试题 · 按原意重述　·　2019 南京 Q4 · 10 分</div><div class="task statement" id="q0414-task"><h3><span>题目 14</span>出租车就近派单的反例与最优解</h3><p>网络距离满足三角不等式，<span class="math" data-tex="n">n</span> 辆车、<span class="math" data-tex="m">m</span> 位乘客，<span class="math" data-tex="n\ge m">n\ge m</span>。每次匹配全局最近的车和人，然后删除双方。能否使总空驶距离最小？若不能给反例和最优算法。 原卷另给车在 1、4，乘客在 2、3 的无向图。距离 <span class="math" data-tex="d_{12}=4">d_{12}=4</span>、<span class="math" data-tex="d_{13}=6">d_{13}=6</span>、<span class="math" data-tex="d_{14}=10">d_{14}=10</span>、<span class="math" data-tex="d_{23}=5">d_{23}=5</span>、<span class="math" data-tex="d_{24}=7">d_{24}=7</span>、<span class="math" data-tex="d_{34}=6">d_{34}=6</span>。</p>
+<p><strong>原题要求</strong>　先判断贪心是否最优。如果不成立，必须同时给出反例和最优算法。</p></div><div class="think task"><b>先想一步</b><p>在数轴上画车 0、10 和人 6、15，试着先连最近的一对。</p>
+</div>
+<div class="workings">
+<section class="analysis" id="q0414-analysis"><h4>题目分析</h4><p>最小费用匹配关心所有派单的总距离。一辆车一旦占用，剩余乘客可以选的车就会减少。</p><p>两车两人只有两种完整配对，可以把距离写成二乘二表，分别求主对角线与副对角线之和。</p><p>两车两人只有两种完整配对，可以把距离写成二乘二表，分别求主对角线与副对角线之和。要推翻“总选最近一定最优”，只需找出最小单项所在的那组配对总和反而更大。</p></section>
+<section class="solution" id="q0414-solution"><h4>解答</h4><div id="q0414-try"></div><p>数轴上 10 处的车去 6 或 15，差别只有 1。0 处的车去这两处，差别却有 9。让第一辆车多走 1 能让另一辆少走 9，这种机会成本在只看最近距离时会被忽略。</p>
+<h5>核对刚才那一步</h5>
+<p>最近的一对花 4，另一对却要 15。同序匹配只花 11。局部距离没有反映抢走这辆车对其他乘客的影响。</p>
+<div class="written" id="q0414-exam"><h5>卷面参考答案</h5><p>不能。数轴上车在 0、10，乘客在 6、15。绝对距离满足三角不等式。最近为 <span class="math" data-tex="10\to 6">10\to 6</span>，距离 4，剩下 <span class="math" data-tex="0\to 15">0\to 15</span>，合计 <strong>19</strong>。换成 <span class="math" data-tex="0\to 6">0\to 6</span> 和 <span class="math" data-tex="10\to 15">10\to 15</span>，合计 <strong>11</strong>。原卷另给两车在 1、4，两人在 2、3 的例子。距离 <span class="math" data-tex="d_{12}=4">d_{12}=4</span>、<span class="math" data-tex="d_{13}=6">d_{13}=6</span>、<span class="math" data-tex="d_{14}=10">d_{14}=10</span>、<span class="math" data-tex="d_{23}=5">d_{23}=5</span>、<span class="math" data-tex="d_{24}=7">d_{24}=7</span>、<span class="math" data-tex="d_{34}=6">d_{34}=6</span>，贪心总长 <span class="math" data-tex="4+6=10">4+6=10</span>，另一种配法为 <span class="math" data-tex="6+7=13">6+7=13</span>。该例只能演示过程，不能用作反例。</p>
+<p>建源→车→乘客→汇，边容量均为 1。中间边费用为两者距离，其他费用 0。求恰好 <span class="math" data-tex="m">m</span> 单位的最小费用流。每一单位路径对应一次派单，源边限制车不重复，汇边保证每人有车。反过来任一派单都可形成同费用整数流，故最优。<span class="math" data-tex="V'=n+m+2">V'=n+m+2</span>，<span class="math" data-tex="E'=nm+n+m">E'=nm+n+m</span>，逐次最短路 <span class="math" data-tex="O(mV'E')">O(mV'E')</span>。</p></div></section>
+<details class="answer" id="q0414-program"><summary>完整 C++17 程序与运行结果</summary><p>传入车×乘客的整数距离矩阵，返回最低总距离与每位乘客的车号。调用 CostFlow。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>auto [cost, plan] = dispatch({{6, 15}, {4, 5}});
+    cout &lt;&lt; cost &lt;&lt; endl;
+    show(plan);</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;algorithm&gt;
+#include &lt;iostream&gt;
+#include &lt;stdexcept&gt;
+#include &lt;utility&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+using ll = long long;
+constexpr ll INF = 1LL &lt;&lt; 60;
+using vi = vector&lt;int&gt;;
+using vl = vector&lt;ll&gt;;
+using Matrix = vector&lt;vl&gt;;
+
+struct CostFlow {
+    struct Edge {
+        int u, v;
+        ll cap, cost;
+    };
+
+    int n;
+    vector&lt;Edge&gt; e;
+
+    explicit CostFlow(int n) : n(n) {}
+
+    int add(int u, int v, ll c, ll w) {
+        int id = e.size();
+        e.push_back({u, v, c, w});
+        e.push_back({v, u, 0, -w});
+        return id;
+    }
+
+    ll used(int id) const { return e[id ^ 1].cap; }
+
+    pair&lt;ll, ll&gt; run(int s, int t, ll limit = INF) {
+        ll f = 0, cost = 0;
+        while (f &lt; limit) {
+            vl d(n, INF);
+            vi pre(n, -1);
+            d[s] = 0;
+            for (int r = 1; r &lt; n; r++) {
+                bool changed = false;
+                for (int i = 0; i &lt; int(e.size()); i++) {
+                    auto [u, v, c, w] = e[i];
+                    if (c &gt; 0 &amp;&amp; d[u] != INF &amp;&amp; d[u] + w &lt; d[v]) {
+                        pre[v] = i;
+                        d[v] = d[u] + w;
+                        changed = true;
+                    }
+                }
+                if (!changed) break;
+            }
+            if (pre[t] &lt; 0) break;
+            ll delta = limit - f;
+            for (int v = t; v != s; v = e[pre[v]].u) delta = min(delta, e[pre[v]].cap);
+            for (int v = t; v != s; v = e[pre[v]].u) {
+                int i = pre[v];
+                e[i].cap -= delta;
+                e[i ^ 1].cap += delta;
+            }
+            f += delta;
+            cost += d[t] * delta;
+        }
+        return {f, cost};
+    }
+};
+
+pair&lt;ll, vi&gt; dispatch(const Matrix&amp; d) {
+    if (d.empty()) return {0, {}};
+    int n = d.size(), m = d[0].size(), s = m + n, t = s + 1;
+    CostFlow g(t + 1);
+    vector&lt;vi&gt; id(n, vi(m));
+    for (int i = 0; i &lt; n; i++) {
+        g.add(s, i, 1, 0);
+        for (int j = 0; j &lt; m; j++) id[i][j] = g.add(i, n + j, 1, d[i][j]);
+    }
+    for (int j = 0; j &lt; m; j++) g.add(n + j, t, 1, 0);
+    auto [flow, cost] = g.run(s, t, m);
+    if (flow != m) throw invalid_argument("insufficient cars");
+    vi car(m);
+    for (int i = 0; i &lt; n; i++)
+        for (int j = 0; j &lt; m; j++)
+            if (g.used(id[i][j])) car[j] = i;
+    return {cost, car};
+}
+
+template &lt;class Range&gt; void show(const Range&amp; row) {
+    bool first = true;
+    for (const auto&amp; x : row) {
+        if (!first) cout &lt;&lt; ' ';
+        cout &lt;&lt; x;
+        first = false;
+    }
+    cout &lt;&lt; '\n';
+}
+
+int main() {
+    auto [cost, plan] = dispatch({{6, 15}, {4, 5}});
+    cout &lt;&lt; cost &lt;&lt; endl;
+    show(plan);
+    return 0;
+}
+</code></pre><h5>运行结果</h5><pre>11
+0 1
+</pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>dispatch({{6, 15}, {4, 5}}).first == 11</pre></details>
+<details class="transfer" id="q0414-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>两辆车到甲、乙的距离分别为 <span class="math" data-tex="[1,2]">[1,2]</span>、<span class="math" data-tex="[2,100]">[2,100]</span>。两人都要接，先固定最近的第一辆车接甲好吗？</strong><div class="line"><button data-choice="1">不好，交叉分配总距离为 4</button><button data-choice="0">好，距离 1 是全表最小值</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>把最小的 1 锁定后，第二辆车只能走 100，总计 101。配对时必须把留给其他人的选择也算进去。</p>
+</div></div></details>
+</div></article><article class="problem" id="q0415" data-q="0415">
+<div class="q-src">原题 04-15　·　历年试题 · 按原意重述　·　2018 秋 Q10 · 10 分 · 扫描资料第 25 页</div><div class="task statement" id="q0415-task"><h3><span>题目 15</span>有合同下限的库存利润</h3><p>连续 <span class="math" data-tex="N">N</span> 天。第 <span class="math" data-tex="i">i</span> 天最多按 <span class="math" data-tex="p_{i}">p_{i}</span> 进 <span class="math" data-tex="a_{i}">a_{i}</span> 台，可按单位费用 <span class="math" data-tex="ω_{i}">ω_{i}</span> 存 <span class="math" data-tex="b_{i}">b_{i}</span> 台到下一日。必须按单价 <span class="math" data-tex="s_{i}">s_{i}</span> 交付 <span class="math" data-tex="c_{i}">c_{i}</span> 台，其余也可按此价卖到断货。求最大利润方案。</p>
+<p><strong>原题要求</strong>　原题明确要求构建费用网络流模型，合同最低交付量必须得到保证。</p></div><div class="think task"><b>先想一步</b><p>若今天进货价 8、卖价 6，而且合同要求至少交一台，能否选择一台都不卖？</p>
+</div>
+<div class="workings">
+<section class="analysis" id="q0415-analysis"><h4>题目分析</h4><p>带下界的费用流能表达必须完成的交付量。把购买和储存看成正费用，把销售收入看成负费用，费用越小利润越高。</p><p>给每天列库存平衡式。</p><p>给每天列库存平衡式。昨天结存和今天进货是来源，今天卖出和留给明天是去向。合同规定当天至少卖多少，进货上限只表示最多可买多少，未用掉的进货机会不应产生采购成本。</p></section>
+<section class="solution" id="q0415-solution"><h4>解答</h4><div id="q0415-try"></div><p>只看一天，买价 9、售价 7，每卖一件亏 2。合同要求卖 2 件时，最佳方案也要亏 4。若把进货上限 5 强制送满会多亏 6。模型既要保证合同兑现，也要允许放弃额外交易。</p>
+<h5>核对刚才那一步</h5>
+<p>合同下界强制成交，即使这一笔亏损。多卖的部分可以另选，故不能无条件把可销售数量推到最大。</p>
+<div class="written" id="q0415-exam"><h5>卷面参考答案</h5><p>设 <span class="math" data-tex="A=\sum a_{i}">A=\sum a_{i}</span>。建货源 <span class="math" data-tex="S">S</span>、各日 <span class="math" data-tex="i">i</span>、销售终点 <span class="math" data-tex="T">T</span>。按 <strong>下界、上界、单位费用</strong> 列边。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>边</th>
+<th style="text-align:right">下界</th>
+<th style="text-align:right">上界</th>
+<th style="text-align:right">费用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math" data-tex="S\to i">S\to i</span></td>
+<td style="text-align:right">0</td>
+<td style="text-align:right"><span class="math" data-tex="a_{i}">a_{i}</span></td>
+<td style="text-align:right"><span class="math" data-tex="p_{i}">p_{i}</span></td>
+</tr>
+<tr>
+<td><span class="math" data-tex="i\to i+1">i\to i+1</span>（<span class="math" data-tex="i&lt;N">i&lt;N</span>）</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right"><span class="math" data-tex="b_{i}">b_{i}</span></td>
+<td style="text-align:right"><span class="math" data-tex="ω_{i}">ω_{i}</span></td>
+</tr>
+<tr>
+<td><span class="math" data-tex="i\to T">i\to T</span></td>
+<td style="text-align:right"><span class="math" data-tex="c_{i}">c_{i}</span></td>
+<td style="text-align:right"><span class="math" data-tex="A">A</span></td>
+<td style="text-align:right"><span class="math" data-tex="-s_{i}">-s_{i}</span></td>
+</tr>
+<tr>
+<td><span class="math" data-tex="T\to S">T\to S</span></td>
+<td style="text-align:right">0</td>
+<td style="text-align:right"><span class="math" data-tex="A">A</span></td>
+<td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>求带下界的最小费用可行循环流。各日流守恒就是“昨日库存+今日进货=今日销售+今日结存”。总费用是进货加仓储减销售收入，取负即最大利润。读流量直接得到方案。回边流量可变，避免被迫买入亏损商品。</p>
+<p><strong>如何处理下界</strong>　先预送每条下界 <span class="math" data-tex="l">l</span>，剩余容量变 <span class="math" data-tex="u-l">u-l</span>。记 <span class="math" data-tex="b(v)=">b(v)=</span>预送流入−预送流出。新源向 <span class="math" data-tex="b&gt;0">b&gt;0</span> 的点连容量 <span class="math" data-tex="b">b</span> 的边，<span class="math" data-tex="b&lt;0">b&lt;0</span> 的点向新汇连容量 <span class="math" data-tex="-b">-b</span> 的边。检查能否全部饱和，否则合同不可行。去掉辅助边后在原残余网络消负费用环，直到无负环。任何同需求改进都可分解为循环，所以此时最优。图规模 <span class="math" data-tex="O(N)">O(N)</span>，消圈次数依容量费用而定。</p>
+<p>例只一天，最多买 5 台，买价 9、售价 7，合同 2 台。最优只卖 2 台，利润 <span class="math" data-tex="-4">-4</span>。强行最大流会卖 5 台，利润 <span class="math" data-tex="-10">-10</span>。</p></div></section>
+<details class="answer" id="q0415-program"><summary>完整 C++17 程序与运行结果</summary><p>调用 CostFlow。代码等价地固定发送 <span class="math" data-tex="A">A</span> 单位。每日合同直接进汇，额外销售和不进货的零费用旁路共用容量 <span class="math" data-tex="A-\sum c">A-\sum c</span> 的出口。满流必使合同全部饱和，旁路允许放弃亏损采购。起始图无环，时间上界 <span class="math" data-tex="O(A\cdot N^{2})">O(A\cdot N^{2})</span>。返回利润、进货、销售、日末库存，合同无法完成时返回 nullopt。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>auto p = planStock({{9, 5, 0, 0, 7, 2}});
+    if (!p) {
+        cout &lt;&lt; "无解" &lt;&lt; endl;</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;algorithm&gt;
+#include &lt;iostream&gt;
+#include &lt;optional&gt;
+#include &lt;utility&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+using ll = long long;
+constexpr ll INF = 1LL &lt;&lt; 60;
+using vi = vector&lt;int&gt;;
+using vl = vector&lt;ll&gt;;
+
+struct CostFlow {
+    struct Edge {
+        int u, v;
+        ll cap, cost;
+    };
+
+    int n;
+    vector&lt;Edge&gt; e;
+
+    explicit CostFlow(int n) : n(n) {}
+
+    int add(int u, int v, ll c, ll w) {
+        int id = e.size();
+        e.push_back({u, v, c, w});
+        e.push_back({v, u, 0, -w});
+        return id;
+    }
+
+    ll used(int id) const { return e[id ^ 1].cap; }
+
+    pair&lt;ll, ll&gt; run(int s, int t, ll limit = INF) {
+        ll f = 0, cost = 0;
+        while (f &lt; limit) {
+            vl d(n, INF);
+            vi pre(n, -1);
+            d[s] = 0;
+            for (int r = 1; r &lt; n; r++) {
+                bool changed = false;
+                for (int i = 0; i &lt; int(e.size()); i++) {
+                    auto [u, v, c, w] = e[i];
+                    if (c &gt; 0 &amp;&amp; d[u] != INF &amp;&amp; d[u] + w &lt; d[v]) {
+                        pre[v] = i;
+                        d[v] = d[u] + w;
+                        changed = true;
+                    }
+                }
+                if (!changed) break;
+            }
+            if (pre[t] &lt; 0) break;
+            ll delta = limit - f;
+            for (int v = t; v != s; v = e[pre[v]].u) delta = min(delta, e[pre[v]].cap);
+            for (int v = t; v != s; v = e[pre[v]].u) {
+                int i = pre[v];
+                e[i].cap -= delta;
+                e[i ^ 1].cap += delta;
+            }
+            f += delta;
+            cost += d[t] * delta;
+        }
+        return {f, cost};
+    }
+};
+
+struct Day {
+    ll price, limit, storeFee, storeLimit, sell, contract;
+};
+
+struct ProfitPlan {
+    ll profit;
+    vl buy, sold, stock;
+};
+
+optional&lt;ProfitPlan&gt; planStock(const vector&lt;Day&gt;&amp; days) {
+    int n = days.size(), s = n, extra = n + 1, t = n + 2;
+    CostFlow g(n + 3);
+    ll A = 0, C = 0;
+    for (auto day : days) {
+        A += day.limit;
+        C += day.contract;
+    }
+    if (C &gt; A) return nullopt;
+    vi b(n), v(n), h(n);
+    for (int i = 0; i &lt; n; i++) {
+        auto d = days[i];
+        b[i] = g.add(s, i, d.limit, d.price);
+        g.add(i, t, d.contract, -d.sell);
+        v[i] = g.add(i, extra, A, -d.sell);
+        if (i + 1 &lt; n) h[i] = g.add(i, i + 1, d.storeLimit, d.storeFee);
+    }
+    g.add(s, extra, A, 0);
+    g.add(extra, t, A - C, 0);
+    auto [sent, cost] = g.run(s, t, A);
+    if (sent &lt; A) return nullopt;
+    ProfitPlan ans{-cost, vl(n), vl(n), vl(n)};
+    for (int i = 0; i &lt; n; i++) {
+        ans.buy[i] = g.used(b[i]);
+        ans.sold[i] = days[i].contract + g.used(v[i]);
+        if (i + 1 &lt; n) ans.stock[i] = g.used(h[i]);
+    }
+    return ans;
+}
+
+template &lt;class Range&gt; void show(const Range&amp; row) {
+    bool first = true;
+    for (const auto&amp; x : row) {
+        if (!first) cout &lt;&lt; ' ';
+        cout &lt;&lt; x;
+        first = false;
+    }
+    cout &lt;&lt; '\n';
+}
+
+int main() {
+    auto p = planStock({{9, 5, 0, 0, 7, 2}});
+    if (!p) {
+        cout &lt;&lt; "无解" &lt;&lt; endl;
+        return 0;
+    }
+    cout &lt;&lt; p-&gt;profit &lt;&lt; endl;
+    show(p-&gt;buy);
+    show(p-&gt;sold);
+    show(p-&gt;stock);
+    return 0;
+}
+</code></pre><h5>运行结果</h5><pre>-4
+2
+2
+0
+</pre></details>
+<details class="transfer" id="q0415-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>合同规定某条边至少通过 3、至多通过 8。先预留 3 并调整两端的流量平衡后，剩余可选容量是多少？</strong><div class="line"><button data-choice="0">8</button><button data-choice="1">5</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>把实际流量拆成已固定的 3 和额外流量。额外流量最大为 <span class="math" data-tex="8-3=5">8-3=5</span>。计算费用时别漏掉固定的那部分。</p>
+</div></div></details>
+</div></article></section><nav class="finish"><a href="index.html" class="">← 回到首页</a><a href="c05.html" class="">下一章　图算法 →</a></nav></main>
+<script src="assets/katex.min.js"></script><script src="assets/index.js"></script><script src="assets/demos.js"></script><script src="assets/more.js"></script>
+<script src="assets/book.js"></script></body></html>
