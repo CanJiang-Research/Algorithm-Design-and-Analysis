@@ -21,10 +21,10 @@ h1{color:#8c141a}.related a{color:#a32226}
 .choices button.missed>span{background:#b51f24;color:white;border-color:#b51f24}
 @media(max-width:360px){.tabs{gap:9px;font-size:14px}.tabs a:first-child{display:none}}
 
-</style>
+.practice-tools{position:relative;font-size:15px}.practice-tools summary{cursor:pointer;color:#661719;font-weight:600}.practice-tools>div{position:absolute;right:0;top:calc(100% + 9px);background:white;box-shadow:0 4px 22px #4b270b20;padding:.45em;min-width:150px;border:1px solid var(--line);border-radius:10px;z-index:5}.practice-tools a{display:block;text-decoration:none;padding:.55em .85em;color:var(--accent)}.practice-tools a:hover{background:#fff3cd}.related{display:none}.done .related{display:block}.related a{text-decoration:none;color:#78453a;border-bottom:1px solid #dfbd9c}@media print{.practice-tools{display:none}}</style>
 </head>
 <body>
-<header><div><a class="home" href="index.html">← 算法设计与分析</a><div class="tabs"><a href="questions.html">逐题精讲</a><a href="formula.html">公式怎么读</a><a href="years.html">按卷练习</a></div></div></header>
+<header><div><a class="home" href="index.html">← 算法设计与分析</a><details class="practice-tools"><summary>更多练习</summary><div><a href="questions.html">逐题精讲</a><a href="formula.html">公式怎么读</a><a href="years.html">按卷练习</a></div></details></div></header>
 <main>
 <div class="row"><h1>随堂自测</h1><span id="num"></span></div>
 <p id="intro">先用六道小题试试手。答完看理由，遇到难点可以回到原题逐步学习。</p>
@@ -220,6 +220,9 @@ h1{color:#8c141a}.related a{color:#a32226}
 </main>
 <script src="assets/katex.min.js"></script>
 <script>
+const moreMenu=document.querySelector('.practice-tools')
+document.addEventListener('click',e=>{if(!moreMenu.contains(e.target))moreMenu.open=false})
+document.addEventListener('keydown',e=>{if(e.key==='Escape')moreMenu.open=false})
 const el=id=>document.getElementById(id),items=Array.from(document.querySelectorAll('article')),key=a=>a.dataset.key,byK=Object.fromEntries(items.map(a=>[key(a),a])),initial=["0701", "0704", "0802", "0101", "0301", "0214"],storeKey='course-practice-v1'
 let historyMap={},group=[],pos=0,answers={},active=null,saved=true
 try{historyMap=JSON.parse(localStorage.getItem(storeKey)||'{}')||{}}catch{saved=false}

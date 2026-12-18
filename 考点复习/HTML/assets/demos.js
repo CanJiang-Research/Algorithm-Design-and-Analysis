@@ -1,5 +1,5 @@
-function register(){
-let has=id=>!!document.querySelector('[data-lab="'+id+'"]')
+function register(scope=document,prefix=''){
+let has=id=>!!scope.querySelector('[data-lab="'+id+'"]')
 let nums=(n,fn)=>Array.from({length:n},(_,i)=>fn(i))
 if(has('max')){
  let A=[-4,7,3,9,9],m=-Infinity,S=[]
@@ -39,7 +39,7 @@ for(let rev of [false,true]){
 if(has('flow')){
  const E=['sa','sb','ab','at','bt'],C=[2,2,1,2,2],P={s:[25,100],a:[151,23],b:[151,177],t:[277,100]}
  function draw(f,res,path,idx){
- let edges=[],id='arr'+idx+(res?'r':'o')
+ let edges=[],id=prefix+'arr'+idx+(res?'r':'o')
  E.forEach((uv,k)=>{let [u,v]=uv.split('');if(!res)edges.push([u,v,f[k]+'/'+C[k],false])
  else{if(C[k]>f[k])edges.push([u,v,C[k]-f[k],f[k]>0]);if(f[k])edges.push([v,u,f[k],f[k]<C[k]])}})
  let svg='<svg viewBox="0 0 302 202" role="img" aria-label="'+(res?'残余容量':'流量和容量')+'"><defs><marker id="'+id+'" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#53403b"/></marker></defs>'
