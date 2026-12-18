@@ -1,0 +1,162 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>04-03 2015 春卷逐边标注流量 · 算法设计与分析</title><link rel="stylesheet" href="assets/katex.min.css"><link rel="stylesheet" href="assets/site.css"><style>@media print{.task,.quiz{break-inside:avoid-page}.exercise .transfer,.exercise .noPrint,.exercise .lab+h3,.exercise section:has(> .lab){display:none!important}.exercise main:has(#task) .task:first-of-type{padding-bottom:8em}pre{word-break:break-word}.math .katex{white-space:normal}.scene{break-inside:avoid}}.blind main:has(#task) section:has(>.lab){display:none}.blind main:has(#task) .transfer{display:none}details:target{scroll-margin-top:14px}main h3+div.task{margin-top:.4em}</style></head><body><header><div><button data-nav aria-label="收起或打开目录">☰ 目录</button><a href="index.html" class="logo"><b>算法</b><span>设计与分析</span></a><a class="hdlinks" href="years.html">按卷练习</a><a class="hdlinks" href="compare.html">易混题</a><input id="find" type="search" placeholder="搜索题名、年份、知识点" aria-label="站内搜索" autocomplete="off"><section id="results"></section></div></header><div class="shell"><aside><strong>本页</strong><a class="" href="#try">我先试试</a><a class="" href="#transfer">易错与迁移</a><strong>本题</strong><a class="" href="#task">题目</a><a class="" href="#analysis">选法</a><a class="" href="#solution">详细解答</a><a class="" href="#exam">卷面答案</a><a class="" href="#program">参考程序</a><strong>查找与练习</strong><a class="" href="index.html">学习路线</a><a class="" href="years.html">按年份查题</a><a class="" href="compare.html">易混题对照</a><a class="" href="slides.html">按课件回查</a><a class="" href="questions.html">题目对照表</a><a class="" href="practice.html">随堂自测</a><a class="" href="formula.html">公式怎么读</a><strong>专题</strong><a class="" href="00.html">00 读懂第一段算法</a><a class="" href="c01.html">01 分治与排序</a><a class="" href="c02.html">02 动态规划</a><a class="" href="c03.html">03 贪心算法</a><a class="" href="c04.html">04 网络流与匹配</a><a class="" href="c05.html">05 图算法</a><a class="" href="c06.html">06 搜索与分支限界</a><a class="" href="c07.html">07 数组与数据结构</a><a class="" href="c08.html">08 复杂度与摊还分析</a><a class="" href="c09.html">09 随机算法与字符串匹配</a><a class="" href="c10.html">10 NP完全性与近似算法</a><a class="" href="c11.html">11 在线算法</a><a class="" href="c12.html">12 数学算法与博弈</a></aside><main data-study><div class="meta">历年试题 · 按原意重述　·　2015 春 Q3 · 15 分</div><section id="task" class="task"><small>题目　04-03</small><h1 class="leak">2015 春卷逐边标注流量</h1><h1 class="blindonly">按卷练习</h1><p>左上、右上、左下、右下分别记为 <span class="math" data-tex="a">a</span>、<span class="math" data-tex="b">b</span>、<span class="math" data-tex="c">c</span>、<span class="math" data-tex="d">d</span>。边 sa 表示从源点 <span class="math" data-tex="s">s</span> 到 <span class="math" data-tex="a">a</span> 的有向边，<span class="math" data-tex="t">t</span> 为汇点。完整容量如下，求最大流及各边流量。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>边</th>
+<th style="text-align:right">sa</th>
+<th style="text-align:right">sc</th>
+<th style="text-align:right">cs</th>
+<th style="text-align:right">ca</th>
+<th style="text-align:right">ab</th>
+<th style="text-align:right">bc</th>
+<th style="text-align:right">cd</th>
+<th style="text-align:right">bd</th>
+<th style="text-align:right">db</th>
+<th style="text-align:right">bt</th>
+<th style="text-align:right">dt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>容量</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">2</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>原题要求</strong>　求最大流值，并标明每条边的流量。</p>
+</section><div class="controls noPrint"><button data-open="0">逐步学习 · 折叠答案</button><button data-open="1">直接复习 · 展开全部解析</button><button data-print="full">打印讲义</button><button data-print="exercise">打印练习卷</button></div><h2 id="try">我先试试</h2><div class="task"><p>从表里找出所有接到 <span class="math" data-tex="t">t</span> 的边，先估计总出口。</p>
+</div><details class="answer"><summary>提示一 · 找到决定性条件</summary><p>逐边标流需要区分容量、实际流和剩余容量。有向图中两个方向的原边各有独立的容量限制。</p>
+</details><details class="answer"><summary>提示二 · 写下第一步</summary><p>先把各边实际流置零。</p>
+</details><details class="answer" id="analysis"><summary>题目分析 · 怎样从条件选方法</summary><p>先把各边实际流置零。每找到一条增广路，就在沿途原边记同样的增量。最后逐点核对入流与出流，源的净流出还必须等于汇的净流入。没有用到的边要明确填 0。</p>
+<div class="note"><a class="" href="l041.html#read">回看这一步的知识点</a></div></details><details class="answer" id="solution"><summary>详细解答 · 分步推演与易错核对</summary><p>从 <span class="math" data-tex="a">a</span> 往右只有 ab 可送 2，所以即使 sa 容量为 3 也用不完。把 <span class="math" data-tex="a">a</span> 和 <span class="math" data-tex="s">s</span> 放在同侧，看看剩余哪些边从这个集合流出。反方向的 cs 和 ca 不会增加这个上界。</p>
+<h3>核对刚才那一步</h3><p>再按解答每一列检查中间点的入流和出流。容量表只说上限，流量表须实际可行，等值的割才是最大性证明。</p>
+<p class="muted">再检查一次题目要求，下面的卷面解答给出完整结果和依据。</p></details><details class="answer" id="exam"><summary>考场怎么写 · 完整参考解答与依据</summary><p>先 <span class="math" data-tex="s\to a\to b\to t">s\to a\to b\to t</span> 加 2，后 <span class="math" data-tex="s\to c\to d\to t">s\to c\to d\to t</span> 加 2。按表头顺序，流量为 <strong><span class="math" data-tex="[2,2,0,0,2,0,2,0,0,2,2]">[2,2,0,0,2,0,2,0,0,2,2]</span></strong>。总流 <strong>4</strong>。取源侧 <span class="math" data-tex="\{s,a\}">\{s,a\}</span>，仅 sc 和 ab 从内到外，割容量 <span class="math" data-tex="2+2=4">2+2=4</span>。尽管 <span class="math" data-tex="s">s</span> 总出容量有 5，<span class="math" data-tex="a">a</span> 往右只能送 2。</p>
+</details><details class="answer" id="program"><summary>完整 C++17 程序与运行结果</summary><p>调用 examFlow，返回最大流值和题设顺序的逐边流量。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>auto [value, flow] = flowSpring15();
+    cout &lt;&lt; value &lt;&lt; endl;
+    show(flow);</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;algorithm&gt;
+#include &lt;iostream&gt;
+#include &lt;queue&gt;
+#include &lt;string&gt;
+#include &lt;utility&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+using ll = long long;
+constexpr ll INF = 1LL &lt;&lt; 60;
+using vi = vector&lt;int&gt;;
+using vl = vector&lt;ll&gt;;
+
+struct Flow {
+    struct Edge {
+        int to;
+        ll cap;
+    };
+
+    vector&lt;Edge&gt; e;
+    vector&lt;vi&gt; g;
+
+    explicit Flow(int n) : g(n) {}
+
+    int add(int u, int v, ll cap) {
+        int k = e.size();
+        g[u].push_back(k);
+        g[v].push_back(k + 1);
+        e.push_back({v, cap});
+        e.push_back({u, 0});
+        return k;
+    }
+
+    ll used(int id) const { return e[id ^ 1].cap; }
+
+    void send(int id, ll f) {
+        e[id].cap -= f;
+        e[id ^ 1].cap += f;
+    }
+
+    ll run(int s, int t, ll limit = INF) {
+        ll value = 0;
+        while (value &lt; limit) {
+            vi pre(g.size(), -1);
+            queue&lt;int&gt; q;
+            q.push(s);
+            pre[s] = -2;
+            while (!q.empty() &amp;&amp; pre[t] == -1) {
+                int u = q.front();
+                q.pop();
+                for (int k : g[u]) {
+                    int v = e[k].to;
+                    if (e[k].cap &gt; 0 &amp;&amp; pre[v] == -1) {
+                        pre[v] = k;
+                        q.push(v);
+                    }
+                }
+            }
+            if (pre[t] == -1) break;
+            ll f = limit - value;
+            for (int v = t; v != s; v = e[pre[v] ^ 1].to) f = min(f, e[pre[v]].cap);
+            for (int v = t; v != s; v = e[pre[v] ^ 1].to) send(pre[v], f);
+            value += f;
+        }
+        return value;
+    }
+};
+
+// 顶点依次编码为 s,a,b,c,d,t。按输入边顺序返回流量。
+pair&lt;ll, vl&gt; examFlow(const vector&lt;pair&lt;string, int&gt;&gt;&amp; edges) {
+    string name = &quot;sabcdt&quot;;
+    Flow g(6);
+    vi ids;
+    for (auto [uv, c] : edges)
+        ids.push_back(g.add(name.find(uv[0]), name.find(uv[1]), c));
+    ll total = g.run(0, 5);
+    vl values;
+    for (int id : ids) values.push_back(g.used(id));
+    return {total, values};
+}
+
+pair&lt;ll, vl&gt; flowSpring15() {
+    return examFlow({{&quot;sa&quot;, 3},
+                     {&quot;sc&quot;, 2},
+                     {&quot;cs&quot;, 1},
+                     {&quot;ca&quot;, 3},
+                     {&quot;ab&quot;, 2},
+                     {&quot;bc&quot;, 1},
+                     {&quot;cd&quot;, 3},
+                     {&quot;bd&quot;, 2},
+                     {&quot;db&quot;, 3},
+                     {&quot;bt&quot;, 3},
+                     {&quot;dt&quot;, 2}});
+}
+
+template &lt;class Range&gt; void show(const Range&amp; row) {
+    bool first = true;
+    for (const auto&amp; x : row) {
+        if (!first) cout &lt;&lt; &#x27; &#x27;;
+        cout &lt;&lt; x;
+        first = false;
+    }
+    cout &lt;&lt; &#x27;\n&#x27;;
+}
+
+int main() {
+    auto [value, flow] = flowSpring15();
+    cout &lt;&lt; value &lt;&lt; endl;
+    show(flow);
+    return 0;
+}
+</code></pre><h3>运行结果</h3><pre>4
+2 2 0 0 2 0 2 0 0 2 2
+</pre><h3>单文件版的自测</h3><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>flowSpring15().first == 4</pre></details><section class="transfer"><h2 id="transfer">易错与迁移</h2><h3>换个条件再试试</h3><div class="meta">补充自测 · 不计入原题组数</div><div class="quiz"><strong>某中间点收到两路流量 3 和 2，已知向外一条边流出 4，另一条边该标多少？</strong><div class="line"><button data-choice="0">5</button><button data-choice="1">1</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>中间点不能凭空产生或储存流量。流入合计 5，已有 4 从第一条边出去，余下 1 从第二条边出去。</p>
+</div></div></section><div class="tags noPrint"><a class="" href="l041.html#read">回看知识点</a><a class="" href="#task">回到题目</a><a class="" href="c04.html#practice">本章练习</a><a class="" href="years.html">按卷查题</a></div><nav><a class="" href="q0402.html">← 上一题</a><a class="" href="q0404.html">下一题 →</a></nav><footer>算法设计与分析　·　复习讲义　 /　<a href="index.html">回到首页</a>　<a href="sources.html">资料与口径</a></footer></main></div><script src="assets/katex.min.js"></script><script src="assets/index.js"></script><script src="assets/demos.js"></script><script src="assets/more.js"></script><script src="assets/app.js"></script></body></html>

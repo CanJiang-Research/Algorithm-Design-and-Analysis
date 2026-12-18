@@ -1,0 +1,72 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>02-18 整数集合能否凑出 B · 算法设计与分析</title><link rel="stylesheet" href="assets/katex.min.css"><link rel="stylesheet" href="assets/site.css"><style>@media print{.task,.quiz{break-inside:avoid-page}.exercise .transfer,.exercise .noPrint,.exercise .lab+h3,.exercise section:has(> .lab){display:none!important}.exercise main:has(#task) .task:first-of-type{padding-bottom:8em}pre{word-break:break-word}.math .katex{white-space:normal}.scene{break-inside:avoid}}.blind main:has(#task) section:has(>.lab){display:none}.blind main:has(#task) .transfer{display:none}details:target{scroll-margin-top:14px}main h3+div.task{margin-top:.4em}</style></head><body><header><div><button data-nav aria-label="收起或打开目录">☰ 目录</button><a href="index.html" class="logo"><b>算法</b><span>设计与分析</span></a><a class="hdlinks" href="years.html">按卷练习</a><a class="hdlinks" href="compare.html">易混题</a><input id="find" type="search" placeholder="搜索题名、年份、知识点" aria-label="站内搜索" autocomplete="off"><section id="results"></section></div></header><div class="shell"><aside><strong>本页</strong><a class="" href="#try">我先试试</a><a class="" href="#transfer">易错与迁移</a><strong>本题</strong><a class="" href="#task">题目</a><a class="" href="#analysis">选法</a><a class="" href="#solution">详细解答</a><a class="" href="#exam">卷面答案</a><a class="" href="#program">参考程序</a><strong>查找与练习</strong><a class="" href="index.html">学习路线</a><a class="" href="years.html">按年份查题</a><a class="" href="compare.html">易混题对照</a><a class="" href="slides.html">按课件回查</a><a class="" href="questions.html">题目对照表</a><a class="" href="practice.html">随堂自测</a><a class="" href="formula.html">公式怎么读</a><strong>专题</strong><a class="" href="00.html">00 读懂第一段算法</a><a class="" href="c01.html">01 分治与排序</a><a class="" href="c02.html">02 动态规划</a><a class="" href="c03.html">03 贪心算法</a><a class="" href="c04.html">04 网络流与匹配</a><a class="" href="c05.html">05 图算法</a><a class="" href="c06.html">06 搜索与分支限界</a><a class="" href="c07.html">07 数组与数据结构</a><a class="" href="c08.html">08 复杂度与摊还分析</a><a class="" href="c09.html">09 随机算法与字符串匹配</a><a class="" href="c10.html">10 NP完全性与近似算法</a><a class="" href="c11.html">11 在线算法</a><a class="" href="c12.html">12 数学算法与博弈</a></aside><main data-study><div class="meta">历年试题 · 按原意重述　·　2018 秋 Q5 · 10 分</div><section id="task" class="task"><small>题目　02-18</small><h1 class="leak">整数集合能否凑出 B</h1><h1 class="blindonly">按卷练习</h1><p>给 <span class="math" data-tex="n">n</span> 个整数和整数 <span class="math" data-tex="B">B</span>，找一个和恰为 <span class="math" data-tex="B">B</span> 的子集。写伪多项式动态规划转移（6 分）并特别讨论初始化（4 分）。</p>
+<p><strong>原题要求</strong>　明确要求用动态规划。伪多项式迭代公式占 6 分，初始化占 4 分。</p>
+</section><div class="controls noPrint"><button data-open="0">逐步学习 · 折叠答案</button><button data-open="1">直接复习 · 展开全部解析</button><button data-print="full">打印讲义</button><button data-print="exercise">打印练习卷</button></div><h2 id="try">我先试试</h2><div class="task"><p>空集合能凑出哪些和？再加一项 <span class="math" data-tex="-2">-2</span> 会怎样？</p>
+</div><details class="answer"><summary>提示一 · 找到决定性条件</summary><p>子集和是一个可达性问题。每个和只需记是否能凑出，若要输出见证，还需记下来自哪个旧状态。</p>
+</details><details class="answer"><summary>提示二 · 写下第一步</summary><p>问能否恰好凑出目标，用布尔状态并保留负和。</p>
+</details><details class="answer" id="analysis"><summary>题目分析 · 怎样从条件选方法</summary><p>把 0 看成不选任何数就能到达的起点。每加入 <span class="math" data-tex="x">x</span>，将旧集合中的每个和 <span class="math" data-tex="s">s</span> 复制一份到 <span class="math" data-tex="s+x">s+x</span>，再与旧集合合并。必须从旧层读取，否则一轮内同一个 <span class="math" data-tex="x">x</span> 会被连续加入。</p>
+<div class="note"><a class="" href="l025.html#read">回看这一步的知识点</a>　<a class="" href="bag.html">零一背包 · 从空表到回溯</a></div></details><details class="answer" id="solution"><summary>详细解答 · 分步推演与易错核对</summary><p>对 <span class="math" data-tex="[-5,3]">[-5,3]</span> 求 <span class="math" data-tex="-2">-2</span>，先要保存小于目标的 <span class="math" data-tex="-5">-5</span>，再加 3。存在负数时，限在 0 到 <span class="math" data-tex="B">B</span> 的表会丢解。可用所有负数之和与正数之和作为左右界，也可只保存已经到达的和。</p>
+<h3>核对刚才那一步</h3><p>起初只有 0。加入 <span class="math" data-tex="-2">-2</span> 后多出 <span class="math" data-tex="-2">-2</span>，若表只允许非负列这个状态就丢了。可用负数和作左端，再用偏移量映射到数组。</p>
+<p class="muted">再检查一次题目要求，下面的卷面解答给出完整结果和依据。</p></details><details class="answer" id="exam"><summary>考场怎么写 · 完整参考解答与依据</summary><p>令 <span class="math" data-tex="L">L</span> 为所有负数之和，<span class="math" data-tex="U">U</span> 为所有正数之和。<span class="math" data-tex="B">B</span> 不在 <span class="math" data-tex="[L,U]">[L,U]</span> 直接无解。<span class="math" data-tex="D[i,s]">D[i,s]</span> 表示前 <span class="math" data-tex="i">i</span> 项能否凑出 <span class="math" data-tex="s">s</span>，用列号 <span class="math" data-tex="s-L">s-L</span> 存。允许空集时仅 <span class="math" data-tex="D[0,0]=">D[0,0]=</span>真，其余 <span class="math" data-tex="D[0,s]=">D[0,s]=</span>假。区间外均按假处理。</p>
+<p><span class="math" data-tex="D[i,s] = D[i-1,s]">D[i,s] = D[i-1,s]</span> 或 <span class="math" data-tex="D[i-1,s-a_{i}]">D[i-1,s-a_{i}]</span>。第一项代表不用 <span class="math" data-tex="i">i</span>，第二项代表选 <span class="math" data-tex="i">i</span>，两者穷尽。返回 <span class="math" data-tex="D[n,B]">D[n,B]</span>。回溯时上一行同列为真就跳过，否则取 <span class="math" data-tex="i">i</span> 并将 <span class="math" data-tex="s">s</span> 减 <span class="math" data-tex="a_{i}">a_{i}</span>。</p>
+<p>例 <span class="math" data-tex="[5,-2,8]">[5,-2,8]</span> 凑 3，必须先保留 5 再加 <span class="math" data-tex="-2">-2</span>。只开 <span class="math" data-tex="0\ldots 3">0\ldots 3</span> 会漏。时间 <span class="math" data-tex="O(n(U-L+1))">O(n(U-L+1))</span>，只判可行滚动两行空间 <span class="math" data-tex="O(U-L+1)">O(U-L+1)</span>。若全非负且 <span class="math" data-tex="B\ge 0">B\ge 0</span> 可只保留 <span class="math" data-tex="0\ldots B">0\ldots B</span>。要求非空时需另记是否已选。</p>
+</details><details class="answer" id="program"><summary>完整 C++17 程序与运行结果</summary><p>负数也可用。返回一组原始下标，空集合可凑出 0，无解返回 nullopt。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>auto ids = subsetTarget({-5, 3}, -2);
+    if (ids)
+        show(*ids);
+    else
+        cout &lt;&lt; &quot;无解&quot; &lt;&lt; endl;</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;iostream&gt;
+#include &lt;optional&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+using vi = vector&lt;int&gt;;
+
+optional&lt;vi&gt; subsetTarget(const vi&amp; a, int target) {
+    int low = 0, high = 0;
+    for (int x : a)
+        if (x &lt; 0)
+            low += x;
+        else
+            high += x;
+    if (target &lt; low || target &gt; high) return nullopt;
+    int w = high - low + 1, n = a.size();
+    vector&lt;vi&gt; d(n + 1, vi(w));
+    d[0][-low] = 1;
+    for (int i = 0; i &lt; n; i++) {
+        d[i + 1] = d[i];
+        for (int j = 0; j &lt; w; j++)
+            if (d[i][j]) d[i + 1][j + a[i]] = 1;
+    }
+    int j = target - low;
+    if (!d[n][j]) return nullopt;
+    vi ids;
+    for (int i = n - 1; i &gt;= 0; --i)
+        if (!d[i][j]) {
+            ids.push_back(i);
+            j -= a[i];
+        }
+    return ids;
+}
+
+template &lt;class Range&gt; void show(const Range&amp; row) {
+    bool first = true;
+    for (const auto&amp; x : row) {
+        if (!first) cout &lt;&lt; &#x27; &#x27;;
+        cout &lt;&lt; x;
+        first = false;
+    }
+    cout &lt;&lt; &#x27;\n&#x27;;
+}
+
+int main() {
+    auto ids = subsetTarget({-5, 3}, -2);
+    if (ids)
+        show(*ids);
+    else
+        cout &lt;&lt; &quot;无解&quot; &lt;&lt; endl;
+    return 0;
+}
+</code></pre><h3>运行结果</h3><pre>1 0
+</pre><h3>单文件版的自测</h3><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>subsetTarget({-5, 3}, -2)-&gt;size() == 2</pre></details><section class="transfer"><h2 id="transfer">易错与迁移</h2><h3>换个条件再试试</h3><div class="meta">补充自测 · 不计入原题组数</div><div class="quiz"><strong>集合只有一个数 3，目标为 6。一维布尔表正序更新会有什么风险？</strong><div class="line"><button data-choice="0">遗漏数字 3 本身</button><button data-choice="1">把刚变为可达的 3 再用一次</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>先由 0 到达 3，再由 3 到达 6，两步使用的是同一个元素。倒序计算时，检查 6 的那一刻，旧的 3 仍不可达。</p>
+</div></div></section><div class="tags noPrint"><a class="" href="l025.html#read">回看知识点</a><a class="" href="#task">回到题目</a><a class="" href="c02.html#practice">本章练习</a><a class="" href="years.html">按卷查题</a></div><nav><a class="" href="q0217.html">← 上一题</a><a class="" href="q0219.html">下一题 →</a></nav><footer>算法设计与分析　·　复习讲义　 /　<a href="index.html">回到首页</a>　<a href="sources.html">资料与口径</a></footer></main></div><script src="assets/katex.min.js"></script><script src="assets/index.js"></script><script src="assets/demos.js"></script><script src="assets/more.js"></script><script src="assets/app.js"></script></body></html>

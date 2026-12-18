@@ -1,0 +1,47 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>02-12 相邻石堆合并的最小费用 · 算法设计与分析</title><link rel="stylesheet" href="assets/katex.min.css"><link rel="stylesheet" href="assets/site.css"><style>@media print{.task,.quiz{break-inside:avoid-page}.exercise .transfer,.exercise .noPrint,.exercise .lab+h3,.exercise section:has(> .lab){display:none!important}.exercise main:has(#task) .task:first-of-type{padding-bottom:8em}pre{word-break:break-word}.math .katex{white-space:normal}.scene{break-inside:avoid}}.blind main:has(#task) section:has(>.lab){display:none}.blind main:has(#task) .transfer{display:none}details:target{scroll-margin-top:14px}main h3+div.task{margin-top:.4em}</style></head><body><header><div><button data-nav aria-label="收起或打开目录">☰ 目录</button><a href="index.html" class="logo"><b>算法</b><span>设计与分析</span></a><a class="hdlinks" href="years.html">按卷练习</a><a class="hdlinks" href="compare.html">易混题</a><input id="find" type="search" placeholder="搜索题名、年份、知识点" aria-label="站内搜索" autocomplete="off"><section id="results"></section></div></header><div class="shell"><aside><strong>本页</strong><a class="" href="#try">我先试试</a><a class="" href="#transfer">易错与迁移</a><strong>本题</strong><a class="" href="#task">题目</a><a class="" href="#analysis">选法</a><a class="" href="#solution">详细解答</a><a class="" href="#exam">卷面答案</a><a class="" href="#program">参考程序</a><strong>查找与练习</strong><a class="" href="index.html">学习路线</a><a class="" href="years.html">按年份查题</a><a class="" href="compare.html">易混题对照</a><a class="" href="slides.html">按课件回查</a><a class="" href="questions.html">题目对照表</a><a class="" href="practice.html">随堂自测</a><a class="" href="formula.html">公式怎么读</a><strong>专题</strong><a class="" href="00.html">00 读懂第一段算法</a><a class="" href="c01.html">01 分治与排序</a><a class="" href="c02.html">02 动态规划</a><a class="" href="c03.html">03 贪心算法</a><a class="" href="c04.html">04 网络流与匹配</a><a class="" href="c05.html">05 图算法</a><a class="" href="c06.html">06 搜索与分支限界</a><a class="" href="c07.html">07 数组与数据结构</a><a class="" href="c08.html">08 复杂度与摊还分析</a><a class="" href="c09.html">09 随机算法与字符串匹配</a><a class="" href="c10.html">10 NP完全性与近似算法</a><a class="" href="c11.html">11 在线算法</a><a class="" href="c12.html">12 数学算法与博弈</a></aside><main data-study><div class="meta">补充练习　·　扫描资料第 16 页</div><section id="task" class="task"><small>题目　02-12</small><h1 class="leak">相邻石堆合并的最小费用</h1><h1 class="blindonly">按卷练习</h1><p>一行 <span class="math" data-tex="n">n</span> 堆石子，每次只能合并相邻两堆，代价为两堆重量之和，合为一堆的最少总代价是多少？</p>
+</section><div class="controls noPrint"><button data-open="0">逐步学习 · 折叠答案</button><button data-open="1">直接复习 · 展开全部解析</button><button data-print="full">打印讲义</button><button data-print="exercise">打印练习卷</button></div><h2 id="try">我先试试</h2><div class="task"><p>先列出三堆 <span class="math" data-tex="[1,2,3]">[1,2,3]</span> 最后一次合并的两种切口。</p>
+</div><details class="answer"><summary>提示一 · 找到决定性条件</summary><p>相邻合并使每一堆始终代表原数组的一个连续区间。每次合并收费等于被并成的新堆的重量。</p>
+</details><details class="answer"><summary>提示二 · 写下第一步</summary><p>最后一次合并一定把某个连续区间的左右两块合到一起。</p>
+</details><details class="answer" id="analysis"><summary>题目分析 · 怎样从条件选方法</summary><p>想象只剩最后一次操作。无论此前怎样合并，最终两堆总能写成一个前缀和一个后缀，且最后一次费用固定为整段重量。用前缀和预处理区间重量后，每个切口只需两次查表再加一次固定费用。</p>
+<div class="note"><a class="" href="l024.html#read">回看这一步的知识点</a></div></details><details class="answer" id="solution"><summary>详细解答 · 分步推演与易错核对</summary><p><span class="math" data-tex="[1,2,3]">[1,2,3]</span> 先并 1、2 的费用为 3，再并花 6。先并 2、3 花 5，再并也花 6。比较的差异来自前面的子问题。普通 Huffman 任取最小两堆，在这里可能选到不相邻的堆。</p>
+<h3>核对刚才那一步</h3><p>前两堆先合并总付 <span class="math" data-tex="3+6=9">3+6=9</span>，后两堆先合并付 <span class="math" data-tex="5+6=11">5+6=11</span>。每次最终合并都要再付整段总和，不能只累加子区间。</p>
+<p class="muted">再检查一次题目要求，下面的卷面解答给出完整结果和依据。</p></details><details class="answer" id="exam"><summary>考场怎么写 · 完整参考解答与依据</summary><p>用前缀和 <span class="math" data-tex="S">S</span> 快速算区间总重。<span class="math" data-tex="D[i,i]=0">D[i,i]=0</span>。从长度 2 到 <span class="math" data-tex="n">n</span>，试最后一次合并的切口 <span class="math" data-tex="k">k</span>，取
+<span class="math" data-tex="D[l,r]=\min_{l\le k&lt;r}\bigl(D[l,k]+D[k+1,r]\bigr)+S[r]-S[l-1]">D[l,r]=\min_{l\le k&lt;r}\bigl(D[l,k]+D[k+1,r]\bigr)+S[r]-S[l-1]</span>。</p>
+<p>最后一次费用对所有切口相同，之前两边可以独立优化。例 <span class="math" data-tex="[3,1,2]">[3,1,2]</span>，先合左边花 <span class="math" data-tex="4+6=10">4+6=10</span>，先合右边花 <span class="math" data-tex="3+6=">3+6=</span><strong>9</strong>。返回 <span class="math" data-tex="D[1,n]">D[1,n]</span>，时间 <span class="math" data-tex="O(n^{3})">O(n^{3})</span>，空间 <span class="math" data-tex="O(n^{2})">O(n^{2})</span>。任意两堆都能合并时才可以直接套每次取最小两堆的策略。</p>
+</details><details class="answer" id="program"><summary>完整 C++17 程序与运行结果</summary><p><span class="math" data-tex="s">s</span> 为前缀和，区间 <span class="math" data-tex="[i,j]">[i,j]</span> 的总重量为 <span class="math" data-tex="s[j+1]-s[i]">s[j+1]-s[i]</span>。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>cout &lt;&lt; mergeStones({1, 2, 3}) &lt;&lt; endl;</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;algorithm&gt;
+#include &lt;iostream&gt;
+#include &lt;iterator&gt;
+#include &lt;numeric&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+using ll = long long;
+constexpr ll INF = 1LL &lt;&lt; 60;
+using vl = vector&lt;ll&gt;;
+using Matrix = vector&lt;vl&gt;;
+
+ll mergeStones(const vl&amp; a) {
+    int n = a.size();
+    if (!n) return 0;
+    vl s(n + 1);
+    partial_sum(a.begin(), a.end(), s.begin() + 1);
+    Matrix d(n, vl(n));
+    for (int len = 2; len &lt;= n; len++)
+        for (int i = 0; i + len &lt;= n; i++) {
+            int j = i + len - 1;
+            d[i][j] = INF;
+            for (int k = i; k &lt; j; k++)
+                d[i][j] = min(d[i][j], d[i][k] + d[k + 1][j] + s[j + 1] - s[i]);
+        }
+    return d[0][n - 1];
+}
+
+int main() {
+    cout &lt;&lt; mergeStones({1, 2, 3}) &lt;&lt; endl;
+    return 0;
+}
+</code></pre><h3>运行结果</h3><pre>9
+</pre><h3>单文件版的自测</h3><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>mergeStones({1, 2, 3}) == 9</pre></details><section class="transfer"><h2 id="transfer">易错与迁移</h2><h3>换个条件再试试</h3><div class="meta">补充自测 · 不计入原题组数</div><div class="quiz"><strong>石堆 <span class="math" data-tex="[1,100,1]">[1,100,1]</span> 每次只能合并相邻两堆，代价为合并后的重量。能先合并两端的 1 吗？</strong><div class="line"><button data-choice="0">能，最小总代价为 104</button><button data-choice="1">不能，最小总代价为 203</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>两个 1 被 100 隔开。无论先选哪一对相邻堆，都付 101，最后再付 102。忽略相邻限制会换成另一道题。</p>
+</div></div></section><div class="tags noPrint"><a class="" href="l024.html#read">回看知识点</a><a class="" href="#task">回到题目</a><a class="" href="c02.html#practice">本章练习</a><a class="" href="years.html">按卷查题</a></div><nav><a class="" href="q0211.html">← 上一题</a><a class="" href="q0213.html">下一题 →</a></nav><footer>算法设计与分析　·　复习讲义　 /　<a href="index.html">回到首页</a>　<a href="sources.html">资料与口径</a></footer></main></div><script src="assets/katex.min.js"></script><script src="assets/index.js"></script><script src="assets/demos.js"></script><script src="assets/more.js"></script><script src="assets/app.js"></script></body></html>

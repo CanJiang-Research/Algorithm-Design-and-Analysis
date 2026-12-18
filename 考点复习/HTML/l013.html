@@ -1,0 +1,33 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>01 · 3 二分时到底在找哪个位置 · 算法设计与分析</title><link rel="stylesheet" href="assets/katex.min.css"><link rel="stylesheet" href="assets/site.css"><style>@media print{.task,.quiz{break-inside:avoid-page}.exercise .transfer,.exercise .noPrint,.exercise .lab+h3,.exercise section:has(> .lab){display:none!important}.exercise main:has(#task) .task:first-of-type{padding-bottom:8em}pre{word-break:break-word}.math .katex{white-space:normal}.scene{break-inside:avoid}}.blind main:has(#task) section:has(>.lab){display:none}.blind main:has(#task) .transfer{display:none}details:target{scroll-margin-top:14px}main h3+div.task{margin-top:.4em}</style></head><body><header><div><button data-nav aria-label="收起或打开目录">☰ 目录</button><a href="index.html" class="logo"><b>算法</b><span>设计与分析</span></a><a class="hdlinks" href="years.html">按卷练习</a><a class="hdlinks" href="compare.html">易混题</a><input id="find" type="search" placeholder="搜索题名、年份、知识点" aria-label="站内搜索" autocomplete="off"><section id="results"></section></div></header><div class="shell"><aside><strong>本页</strong><a class="" href="#guess">先猜一次</a><a class="" href="#read">从例子推到规则</a><a class="" href="#method">把推理写成步骤</a><a class="" href="#check">换一道题，先做第一步</a><strong>分治与排序</strong><a class="" href="c01.html">回到章节</a><a class="" href="l011.html">先跟完一次归并，再把它改成计数</a><a class="" href="l012.html">用递归树看出成本花在哪里</a><a class="" href="l013.html">二分时到底在找哪个位置</a><a class="" href="l014.html">比较快排、选择与堆排序</a><a class="" href="l015.html">几何题怎样处理分界线</a><a class="" href="l016.html">数值分治怎样少做一次乘法</a><strong>查找与练习</strong><a class="" href="index.html">学习路线</a><a class="" href="years.html">按年份查题</a><a class="" href="compare.html">易混题对照</a><a class="" href="slides.html">按课件回查</a><a class="" href="questions.html">题目对照表</a><a class="" href="practice.html">随堂自测</a><a class="" href="formula.html">公式怎么读</a><strong>专题</strong><a class="" href="00.html">00 读懂第一段算法</a><a class="" href="c01.html">01 分治与排序</a><a class="" href="c02.html">02 动态规划</a><a class="" href="c03.html">03 贪心算法</a><a class="" href="c04.html">04 网络流与匹配</a><a class="" href="c05.html">05 图算法</a><a class="" href="c06.html">06 搜索与分支限界</a><a class="" href="c07.html">07 数组与数据结构</a><a class="" href="c08.html">08 复杂度与摊还分析</a><a class="" href="c09.html">09 随机算法与字符串匹配</a><a class="" href="c10.html">10 NP完全性与近似算法</a><a class="" href="c11.html">11 在线算法</a><a class="" href="c12.html">12 数学算法与博弈</a></aside><main data-study><small>讲义 01 · 分治与排序　/　第 3 节</small><h1>二分时到底在找哪个位置</h1><div class="meta">资料定位　03 p.7–9、66</div><h2 id="guess">先猜一次</h2><div class="quiz"><strong><span class="math" data-tex="[1,3,5]">[1,3,5]</span> 里找 4，中点 3 也要留给下一轮吗？</strong><div class="line"><button data-choice="0">只能排除 1</button><button data-choice="1">可以连 3 一起排除</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>查相等时 3 已被证伪，左边也更小。改问最后一个不超过 4 的数时，3 仍可能是答案，丢掉之前必须保存它。找切口时要先写清当前比较能排除哪一侧的切口。</p>
+</div></div><h2 id="read">从例子推到规则</h2><p>普通查找保留的是“还可能包含目标的下标区间”。循环移位后要找的是升序被截断的地方。比较中点和右端值时，若中点更小，它自己可能恰好是最小值，要保留它。若元素能重复，相等的一次比较可能没有提供方向，最坏就无法保证每次减半。</p>
+<p>MSC 中的两个数组中位数问题还可以把二分对象换成<strong>从第一行拿走多少个数</strong>。设两行长度分别为 <span class="math" data-tex="m">m</span>、<span class="math" data-tex="n">n</span>，左边合计需要 <span class="math" data-tex="H=\lfloor (m+n+1)/2\rfloor ">H=\lfloor (m+n+1)/2\rfloor </span> 个。第一行拿 <span class="math" data-tex="i">i</span> 个后第二行就拿 <span class="math" data-tex="H-i">H-i</span> 个。沿切口想象下表。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>行</th>
+<th>切口左边</th>
+<th>切口右边</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第一行</td>
+<td>1,4</td>
+<td>8</td>
+</tr>
+<tr>
+<td>第二行</td>
+<td>2</td>
+<td>6,7</td>
+</tr>
+</tbody>
+</table></div>
+<p>两行各自有序，只需交叉检查 <span class="math" data-tex="4\le 6">4\le 6</span>、<span class="math" data-tex="2\le 8">2\le 8</span>。若第一行左末值过大，就少拿第一行。若第二行左末值过大，就多拿第一行。上表左侧恰有三个数，且都不大于右侧。总长为偶数，取左侧最大值 4 和右侧最小值 6 的平均值 5。总长为奇数只取左侧最大值。空的左半用负无穷参加比较，空的右半用正无穷，避免越界。</p>
+<h2 id="method">把推理写成步骤</h2><pre>升序 A 长 n，找 x。左端取 0，右端取 n−1
+两端未交错时，用左端加半段长度取下中点
+相等返回位置，偏小删左半含中点，偏大删右半含中点
+交错后报告不存在</pre><p>只删去已经证明不可能命中的位置，空区间才代表无解。每次至少排除一半候选，最坏 <span class="math" data-tex="O(\log (n+1))">O(\log (n+1))</span> 次，迭代版只存三个下标。中位数题排除的对象换成了切口。</p>
+<h2 id="check">换一道题，先做第一步</h2><div class="task"><strong>题目　在有序表中二分查找</strong><p>在 <span class="math" data-tex="[10,20,30,40,50,60]">[10,20,30,40,50,60]</span> 中查找 40，给出比较过程与最坏时间。</p>
+<p><strong>先试一步</strong>　写出第一次比较后剩余的下标范围。</p>
+</div><details class="answer"><summary>核对这一小步</summary><p>中点已经比较过，下一轮不能再包含它。只剩一格仍要查，三次依次读到 30、50、40。</p>
+</details><div class="indexrow"><div><a class="" href="q0101.html">01-01 在有序表中二分查找</a><small>课件 03 第 7–9 页 · 扫描资料第 1 页</small></div><a class="" href="q0101.html#try">试一小步</a></div><div class="indexrow"><div><a class="" href="q0102.html">01-02 循环右移了多少位</a><small>课件 03 第 66 页 · 课件 03e 第 65 页</small></div><a class="" href="q0102.html#try">试一小步</a></div><div class="indexrow"><div><a class="" href="q0103.html">01-03 两个等长有序数组的中位数</a><small>2015 春 Q4 · 15 分 · 课件 03 第 64 页 · MSC 第 3 段 00:00–13:00</small></div><a class="" href="q0103.html#try">试一小步</a></div><div class="indexrow"><div><a class="" href="q0104.html">01-04 两个不等长有序数组的中位数</a><small>课件 03 第 64 页</small></div><a class="" href="q0104.html#try">试一小步</a></div><div class="indexrow"><div><a class="" href="q0105.html">01-05 有序数组加入两个数后的中位数</a><small>2020 南京 Q2 · 15 分</small></div><a class="" href="q0105.html#try">试一小步</a></div><nav><a class="" href="l012.html">← 上一课</a><a class="" href="l014.html">下一课 →</a></nav><div class="controls noPrint"><button data-print="full">打印讲义</button></div><footer>算法设计与分析　·　复习讲义　 /　<a href="index.html">回到首页</a>　<a href="sources.html">资料与口径</a></footer></main></div><script src="assets/katex.min.js"></script><script src="assets/index.js"></script><script src="assets/demos.js"></script><script src="assets/more.js"></script><script src="assets/app.js"></script></body></html>

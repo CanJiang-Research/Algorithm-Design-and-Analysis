@@ -1,0 +1,145 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>04-07 作业与工人的排班 · 算法设计与分析</title><link rel="stylesheet" href="assets/katex.min.css"><link rel="stylesheet" href="assets/site.css"><style>@media print{.task,.quiz{break-inside:avoid-page}.exercise .transfer,.exercise .noPrint,.exercise .lab+h3,.exercise section:has(> .lab){display:none!important}.exercise main:has(#task) .task:first-of-type{padding-bottom:8em}pre{word-break:break-word}.math .katex{white-space:normal}.scene{break-inside:avoid}}.blind main:has(#task) section:has(>.lab){display:none}.blind main:has(#task) .transfer{display:none}details:target{scroll-margin-top:14px}main h3+div.task{margin-top:.4em}</style></head><body><header><div><button data-nav aria-label="收起或打开目录">☰ 目录</button><a href="index.html" class="logo"><b>算法</b><span>设计与分析</span></a><a class="hdlinks" href="years.html">按卷练习</a><a class="hdlinks" href="compare.html">易混题</a><input id="find" type="search" placeholder="搜索题名、年份、知识点" aria-label="站内搜索" autocomplete="off"><section id="results"></section></div></header><div class="shell"><aside><strong>本页</strong><a class="" href="#try">我先试试</a><a class="" href="#transfer">易错与迁移</a><strong>本题</strong><a class="" href="#task">题目</a><a class="" href="#analysis">选法</a><a class="" href="#solution">详细解答</a><a class="" href="#exam">卷面答案</a><a class="" href="#program">参考程序</a><strong>查找与练习</strong><a class="" href="index.html">学习路线</a><a class="" href="years.html">按年份查题</a><a class="" href="compare.html">易混题对照</a><a class="" href="slides.html">按课件回查</a><a class="" href="questions.html">题目对照表</a><a class="" href="practice.html">随堂自测</a><a class="" href="formula.html">公式怎么读</a><strong>专题</strong><a class="" href="00.html">00 读懂第一段算法</a><a class="" href="c01.html">01 分治与排序</a><a class="" href="c02.html">02 动态规划</a><a class="" href="c03.html">03 贪心算法</a><a class="" href="c04.html">04 网络流与匹配</a><a class="" href="c05.html">05 图算法</a><a class="" href="c06.html">06 搜索与分支限界</a><a class="" href="c07.html">07 数组与数据结构</a><a class="" href="c08.html">08 复杂度与摊还分析</a><a class="" href="c09.html">09 随机算法与字符串匹配</a><a class="" href="c10.html">10 NP完全性与近似算法</a><a class="" href="c11.html">11 在线算法</a><a class="" href="c12.html">12 数学算法与博弈</a></aside><main data-study><div class="meta">历年试题 · 按原意重述　·　2020 南京 Q4 · 15 分</div><section id="task" class="task"><small>题目　04-07</small><h1 class="leak">作业与工人的排班</h1><h1 class="blindonly">按卷练习</h1><p><span class="math" data-tex="n">n</span> 个作业各需 <span class="math" data-tex="D">D</span> 天，<span class="math" data-tex="m">m</span> 个工人各有 <span class="math" data-tex="T">T</span> 个上班日，每个作业只有指定的 <span class="math" data-tex="N">N</span> 名工人能做。判断能否完成所有作业。 每个工人的可上班日期从给定日期中取，每个工人每天至多做一个作业。</p>
+</section><div class="controls noPrint"><button data-open="0">逐步学习 · 折叠答案</button><button data-open="1">直接复习 · 展开全部解析</button><button data-print="full">打印讲义</button><button data-print="exercise">打印练习卷</button></div><details class="answer"><summary>作答提示</summary><p><strong>作答提示</strong>　原题要求判定可行性，未指定必须用网络流。写清你采用的作业并行约定。</p>
+</details><h2 id="try">我先试试</h2><div class="task"><p>一个作业需两天，两名工人都只在周一有空，能否完成？</p>
+</div><details class="answer"><summary>提示一 · 找到决定性条件</summary><p>排班建模要让一个流量单位对应一次真实的工作安排。一个作业需要若干天，一个工人每天只有一次出勤机会。</p>
+</details><details class="answer"><summary>提示二 · 写下第一步</summary><p>需求边要全部饱和，共用资源的限制应由同一条边承担。</p>
+</details><details class="answer" id="analysis"><summary>题目分析 · 怎样从条件选方法</summary><p>把人数限制与日期限制分开。若只建工人节点，总工时虽够，两项工作仍可能争同一天。建立“工人和日期”节点可限制当天只能用一次，再建立“作业和日期”节点可限制同一作业同日不能重复推进。</p>
+<div class="note"><a class="" href="l044.html#read">回看这一步的知识点</a></div></details><details class="answer" id="solution"><summary>详细解答 · 分步推演与易错核对</summary><p>用两名工人都只能周一上班、作业需要两天来测试模型。只要两个人日就能完成时答案为可行，若必须分两天则不可行。先在答卷上说明所用假设，再决定是否保留作业日期层。</p>
+<h3>核对刚才那一步</h3><p>若每天至多推进一天，则只有一个有效日期。若允许两人同日并行就可以完成。两种解释决定作业与日期之间是否要再限流。</p>
+<p class="muted">再检查一次题目要求，下面的卷面解答给出完整结果和依据。</p></details><details class="answer" id="exam"><summary>考场怎么写 · 完整参考解答与依据</summary><p>按每个工人每天只能做一个作业，作业可分日接续、每天最多推进一天来建图。先为所有实际工作日去重。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>边</th>
+<th style="text-align:right">容量</th>
+<th>约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>源点 → 作业 <span class="math" data-tex="i">i</span></td>
+<td style="text-align:right"><span class="math" data-tex="D">D</span></td>
+<td>每个作业需要 <span class="math" data-tex="D">D</span> 天</td>
+</tr>
+<tr>
+<td>作业 i → (作业 <span class="math" data-tex="i">i</span>,日期 d)</td>
+<td style="text-align:right">1</td>
+<td>同一作业每天至多一次</td>
+</tr>
+<tr>
+<td>(作业 <span class="math" data-tex="i,d) \to  (">i,d) \to  (</span>工人 j,d)</td>
+<td style="text-align:right">1</td>
+<td><span class="math" data-tex="j">j</span> 合格且当天上班才连</td>
+</tr>
+<tr>
+<td>(工人 j,d) → 汇点</td>
+<td style="text-align:right">1</td>
+<td>同一工人当天不能分身</td>
+</tr>
+</tbody>
+</table></div>
+<p>最大流等于 nD 当且仅当可行。排班表可逐日送流，反过来整数流的每条单位路径就是一项排班。读中间流量为 1 的边可恢复方案。设建图后有 <span class="math" data-tex="V&#x27;">V&#x27;</span>、<span class="math" data-tex="E&#x27;">E&#x27;</span>，整数增广至多 nD 次，时间 <span class="math" data-tex="O(nD\cdot E&#x27;)">O(nD\cdot E&#x27;)</span>，空间 <span class="math" data-tex="O(V&#x27;+E&#x27;)">O(V&#x27;+E&#x27;)</span>。</p>
+<p><strong>原题的歧义</strong>　若 <span class="math" data-tex="D">D</span> 仅指总人日、允许多人同日推进，删掉作业日期层，直接连工人日期。若要求同一人全程负责且不要求连续，可把工人容量设成 <span class="math" data-tex="\lfloor T/D\rfloor ">\lfloor T/D\rfloor </span>，作业需求改成 1。若还要求连续，则需枚举合格连续时间段并检查冲突。例如两人都只在周一上班，一个作业需两天，按人日可做，按不同日不可做。</p>
+<p>下方代码按工人日期和作业日期建立索引。用有序映射去重时，每次查找、插入还需 <span class="math" data-tex="O(\log  V&#x27;)">O(\log  V&#x27;)</span> 时间。</p>
+</details><details class="answer" id="program"><summary>完整 C++17 程序与运行结果</summary><p><span class="math" data-tex="\mathrm{can}[i]">\mathrm{can}[i]</span> 给出能做作业 <span class="math" data-tex="i">i</span> 的工人，<span class="math" data-tex="\mathrm{days}[j]">\mathrm{days}[j]</span> 给出工人 <span class="math" data-tex="j">j</span> 可工作的日期。先去重，每项作业一天至多推进一次。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>cout &lt;&lt; boolalpha &lt;&lt; feasibleJobs({{0, 1}}, {{1}, {2}}, 2) &lt;&lt; endl;</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;algorithm&gt;
+#include &lt;iostream&gt;
+#include &lt;iterator&gt;
+#include &lt;map&gt;
+#include &lt;queue&gt;
+#include &lt;utility&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+using ll = long long;
+constexpr ll INF = 1LL &lt;&lt; 60;
+using vi = vector&lt;int&gt;;
+using pii = pair&lt;int, int&gt;;
+
+struct Flow {
+    struct Edge {
+        int to;
+        ll cap;
+    };
+
+    vector&lt;Edge&gt; e;
+    vector&lt;vi&gt; g;
+
+    explicit Flow(int n) : g(n) {}
+
+    int add(int u, int v, ll cap) {
+        int k = e.size();
+        g[u].push_back(k);
+        g[v].push_back(k + 1);
+        e.push_back({v, cap});
+        e.push_back({u, 0});
+        return k;
+    }
+
+    ll used(int id) const { return e[id ^ 1].cap; }
+
+    void send(int id, ll f) {
+        e[id].cap -= f;
+        e[id ^ 1].cap += f;
+    }
+
+    ll run(int s, int t, ll limit = INF) {
+        ll value = 0;
+        while (value &lt; limit) {
+            vi pre(g.size(), -1);
+            queue&lt;int&gt; q;
+            q.push(s);
+            pre[s] = -2;
+            while (!q.empty() &amp;&amp; pre[t] == -1) {
+                int u = q.front();
+                q.pop();
+                for (int k : g[u]) {
+                    int v = e[k].to;
+                    if (e[k].cap &gt; 0 &amp;&amp; pre[v] == -1) {
+                        pre[v] = k;
+                        q.push(v);
+                    }
+                }
+            }
+            if (pre[t] == -1) break;
+            ll f = limit - value;
+            for (int v = t; v != s; v = e[pre[v] ^ 1].to) f = min(f, e[pre[v]].cap);
+            for (int v = t; v != s; v = e[pre[v] ^ 1].to) send(pre[v], f);
+            value += f;
+        }
+        return value;
+    }
+};
+
+// 顶点依次编码为 s,a,b,c,d,t。按输入边顺序返回流量。
+
+bool feasibleJobs(const vector&lt;vi&gt;&amp; can, const vector&lt;vi&gt;&amp; days, int D) {
+    int n = can.size(), next = n + 2;
+    map&lt;pii, int&gt; worker, job;
+    for (int j = 0; j &lt; int(days.size()); j++)
+        for (int date : days[j])
+            if (!worker.count({j, date})) worker[{j, date}] = next++;
+    vector&lt;pii&gt; links;
+    for (int i = 0; i &lt; n; i++)
+        for (int j : can[i])
+            for (int date : days[j]) {
+                if (!job.count({i, date})) job[{i, date}] = next++;
+                links.emplace_back(job[{i, date}], worker[{j, date}]);
+            }
+    Flow g(next);
+    int s = n, t = n + 1;
+    for (int i = 0; i &lt; n; i++) g.add(s, i, D);
+    for (auto [key, v] : job) g.add(key.first, v, 1);
+    for (auto [u, v] : links) g.add(u, v, 1);
+    for (auto entry : worker) g.add(entry.second, t, 1);
+    return g.run(s, t) == ll(n) * D;
+}
+
+int main() {
+    cout &lt;&lt; boolalpha &lt;&lt; feasibleJobs({{0, 1}}, {{1}, {2}}, 2) &lt;&lt; endl;
+    return 0;
+}
+</code></pre><h3>运行结果</h3><pre>true
+</pre></details><section class="transfer"><h2 id="transfer">易错与迁移</h2><h3>换个条件再试试</h3><div class="meta">补充自测 · 不计入原题组数</div><div class="quiz"><strong>某作业需要两个工日，只有周一可以做。两名合格工人周一都有空。能否完成取决于什么？</strong><div class="line"><button data-choice="0">只取决于工人总数</button><button data-choice="1">同一作业能否在同一天由多人同时加工</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>允许并行时两人各贡献一个工日。若每天只能完成一个工日，就要给作业与日期的组合加容量 1，排班结果会改变。</p>
+</div></div></section><div class="tags noPrint"><a class="" href="l044.html#read">回看知识点</a><a class="" href="#task">回到题目</a><a class="" href="c04.html#practice">本章练习</a><a class="" href="years.html">按卷查题</a></div><nav><a class="" href="q0406.html">← 上一题</a><a class="" href="q0408.html">下一题 →</a></nav><footer>算法设计与分析　·　复习讲义　 /　<a href="index.html">回到首页</a>　<a href="sources.html">资料与口径</a></footer></main></div><script src="assets/katex.min.js"></script><script src="assets/index.js"></script><script src="assets/demos.js"></script><script src="assets/more.js"></script><script src="assets/app.js"></script></body></html>

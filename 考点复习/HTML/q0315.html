@@ -1,0 +1,67 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>03-15 单位作业按期完成的最大收益 · 算法设计与分析</title><link rel="stylesheet" href="assets/katex.min.css"><link rel="stylesheet" href="assets/site.css"><style>@media print{.task,.quiz{break-inside:avoid-page}.exercise .transfer,.exercise .noPrint,.exercise .lab+h3,.exercise section:has(> .lab){display:none!important}.exercise main:has(#task) .task:first-of-type{padding-bottom:8em}pre{word-break:break-word}.math .katex{white-space:normal}.scene{break-inside:avoid}}.blind main:has(#task) section:has(>.lab){display:none}.blind main:has(#task) .transfer{display:none}details:target{scroll-margin-top:14px}main h3+div.task{margin-top:.4em}</style></head><body><header><div><button data-nav aria-label="收起或打开目录">☰ 目录</button><a href="index.html" class="logo"><b>算法</b><span>设计与分析</span></a><a class="hdlinks" href="years.html">按卷练习</a><a class="hdlinks" href="compare.html">易混题</a><input id="find" type="search" placeholder="搜索题名、年份、知识点" aria-label="站内搜索" autocomplete="off"><section id="results"></section></div></header><div class="shell"><aside><strong>本页</strong><a class="" href="#try">我先试试</a><a class="" href="#transfer">易错与迁移</a><strong>本题</strong><a class="" href="#task">题目</a><a class="" href="#analysis">选法</a><a class="" href="#solution">详细解答</a><a class="" href="#exam">卷面答案</a><a class="" href="#program">参考程序</a><strong>查找与练习</strong><a class="" href="index.html">学习路线</a><a class="" href="years.html">按年份查题</a><a class="" href="compare.html">易混题对照</a><a class="" href="slides.html">按课件回查</a><a class="" href="questions.html">题目对照表</a><a class="" href="practice.html">随堂自测</a><a class="" href="formula.html">公式怎么读</a><strong>专题</strong><a class="" href="00.html">00 读懂第一段算法</a><a class="" href="c01.html">01 分治与排序</a><a class="" href="c02.html">02 动态规划</a><a class="" href="c03.html">03 贪心算法</a><a class="" href="c04.html">04 网络流与匹配</a><a class="" href="c05.html">05 图算法</a><a class="" href="c06.html">06 搜索与分支限界</a><a class="" href="c07.html">07 数组与数据结构</a><a class="" href="c08.html">08 复杂度与摊还分析</a><a class="" href="c09.html">09 随机算法与字符串匹配</a><a class="" href="c10.html">10 NP完全性与近似算法</a><a class="" href="c11.html">11 在线算法</a><a class="" href="c12.html">12 数学算法与博弈</a></aside><main data-study><div class="meta">课件练习　·　课件 05 第 50 页</div><section id="task" class="task"><small>题目　03-15</small><h1 class="leak">单位作业按期完成的最大收益</h1><h1 class="blindonly">按卷练习</h1><p>每项作业耗时 1，作业 <span class="math" data-tex="i">i</span> 在截止时刻 <span class="math" data-tex="d_{i}">d_{i}</span> 之前或恰好完成可得收益 <span class="math" data-tex="p_{i}">p_{i}</span>。机器每次只能做一个，求最大收益并证明。</p>
+</section><div class="controls noPrint"><button data-open="0">逐步学习 · 折叠答案</button><button data-open="1">直接复习 · 展开全部解析</button><button data-print="full">打印讲义</button><button data-print="exercise">打印练习卷</button></div><h2 id="try">我先试试</h2><div class="task"><p>若高收益任务截止时刻是 3，三个时隙全空，先把它放哪格？</p>
+</div><details class="answer"><summary>提示一 · 找到决定性条件</summary><p>单位作业调度把每件作业放入一个整数时间槽。截止时刻限制可选的最晚槽位，收益决定优先级。</p>
+</details><details class="answer"><summary>提示二 · 写下第一步</summary><p>高收益作业先占位，尽量留出早期时隙。</p>
+</details><details class="answer" id="analysis"><summary>题目分析 · 怎样从条件选方法</summary><p>先安排高收益作业，在所有不晚于截止时间的空位中选最晚一个。把一项作业往后挪到合法空位，不损失收益，还给截止更急的作业留出前面的槽。无空位时才放弃。</p>
+<div class="note"><a class="" href="l035.html#read">回看这一步的知识点</a></div></details><details class="answer" id="solution"><summary>详细解答 · 分步推演与易错核对</summary><p>作业按 (截止,收益) 给为 <span class="math" data-tex="(2,50)">(2,50)</span>、<span class="math" data-tex="(1,40)">(1,40)</span>、<span class="math" data-tex="(2,30)">(2,30)</span>。若把 50 放第一格，就挤掉只能用第一格的 40。把 50 放第二格，前两件均可按时完成，第三件再也找不到合法位置。</p>
+<h3>核对刚才那一步</h3><p>先放第 3 格。若放第 1 格，稍后截止为 1 的任务就可能无处可放。移动到最迟空位能保留更早的机会。</p>
+<p class="muted">再检查一次题目要求，下面的卷面解答给出完整结果和依据。</p></details><details class="answer" id="exam"><summary>考场怎么写 · 完整参考解答与依据</summary><p>按收益降序，跳过非正收益。对每项在不晚于 <span class="math" data-tex="\min (d_{i},n)">\min (d_{i},n)</span> 的空槽中选最晚的，没有就放弃。若要提速，用并查集 <span class="math" data-tex="\mathrm{find}(t)">\mathrm{find}(t)</span> 表示不晚于 <span class="math" data-tex="t">t</span> 的最晚空槽，0 为无位置。占了 <span class="math" data-tex="t">t</span> 就令 <span class="math" data-tex="\mathrm{parent}[t]=\mathrm{find}(t-1)">\mathrm{parent}[t]=\mathrm{find}(t-1)</span>。</p>
+<p>例 (截止,收益)=(2,50),(1,40),(2,30)。第一项放第 2 格，第二项放第 1 格，第三项放弃，总收益 <strong>90</strong>。</p>
+<p>取一个满足已固定安排的最优排程。新作业若原在更早时隙，可与目标槽交换，原占用者提前仍按期。若未安排，就替换目标槽中的未固定作业，它的收益不会更高。若无空槽，在固定前缀下也无法再放。归纳即得最优。朴素找槽 <span class="math" data-tex="O(n^{2})">O(n^{2})</span>，用平衡树找前驱可保证含排序 <span class="math" data-tex="O(n \log  n)">O(n \log  n)</span>，空间 <span class="math" data-tex="O(n)">O(n)</span>。</p>
+</details><details class="answer" id="program"><summary>完整 C++17 程序与运行结果</summary><p>每个作业为 (截止时刻,收益)。返回总收益和每个时隙的作业编号，<span class="math" data-tex="-1">-1</span> 表示空闲。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>auto [value, order] = deadlines({{2, 50}, {1, 40}, {2, 30}});
+    cout &lt;&lt; value &lt;&lt; endl;
+    show(order);</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;algorithm&gt;
+#include &lt;iostream&gt;
+#include &lt;iterator&gt;
+#include &lt;numeric&gt;
+#include &lt;set&gt;
+#include &lt;utility&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+using ll = long long;
+using vi = vector&lt;int&gt;;
+using pii = pair&lt;int, int&gt;;
+
+pair&lt;ll, vi&gt; deadlines(const vector&lt;pii&gt;&amp; a) {
+    int n = a.size();
+    vi id(n), slot(n, -1);
+    iota(id.begin(), id.end(), 0);
+    sort(id.begin(), id.end(), [&amp;](int i, int j) { return a[i].second &gt; a[j].second; });
+    set&lt;int&gt; free;
+    for (int t = 1; t &lt;= n; t++) free.insert(t);
+    ll ans = 0;
+    for (int i : id) {
+        auto [d, p] = a[i];
+        auto it = free.upper_bound(d);
+        if (it == free.begin() || p &lt;= 0) continue;
+        --it;
+        slot[*it - 1] = i;
+        free.erase(it);
+        ans += p;
+    }
+    return {ans, slot};
+}
+
+template &lt;class Range&gt; void show(const Range&amp; row) {
+    bool first = true;
+    for (const auto&amp; x : row) {
+        if (!first) cout &lt;&lt; &#x27; &#x27;;
+        cout &lt;&lt; x;
+        first = false;
+    }
+    cout &lt;&lt; &#x27;\n&#x27;;
+}
+
+int main() {
+    auto [value, order] = deadlines({{2, 50}, {1, 40}, {2, 30}});
+    cout &lt;&lt; value &lt;&lt; endl;
+    show(order);
+    return 0;
+}
+</code></pre><h3>运行结果</h3><pre>90
+1 0 -1
+</pre><h3>单文件版的自测</h3><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>deadlines({{2, 50}, {1, 40}, {2, 30}}).first == 90</pre></details><section class="transfer"><h2 id="transfer">易错与迁移</h2><h3>换个条件再试试</h3><div class="meta">补充自测 · 不计入原题组数</div><div class="quiz"><strong>两个单位作业分别为甲（截止 2、收益 10）和乙（截止 1、收益 9）。甲先被选中，放在哪个时段？</strong><div class="line"><button data-choice="0">第 1 个</button><button data-choice="1">第 2 个</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>甲可以晚一点完成，乙只有第 1 个时段可以用。把甲尽量往后放，两件都能按时完成，总收益为 19。</p>
+</div></div></section><div class="tags noPrint"><a class="" href="l035.html#read">回看知识点</a><a class="" href="#task">回到题目</a><a class="" href="c03.html#practice">本章练习</a><a class="" href="years.html">按卷查题</a></div><nav><a class="" href="q0314.html">← 上一题</a><a class="" href="q0316.html">下一题 →</a></nav><footer>算法设计与分析　·　复习讲义　 /　<a href="index.html">回到首页</a>　<a href="sources.html">资料与口径</a></footer></main></div><script src="assets/katex.min.js"></script><script src="assets/index.js"></script><script src="assets/demos.js"></script><script src="assets/more.js"></script><script src="assets/app.js"></script></body></html>

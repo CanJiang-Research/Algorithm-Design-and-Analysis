@@ -1,0 +1,33 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>12-08 普通 Nim 与台阶 Nim · 算法设计与分析</title><link rel="stylesheet" href="assets/katex.min.css"><link rel="stylesheet" href="assets/site.css"><style>@media print{.task,.quiz{break-inside:avoid-page}.exercise .transfer,.exercise .noPrint,.exercise .lab+h3,.exercise section:has(> .lab){display:none!important}.exercise main:has(#task) .task:first-of-type{padding-bottom:8em}pre{word-break:break-word}.math .katex{white-space:normal}.scene{break-inside:avoid}}.blind main:has(#task) section:has(>.lab){display:none}.blind main:has(#task) .transfer{display:none}details:target{scroll-margin-top:14px}main h3+div.task{margin-top:.4em}</style></head><body><header><div><button data-nav aria-label="收起或打开目录">☰ 目录</button><a href="index.html" class="logo"><b>算法</b><span>设计与分析</span></a><a class="hdlinks" href="years.html">按卷练习</a><a class="hdlinks" href="compare.html">易混题</a><input id="find" type="search" placeholder="搜索题名、年份、知识点" aria-label="站内搜索" autocomplete="off"><section id="results"></section></div></header><div class="shell"><aside><strong>本页</strong><a class="" href="#try">我先试试</a><a class="" href="#transfer">易错与迁移</a><strong>本题</strong><a class="" href="#task">题目</a><a class="" href="#analysis">选法</a><a class="" href="#solution">详细解答</a><a class="" href="#exam">卷面答案</a><a class="" href="#program">参考程序</a><strong>查找与练习</strong><a class="" href="index.html">学习路线</a><a class="" href="years.html">按年份查题</a><a class="" href="compare.html">易混题对照</a><a class="" href="slides.html">按课件回查</a><a class="" href="questions.html">题目对照表</a><a class="" href="practice.html">随堂自测</a><a class="" href="formula.html">公式怎么读</a><strong>专题</strong><a class="" href="00.html">00 读懂第一段算法</a><a class="" href="c01.html">01 分治与排序</a><a class="" href="c02.html">02 动态规划</a><a class="" href="c03.html">03 贪心算法</a><a class="" href="c04.html">04 网络流与匹配</a><a class="" href="c05.html">05 图算法</a><a class="" href="c06.html">06 搜索与分支限界</a><a class="" href="c07.html">07 数组与数据结构</a><a class="" href="c08.html">08 复杂度与摊还分析</a><a class="" href="c09.html">09 随机算法与字符串匹配</a><a class="" href="c10.html">10 NP完全性与近似算法</a><a class="" href="c11.html">11 在线算法</a><a class="" href="c12.html">12 数学算法与博弈</a></aside><main data-study><div class="meta">补充练习　·　扫描资料第 13 页</div><section id="task" class="task"><small>题目　12-08</small><h1 class="leak">普通 Nim 与台阶 Nim</h1><h1 class="blindonly">按卷练习</h1><p>普通 Nim 每次从一堆取任意正数，取完最后一颗者胜。怎么判先手？台阶版每次从某级搬任意正数到下一级，0 级不能再动。</p>
+</section><div class="controls noPrint"><button data-open="0">逐步学习 · 折叠答案</button><button data-open="1">直接复习 · 展开全部解析</button><button data-print="full">打印讲义</button><button data-print="exercise">打印练习卷</button></div><h2 id="try">我先试试</h2><div class="task"><p>对三堆 1、2、3 按位异或，再把第三堆降到 2 重新计算。</p>
+</div><details class="answer"><summary>提示一 · 找到决定性条件</summary><p>普通 Nim 的局面由各堆数量的按位异或决定。异或中相同的位出现偶数次会抵消，改变一堆就会改变总异或。</p>
+</details><details class="answer"><summary>提示二 · 写下第一步</summary><p>异或和为零时无法一步走到另一个零局面。</p>
+</details><details class="answer" id="analysis"><summary>题目分析 · 怎样从条件选方法</summary><p>若总异或为非零 <span class="math" data-tex="X">X</span>，找一堆在 <span class="math" data-tex="X">X</span> 的最高有效位上也为 1。将这一堆与 <span class="math" data-tex="X">X</span> 异或后，该最高位从 1 变 0，更高位不动，因此确实能通过拿走若干颗实现。新总异或随之归零。</p>
+<div class="note"><a class="" href="l126.html#read">回看这一步的知识点</a></div></details><details class="answer" id="solution"><summary>详细解答 · 分步推演与易错核对</summary><p>3、4、5 的二进制为 011、100、101，异或得 010。把 3 降到 1 后三堆异或为零。台阶版若从偶数级往下搬，下一手可把相同数量继续向下搬，恢复奇数级的原有数量。</p>
+<h3>核对刚才那一步</h3><p>原来异或为零，改后为 1。普通规则下任意改变一堆都会破坏零异或。台阶版只计奇数级，不能把所有台阶当成互相独立的普通堆。</p>
+<p class="muted">再检查一次题目要求，下面的卷面解答给出完整结果和依据。</p></details><details class="answer" id="exam"><summary>考场怎么写 · 完整参考解答与依据</summary><p>普通版计算 <span class="math" data-tex="X=a_{1} \oplus \ldots  \oplus a_{n}">X=a_{1} \oplus \ldots  \oplus a_{n}</span>。零局面改变一堆必使异或非零。非零时找含 <span class="math" data-tex="X">X</span> 最高位 1 的一堆 <span class="math" data-tex="a">a</span>，把它降成 <span class="math" data-tex="a \oplus X">a \oplus X</span>，该值更小且新异或为零。终局异或为 0，故 <strong><span class="math" data-tex="X\ne 0">X\ne 0</span> 时先手必胜</strong>。例 <span class="math" data-tex="[3,4,5]">[3,4,5]</span> 的异或是 2，把 3 降到 1 即可。</p>
+<p>台阶版只异或奇数级。奇数级往下搬相当于从一堆取走，可按普通版归零。对方若从偶数级搬到奇数级，就将同样数量继续往下搬一级，恢复奇数级原状。总高度势严格下降保证结束。两版均 <span class="math" data-tex="O(n)">O(n)</span> 时间、<span class="math" data-tex="O(1)">O(1)</span> 额外空间。</p>
+</details><details class="answer" id="program"><summary>完整 C++17 程序与运行结果</summary><p>stairs 为真时 <span class="math" data-tex="a[0]">a[0]</span> 代表第 1 级，只异或奇数级。返回是否先手必胜。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>vi a{3, 4, 5};
+    cout &lt;&lt; boolalpha &lt;&lt; nimWin(a) &lt;&lt; &quot; &quot; &lt;&lt; nimWin(a, true) &lt;&lt; endl;</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+using vi = vector&lt;int&gt;;
+
+bool nimWin(const vi&amp; a, bool stairs = false) {
+    int x = 0;
+    for (int i = 0; i &lt; int(a.size()); i++)
+        if (!stairs || i % 2 == 0) x ^= a[i];
+    return x != 0;
+}
+
+int main() {
+    vi a{3, 4, 5};
+    cout &lt;&lt; boolalpha &lt;&lt; nimWin(a) &lt;&lt; &quot; &quot; &lt;&lt; nimWin(a, true) &lt;&lt; endl;
+    return 0;
+}
+</code></pre><h3>运行结果</h3><pre>true true
+</pre></details><section class="transfer"><h2 id="transfer">易错与迁移</h2><h3>换个条件再试试</h3><div class="meta">补充自测 · 不计入原题组数</div><div class="quiz"><strong>普通 Nim 有三堆，数量为 1、2、3，取完最后一颗获胜。双方最优时先手能赢吗？</strong><div class="line"><button data-choice="1">不能</button><button data-choice="0">能，三堆大小互不相同</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>1 与 2 按位异或得到 3，再与 3 异或得到 0。零异或局面经合法一步会变成非零，对方可以再把它调回零。</p>
+</div></div></section><div class="tags noPrint"><a class="" href="l126.html#read">回看知识点</a><a class="" href="#task">回到题目</a><a class="" href="c12.html#practice">本章练习</a><a class="" href="years.html">按卷查题</a></div><nav><a class="" href="q1207.html">← 上一题</a><a class="" href="q1209.html">下一题 →</a></nav><footer>算法设计与分析　·　复习讲义　 /　<a href="index.html">回到首页</a>　<a href="sources.html">资料与口径</a></footer></main></div><script src="assets/katex.min.js"></script><script src="assets/index.js"></script><script src="assets/demos.js"></script><script src="assets/more.js"></script><script src="assets/app.js"></script></body></html>

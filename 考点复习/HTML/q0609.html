@@ -1,0 +1,101 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>06-09 四人四作业的最低分配成本 · 算法设计与分析</title><link rel="stylesheet" href="assets/katex.min.css"><link rel="stylesheet" href="assets/site.css"><style>@media print{.task,.quiz{break-inside:avoid-page}.exercise .transfer,.exercise .noPrint,.exercise .lab+h3,.exercise section:has(> .lab){display:none!important}.exercise main:has(#task) .task:first-of-type{padding-bottom:8em}pre{word-break:break-word}.math .katex{white-space:normal}.scene{break-inside:avoid}}.blind main:has(#task) section:has(>.lab){display:none}.blind main:has(#task) .transfer{display:none}details:target{scroll-margin-top:14px}main h3+div.task{margin-top:.4em}</style></head><body><header><div><button data-nav aria-label="收起或打开目录">☰ 目录</button><a href="index.html" class="logo"><b>算法</b><span>设计与分析</span></a><a class="hdlinks" href="years.html">按卷练习</a><a class="hdlinks" href="compare.html">易混题</a><input id="find" type="search" placeholder="搜索题名、年份、知识点" aria-label="站内搜索" autocomplete="off"><section id="results"></section></div></header><div class="shell"><aside><strong>本页</strong><a class="" href="#try">我先试试</a><a class="" href="#transfer">易错与迁移</a><strong>本题</strong><a class="" href="#task">题目</a><a class="" href="#analysis">选法</a><a class="" href="#solution">详细解答</a><a class="" href="#exam">卷面答案</a><a class="" href="#program">参考程序</a><strong>查找与练习</strong><a class="" href="index.html">学习路线</a><a class="" href="years.html">按年份查题</a><a class="" href="compare.html">易混题对照</a><a class="" href="slides.html">按课件回查</a><a class="" href="questions.html">题目对照表</a><a class="" href="practice.html">随堂自测</a><a class="" href="formula.html">公式怎么读</a><strong>专题</strong><a class="" href="00.html">00 读懂第一段算法</a><a class="" href="c01.html">01 分治与排序</a><a class="" href="c02.html">02 动态规划</a><a class="" href="c03.html">03 贪心算法</a><a class="" href="c04.html">04 网络流与匹配</a><a class="" href="c05.html">05 图算法</a><a class="" href="c06.html">06 搜索与分支限界</a><a class="" href="c07.html">07 数组与数据结构</a><a class="" href="c08.html">08 复杂度与摊还分析</a><a class="" href="c09.html">09 随机算法与字符串匹配</a><a class="" href="c10.html">10 NP完全性与近似算法</a><a class="" href="c11.html">11 在线算法</a><a class="" href="c12.html">12 数学算法与博弈</a></aside><main data-study><div class="meta">课件练习　·　课件 12 第 27–37 页 · MSC 第 2 段 00:00–11:00</div><section id="task" class="task"><small>题目　06-09</small><h1 class="leak">四人四作业的最低分配成本</h1><h1 class="blindonly">按卷练习</h1><p>按人员 <span class="math" data-tex="P_{1}">P_{1}</span> 至 <span class="math" data-tex="P_{4}">P_{4}</span> 各分配一个不同作业。<span class="math" data-tex="J_{1}">J_{1}</span> 必须早于 <span class="math" data-tex="J_{3}">J_{3}</span>、<span class="math" data-tex="J_{4}">J_{4}</span>，<span class="math" data-tex="J_{2}">J_{2}</span> 必须早于 <span class="math" data-tex="J_{4}">J_{4}</span>。下列为按人员分行、作业分列的代价。求拓扑序、根下界与最优分配。</p>
+<div class="formula" data-tex="\begin{bmatrix}29&amp;19&amp;17&amp;12\\32&amp;30&amp;26&amp;28\\3&amp;21&amp;7&amp;9\\18&amp;13&amp;10&amp;15\end{bmatrix}">\begin{bmatrix}29&amp;19&amp;17&amp;12\\32&amp;30&amp;26&amp;28\\3&amp;21&amp;7&amp;9\\18&amp;13&amp;10&amp;15\end{bmatrix}</div></section><div class="controls noPrint"><button data-open="0">逐步学习 · 折叠答案</button><button data-open="1">直接复习 · 展开全部解析</button><button data-print="full">打印讲义</button><button data-print="exercise">打印练习卷</button></div><h2 id="try">我先试试</h2><div class="task"><p>写下每个作业尚未完成的前置作业数，先看哪些为零。</p>
+</div><details class="answer"><summary>提示一 · 找到决定性条件</summary><p>分支限界把“哪些分配合法”和“哪些分配仍可能更好”分开处理。拓扑序控制先后关系，成本下界控制是否继续搜索。</p>
+</details><details class="answer"><summary>提示二 · 写下第一步</summary><p>入度决定哪些作业能选，矩阵约简决定哪些分支值得继续。</p>
+</details><details class="answer" id="analysis"><summary>题目分析 · 怎样从条件选方法</summary><p>每个人恰做一个作业，每个作业恰分给一人。从一行或一列统一减去一个数，所有完整方案的代价都减少同样多。把能减掉的最小值相加得到下界，矩阵里的剩余费用则表示还需补付的部分。</p>
+<div class="note"><a class="" href="l064.html#read">回看这一步的知识点</a></div></details><details class="answer" id="solution"><summary>详细解答 · 分步推演与易错核对</summary><p>初始只有 <span class="math" data-tex="J_{1}">J_{1}</span>、<span class="math" data-tex="J_{2}">J_{2}</span> 无前置条件。第一行最小的 12 对应 <span class="math" data-tex="J_{4}">J_{4}</span>，此时不能选，但保留它参与放宽后的下界仍然安全。得到可行成本 70 后，再用约简矩阵判断以 <span class="math" data-tex="J_{1}">J_{1}</span> 开头是否还值得尝试。</p>
+<h3>核对刚才那一步</h3><p>第一层只有 <span class="math" data-tex="J_{1}">J_{1}</span>、<span class="math" data-tex="J_{2}">J_{2}</span> 可选。约简得到的低费用如果违反偏序，不能用来更新最好可行方案，但仍可作下界。</p>
+<p class="muted">再检查一次题目要求，下面的卷面解答给出完整结果和依据。</p></details><details class="answer" id="exam"><summary>考场怎么写 · 完整参考解答与依据</summary><p>每层只选未分配且当前入度为 0 的作业，删其出边，回溯恢复。根可选 <span class="math" data-tex="J_{1}">J_{1}</span> 或 <span class="math" data-tex="J_{2}">J_{2}</span>。这样生成且只生成合法拓扑序。</p>
+<p>每行分别减 12、26、3、10，再给第二列减 3。完整方案每行每列恰取一个，所有方案共同扣去 <strong>54</strong>。剩下非负，54 就是下界。</p>
+<div class="formula" data-tex="\begin{bmatrix}17&amp;4&amp;5&amp;0\\6&amp;1&amp;0&amp;2\\0&amp;15&amp;4&amp;6\\8&amp;0&amp;0&amp;5\end{bmatrix}">\begin{bmatrix}17&amp;4&amp;5&amp;0\\6&amp;1&amp;0&amp;2\\0&amp;15&amp;4&amp;6\\8&amp;0&amp;0&amp;5\end{bmatrix}</div><p>选中一项就把该约简值加回当前下界。先试 <span class="math" data-tex="J_{2}\to J_{1}\to J_{3}\to J_{4}">J_{2}\to J_{1}\to J_{3}\to J_{4}</span>，原成本 <span class="math" data-tex="19+32+7+15=73">19+32+7+15=73</span>。改为 <strong><span class="math" data-tex="J_{2}\to J_{1}\to J_{4}\to J_{3}">J_{2}\to J_{1}\to J_{4}\to J_{3}</span></strong>，原成本 <strong><span class="math" data-tex="19+32+9+10=70">19+32+9+10=70</span></strong>。此时以 <span class="math" data-tex="J_{1}">J_{1}</span> 开头的所有分支下界 <span class="math" data-tex="54+17=71">54+17=71</span>，可以剪掉。</p>
+<p>独立枚举核对，1234、1243、1324、2134、2143 的总成本依次为 81、78、91、73、70。约简 <span class="math" data-tex="O(n^{2})">O(n^{2})</span>，最坏仍可有 <span class="math" data-tex="n!">n!</span> 个完整方案。若只求一个拓扑序，每步任选入度 0 点，用队列 <span class="math" data-tex="O(V+E)">O(V+E)</span>。</p>
+</details><details class="answer" id="program"><summary>完整 C++17 程序与运行结果</summary><p>reduceCost 对费用矩阵做行列约简。precedence 为 (先做,后做)，返回根下界、最优成本和作业顺序。作业从 0 编号，无法排完时最优成本为 INF。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>auto [bound, cost, jobs] =
+        jobOrder({{29, 19, 17, 12}, {32, 30, 26, 28}, {3, 21, 7, 9}, {18, 13, 10, 15}},
+                 {{0, 2}, {0, 3}, {1, 3}});
+    cout &lt;&lt; bound &lt;&lt; &quot; &quot; &lt;&lt; cost &lt;&lt; endl;
+    show(jobs);</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;algorithm&gt;
+#include &lt;iostream&gt;
+#include &lt;iterator&gt;
+#include &lt;tuple&gt;
+#include &lt;utility&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+using ll = long long;
+constexpr ll INF = 1LL &lt;&lt; 60;
+using vi = vector&lt;int&gt;;
+using vl = vector&lt;ll&gt;;
+using pii = pair&lt;int, int&gt;;
+using Matrix = vector&lt;vl&gt;;
+
+ll reduceCost(Matrix&amp; a) {
+    int n = a.size();
+    ll cost = 0;
+    for (int pass = 0; pass &lt; 2; pass++)
+        for (int i = 0; i &lt; n; i++) {
+            auto cell = [&amp;](int j) -&gt; ll&amp; { return pass ? a[j][i] : a[i][j]; };
+            ll v = INF;
+            for (int j = 0; j &lt; n; j++) v = min(v, cell(j));
+            if (v == INF) return INF;
+            cost += v;
+            for (int j = 0; j &lt; n; j++)
+                if (cell(j) != INF) cell(j) -= v;
+        }
+    return cost;
+}
+
+tuple&lt;ll, ll, vi&gt; jobOrder(Matrix a, const vector&lt;pii&gt;&amp; precedence) {
+    int n = a.size();
+    vector&lt;vi&gt; next(n);
+    vi deg(n), used(n), path, ans;
+    for (auto [u, v] : precedence) {
+        next[u].push_back(v);
+        deg[v]++;
+    }
+    ll base = reduceCost(a), best = INF;
+    auto rec = [&amp;](auto&amp;&amp; self, int i, ll value) -&gt; void {
+        if (value &gt;= best) return;
+        if (i == n) {
+            best = value;
+            ans = path;
+            return;
+        }
+        for (int j = 0; j &lt; n; j++)
+            if (!used[j] &amp;&amp; !deg[j] &amp;&amp; a[i][j] != INF) {
+                used[j] = 1;
+                path.push_back(j);
+                for (int v : next[j]) --deg[v];
+                self(self, i + 1, value + a[i][j]);
+                for (int v : next[j]) ++deg[v];
+                path.pop_back();
+                used[j] = 0;
+            }
+    };
+    rec(rec, 0, base);
+    return {base, best, ans};
+}
+
+template &lt;class Range&gt; void show(const Range&amp; row) {
+    bool first = true;
+    for (const auto&amp; x : row) {
+        if (!first) cout &lt;&lt; &#x27; &#x27;;
+        cout &lt;&lt; x;
+        first = false;
+    }
+    cout &lt;&lt; &#x27;\n&#x27;;
+}
+
+int main() {
+    auto [bound, cost, jobs] =
+        jobOrder({{29, 19, 17, 12}, {32, 30, 26, 28}, {3, 21, 7, 9}, {18, 13, 10, 15}},
+                 {{0, 2}, {0, 3}, {1, 3}});
+    cout &lt;&lt; bound &lt;&lt; &quot; &quot; &lt;&lt; cost &lt;&lt; endl;
+    show(jobs);
+    return 0;
+}
+</code></pre><h3>运行结果</h3><pre>54 70
+1 0 3 2
+</pre></details><section class="transfer"><h2 id="transfer">易错与迁移</h2><h3>换个条件再试试</h3><div class="meta">补充自测 · 不计入原题组数</div><div class="quiz"><strong>最小化分配成本，已经有总成本 18 的完整方案。某分支已花 12，剩余至少还要 7，能否剪掉？</strong><div class="line"><button data-choice="1">能</button><button data-choice="0">不能，12 小于 18</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>这个分支的最终成本至少是 <span class="math" data-tex="12+7=19">12+7=19</span>。即使达到下界也不如已有的 18，因此无需继续搜索。</p>
+</div></div></section><div class="tags noPrint"><a class="" href="l064.html#read">回看知识点</a><a class="" href="#task">回到题目</a><a class="" href="c06.html#practice">本章练习</a><a class="" href="years.html">按卷查题</a></div><nav><a class="" href="q0608.html">← 上一题</a><a class="" href="q0610.html">下一题 →</a></nav><footer>算法设计与分析　·　复习讲义　 /　<a href="index.html">回到首页</a>　<a href="sources.html">资料与口径</a></footer></main></div><script src="assets/katex.min.js"></script><script src="assets/index.js"></script><script src="assets/demos.js"></script><script src="assets/more.js"></script><script src="assets/app.js"></script></body></html>

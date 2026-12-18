@@ -1,0 +1,38 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>09 随机算法与字符串匹配 · 算法设计与分析</title><link rel="stylesheet" href="assets/katex.min.css"><link rel="stylesheet" href="assets/site.css"><style>@media print{.task,.quiz{break-inside:avoid-page}.exercise .transfer,.exercise .noPrint,.exercise .lab+h3,.exercise section:has(> .lab){display:none!important}.exercise main:has(#task) .task:first-of-type{padding-bottom:8em}pre{word-break:break-word}.math .katex{white-space:normal}.scene{break-inside:avoid}}.blind main:has(#task) section:has(>.lab){display:none}.blind main:has(#task) .transfer{display:none}details:target{scroll-margin-top:14px}main h3+div.task{margin-top:.4em}</style></head><body><header><div><button data-nav aria-label="收起或打开目录">☰ 目录</button><a href="index.html" class="logo"><b>算法</b><span>设计与分析</span></a><a class="hdlinks" href="years.html">按卷练习</a><a class="hdlinks" href="compare.html">易混题</a><input id="find" type="search" placeholder="搜索题名、年份、知识点" aria-label="站内搜索" autocomplete="off"><section id="results"></section></div></header><div class="shell"><aside><strong>本页</strong><a class="" href="#pre">预备课 · 等可能、条件与期望</a><a class="" href="#intro">课件知识精讲</a><a class="" href="#practice">对应题目与逐题详解</a><a class="" href="#recall">易错点与自测</a><strong>查找与练习</strong><a class="" href="index.html">学习路线</a><a class="" href="years.html">按年份查题</a><a class="" href="compare.html">易混题对照</a><a class="" href="slides.html">按课件回查</a><a class="" href="questions.html">题目对照表</a><a class="" href="practice.html">随堂自测</a><a class="" href="formula.html">公式怎么读</a><strong>专题</strong><a class="" href="00.html">00 读懂第一段算法</a><a class="" href="c01.html">01 分治与排序</a><a class="" href="c02.html">02 动态规划</a><a class="" href="c03.html">03 贪心算法</a><a class="" href="c04.html">04 网络流与匹配</a><a class="" href="c05.html">05 图算法</a><a class="" href="c06.html">06 搜索与分支限界</a><a class="" href="c07.html">07 数组与数据结构</a><a class="" href="c08.html">08 复杂度与摊还分析</a><a class="on" href="c09.html">09 随机算法与字符串匹配</a><a class="" href="c10.html">10 NP完全性与近似算法</a><a class="" href="c11.html">11 在线算法</a><a class="" href="c12.html">12 数学算法与博弈</a></aside><main data-study><small>专题 09　/　6 节课 · 9 组原题</small><h1>随机算法与字符串匹配</h1><nav><a class="primary" href="l091.html">从第一节开始 →</a><a class="" href="#practice">直接找题</a>　<a class="" href="r09.html">考前速记</a></nav><h2 id="pre">预备课 · 等可能、条件与期望</h2><p>把所有可能的结果放在一起叫样本空间。两次独立抛公平硬币，正正、正反、反正、反反各占四分之一。恰好一次正面有两项，概率二分之一。若已知第一次为正，就只剩前两项。独立意味着知道第一次结果不改变第二次的概率。随机量的期望是把每个结果按概率加权的平均值。</p>
+<div class="formula" data-tex="\mathbb E[X]=0\cdot\tfrac14+1\cdot\tfrac24+2\cdot\tfrac14=1">\mathbb E[X]=0\cdot\tfrac14+1\cdot\tfrac24+2\cdot\tfrac14=1</div><p>这里 <span class="math" data-tex="X">X</span> 是正面次数。期望为 1 不保证每次都出现一次。</p>
+<h2 id="intro">课件知识精讲</h2><p>把输入固定，运行两次同一个算法。若算法内部要抽签选主元、抽样本或选一个模数，两次可能走过不同的计算过程。分析时先找出随机选择发生在哪一步，再问它究竟影响解的正确性、运行时间，还是估计值的精度。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>课件中的类别</th>
+<th>主要关注什么</th>
+<th>如何描述结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>随机数值算法</td>
+<td>样本平均与真实量之间的偏差</td>
+<td>估计值、样本量、误差如何变化</td>
+</tr>
+<tr>
+<td>Monte Carlo</td>
+<td>在有限次试验后可能作出错误判断</td>
+<td>哪个方向会错，错的概率多大</td>
+</tr>
+<tr>
+<td>Las Vegas</td>
+<td>一旦返回解，解一定正确</td>
+<td>期望需要多少次尝试或多少时间</td>
+</tr>
+<tr>
+<td>Sherwood</td>
+<td>用随机化减弱特定输入顺序对效率的影响</td>
+<td>固定输入后对内部随机选择求期望</td>
+</tr>
+</tbody>
+</table></div>
+<p>这几类强调的角度可以重叠。先随机洗牌再快排，输出仍须有序，随机化的作用是让输入原来的顺序不容易反复造成极端划分。随机指纹若只比余数，碰撞可能导致误判。给指纹命中的窗口加上逐字符复核，结果就可保证正确，碰撞只会增加工作量。</p>
+<div class="note"><p>课件 07 第 3–56 页，扫描资料第 3–4 页，期末考试分析第 5.5 节，以及历年抽样、随机选择、指纹和 KMP 题。</p>
+</div><div class="indexrow"><div><b><a class="" href="l091.html">01　从等概率抽样推到重复试验</a></b><small>07 p.3–14；2019 南京 Q8　·　含分步演示</small></div><a class="" href="l091.html">学习 →</a></div><div class="indexrow"><div><b><a class="" href="l092.html">02　期望线性的随机选择</a></b><small>07 p.15–20　·　手算与推导</small></div><a class="" href="l092.html">学习 →</a></div><div class="indexrow"><div><b><a class="" href="l093.html">03　面积与积分怎样变成样本平均</a></b><small>07 p.10–14　·　手算与推导</small></div><a class="" href="l093.html">学习 →</a></div><div class="indexrow"><div><b><a class="" href="l094.html">04　先手推 KMP 的回退，再看怎样复用</a></b><small>07 p.26–39　·　含分步演示</small></div><a class="" href="l094.html">学习 →</a></div><div class="indexrow"><div><b><a class="" href="l095.html">05　指纹相等为什么还要验证</a></b><small>07 p.21–39　·　手算与推导</small></div><a class="" href="l095.html">学习 →</a></div><div class="indexrow"><div><b><a class="" href="l096.html">06　另外两种随机化的保证</a></b><small>07 p.40–56　·　手算与推导</small></div><a class="" href="l096.html">学习 →</a></div><h2 id="practice">对应题目与逐题详解</h2><h3>概念辨析</h3><div class="indexrow"><div><a class="" href="q0902.html">09-02 随机算法和近似算法有什么异同</a><small>2015 秋 Q1 · 7 分 · 2019 南京 Q1e · 2 分</small></div><a class="" href="q0902.html#try">试一小步</a></div><h3><a class="" href="l091.html">从等概率抽样推到重复试验</a></h3><div class="indexrow"><div><a class="" href="q0903.html">09-03 等概率抽两个物体</a><small>2019 南京 Q8 · 10 分 · 课件 07 第 9 页</small></div><a class="" href="q0903.html#try">试一小步</a></div><div class="indexrow"><div><a class="" href="q0905.html">09-05 随机点能证明函数恒为零吗</a><small>课件 07 第 3 页</small></div><a class="" href="q0905.html#try">试一小步</a></div><h3><a class="" href="l092.html">期望线性的随机选择</a></h3><div class="indexrow"><div><a class="" href="q0901.html">09-01 四类随机算法与随机 Select</a><small>2022 人工智能应用 Q6 · 10 分 · 课件 07 第 5–9 页 · 课件 07 第 15–20 页</small></div><a class="" href="q0901.html#try">试一小步</a></div><h3><a class="" href="l093.html">面积与积分怎样变成样本平均</a></h3><div class="indexrow"><div><a class="" href="q0904.html">09-04 估计 π 和定积分</a><small>课件 07 第 10–14 页</small></div><a class="" href="q0904.html#try">试一小步</a></div><h3><a class="" href="l094.html">先手推 KMP 的回退，再看怎样复用</a></h3><div class="indexrow"><div><a class="" href="q0907.html">09-07 手算 KMP 的 next 表</a><small>2018 秋 Q1b · 2 分 · 课件 07 第 29–39 页 · 扫描资料第 3 页</small></div><a class="" href="q0907.html#try">试一小步</a></div><h3><a class="" href="l095.html">指纹相等为什么还要验证</a></h3><div class="indexrow"><div><a class="" href="q0908.html">09-08 用随机指纹比较长串并寻找子串</a><small>课件 07 第 21–28 页 · 扫描资料第 4 页</small></div><a class="" href="q0908.html#try">试一小步</a></div><h3><a class="" href="l096.html">另外两种随机化的保证</a></h3><div class="indexrow"><div><a class="" href="q0906.html">09-06 用快速模幂检验 561 的素性</a><small>课件 07 第 47–56 页</small></div><a class="" href="q0906.html#try">试一小步</a></div><div class="indexrow"><div><a class="" href="q0909.html">09-09 用随机化加速平面最近点对</a><small>课件 07 第 40–44 页</small></div><a class="" href="q0909.html#try">试一小步</a></div><h2 id="recall">易错点与自测</h2><div class="quiz"><strong>按最长相同真前缀和真后缀的长度记录前缀函数。模式串 ababa 最后一格是多少？</strong><div class="line"><button data-choice="0">5</button><button data-choice="1">3</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>长度 3 的 aba 同时出现在开头和末尾。长度 4 的 abab 和 baba 不同。整个串不属于真前缀，因此不能用 5。</p>
+</div></div><nav><a class="" href="r09.html">整理本章思路</a><a class="" href="c10.html">下一章　NP完全性与近似算法 →</a></nav><div class="controls noPrint"><button data-print="full">打印讲义</button></div><footer>算法设计与分析　·　复习讲义　 /　<a href="index.html">回到首页</a>　<a href="sources.html">资料与口径</a></footer></main></div><script src="assets/katex.min.js"></script><script src="assets/index.js"></script><script src="assets/demos.js"></script><script src="assets/more.js"></script><script src="assets/app.js"></script></body></html>

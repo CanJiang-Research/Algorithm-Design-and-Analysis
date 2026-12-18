@@ -1,0 +1,61 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>10-16 用 Trim 近似求不超过上限的最大子集和 · 算法设计与分析</title><link rel="stylesheet" href="assets/katex.min.css"><link rel="stylesheet" href="assets/site.css"><style>@media print{.task,.quiz{break-inside:avoid-page}.exercise .transfer,.exercise .noPrint,.exercise .lab+h3,.exercise section:has(> .lab){display:none!important}.exercise main:has(#task) .task:first-of-type{padding-bottom:8em}pre{word-break:break-word}.math .katex{white-space:normal}.scene{break-inside:avoid}}.blind main:has(#task) section:has(>.lab){display:none}.blind main:has(#task) .transfer{display:none}details:target{scroll-margin-top:14px}main h3+div.task{margin-top:.4em}</style></head><body><header><div><button data-nav aria-label="收起或打开目录">☰ 目录</button><a href="index.html" class="logo"><b>算法</b><span>设计与分析</span></a><a class="hdlinks" href="years.html">按卷练习</a><a class="hdlinks" href="compare.html">易混题</a><input id="find" type="search" placeholder="搜索题名、年份、知识点" aria-label="站内搜索" autocomplete="off"><section id="results"></section></div></header><div class="shell"><aside><strong>本页</strong><a class="" href="#try">我先试试</a><a class="" href="#transfer">易错与迁移</a><strong>本题</strong><a class="" href="#task">题目</a><a class="" href="#analysis">选法</a><a class="" href="#solution">详细解答</a><a class="" href="#exam">卷面答案</a><a class="" href="#program">参考程序</a><strong>查找与练习</strong><a class="" href="index.html">学习路线</a><a class="" href="years.html">按年份查题</a><a class="" href="compare.html">易混题对照</a><a class="" href="slides.html">按课件回查</a><a class="" href="questions.html">题目对照表</a><a class="" href="practice.html">随堂自测</a><a class="" href="formula.html">公式怎么读</a><strong>专题</strong><a class="" href="00.html">00 读懂第一段算法</a><a class="" href="c01.html">01 分治与排序</a><a class="" href="c02.html">02 动态规划</a><a class="" href="c03.html">03 贪心算法</a><a class="" href="c04.html">04 网络流与匹配</a><a class="" href="c05.html">05 图算法</a><a class="" href="c06.html">06 搜索与分支限界</a><a class="" href="c07.html">07 数组与数据结构</a><a class="" href="c08.html">08 复杂度与摊还分析</a><a class="" href="c09.html">09 随机算法与字符串匹配</a><a class="" href="c10.html">10 NP完全性与近似算法</a><a class="" href="c11.html">11 在线算法</a><a class="" href="c12.html">12 数学算法与博弈</a></aside><main data-study><div class="meta">课件练习　·　课件 09 第 34–39 页</div><section id="task" class="task"><small>题目　10-16</small><h1 class="leak">用 Trim 近似求不超过上限的最大子集和</h1><h1 class="blindonly">按卷练习</h1><p>正整数 <span class="math" data-tex="S=\{3,4,5,7,10\}">S=\{3,4,5,7,10\}</span>，<span class="math" data-tex="T=9">T=9</span>。求最佳子集，并说明如何压缩候选和。另按 <span class="math" data-tex="δ=0.1">δ=0.1</span> 压缩 <span class="math" data-tex="[10,11,12,15,20,21,22,23,24,29]">[10,11,12,15,20,21,22,23,24,29]</span>。</p>
+</section><div class="controls noPrint"><button data-open="0">逐步学习 · 折叠答案</button><button data-open="1">直接复习 · 展开全部解析</button><button data-print="full">打印讲义</button><button data-print="exercise">打印练习卷</button></div><h2 id="try">我先试试</h2><div class="task"><p>按 3、4、5 的顺序处理，先写前两个数能凑成的所有和。</p>
+</div><details class="answer"><summary>提示一 · 找到决定性条件</summary><p>Trim 用较小的可达和代表附近较大的可达和。保留值来自真实子集，所以以后接上相同的新数不会更容易超出上限。</p>
+</details><details class="answer"><summary>提示二 · 写下第一步</summary><p>每轮合并两张有序表，再让较小的数代表附近较大的数。</p>
+</details><details class="answer" id="analysis"><summary>题目分析 · 怎样从条件选方法</summary><p>每来一个数先合并“选”和“不选”的有序结果，再按固定比例去掉过近的候选。比较基准始终是最后一个保留值。若误用上一个被删值作基准，多次小幅增长可能把很远的值也误删。</p>
+<div class="note"><a class="" href="l106.html#read">回看这一步的知识点</a></div></details><details class="answer" id="solution"><summary>详细解答 · 分步推演与易错核对</summary><p><span class="math" data-tex="δ=0.1">δ=0.1</span> 时保留 10，11 恰在阈值上被删，12 则超过 11 要保留。保留 20 后会跳过 21、22，下一项是 23。对子集实例，<span class="math" data-tex="4+5">4+5</span> 已达上限 9，后面没有更好的可行值。</p>
+<h3>核对刚才那一步</h3><p>得到 0、3、4、7。加 5 时要从这份旧表产生新候选，其中 <span class="math" data-tex="4+5=9">4+5=9</span> 已达到上限。若一边添加一边再取，可能重复使用同一项。</p>
+<p class="muted">再检查一次题目要求，下面的卷面解答给出完整结果和依据。</p></details><details class="answer" id="exam"><summary>考场怎么写 · 完整参考解答与依据</summary><p>从 <span class="math" data-tex="L=[0]">L=[0]</span> 开始。每个 <span class="math" data-tex="x">x</span> 使候选变为 <span class="math" data-tex="L">L</span> 与 <span class="math" data-tex="L+x">L+x</span> 的有序归并，分别对应不选与选，去掉大于 <span class="math" data-tex="T">T</span> 的和。原例前三轮未经压缩依次有 <span class="math" data-tex="[0,3]">[0,3]</span>、<span class="math" data-tex="[0,3,4,7]">[0,3,4,7]</span>、<span class="math" data-tex="[0,3,4,5,7,8,9]">[0,3,4,5,7,8,9]</span>。<span class="math" data-tex="4+5=">4+5=</span><strong>9</strong> 已到上限。</p>
+<p>Trim 保留第一个数，后续 <span class="math" data-tex="y">y</span> 只有严格大于 <span class="math" data-tex="(1+δ)\times ">(1+δ)\times </span>上一个保留值才留下。例表得到 <strong><span class="math" data-tex="[10,12,15,20,23,29]">[10,12,15,20,23,29]</span></strong>。每个被删值都有不大于它且至少为其 <span class="math" data-tex="1/(1+δ)">1/(1+δ)</span> 的代表，不会破坏容量约束。</p>
+<p>取 <span class="math" data-tex="0&lt;ε&lt;1">0&lt;ε&lt;1</span>，<span class="math" data-tex="δ=ε/n">δ=ε/n</span>。每轮误差因子最多累乘一次，最终 <span class="math" data-tex="A\ge \mathrm{OPT}/(1+δ)^{n}\ge e^{-ε}\mathrm{OPT}\ge (1-ε)\mathrm{OPT}">A\ge \mathrm{OPT}/(1+δ)^{n}\ge e^{-ε}\mathrm{OPT}\ge (1-ε)\mathrm{OPT}</span>。保留的正数按几何倍数增长，表长 <span class="math" data-tex="O(1+n \log (T+1)/ε)">O(1+n \log (T+1)/ε)</span>，<span class="math" data-tex="n">n</span> 次线性归并与压缩，时间 <span class="math" data-tex="O(n+n^{2} \log (T+1)/ε)">O(n+n^{2} \log (T+1)/ε)</span>。</p>
+</details><details class="answer" id="program"><summary>完整 C++17 程序与运行结果</summary><p>trimList 压缩有序表。trimSubset 返回可行和的近似值，eps 取 0 可保留全部不同的和来核验小例。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>show(trimList({10, 11, 12, 15, 20, 21, 22, 23, 24, 29}, .1L));
+    cout &lt;&lt; trimSubset({3, 4, 5, 7, 10}, 9, .1L) &lt;&lt; endl;</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;algorithm&gt;
+#include &lt;iostream&gt;
+#include &lt;iterator&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+using ll = long long;
+using vl = vector&lt;ll&gt;;
+
+vl trimList(const vl&amp; a, long double delta) {
+    vl ans;
+    for (ll x : a)
+        if (ans.empty() || x &gt; (1 + delta) * ans.back()) ans.push_back(x);
+    return ans;
+}
+
+ll trimSubset(const vl&amp; a, ll T, long double eps) {
+    if (a.empty()) return 0;
+    vl d{0};
+    for (ll x : a) {
+        vl add, merged;
+        for (ll y : d)
+            if (y &lt;= T - x) add.push_back(y + x);
+        merge(d.begin(), d.end(), add.begin(), add.end(), back_inserter(merged));
+        d = trimList(merged, eps / a.size());
+    }
+    return d.back();
+}
+
+template &lt;class Range&gt; void show(const Range&amp; row) {
+    bool first = true;
+    for (const auto&amp; x : row) {
+        if (!first) cout &lt;&lt; &#x27; &#x27;;
+        cout &lt;&lt; x;
+        first = false;
+    }
+    cout &lt;&lt; &#x27;\n&#x27;;
+}
+
+int main() {
+    show(trimList({10, 11, 12, 15, 20, 21, 22, 23, 24, 29}, .1L));
+    cout &lt;&lt; trimSubset({3, 4, 5, 7, 10}, 9, .1L) &lt;&lt; endl;
+    return 0;
+}
+</code></pre><h3>运行结果</h3><pre>10 12 15 20 23 29
+9
+</pre></details><section class="transfer"><h2 id="transfer">易错与迁移</h2><h3>换个条件再试试</h3><div class="meta">补充自测 · 不计入原题组数</div><div class="quiz"><strong>用子集和近似算法处理正整数，目标上限为 20。某个中间和已经达到 21，还需保留到下一轮吗？</strong><div class="line"><button data-choice="0">要保留，以后可能降回 20</button><button data-choice="1">无需保留</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>后续每个正整数只有不加或加上两种选择。当前和不会下降。若允许负数，就要重新判断这一条删除规则。</p>
+</div></div></section><div class="tags noPrint"><a class="" href="l106.html#read">回看知识点</a><a class="" href="#task">回到题目</a><a class="" href="c10.html#practice">本章练习</a><a class="" href="years.html">按卷查题</a></div><nav><a class="" href="q1015.html">← 上一题</a><a class="" href="q1101.html">下一题 →</a></nav><footer>算法设计与分析　·　复习讲义　 /　<a href="index.html">回到首页</a>　<a href="sources.html">资料与口径</a></footer></main></div><script src="assets/katex.min.js"></script><script src="assets/index.js"></script><script src="assets/demos.js"></script><script src="assets/more.js"></script><script src="assets/app.js"></script></body></html>

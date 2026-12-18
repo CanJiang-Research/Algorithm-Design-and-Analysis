@@ -1,0 +1,54 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>01-09 用最小堆归并多个有序数组 · 算法设计与分析</title><link rel="stylesheet" href="assets/katex.min.css"><link rel="stylesheet" href="assets/site.css"><style>@media print{.task,.quiz{break-inside:avoid-page}.exercise .transfer,.exercise .noPrint,.exercise .lab+h3,.exercise section:has(> .lab){display:none!important}.exercise main:has(#task) .task:first-of-type{padding-bottom:8em}pre{word-break:break-word}.math .katex{white-space:normal}.scene{break-inside:avoid}}.blind main:has(#task) section:has(>.lab){display:none}.blind main:has(#task) .transfer{display:none}details:target{scroll-margin-top:14px}main h3+div.task{margin-top:.4em}</style></head><body><header><div><button data-nav aria-label="收起或打开目录">☰ 目录</button><a href="index.html" class="logo"><b>算法</b><span>设计与分析</span></a><a class="hdlinks" href="years.html">按卷练习</a><a class="hdlinks" href="compare.html">易混题</a><input id="find" type="search" placeholder="搜索题名、年份、知识点" aria-label="站内搜索" autocomplete="off"><section id="results"></section></div></header><div class="shell"><aside><strong>本页</strong><a class="" href="#try">我先试试</a><a class="" href="#transfer">易错与迁移</a><strong>本题</strong><a class="" href="#task">题目</a><a class="" href="#analysis">选法</a><a class="" href="#solution">详细解答</a><a class="" href="#exam">卷面答案</a><a class="" href="#program">参考程序</a><strong>查找与练习</strong><a class="" href="index.html">学习路线</a><a class="" href="years.html">按年份查题</a><a class="" href="compare.html">易混题对照</a><a class="" href="slides.html">按课件回查</a><a class="" href="questions.html">题目对照表</a><a class="" href="practice.html">随堂自测</a><a class="" href="formula.html">公式怎么读</a><strong>专题</strong><a class="" href="00.html">00 读懂第一段算法</a><a class="" href="c01.html">01 分治与排序</a><a class="" href="c02.html">02 动态规划</a><a class="" href="c03.html">03 贪心算法</a><a class="" href="c04.html">04 网络流与匹配</a><a class="" href="c05.html">05 图算法</a><a class="" href="c06.html">06 搜索与分支限界</a><a class="" href="c07.html">07 数组与数据结构</a><a class="" href="c08.html">08 复杂度与摊还分析</a><a class="" href="c09.html">09 随机算法与字符串匹配</a><a class="" href="c10.html">10 NP完全性与近似算法</a><a class="" href="c11.html">11 在线算法</a><a class="" href="c12.html">12 数学算法与博弈</a></aside><main data-study><div class="meta">历年试题 · 按原意重述　·　2021 秋 Q2 · 14 分</div><section id="task" class="task"><small>题目　01-09</small><h1 class="leak">用最小堆归并多个有序数组</h1><h1 class="blindonly">按卷练习</h1><p>第 <span class="math" data-tex="k">k</span> 个有序数组含 <span class="math" data-tex="n_{k}">n_{k}</span> 个元素。将全部 <span class="math" data-tex="N=\sum n_{k}">N=\sum n_{k}</span> 个数按非递减顺序输出，给出过程和复杂度。</p>
+<p><strong>原题要求</strong>　写出有序输出过程，分析时间复杂度。原题未指定必须使用堆。</p>
+</section><div class="controls noPrint"><button data-open="0">逐步学习 · 折叠答案</button><button data-open="1">直接复习 · 展开全部解析</button><button data-print="full">打印讲义</button><button data-print="exercise">打印练习卷</button></div><h2 id="try">我先试试</h2><div class="task"><p>三个序列首项为 2、5、1，取走 1 后谁有资格新入堆？</p>
+</div><details class="answer"><summary>提示一 · 找到决定性条件</summary><p>多路归并从若干条已经排好序的输入中不断选出全局最小值。最小堆维护各条输入当前的候选值。</p>
+</details><details class="answer"><summary>提示二 · 写下第一步</summary><p>每个非空数组只在堆里保留一个候选。</p>
+</details><details class="answer" id="analysis"><summary>题目分析 · 怎样从条件选方法</summary><p>一条有序输入中，后面的元素不会先于它的首个未读元素输出。堆里为每条非空输入保留一个三元组，记下数值、来自哪一条、在该条中的位置。弹出后只需从同一条补入后继。</p>
+<div class="note"><a class="" href="l011.html#read">回看这一步的知识点</a></div></details><details class="answer" id="solution"><summary>详细解答 · 分步推演与易错核对</summary><p>以 <span class="math" data-tex="[1,3]">[1,3]</span>、空数组和 <span class="math" data-tex="[2,4]">[2,4]</span> 为例，堆初始只装 1 和 2。取出 1 补入 3，下一次最小值就来自另一条。处理空数组和读完的数组时不要补入越界元素。堆大小由路数控制。</p>
+<h3>核对刚才那一步</h3><p>只有第三路的下一项。把整路倒入会破坏每路至多一个候选的空间界，某一路读完就跳过它。</p>
+<p class="muted">再检查一次题目要求，下面的卷面解答给出完整结果和依据。</p></details><details class="answer" id="exam"><summary>考场怎么写 · 完整参考解答与依据</summary><p>把每个非空数组的首元素连同数组号、下标组成三元组，一次建成最小堆。反复弹出 (值,k,i)，输出值。若 <span class="math" data-tex="i+1">i+1</span> 仍在第 <span class="math" data-tex="k">k</span> 个数组内，压入该数组的下一个三元组。</p>
+<p>例如 <span class="math" data-tex="[1,5]">[1,5]</span>、<span class="math" data-tex="[1,3]">[1,3]</span>、<span class="math" data-tex="[2]">[2]</span>。初始候选 1、1、2，弹出第一路的 1 后补 5，下一次弹出第二路的 1 并补 3，最后输出 2、3、5。重复值不去重。</p>
+<p>每一路未读部分的最小值都在堆顶候选中，所以全局最小一定是堆顶。初始化 <span class="math" data-tex="O(K)">O(K)</span>，其后 <span class="math" data-tex="O(N \log (K+1))">O(N \log (K+1))</span>，辅助空间 <span class="math" data-tex="O(K)">O(K)</span>。空数组跳过，单路可以直接输出。</p>
+</details><details class="answer" id="program"><summary>完整 C++17 程序与运行结果</summary><p>堆元素保存数值、来源数组、数组内下标。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>show(mergeK({{1, 3}, {}, {2, 4}}));</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;functional&gt;
+#include &lt;iostream&gt;
+#include &lt;queue&gt;
+#include &lt;tuple&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+using vi = vector&lt;int&gt;;
+
+vi mergeK(const vector&lt;vi&gt;&amp; a) {
+    using Item = tuple&lt;int, int, int&gt;;
+    priority_queue&lt;Item, vector&lt;Item&gt;, greater&lt;Item&gt;&gt; q;
+    vi ans;
+    for (int i = 0; i &lt; int(a.size()); i++)
+        if (!a[i].empty()) q.emplace(a[i][0], i, 0);
+    while (!q.empty()) {
+        auto [x, i, j] = q.top();
+        q.pop();
+        ans.push_back(x);
+        if (++j &lt; int(a[i].size())) q.emplace(a[i][j], i, j);
+    }
+    return ans;
+}
+
+template &lt;class Range&gt; void show(const Range&amp; row) {
+    bool first = true;
+    for (const auto&amp; x : row) {
+        if (!first) cout &lt;&lt; &#x27; &#x27;;
+        cout &lt;&lt; x;
+        first = false;
+    }
+    cout &lt;&lt; &#x27;\n&#x27;;
+}
+
+int main() {
+    show(mergeK({{1, 3}, {}, {2, 4}}));
+    return 0;
+}
+</code></pre><h3>运行结果</h3><pre>1 2 3 4
+</pre><h3>单文件版的自测</h3><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>mergeK({{1, 3}, {}, {2}}) == vi({1, 2, 3})</pre></details><section class="transfer"><h2 id="transfer">易错与迁移</h2><h3>换个条件再试试</h3><div class="meta">补充自测 · 不计入原题组数</div><div class="quiz"><strong>三路归并的当前队首是 1、4、7。弹出 1 后，第一路下一项为 6，下次会弹出谁？</strong><div class="line"><button data-choice="0">6</button><button data-choice="1">4</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>补进 6 后，三个候选是 6、4、7。堆顶重新取最小值。只从刚刚弹出的那一路补一个候选，其他路不动。</p>
+</div></div></section><div class="tags noPrint"><a class="" href="l011.html#read">回看知识点</a><a class="" href="#task">回到题目</a><a class="" href="c01.html#practice">本章练习</a><a class="" href="years.html">按卷查题</a></div><nav><a class="" href="q0108.html">← 上一题</a><a class="" href="q0110.html">下一题 →</a></nav><footer>算法设计与分析　·　复习讲义　 /　<a href="index.html">回到首页</a>　<a href="sources.html">资料与口径</a></footer></main></div><script src="assets/katex.min.js"></script><script src="assets/index.js"></script><script src="assets/demos.js"></script><script src="assets/more.js"></script><script src="assets/app.js"></script></body></html>

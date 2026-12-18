@@ -1,0 +1,59 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>06-06 全排列与 n 皇后 · 算法设计与分析</title><link rel="stylesheet" href="assets/katex.min.css"><link rel="stylesheet" href="assets/site.css"><style>@media print{.task,.quiz{break-inside:avoid-page}.exercise .transfer,.exercise .noPrint,.exercise .lab+h3,.exercise section:has(> .lab){display:none!important}.exercise main:has(#task) .task:first-of-type{padding-bottom:8em}pre{word-break:break-word}.math .katex{white-space:normal}.scene{break-inside:avoid}}.blind main:has(#task) section:has(>.lab){display:none}.blind main:has(#task) .transfer{display:none}details:target{scroll-margin-top:14px}main h3+div.task{margin-top:.4em}</style></head><body><header><div><button data-nav aria-label="收起或打开目录">☰ 目录</button><a href="index.html" class="logo"><b>算法</b><span>设计与分析</span></a><a class="hdlinks" href="years.html">按卷练习</a><a class="hdlinks" href="compare.html">易混题</a><input id="find" type="search" placeholder="搜索题名、年份、知识点" aria-label="站内搜索" autocomplete="off"><section id="results"></section></div></header><div class="shell"><aside><strong>本页</strong><a class="" href="#try">我先试试</a><a class="" href="#transfer">易错与迁移</a><strong>本题</strong><a class="" href="#task">题目</a><a class="" href="#analysis">选法</a><a class="" href="#solution">详细解答</a><a class="" href="#exam">卷面答案</a><a class="" href="#program">参考程序</a><strong>查找与练习</strong><a class="" href="index.html">学习路线</a><a class="" href="years.html">按年份查题</a><a class="" href="compare.html">易混题对照</a><a class="" href="slides.html">按课件回查</a><a class="" href="questions.html">题目对照表</a><a class="" href="practice.html">随堂自测</a><a class="" href="formula.html">公式怎么读</a><strong>专题</strong><a class="" href="00.html">00 读懂第一段算法</a><a class="" href="c01.html">01 分治与排序</a><a class="" href="c02.html">02 动态规划</a><a class="" href="c03.html">03 贪心算法</a><a class="" href="c04.html">04 网络流与匹配</a><a class="" href="c05.html">05 图算法</a><a class="" href="c06.html">06 搜索与分支限界</a><a class="" href="c07.html">07 数组与数据结构</a><a class="" href="c08.html">08 复杂度与摊还分析</a><a class="" href="c09.html">09 随机算法与字符串匹配</a><a class="" href="c10.html">10 NP完全性与近似算法</a><a class="" href="c11.html">11 在线算法</a><a class="" href="c12.html">12 数学算法与博弈</a></aside><main data-study><div class="meta">补充练习　·　扫描资料第 5 页</div><section id="task" class="task"><small>题目　06-06</small><h1 class="leak">全排列与 n 皇后</h1><h1 class="blindonly">按卷练习</h1><p>如何枚举 <span class="math" data-tex="1\ldots n">1\ldots n</span> 的所有排列？若每行放一个皇后，怎样额外保证互不攻击？</p>
+</section><div class="controls noPrint"><button data-open="0">逐步学习 · 折叠答案</button><button data-open="1">直接复习 · 展开全部解析</button><button data-print="full">打印讲义</button><button data-print="exercise">打印练习卷</button></div><h2 id="try">我先试试</h2><div class="task"><p>在第 1 行第 2 列与第 2 行第 3 列放两个皇后，会冲突吗？</p>
+</div><details class="answer"><summary>提示一 · 找到决定性条件</summary><p>排列要求每列只用一次。把排列的第 <span class="math" data-tex="i">i</span> 项解释成第 <span class="math" data-tex="i">i</span> 行皇后的列号，再禁止两条对角线上出现冲突，就得到皇后问题。</p>
+</details><details class="answer"><summary>提示二 · 写下第一步</summary><p>按行放置自然排除了同行冲突。</p>
+</details><details class="answer" id="analysis"><summary>题目分析 · 怎样从条件选方法</summary><p>按行放置自然排除了同行冲突。两格在同一条斜线上时，行减列或行加列相同，可以用两张标记表常数时间判断。撤销一个皇后时三种标记都要恢复。</p>
+<div class="note"><a class="" href="l063.html#read">回看这一步的知识点</a></div></details><details class="answer" id="solution"><summary>详细解答 · 分步推演与易错核对</summary><p>四皇后先试第 1 行第 2 列。第 2 行的第 1、3 列在斜线上，第 2 列已占，只能去第 4 列。再推两行得到 2、4、1、3。关闭对角线检查就回到普通全排列。</p>
+<h3>核对刚才那一步</h3><p>虽然列号不同，行号减列号同为 <span class="math" data-tex="-1">-1</span>，仍在同一条斜线上。回溯时列和两组斜线的标记都要恢复。</p>
+<p class="muted">再检查一次题目要求，下面的卷面解答给出完整结果和依据。</p></details><details class="answer" id="exam"><summary>考场怎么写 · 完整参考解答与依据</summary><p>每层选择一个尚未用过的数字作为下一位，最后输出并回溯。共 <span class="math" data-tex="n!">n!</span> 个结果，完整输出 <span class="math" data-tex="Θ(n\cdot n!)">Θ(n\cdot n!)</span>。皇后将第 <span class="math" data-tex="i">i</span> 位的数 <span class="math" data-tex="j">j</span> 解释为第 <span class="math" data-tex="i">i</span> 行的列号。除列标记外，再维护 <span class="math" data-tex="i+j">i+j</span>、<span class="math" data-tex="i-j">i-j</span> 两类对角线集合。三者都未被占用才递归，返回时全部撤销。<span class="math" data-tex="n=4">n=4</span> 解为 <span class="math" data-tex="[2,4,1,3]">[2,4,1,3]</span>、<span class="math" data-tex="[3,1,4,2]">[3,1,4,2]</span>。逐行扫描 <span class="math" data-tex="n">n</span> 列，最坏 <span class="math" data-tex="O(n\cdot n!)">O(n\cdot n!)</span>，标记和递归栈 <span class="math" data-tex="O(n)">O(n)</span>。</p>
+</details><details class="answer" id="program"><summary>完整 C++17 程序与运行结果</summary><p>queens 为假时枚举排列，为真时枚举每行皇后的列号。解用 1 到 <span class="math" data-tex="n">n</span> 编号，逐个交给 emit。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>enumerateRows(4, true, [](const vi&amp; row) { show(row); });</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;functional&gt;
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+using vi = vector&lt;int&gt;;
+
+void enumerateRows(int n, bool queens, function&lt;void(const vi&amp;)&gt; emit) {
+    vi col(n), up(2 * n + 1), down(2 * n + 1), ans;
+    auto rec = [&amp;](auto&amp;&amp; self, int r) -&gt; void {
+        if (r == n) {
+            emit(ans);
+            return;
+        }
+        for (int j = 0; j &lt; n; j++) {
+            int a = r + j, b = r - j + n;
+            if (col[j] || (queens &amp;&amp; (up[a] || down[b]))) continue;
+            col[j] = 1;
+            up[a]++;
+            down[b]++;
+            ans.push_back(j + 1);
+            self(self, r + 1);
+            col[j] = 0;
+            up[a]--;
+            down[b]--;
+            ans.pop_back();
+        }
+    };
+    rec(rec, 0);
+}
+
+template &lt;class Range&gt; void show(const Range&amp; row) {
+    bool first = true;
+    for (const auto&amp; x : row) {
+        if (!first) cout &lt;&lt; &#x27; &#x27;;
+        cout &lt;&lt; x;
+        first = false;
+    }
+    cout &lt;&lt; &#x27;\n&#x27;;
+}
+
+int main() {
+    enumerateRows(4, true, [](const vi&amp; row) { show(row); });
+    return 0;
+}
+</code></pre><h3>运行结果</h3><pre>2 4 1 3
+3 1 4 2
+</pre></details><section class="transfer"><h2 id="transfer">易错与迁移</h2><h3>换个条件再试试</h3><div class="meta">补充自测 · 不计入原题组数</div><div class="quiz"><strong>在棋盘第 2 行第 3 列已有皇后。想在第 4 行第 5 列再放一个，是否合法？</strong><div class="line"><button data-choice="0">合法</button><button data-choice="1">不合法</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>行差和列差的绝对值都是 2，说明两个位置在同一条对角线上。仅检查列是否重复还不够。</p>
+</div></div></section><div class="tags noPrint"><a class="" href="l063.html#read">回看知识点</a><a class="" href="#task">回到题目</a><a class="" href="c06.html#practice">本章练习</a><a class="" href="years.html">按卷查题</a></div><nav><a class="" href="q0605.html">← 上一题</a><a class="" href="q0607.html">下一题 →</a></nav><footer>算法设计与分析　·　复习讲义　 /　<a href="index.html">回到首页</a>　<a href="sources.html">资料与口径</a></footer></main></div><script src="assets/katex.min.js"></script><script src="assets/index.js"></script><script src="assets/demos.js"></script><script src="assets/more.js"></script><script src="assets/app.js"></script></body></html>

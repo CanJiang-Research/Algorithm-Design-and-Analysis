@@ -1,0 +1,47 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>10-09 无权顶点覆盖的两倍近似 · 算法设计与分析</title><link rel="stylesheet" href="assets/katex.min.css"><link rel="stylesheet" href="assets/site.css"><style>@media print{.task,.quiz{break-inside:avoid-page}.exercise .transfer,.exercise .noPrint,.exercise .lab+h3,.exercise section:has(> .lab){display:none!important}.exercise main:has(#task) .task:first-of-type{padding-bottom:8em}pre{word-break:break-word}.math .katex{white-space:normal}.scene{break-inside:avoid}}.blind main:has(#task) section:has(>.lab){display:none}.blind main:has(#task) .transfer{display:none}details:target{scroll-margin-top:14px}main h3+div.task{margin-top:.4em}</style></head><body><header><div><button data-nav aria-label="收起或打开目录">☰ 目录</button><a href="index.html" class="logo"><b>算法</b><span>设计与分析</span></a><a class="hdlinks" href="years.html">按卷练习</a><a class="hdlinks" href="compare.html">易混题</a><input id="find" type="search" placeholder="搜索题名、年份、知识点" aria-label="站内搜索" autocomplete="off"><section id="results"></section></div></header><div class="shell"><aside><strong>本页</strong><a class="" href="#try">我先试试</a><a class="" href="#transfer">易错与迁移</a><strong>本题</strong><a class="" href="#task">题目</a><a class="" href="#analysis">选法</a><a class="" href="#solution">详细解答</a><a class="" href="#exam">卷面答案</a><a class="" href="#program">参考程序</a><strong>查找与练习</strong><a class="" href="index.html">学习路线</a><a class="" href="years.html">按年份查题</a><a class="" href="compare.html">易混题对照</a><a class="" href="slides.html">按课件回查</a><a class="" href="questions.html">题目对照表</a><a class="" href="practice.html">随堂自测</a><a class="" href="formula.html">公式怎么读</a><strong>专题</strong><a class="" href="00.html">00 读懂第一段算法</a><a class="" href="c01.html">01 分治与排序</a><a class="" href="c02.html">02 动态规划</a><a class="" href="c03.html">03 贪心算法</a><a class="" href="c04.html">04 网络流与匹配</a><a class="" href="c05.html">05 图算法</a><a class="" href="c06.html">06 搜索与分支限界</a><a class="" href="c07.html">07 数组与数据结构</a><a class="" href="c08.html">08 复杂度与摊还分析</a><a class="" href="c09.html">09 随机算法与字符串匹配</a><a class="" href="c10.html">10 NP完全性与近似算法</a><a class="" href="c11.html">11 在线算法</a><a class="" href="c12.html">12 数学算法与博弈</a></aside><main data-study><div class="meta">课件练习　·　课件 09 第 8–10 页</div><section id="task" class="task"><small>题目　10-09</small><h1 class="leak">无权顶点覆盖的两倍近似</h1><h1 class="blindonly">按卷练习</h1><p>给无向图，选尽量少的点，使每条边至少有一个端点入选。构造并证明一个 2 近似算法。</p>
+</section><div class="controls noPrint"><button data-open="0">逐步学习 · 折叠答案</button><button data-open="1">直接复习 · 展开全部解析</button><button data-print="full">打印讲义</button><button data-print="exercise">打印练习卷</button></div><h2 id="try">我先试试</h2><div class="task"><p>两条代表边若有共同端点，用它们推出最优值至少 2 是否可靠？</p>
+</div><details class="answer"><summary>提示一 · 找到决定性条件</summary><p>顶点覆盖要让每条边至少接触一个选中的点。匹配是一组端点互不重叠的边，因而给覆盖规模提供下界。</p>
+</details><details class="answer"><summary>提示二 · 写下第一步</summary><p>取互不共享端点的边作下界，带权时改用线性规划。</p>
+</details><details class="answer" id="analysis"><summary>题目分析 · 怎样从条件选方法</summary><p>每次任取还没被覆盖的边，把两端都加入答案，并删掉这些端点关联的所有边。下次取的边就不可能与以前挑的边共用端点。最后得到的是无法再加边的极大匹配，证明不要求它是最大匹配。</p>
+<div class="note"><a class="" href="l105.html#read">回看这一步的知识点</a></div></details><details class="answer" id="solution"><summary>详细解答 · 分步推演与易错核对</summary><p>三点链 0—1—2 上，先取边 0—1 的两端已经覆盖两条边。最优解只取中点 1。这既展示了为什么算法能完成覆盖，也展示了最坏时可能恰用两倍的点。</p>
+<h3>核对刚才那一步</h3><p>不可靠，公共端点能一起覆盖。删掉所有与已选端点相接的边，才能保证往后选出的代表边互不相交。</p>
+<p class="muted">再检查一次题目要求，下面的卷面解答给出完整结果和依据。</p></details><details class="answer" id="exam"><summary>考场怎么写 · 完整参考解答与依据</summary><p>逐边扫描，若两端都尚未选，就把两端一起选入。所有促使我们选点的边构成匹配 <span class="math" data-tex="M">M</span>。每条扫描过的边都被覆盖。匹配边不共享端点，任意覆盖至少要 <span class="math" data-tex="|M|">|M|</span> 个点，算法选了 <span class="math" data-tex="2|M|">2|M|</span> 个点，故不超过 <span class="math" data-tex="2OPT">2OPT</span>。时间 <span class="math" data-tex="O(V+E)">O(V+E)</span>。</p>
+<p>例如星形图第一次选中心与一个叶子就覆盖全部边，最优只用中心，恰好达到 2 倍。</p>
+</details><details class="answer" id="program"><summary>完整 C++17 程序与运行结果</summary><p>按输入顺序处理无向边，若两端都未选，就把两端都加入覆盖。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>show(doubleCover(3, {{0, 1}, {1, 2}}));</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;iostream&gt;
+#include &lt;utility&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+using vi = vector&lt;int&gt;;
+using pii = pair&lt;int, int&gt;;
+
+vi doubleCover(int n, const vector&lt;pii&gt;&amp; edges) {
+    vi chosen(n), ans;
+    for (auto [u, v] : edges)
+        if (!chosen[u] &amp;&amp; !chosen[v]) {
+            chosen[u] = chosen[v] = 1;
+            ans.push_back(u);
+            ans.push_back(v);
+        }
+    return ans;
+}
+
+template &lt;class Range&gt; void show(const Range&amp; row) {
+    bool first = true;
+    for (const auto&amp; x : row) {
+        if (!first) cout &lt;&lt; &#x27; &#x27;;
+        cout &lt;&lt; x;
+        first = false;
+    }
+    cout &lt;&lt; &#x27;\n&#x27;;
+}
+
+int main() {
+    show(doubleCover(3, {{0, 1}, {1, 2}}));
+    return 0;
+}
+</code></pre><h3>运行结果</h3><pre>0 1
+</pre><h3>单文件版的自测</h3><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>doubleCover(3, {{0, 1}, {1, 2}}).size() == 2</pre></details><section class="transfer"><h2 id="transfer">易错与迁移</h2><h3>换个条件再试试</h3><div class="meta">补充自测 · 不计入原题组数</div><div class="quiz"><strong>有三条边，两两不共享端点。任何能覆盖全图所有边的顶点集合至少要选几个点？</strong><div class="line"><button data-choice="1">3 个</button><button data-choice="0">2 个</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>三条独立的边都得有一个端点被选。因为端点互不重合，一个点不能同时负责其中两条边。这给近似算法提供下界。</p>
+</div></div></section><div class="tags noPrint"><a class="" href="l105.html#read">回看知识点</a><a class="" href="#task">回到题目</a><a class="" href="c10.html#practice">本章练习</a><a class="" href="years.html">按卷查题</a></div><nav><a class="" href="q1008.html">← 上一题</a><a class="" href="q1010.html">下一题 →</a></nav><footer>算法设计与分析　·　复习讲义　 /　<a href="index.html">回到首页</a>　<a href="sources.html">资料与口径</a></footer></main></div><script src="assets/katex.min.js"></script><script src="assets/index.js"></script><script src="assets/demos.js"></script><script src="assets/more.js"></script><script src="assets/app.js"></script></body></html>

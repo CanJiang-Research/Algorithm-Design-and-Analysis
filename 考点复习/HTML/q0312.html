@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>03-12 两数之和不超过上限时最多能配几对 · 算法设计与分析</title><link rel="stylesheet" href="assets/katex.min.css"><link rel="stylesheet" href="assets/site.css"><style>@media print{.task,.quiz{break-inside:avoid-page}.exercise .transfer,.exercise .noPrint,.exercise .lab+h3,.exercise section:has(> .lab){display:none!important}.exercise main:has(#task) .task:first-of-type{padding-bottom:8em}pre{word-break:break-word}.math .katex{white-space:normal}.scene{break-inside:avoid}}.blind main:has(#task) section:has(>.lab){display:none}.blind main:has(#task) .transfer{display:none}details:target{scroll-margin-top:14px}main h3+div.task{margin-top:.4em}</style></head><body><header><div><button data-nav aria-label="收起或打开目录">☰ 目录</button><a href="index.html" class="logo"><b>算法</b><span>设计与分析</span></a><a class="hdlinks" href="years.html">按卷练习</a><a class="hdlinks" href="compare.html">易混题</a><input id="find" type="search" placeholder="搜索题名、年份、知识点" aria-label="站内搜索" autocomplete="off"><section id="results"></section></div></header><div class="shell"><aside><strong>本页</strong><a class="" href="#try">我先试试</a><a class="" href="#transfer">易错与迁移</a><strong>本题</strong><a class="" href="#task">题目</a><a class="" href="#analysis">选法</a><a class="" href="#solution">详细解答</a><a class="" href="#exam">卷面答案</a><a class="" href="#program">参考程序</a><strong>查找与练习</strong><a class="" href="index.html">学习路线</a><a class="" href="years.html">按年份查题</a><a class="" href="compare.html">易混题对照</a><a class="" href="slides.html">按课件回查</a><a class="" href="questions.html">题目对照表</a><a class="" href="practice.html">随堂自测</a><a class="" href="formula.html">公式怎么读</a><strong>专题</strong><a class="" href="00.html">00 读懂第一段算法</a><a class="" href="c01.html">01 分治与排序</a><a class="" href="c02.html">02 动态规划</a><a class="" href="c03.html">03 贪心算法</a><a class="" href="c04.html">04 网络流与匹配</a><a class="" href="c05.html">05 图算法</a><a class="" href="c06.html">06 搜索与分支限界</a><a class="" href="c07.html">07 数组与数据结构</a><a class="" href="c08.html">08 复杂度与摊还分析</a><a class="" href="c09.html">09 随机算法与字符串匹配</a><a class="" href="c10.html">10 NP完全性与近似算法</a><a class="" href="c11.html">11 在线算法</a><a class="" href="c12.html">12 数学算法与博弈</a></aside><main data-study><div class="meta">历年试题 · 按原意重述　·　2018 秋 Q4 · 10 分</div><section id="task" class="task"><small>题目　03-12</small><h1 class="leak">两数之和不超过上限时最多能配几对</h1><h1 class="blindonly">按卷练习</h1><p><span class="math" data-tex="n">n</span> 个孩子每人一张数字牌 <span class="math" data-tex="p_{i}\le B">p_{i}\le B</span>，每人最多配一次，配成一对要求两牌和 <span class="math" data-tex="\le B">\le B</span>。给贪心策略并说明是否最优。</p>
+<p><strong>原题要求</strong>　原题明确要求贪心策略，并分析它能否得到最优解。</p>
+</section><div class="controls noPrint"><button data-open="0">逐步学习 · 折叠答案</button><button data-open="1">直接复习 · 展开全部解析</button><button data-print="full">打印讲义</button><button data-print="exercise">打印练习卷</button></div><h2 id="try">我先试试</h2><div class="task"><p>若最小的 3 和最大的 9 之和已超过上限 10，9 还有搭档吗？</p>
+</div><details class="answer"><summary>提示一 · 找到决定性条件</summary><p>上界配对要求每个元素至多使用一次，目标为合法对数最多。排序后，最小值能否和最大值配对提供了最强的可行性检验。</p>
+</details><details class="answer"><summary>提示二 · 写下第一步</summary><p>最大的牌能配就给它最小的牌，不能配就单独淘汰。</p>
+</details><details class="answer" id="analysis"><summary>题目分析 · 怎样从条件选方法</summary><p>若最轻与最重之和仍超限，最重的与谁都不行。若能配，设两者原来各有搭档，改让最轻与最重配，余下两个搭档之和不会超过原来含最重者那一对的上限。</p>
+<div class="note"><a class="" href="l034.html#read">回看这一步的知识点</a></div></details><details class="answer" id="solution"><summary>详细解答 · 分步推演与易错核对</summary><p><span class="math" data-tex="[1,3,5,7]">[1,3,5,7]</span>、上限 8，若先配 1 和 3，余下 5 和 7 无法配。先把最难安排的 7 与 1 配，剩下 3 和 5 恰好也能配。每步只需移动排序后的两个端点。</p>
+<h3>核对刚才那一步</h3><p>余下都不比 3 小，所以 9 必须舍弃。不能一起舍弃 3，它还可能与第二大的配对。</p>
+<p class="muted">再检查一次题目要求，下面的卷面解答给出完整结果和依据。</p></details><details class="answer" id="exam"><summary>考场怎么写 · 完整参考解答与依据</summary><p>升序排序。令 <span class="math" data-tex="a">a</span> 为当前最小，<span class="math" data-tex="b">b</span> 为最大。若 <span class="math" data-tex="a+b&gt;B">a+b&gt;B</span>，<span class="math" data-tex="b">b</span> 与任何剩余牌都不合格，丢弃 <span class="math" data-tex="b">b</span>。否则将 <span class="math" data-tex="a">a</span>、<span class="math" data-tex="b">b</span> 配成一对并移去两端。剩不足两张停止。</p>
+<p><strong>交换证明</strong>　<span class="math" data-tex="a+b\le B">a+b\le B</span> 时，如果只有一个端点已配，可把它的搭档换成另一端，数量不变。若两者都未配，可以多配一对。若原配 <span class="math" data-tex="(a,x)">(a,x)</span>、<span class="math" data-tex="(b,y)">(b,y)</span>，换成 <span class="math" data-tex="(a,b)">(a,b)</span>、<span class="math" data-tex="(x,y)">(x,y)</span>，因为 <span class="math" data-tex="x\le b">x\le b</span>，所以 <span class="math" data-tex="x+y\le b+y\le B">x+y\le b+y\le B</span>。故一定存在包含该选择的最优解。</p>
+<p>例如 <span class="math" data-tex="[1,2,4,5,6]">[1,2,4,5,6]</span>，<span class="math" data-tex="B=6">B=6</span>，先舍弃 6，再配 <span class="math" data-tex="(1,5)">(1,5)</span>、<span class="math" data-tex="(2,4)">(2,4)</span>，得 <strong>2</strong> 对。时间 <span class="math" data-tex="O(n \log  n)">O(n \log  n)</span>，双指针本身空间 <span class="math" data-tex="O(1)">O(1)</span>。</p>
+</details><details class="answer" id="program"><summary>完整 C++17 程序与运行结果</summary><p>返回最多配对数量，一个位置只使用一次。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>cout &lt;&lt; cardPairs({1, 3, 5, 7}, 8) &lt;&lt; endl;</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;algorithm&gt;
+#include &lt;iostream&gt;
+#include &lt;iterator&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+using ll = long long;
+using vi = vector&lt;int&gt;;
+
+int cardPairs(vi a, ll B) {
+    sort(a.begin(), a.end());
+    int l = 0, r = int(a.size()) - 1, count = 0;
+    while (l &lt; r) {
+        if (ll(a[l]) + a[r] &lt;= B) {
+            ++l;
+            ++count;
+        }
+        --r;
+    }
+    return count;
+}
+
+int main() {
+    cout &lt;&lt; cardPairs({1, 3, 5, 7}, 8) &lt;&lt; endl;
+    return 0;
+}
+</code></pre><h3>运行结果</h3><pre>2
+</pre><h3>单文件版的自测</h3><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>cardPairs({1, 3, 5, 7}, 8) == 2</pre></details><section class="transfer"><h2 id="transfer">易错与迁移</h2><h3>换个条件再试试</h3><div class="meta">补充自测 · 不计入原题组数</div><div class="quiz"><strong>有序数组 <span class="math" data-tex="[1,4,6,8]">[1,4,6,8]</span>，每对之和不超过 8。两端之和为 9，此时可以直接排除哪个数？</strong><div class="line"><button data-choice="1">8</button><button data-choice="0">1</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>最小的 1 都不能和 8 配对，其他数只会更大。1 仍能与 6 或 4 搭配，不应先丢弃。</p>
+</div></div></section><div class="tags noPrint"><a class="" href="l034.html#read">回看知识点</a><a class="" href="#task">回到题目</a><a class="" href="c03.html#practice">本章练习</a><a class="" href="years.html">按卷查题</a></div><nav><a class="" href="q0311.html">← 上一题</a><a class="" href="q0313.html">下一题 →</a></nav><footer>算法设计与分析　·　复习讲义　 /　<a href="index.html">回到首页</a>　<a href="sources.html">资料与口径</a></footer></main></div><script src="assets/katex.min.js"></script><script src="assets/index.js"></script><script src="assets/demos.js"></script><script src="assets/more.js"></script><script src="assets/app.js"></script></body></html>

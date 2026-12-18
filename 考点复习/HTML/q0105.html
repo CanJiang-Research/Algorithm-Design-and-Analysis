@@ -1,0 +1,53 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>01-05 有序数组加入两个数后的中位数 · 算法设计与分析</title><link rel="stylesheet" href="assets/katex.min.css"><link rel="stylesheet" href="assets/site.css"><style>@media print{.task,.quiz{break-inside:avoid-page}.exercise .transfer,.exercise .noPrint,.exercise .lab+h3,.exercise section:has(> .lab){display:none!important}.exercise main:has(#task) .task:first-of-type{padding-bottom:8em}pre{word-break:break-word}.math .katex{white-space:normal}.scene{break-inside:avoid}}.blind main:has(#task) section:has(>.lab){display:none}.blind main:has(#task) .transfer{display:none}details:target{scroll-margin-top:14px}main h3+div.task{margin-top:.4em}</style></head><body><header><div><button data-nav aria-label="收起或打开目录">☰ 目录</button><a href="index.html" class="logo"><b>算法</b><span>设计与分析</span></a><a class="hdlinks" href="years.html">按卷练习</a><a class="hdlinks" href="compare.html">易混题</a><input id="find" type="search" placeholder="搜索题名、年份、知识点" aria-label="站内搜索" autocomplete="off"><section id="results"></section></div></header><div class="shell"><aside><strong>本页</strong><a class="" href="#try">我先试试</a><a class="" href="#transfer">易错与迁移</a><strong>本题</strong><a class="" href="#task">题目</a><a class="" href="#analysis">选法</a><a class="" href="#solution">详细解答</a><a class="" href="#exam">卷面答案</a><a class="" href="#program">参考程序</a><strong>查找与练习</strong><a class="" href="index.html">学习路线</a><a class="" href="years.html">按年份查题</a><a class="" href="compare.html">易混题对照</a><a class="" href="slides.html">按课件回查</a><a class="" href="questions.html">题目对照表</a><a class="" href="practice.html">随堂自测</a><a class="" href="formula.html">公式怎么读</a><strong>专题</strong><a class="" href="00.html">00 读懂第一段算法</a><a class="" href="c01.html">01 分治与排序</a><a class="" href="c02.html">02 动态规划</a><a class="" href="c03.html">03 贪心算法</a><a class="" href="c04.html">04 网络流与匹配</a><a class="" href="c05.html">05 图算法</a><a class="" href="c06.html">06 搜索与分支限界</a><a class="" href="c07.html">07 数组与数据结构</a><a class="" href="c08.html">08 复杂度与摊还分析</a><a class="" href="c09.html">09 随机算法与字符串匹配</a><a class="" href="c10.html">10 NP完全性与近似算法</a><a class="" href="c11.html">11 在线算法</a><a class="" href="c12.html">12 数学算法与博弈</a></aside><main data-study><div class="meta">历年试题 · 按原意重述　·　2020 南京 Q2 · 15 分</div><section id="task" class="task"><small>题目　01-05</small><h1 class="leak">有序数组加入两个数后的中位数</h1><h1 class="blindonly">按卷练习</h1><p>非递减正整数数组 <span class="math" data-tex="A">A</span> 长 <span class="math" data-tex="n">n</span>，另给 <span class="math" data-tex="x">x</span>、<span class="math" data-tex="y">y</span>。求这 <span class="math" data-tex="n+2">n+2</span> 个数的中位数，区分奇偶并分析时间。</p>
+</section><div class="controls noPrint"><button data-open="0">逐步学习 · 折叠答案</button><button data-open="1">直接复习 · 展开全部解析</button><button data-print="full">打印讲义</button><button data-print="exercise">打印练习卷</button></div><details class="answer"><summary>作答提示</summary><p><strong>作答提示</strong>　分奇偶求中位数并分析时间。未限定必须二分，利用只有两个新数可做到常数时间。</p>
+</details><h2 id="try">我先试试</h2><div class="task"><p>在纸上列出左半包含新数的所有可能数量。</p>
+</div><details class="answer"><summary>提示一 · 找到决定性条件</summary><p>向有序数组加入常数个新数后求中位数，本质是从两个有序序列中选指定排名。</p>
+</details><details class="answer"><summary>提示二 · 写下第一步</summary><p>插入一个元素只会把原元素的排名向后推至多一位。</p>
+</details><details class="answer" id="analysis"><summary>题目分析 · 怎样从条件选方法</summary><p>插入一个元素只会把原元素的排名向后推至多一位。加入两个元素，中央排名在原数组中最多偏两位。把新增元素先排序，左半若拿一个，就一定拿两者中较小的那个。</p>
+<div class="note"><a class="" href="l013.html#read">回看这一步的知识点</a></div></details><details class="answer" id="solution"><summary>详细解答 · 分步推演与易错核对</summary><p>把三种可能按新数进入左半的个数列出。每种情况下只读长数组切口旁至多两个数，检查两侧大小关系即可。题目只要中位数，若把新数真正插入连续存储的数组，移动元素会平白引入线性开销。</p>
+<h3>核对刚才那一步</h3><p>新数较大者若进入左边，较小者也必须进入。三种取法逐一检查两侧边界，只需常数次比较。</p>
+<p class="muted">再检查一次题目要求，下面的卷面解答给出完整结果和依据。</p></details><details class="answer" id="exam"><summary>考场怎么写 · 完整参考解答与依据</summary><p>先把 <span class="math" data-tex="x">x</span>、<span class="math" data-tex="y">y</span> 排成长度为 2 的短数组。令 <span class="math" data-tex="H=\lfloor (n+3)/2\rfloor ">H=\lfloor (n+3)/2\rfloor </span>。在短数组上试 <span class="math" data-tex="i=0">i=0</span>、1、2 三种切法，长数组取前 <span class="math" data-tex="H-i">H-i</span> 个，越界跳过。把取出的数看成左半边，剩余的看成右半边。只需比较切口旁的数。当左边最大值 <span class="math" data-tex="L">L</span> 不超过右边最小值 <span class="math" data-tex="R">R</span> 时，切法合法。空的一侧用对应的无穷边界。总长为奇数返回 <span class="math" data-tex="L">L</span>，偶数返回 <span class="math" data-tex="(L+R)/2">(L+R)/2</span>。随机访问数组只需 <strong><span class="math" data-tex="O(1)">O(1)</span> 时间和空间</strong>，无需真的插入。</p>
+<p>例如 <span class="math" data-tex="A=[1,3,7,9]">A=[1,3,7,9]</span>，新数 2、8。短数组取 1 个，长数组取 2 个，左边最大 3，右边最小 7，中位数为 5。</p>
+</details><details class="answer" id="program"><summary>完整 C++17 程序与运行结果</summary><p>调用 medianSorted，短数组长度固定为 2。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>cout &lt;&lt; medianWithTwo({1, 3, 7, 9}, 2, 8) &lt;&lt; endl;</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;algorithm&gt;
+#include &lt;iostream&gt;
+#include &lt;stdexcept&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+using ll = long long;
+constexpr ll INF = 1LL &lt;&lt; 60;
+using vi = vector&lt;int&gt;;
+
+double medianSorted(const vi&amp; x, const vi&amp; y) {
+    if (x.size() &gt; y.size()) return medianSorted(y, x);
+    int m = x.size(), n = y.size(), l = 0, r = m;
+    if (!n) throw invalid_argument(&quot;empty&quot;);
+    while (l &lt;= r) {
+        int i = (l + r) / 2, j = (m + n + 1) / 2 - i;
+        ll a = i ? x[i - 1] : -INF, b = i &lt; m ? x[i] : INF, c = j ? y[j - 1] : -INF,
+           d = j &lt; n ? y[j] : INF;
+        if (a &gt; d)
+            r = i - 1;
+        else if (c &gt; b)
+            l = i + 1;
+        else if ((m + n) % 2)
+            return max(a, c);
+        else
+            return (max(a, c) + min(b, d)) / 2.0;
+    }
+    throw invalid_argument(&quot;unsorted&quot;);
+}
+
+double medianWithTwo(const vi&amp; a, int x, int y) {
+    return medianSorted({min(x, y), max(x, y)}, a);
+}
+
+int main() {
+    cout &lt;&lt; medianWithTwo({1, 3, 7, 9}, 2, 8) &lt;&lt; endl;
+    return 0;
+}
+</code></pre><h3>运行结果</h3><pre>5
+</pre><h3>单文件版的自测</h3><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>medianWithTwo({1, 3, 7, 9}, 2, 8) == 5</pre></details><section class="transfer"><h2 id="transfer">易错与迁移</h2><h3>换个条件再试试</h3><div class="meta">补充自测 · 不计入原题组数</div><div class="quiz"><strong><span class="math" data-tex="[10,20,30]">[10,20,30]</span> 加入 1 和 2。旧中位数 20 还能直接当答案吗？</strong><div class="line"><button data-choice="0">能，两端只是多了两个位置</button><button data-choice="1">不能，新中位数是 10</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>新序列是 <span class="math" data-tex="[1,2,10,20,30]">[1,2,10,20,30]</span>。两个新增值都落在旧中位数左边，原有元素的排名变了，应该重新找第 3 项。</p>
+</div></div></section><div class="tags noPrint"><a class="" href="l013.html#read">回看知识点</a><a class="" href="#task">回到题目</a><a class="" href="c01.html#practice">本章练习</a><a class="" href="years.html">按卷查题</a></div><nav><a class="" href="q0104.html">← 上一题</a><a class="" href="q0106.html">下一题 →</a></nav><footer>算法设计与分析　·　复习讲义　 /　<a href="index.html">回到首页</a>　<a href="sources.html">资料与口径</a></footer></main></div><script src="assets/katex.min.js"></script><script src="assets/index.js"></script><script src="assets/demos.js"></script><script src="assets/more.js"></script><script src="assets/app.js"></script></body></html>

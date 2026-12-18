@@ -1,0 +1,43 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>02 · 2 把最后一次选择画在前缀上 · 算法设计与分析</title><link rel="stylesheet" href="assets/katex.min.css"><link rel="stylesheet" href="assets/site.css"><style>@media print{.task,.quiz{break-inside:avoid-page}.exercise .transfer,.exercise .noPrint,.exercise .lab+h3,.exercise section:has(> .lab){display:none!important}.exercise main:has(#task) .task:first-of-type{padding-bottom:8em}pre{word-break:break-word}.math .katex{white-space:normal}.scene{break-inside:avoid}}.blind main:has(#task) section:has(>.lab){display:none}.blind main:has(#task) .transfer{display:none}details:target{scroll-margin-top:14px}main h3+div.task{margin-top:.4em}</style></head><body><header><div><button data-nav aria-label="收起或打开目录">☰ 目录</button><a href="index.html" class="logo"><b>算法</b><span>设计与分析</span></a><a class="hdlinks" href="years.html">按卷练习</a><a class="hdlinks" href="compare.html">易混题</a><input id="find" type="search" placeholder="搜索题名、年份、知识点" aria-label="站内搜索" autocomplete="off"><section id="results"></section></div></header><div class="shell"><aside><strong>本页</strong><a class="" href="#guess">先猜一次</a><a class="" href="#read">从例子推到规则</a><a class="" href="#method">把推理写成步骤</a><a class="" href="#check">换一道题，先做第一步</a><strong>动态规划</strong><a class="" href="c02.html">回到章节</a><a class="" href="l021.html">从一张五格的表推导转移</a><a class="" href="l022.html">把最后一次选择画在前缀上</a><a class="" href="l023.html">两个序列怎样决定读上格还是左上格</a><a class="" href="l024.html">区间内为何要枚举最后一个切口</a><a class="" href="l025.html">背包的初始化和扫描方向</a><a class="" href="l026.html">最大子段为何要分清局部答案与全局答案</a><a class="" href="l027.html">树、路径和棋盘怎样安排计算次序</a><strong>查找与练习</strong><a class="" href="index.html">学习路线</a><a class="" href="years.html">按年份查题</a><a class="" href="compare.html">易混题对照</a><a class="" href="slides.html">按课件回查</a><a class="" href="questions.html">题目对照表</a><a class="" href="practice.html">随堂自测</a><a class="" href="formula.html">公式怎么读</a><strong>专题</strong><a class="" href="00.html">00 读懂第一段算法</a><a class="" href="c01.html">01 分治与排序</a><a class="" href="c02.html">02 动态规划</a><a class="" href="c03.html">03 贪心算法</a><a class="" href="c04.html">04 网络流与匹配</a><a class="" href="c05.html">05 图算法</a><a class="" href="c06.html">06 搜索与分支限界</a><a class="" href="c07.html">07 数组与数据结构</a><a class="" href="c08.html">08 复杂度与摊还分析</a><a class="" href="c09.html">09 随机算法与字符串匹配</a><a class="" href="c10.html">10 NP完全性与近似算法</a><a class="" href="c11.html">11 在线算法</a><a class="" href="c12.html">12 数学算法与博弈</a></aside><main data-study><small>讲义 02 · 动态规划　/　第 2 节</small><h1>把最后一次选择画在前缀上</h1><div class="meta">资料定位　04 p.69–70</div><h2 id="guess">先猜一次</h2><div class="quiz"><strong>把 ABCD 最后一段定成 CD，之前的小问题要到哪里停？</strong><div class="line"><button data-choice="1">到 <span class="math" data-tex="B">B</span> 为止</button><button data-choice="0">到 <span class="math" data-tex="C">C</span> 为止</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>最后一段从第 3 位开始，前面正好有 2 项。若两段重复使用 <span class="math" data-tex="C">C</span>，分数会被多算。改变最后一段的开始位置，就能枚举所有切法的最后一步。</p>
+</div></div><h2 id="read">从例子推到规则</h2><p>对一整行数字或者文字，先画出 <span class="math" data-tex="n+1">n+1</span> 个边界。前 <span class="math" data-tex="i">i</span> 项的最后一段若从第 <span class="math" data-tex="j+1">j+1</span> 项开始，它前面恰好是前 <span class="math" data-tex="j">j</span> 项。于是只要枚举 <span class="math" data-tex="j">j</span>，比较“前 <span class="math" data-tex="j">j</span> 项的答案加上最后一段的贡献”。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>原题条件</th>
+<th>最后一步</th>
+<th>应读取的旧状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>连续段和不能超过 <span class="math" data-tex="B">B</span></td>
+<td>检查最后一段是否合格，加该段最大值</td>
+<td>分隔线之前的最小代价</td>
+</tr>
+<tr>
+<td>按词质量分词</td>
+<td>决定最后一个词，加它的质量</td>
+<td>最后一个词开始前的最大得分</td>
+</tr>
+<tr>
+<td>带权活动不能重叠</td>
+<td>选或放弃按结束时间排好的第 <span class="math" data-tex="i">i</span> 场</td>
+<td>选它时退到最后一场能与它相容的活动</td>
+</tr>
+<tr>
+<td>相邻位置不能同选</td>
+<td>选或放弃第 <span class="math" data-tex="i">i</span> 项</td>
+<td>选它时退到 <span class="math" data-tex="i-2">i-2</span>，若还限总和，容量也要扣除</td>
+</tr>
+</tbody>
+</table></div>
+<p>向左枚举最后一段时，可以一边加和一边更新最大值。若所有数非负，总和第一次超限后就可停止。若允许负数，继续扩展可能重新合格。例如 <span class="math" data-tex="B=5">B=5</span>，从右看 <span class="math" data-tex="[-3,7]">[-3,7]</span>，先看 7 超限，再加 <span class="math" data-tex="-3">-3</span> 却可行。这个条件直接决定能否提前退出。</p>
+<p>环形仓库还有首尾这一条冲突边。合法方案至少漏掉首尾中的一个，分别禁用首间、禁用末间，得到两条链，取两次答案的较大者。对允许转向一次的滑雪道，需要记录末高度、当前升降方向和是否已经转向。判断状态是否足够的办法是设想两条历史在同一格相遇，若下一步允许做的事不同，就还缺信息。</p>
+<h2 id="method">把推理写成步骤</h2><pre>对连续划分，设空前缀代价 0，其他初值无穷
+末端 i 从 1 到 n，最后一段从 i 往左试
+更新段和与段最大值，合法才加前缀代价
+改进时记下分界，最后从 n 逐个回查</pre><p>最后一段起点为 <span class="math" data-tex="j">j</span> 时，前面恰是前 <span class="math" data-tex="j-1">j-1</span> 项。若能换成更低代价就应替换。每个末端试至多 <span class="math" data-tex="i">i</span> 次，每次只改两个统计量，时间 <span class="math" data-tex="O(n^{2})">O(n^{2})</span>，空间 <span class="math" data-tex="O(n)">O(n)</span>。有负数时不能见超限就停。</p>
+<h2 id="check">换一道题，先做第一步</h2><div class="task"><strong>题目　连续划分使各段最大值之和最小</strong><p>把整数序列分成若干个非空连续段，每段的和 <span class="math" data-tex="\le B">\le B</span>。求各段最大值之和的最小值，说明最优子结构与重叠性。原例 <span class="math" data-tex="[2,2,2,8,1,8,2,1]">[2,2,2,8,1,8,2,1]</span>，<span class="math" data-tex="B=17">B=17</span>。</p>
+<p><strong>先试一步</strong>　画出原序列里能以最后一项收尾的几条切线。</p>
+</div><details class="answer"><summary>核对这一小步</summary><p>最后一段向左扩到第二个 8 之前时检查总和。可取 <span class="math" data-tex="[2,2,2]">[2,2,2]</span>、<span class="math" data-tex="[8,1,8]">[8,1,8]</span>、<span class="math" data-tex="[2,1]">[2,1]</span>，代价 <span class="math" data-tex="2+8+2=12">2+8+2=12</span>。目标取最小。</p>
+</details><div class="indexrow"><div><a class="" href="q0202.html">02-02 连续划分使各段最大值之和最小</a><small>2015 秋 Q6 · 20 分 · 课件 04 第 69 页</small></div><a class="" href="q0202.html#try">试一小步</a></div><div class="indexrow"><div><a class="" href="q0203.html">02-03 最优分词的质量总和</a><small>课件 04 第 70 页 · 课件 04e 第 68–69 页</small></div><a class="" href="q0203.html#try">试一小步</a></div><div class="indexrow"><div><a class="" href="q0223.html">02-23 总权重最大的不冲突活动</a><small>2016 秋 Q7 · 15 分 · 课件 04 第 70 页 · 课件 04e 第 70 页</small></div><a class="" href="q0223.html#try">试一小步</a></div><div class="indexrow"><div><a class="" href="q0224.html">02-24 连续三个数最多选一个</a><small>2019 南京 Q3 · 10 分</small></div><a class="" href="q0224.html#try">试一小步</a></div><div class="indexrow"><div><a class="" href="q0225.html">02-25 相邻不能同选且总和有上限</a><small>2020 南京 Q5 · 15 分</small></div><a class="" href="q0225.html#try">试一小步</a></div><div class="indexrow"><div><a class="" href="q0226.html">02-26 环形仓库中有些房间不能使用</a><small>2021 秋 Q5 · 15 分</small></div><a class="" href="q0226.html#try">试一小步</a></div><div class="indexrow"><div><a class="" href="q0227.html">02-27 用最少修改构造一段或两段滑雪道</a><small>2017 秋 Q4 · 15 分</small></div><a class="" href="q0227.html#try">试一小步</a></div><nav><a class="" href="l021.html">← 上一课</a><a class="" href="l023.html">下一课 →</a></nav><div class="controls noPrint"><button data-print="full">打印讲义</button></div><footer>算法设计与分析　·　复习讲义　 /　<a href="index.html">回到首页</a>　<a href="sources.html">资料与口径</a></footer></main></div><script src="assets/katex.min.js"></script><script src="assets/index.js"></script><script src="assets/demos.js"></script><script src="assets/more.js"></script><script src="assets/app.js"></script></body></html>

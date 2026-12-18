@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>02 · 7 树、路径和棋盘怎样安排计算次序 · 算法设计与分析</title><link rel="stylesheet" href="assets/katex.min.css"><link rel="stylesheet" href="assets/site.css"><style>@media print{.task,.quiz{break-inside:avoid-page}.exercise .transfer,.exercise .noPrint,.exercise .lab+h3,.exercise section:has(> .lab){display:none!important}.exercise main:has(#task) .task:first-of-type{padding-bottom:8em}pre{word-break:break-word}.math .katex{white-space:normal}.scene{break-inside:avoid}}.blind main:has(#task) section:has(>.lab){display:none}.blind main:has(#task) .transfer{display:none}details:target{scroll-margin-top:14px}main h3+div.task{margin-top:.4em}</style></head><body><header><div><button data-nav aria-label="收起或打开目录">☰ 目录</button><a href="index.html" class="logo"><b>算法</b><span>设计与分析</span></a><a class="hdlinks" href="years.html">按卷练习</a><a class="hdlinks" href="compare.html">易混题</a><input id="find" type="search" placeholder="搜索题名、年份、知识点" aria-label="站内搜索" autocomplete="off"><section id="results"></section></div></header><div class="shell"><aside><strong>本页</strong><a class="" href="#guess">先猜一次</a><a class="" href="#read">从例子推到规则</a><a class="" href="#method">把推理写成步骤</a><a class="" href="#check">换一道题，先做第一步</a><strong>动态规划</strong><a class="" href="c02.html">回到章节</a><a class="" href="l021.html">从一张五格的表推导转移</a><a class="" href="l022.html">把最后一次选择画在前缀上</a><a class="" href="l023.html">两个序列怎样决定读上格还是左上格</a><a class="" href="l024.html">区间内为何要枚举最后一个切口</a><a class="" href="l025.html">背包的初始化和扫描方向</a><a class="" href="l026.html">最大子段为何要分清局部答案与全局答案</a><a class="" href="l027.html">树、路径和棋盘怎样安排计算次序</a><strong>查找与练习</strong><a class="" href="index.html">学习路线</a><a class="" href="years.html">按年份查题</a><a class="" href="compare.html">易混题对照</a><a class="" href="slides.html">按课件回查</a><a class="" href="questions.html">题目对照表</a><a class="" href="practice.html">随堂自测</a><a class="" href="formula.html">公式怎么读</a><strong>专题</strong><a class="" href="00.html">00 读懂第一段算法</a><a class="" href="c01.html">01 分治与排序</a><a class="" href="c02.html">02 动态规划</a><a class="" href="c03.html">03 贪心算法</a><a class="" href="c04.html">04 网络流与匹配</a><a class="" href="c05.html">05 图算法</a><a class="" href="c06.html">06 搜索与分支限界</a><a class="" href="c07.html">07 数组与数据结构</a><a class="" href="c08.html">08 复杂度与摊还分析</a><a class="" href="c09.html">09 随机算法与字符串匹配</a><a class="" href="c10.html">10 NP完全性与近似算法</a><a class="" href="c11.html">11 在线算法</a><a class="" href="c12.html">12 数学算法与博弈</a></aside><main data-study><small>讲义 02 · 动态规划　/　第 7 节</small><h1>树、路径和棋盘怎样安排计算次序</h1><div class="meta">资料定位　04 p.70–71；扫描 p.16–17</div><h2 id="guess">先猜一次</h2><div class="quiz"><strong>一条链 <span class="math" data-tex="A \to  B \to  C">A \to  B \to  C</span> 只许走向下一点。从终点反推，先算谁的剩余距离？</strong><div class="line"><button data-choice="0">先算 <span class="math" data-tex="A">A</span></button><button data-choice="1"><span class="math" data-tex="C">C</span>，余下为 0</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p><span class="math" data-tex="B">B</span> 的答案依赖 <span class="math" data-tex="C">C</span>，<span class="math" data-tex="A">A</span> 又依赖 <span class="math" data-tex="B">B</span>。树上从叶子返回就能满足这样的依赖。若题目要求不重复访问，光有当前位置无法判断下一步是否合法，要补上已经访问的点集。</p>
+</div></div><h2 id="read">从例子推到规则</h2><p>有些状态没有天然的“上一行”，要从依赖关系找顺序。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>数据结构</th>
+<th>一格要保存什么</th>
+<th>为什么按这个顺序算</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数字三角形</td>
+<td>从当前格到底边的最大路径和</td>
+<td>先算底边，再向上读两个孩子</td>
+</tr>
+<tr>
+<td>树上独立集</td>
+<td>选根和不选根的两种子树最优值</td>
+<td>孩子的结果先确定，父亲再决定能否选孩子</td>
+</tr>
+<tr>
+<td>无环管网</td>
+<td>到当前点的最大安全概率和前驱</td>
+<td>拓扑序保证到达该点的前驱先处理</td>
+</tr>
+<tr>
+<td>骨牌棋盘</td>
+<td>上一列横放过来的占用掩码</td>
+<td>当前列与下一列只通过这条边界相互影响</td>
+</tr>
+<tr>
+<td>哈密顿路径</td>
+<td>已访问集合 <span class="math" data-tex="S">S</span> 和终点 <span class="math" data-tex="j">j</span></td>
+<td>每次添加一个新点，按集合大小递增</td>
+</tr>
+</tbody>
+</table></div>
+<p>以棋盘为例，把左边伸入本列的位置记成 1，再猜本列有哪些横骨牌要伸向右边。两组 1 不能重叠，剩下连续的空格必须每段都是偶数，才能用竖骨牌补完。最后一列不允许再伸出，读掩码 0 的方案数。若掩码有 <span class="math" data-tex="w">w</span> 位，就有 2ʷ 种可能，选短边作宽度常能显著减少计算量。</p>
+<p>写完任何一种动态规划，都可以用“状态总数 × 处理一个状态需要的工作”估计时间。背包容量 <span class="math" data-tex="C">C</span> 若以二进制输入，只占约 <span class="math" data-tex="\log _{2}C">\log _{2}C</span> 位，<span class="math" data-tex="O(nC)">O(nC)</span> 属于伪多项式时间。子集掩码则可能直接产生指数多个状态。存表能消除重复计算，但状态总数仍需单独分析。</p>
+<hr />
+<h2 id="method">把推理写成步骤</h2><pre>以树形独立集为例，任选根，遍历得到父子方向
+逆序处理节点，先让所有孩子算完
+本点取黑时只加孩子白值，本点取白时逐个加较优值
+比较根的黑白两值，沿相同条件恢复选择</pre><p>树上去掉父节点后，各子树之间没有边，孩子的决定才能独立相加。每条父子边参与常数次，总时间和存表 <span class="math" data-tex="O(n)">O(n)</span>。一般图有环时不能照搬这一步。</p>
+<h2 id="check">换一道题，先做第一步</h2><div class="task"><strong>题目　数字三角形的最大路径和</strong><p>三角形中，从一个数只能走到下一行正下方或右下方。求从顶到底的最大和。扫描讲义的五行依次为 <span class="math" data-tex="[7]">[7]</span>、<span class="math" data-tex="[3,8]">[3,8]</span>、<span class="math" data-tex="[8,1,0]">[8,1,0]</span>、<span class="math" data-tex="[2,7,4,4]">[2,7,4,4]</span>、<span class="math" data-tex="[4,5,2,6,5]">[4,5,2,6,5]</span>。</p>
+<p><strong>先试一步</strong>　顶端走向第二行只有两个落点，走到最左边时有几个父亲？</p>
+</div><details class="answer"><summary>核对这一小步</summary><p>边界只有一个合法父亲。若用 0 代替越界父亲，在全负数三角形里会虚构一条从中途出发的路线。</p>
+</details><div class="indexrow"><div><a class="" href="q0231.html">02-31 数字三角形的最大路径和</a><small>扫描资料第 15 页</small></div><a class="" href="q0231.html#try">试一小步</a></div><div class="indexrow"><div><a class="" href="q0232.html">02-32 树上黑点不能相邻但白点可以相邻</a><small>课件 04 第 70 页 · 课件 04e 第 67 页 · 扫描资料第 17 页</small></div><a class="" href="q0232.html#try">试一小步</a></div><div class="indexrow"><div><a class="" href="q0233.html">02-33 天然气管网中最安全的路径</a><small>2021 秋 Q4 · 15 分</small></div><a class="" href="q0233.html#try">试一小步</a></div><div class="indexrow"><div><a class="" href="q0234.html">02-34 蒙德里安的梦想与骨牌铺法计数</a><small>扫描资料第 17 页</small></div><a class="" href="q0234.html#try">试一小步</a></div><div class="indexrow"><div><a class="" href="q0235.html">02-35 用状态压缩求最短哈密顿路径</a><small>扫描资料第 17 页</small></div><a class="" href="q0235.html#try">试一小步</a></div><nav><a class="" href="l026.html">← 上一课</a><a class="" href="c02.html#practice">本章练习 →</a></nav><div class="controls noPrint"><button data-print="full">打印讲义</button></div><footer>算法设计与分析　·　复习讲义　 /　<a href="index.html">回到首页</a>　<a href="sources.html">资料与口径</a></footer></main></div><script src="assets/katex.min.js"></script><script src="assets/index.js"></script><script src="assets/demos.js"></script><script src="assets/more.js"></script><script src="assets/app.js"></script></body></html>

@@ -1,0 +1,52 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>01-08 电路板导线交叉 · 算法设计与分析</title><link rel="stylesheet" href="assets/katex.min.css"><link rel="stylesheet" href="assets/site.css"><style>@media print{.task,.quiz{break-inside:avoid-page}.exercise .transfer,.exercise .noPrint,.exercise .lab+h3,.exercise section:has(> .lab){display:none!important}.exercise main:has(#task) .task:first-of-type{padding-bottom:8em}pre{word-break:break-word}.math .katex{white-space:normal}.scene{break-inside:avoid}}.blind main:has(#task) section:has(>.lab){display:none}.blind main:has(#task) .transfer{display:none}details:target{scroll-margin-top:14px}main h3+div.task{margin-top:.4em}</style></head><body><header><div><button data-nav aria-label="收起或打开目录">☰ 目录</button><a href="index.html" class="logo"><b>算法</b><span>设计与分析</span></a><a class="hdlinks" href="years.html">按卷练习</a><a class="hdlinks" href="compare.html">易混题</a><input id="find" type="search" placeholder="搜索题名、年份、知识点" aria-label="站内搜索" autocomplete="off"><section id="results"></section></div></header><div class="shell"><aside><strong>本页</strong><a class="" href="#try">我先试试</a><a class="" href="#transfer">易错与迁移</a><strong>本题</strong><a class="" href="#task">题目</a><a class="" href="#analysis">选法</a><a class="" href="#solution">详细解答</a><a class="" href="#exam">卷面答案</a><a class="" href="#program">参考程序</a><strong>查找与练习</strong><a class="" href="index.html">学习路线</a><a class="" href="years.html">按年份查题</a><a class="" href="compare.html">易混题对照</a><a class="" href="slides.html">按课件回查</a><a class="" href="questions.html">题目对照表</a><a class="" href="practice.html">随堂自测</a><a class="" href="formula.html">公式怎么读</a><strong>专题</strong><a class="" href="00.html">00 读懂第一段算法</a><a class="" href="c01.html">01 分治与排序</a><a class="" href="c02.html">02 动态规划</a><a class="" href="c03.html">03 贪心算法</a><a class="" href="c04.html">04 网络流与匹配</a><a class="" href="c05.html">05 图算法</a><a class="" href="c06.html">06 搜索与分支限界</a><a class="" href="c07.html">07 数组与数据结构</a><a class="" href="c08.html">08 复杂度与摊还分析</a><a class="" href="c09.html">09 随机算法与字符串匹配</a><a class="" href="c10.html">10 NP完全性与近似算法</a><a class="" href="c11.html">11 在线算法</a><a class="" href="c12.html">12 数学算法与博弈</a></aside><main data-study><div class="meta">历年试题 · 按原意重述　·　2019 南京 Q5 · 15 分</div><section id="task" class="task"><small>题目　01-08</small><h1 class="leak">电路板导线交叉</h1><h1 class="blindonly">按卷练习</h1><p>上排焊点 <span class="math" data-tex="i">i</span> 接下排 <span class="math" data-tex="π(i)">π(i)</span>，要求分治求交叉对数，时间不超过 <span class="math" data-tex="O(n \log  n)">O(n \log  n)</span>。按上排编号依次连接 <span class="math" data-tex="[3,1,6,8,2,5,4,7]">[3,1,6,8,2,5,4,7]</span>。</p>
+<p><strong>原题要求</strong>　须使用分治法，时间不能超过 <span class="math" data-tex="O(n \log  n)">O(n \log  n)</span>。</p>
+</section><div class="controls noPrint"><button data-open="0">逐步学习 · 折叠答案</button><button data-open="1">直接复习 · 展开全部解析</button><button data-print="full">打印讲义</button><button data-print="exercise">打印练习卷</button></div><h2 id="try">我先试试</h2><div class="task"><p>在下排编号 6 后面，圈出所有比 6 小的编号。</p>
+</div><details class="answer"><summary>提示一 · 找到决定性条件</summary><p>两排端点之间的直线段是否相交，取决于这两个端点在上下两排的左右顺序是否相反。</p>
+</details><details class="answer"><summary>提示二 · 写下第一步</summary><p>固定上排从左到右编号。</p>
+</details><details class="answer" id="analysis"><summary>题目分析 · 怎样从条件选方法</summary><p>固定上排从左到右编号。对任意 <span class="math" data-tex="i&lt;j">i&lt;j</span>，若下排 <span class="math" data-tex="π(i)&gt;π(j)">π(i)&gt;π(j)</span>，两条线的相对位置从左变右，必在两排之间相交一次。每个这样的下标对恰好贡献一次，按线对计数。</p>
+<div class="note"><a class="" href="l011.html#read">回看这一步的知识点</a></div></details><details class="answer" id="solution"><summary>详细解答 · 分步推演与易错核对</summary><p>先用小规模手算检查口径。第一根落在 3，后面落在 1 和 2 的两根都与它交叉。再从每个位置向右数比它小的编号求和，最后用归并计数复核。这样即使题面标数有误，也能说明答案从何而来。</p>
+<h3>核对刚才那一步</h3><p>对应 2、5、4 共三项。对每个位置重复这项检查得十对。手算用于核图，正式算法仍要用归并达到所限时间。</p>
+<p class="muted">再检查一次题目要求，下面的卷面解答给出完整结果和依据。</p></details><details class="answer" id="exam"><summary>考场怎么写 · 完整参考解答与依据</summary><p>保持上排顺序，读取下排编号。两端左右顺序相反当且仅当两条直线交叉，即一个逆序对。递归统计各半内部的逆序对，合并时每次从右段取出严格较小的元素，就加上左段尚未取出的元素个数。逐位置核对，右边比它小的数量为 <span class="math" data-tex="[2,0,3,4,0,1,0,0]">[2,0,3,4,0,1,0,0]</span>，合计 <strong>10</strong>。试卷标注为 9，按上面的排列和下标对定义计算为 10。可逐项复核下标对 <span class="math" data-tex="(1,2)">(1,2)</span>、<span class="math" data-tex="(1,5)">(1,5)</span>、<span class="math" data-tex="(3,5)">(3,5)</span>、<span class="math" data-tex="(3,6)">(3,6)</span>、<span class="math" data-tex="(3,7)">(3,7)</span>、<span class="math" data-tex="(4,5)">(4,5)</span>、<span class="math" data-tex="(4,6)">(4,6)</span>、<span class="math" data-tex="(4,7)">(4,7)</span>、<span class="math" data-tex="(4,8)">(4,8)</span>、<span class="math" data-tex="(6,7)">(6,7)</span>。时间 <span class="math" data-tex="O(n \log  n)">O(n \log  n)</span>，空间 <span class="math" data-tex="O(n)">O(n)</span>。</p>
+</details><details class="answer" id="program"><summary>完整 C++17 程序与运行结果</summary><p>输入按上排顺序列出的下排编号，调用 inversions。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>cout &lt;&lt; wireCrossings({3, 1, 6, 8, 2, 5, 4, 7}) &lt;&lt; endl;</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;algorithm&gt;
+#include &lt;iostream&gt;
+#include &lt;iterator&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+using ll = long long;
+using vi = vector&lt;int&gt;;
+
+ll inversions(vector&lt;double&gt; a) {
+    vector&lt;double&gt; b(a.size());
+    auto rec = [&amp;](auto&amp;&amp; self, int l, int r) -&gt; ll {
+        if (r - l &lt; 2) return 0;
+        int m = (l + r) / 2, i = l, j = m;
+        ll ans = self(self, l, m);
+        ans += self(self, m, r);
+        for (int k = l; k &lt; r; k++) {
+            if (j == r || (i &lt; m &amp;&amp; a[i] &lt;= a[j]))
+                b[k] = a[i++];
+            else {
+                b[k] = a[j++];
+                ans += m - i;
+            }
+        }
+        copy(b.begin() + l, b.begin() + r, a.begin() + l);
+        return ans;
+    };
+    return rec(rec, 0, a.size());
+}
+
+ll wireCrossings(const vi&amp; bottom) {
+    return inversions(vector&lt;double&gt;(bottom.begin(), bottom.end()));
+}
+
+int main() {
+    cout &lt;&lt; wireCrossings({3, 1, 6, 8, 2, 5, 4, 7}) &lt;&lt; endl;
+    return 0;
+}
+</code></pre><h3>运行结果</h3><pre>10
+</pre><h3>单文件版的自测</h3><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>wireCrossings({3, 1, 6, 8, 2, 5, 4, 7}) == 10</pre></details><section class="transfer"><h2 id="transfer">易错与迁移</h2><h3>换个条件再试试</h3><div class="meta">补充自测 · 不计入原题组数</div><div class="quiz"><strong>上排依次连到下排 <span class="math" data-tex="[3,2,1]">[3,2,1]</span>。三条线在同一点相交时，按相交的线对计多少？</strong><div class="line"><button data-choice="1">3 对</button><button data-choice="0">1 对</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>分别检查第一条与第二条、第一条与第三条、第二条与第三条。每一对的相对次序都颠倒了。几何交点数和相交线对数可能不同。</p>
+</div></div></section><div class="tags noPrint"><a class="" href="l011.html#read">回看知识点</a><a class="" href="#task">回到题目</a><a class="" href="c01.html#practice">本章练习</a><a class="" href="years.html">按卷查题</a></div><nav><a class="" href="q0107.html">← 上一题</a><a class="" href="q0109.html">下一题 →</a></nav><footer>算法设计与分析　·　复习讲义　 /　<a href="index.html">回到首页</a>　<a href="sources.html">资料与口径</a></footer></main></div><script src="assets/katex.min.js"></script><script src="assets/index.js"></script><script src="assets/demos.js"></script><script src="assets/more.js"></script><script src="assets/app.js"></script></body></html>

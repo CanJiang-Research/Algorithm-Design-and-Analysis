@@ -1,0 +1,104 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2015 春 · 试卷训练 · 算法设计与分析</title><link rel="stylesheet" href="assets/katex.min.css"><link rel="stylesheet" href="assets/site.css"><style>@media print{.task,.quiz{break-inside:avoid-page}.exercise .transfer,.exercise .noPrint,.exercise .lab+h3,.exercise section:has(> .lab){display:none!important}.exercise main:has(#task) .task:first-of-type{padding-bottom:8em}pre{word-break:break-word}.math .katex{white-space:normal}.scene{break-inside:avoid}}.blind main:has(#task) section:has(>.lab){display:none}.blind main:has(#task) .transfer{display:none}details:target{scroll-margin-top:14px}main h3+div.task{margin-top:.4em}</style></head><body><header><div><button data-nav aria-label="收起或打开目录">☰ 目录</button><a href="index.html" class="logo"><b>算法</b><span>设计与分析</span></a><a class="hdlinks" href="years.html">按卷练习</a><a class="hdlinks" href="compare.html">易混题</a><input id="find" type="search" placeholder="搜索题名、年份、知识点" aria-label="站内搜索" autocomplete="off"><section id="results"></section></div></header><div class="shell"><aside><strong>本页</strong><strong>查找与练习</strong><a class="" href="index.html">学习路线</a><a class="" href="years.html">按年份查题</a><a class="" href="compare.html">易混题对照</a><a class="" href="slides.html">按课件回查</a><a class="" href="questions.html">题目对照表</a><a class="" href="practice.html">随堂自测</a><a class="" href="formula.html">公式怎么读</a><strong>专题</strong><a class="" href="00.html">00 读懂第一段算法</a><a class="" href="c01.html">01 分治与排序</a><a class="" href="c02.html">02 动态规划</a><a class="" href="c03.html">03 贪心算法</a><a class="" href="c04.html">04 网络流与匹配</a><a class="" href="c05.html">05 图算法</a><a class="" href="c06.html">06 搜索与分支限界</a><a class="" href="c07.html">07 数组与数据结构</a><a class="" href="c08.html">08 复杂度与摊还分析</a><a class="" href="c09.html">09 随机算法与字符串匹配</a><a class="" href="c10.html">10 NP完全性与近似算法</a><a class="" href="c11.html">11 在线算法</a><a class="" href="c12.html">12 数学算法与博弈</a></aside><main><small>按卷训练　/　100 分 · 题干按原意整理</small><h1>2015 春</h1><div class="controls noPrint"><button data-open="0">逐步学习 · 折叠答案</button><button data-open="1">直接复习 · 展开全部解析</button><button data-print="full">打印讲义</button><button data-print="exercise">打印练习卷</button></div><div class="controls"><button data-blind>隐藏题型</button><a class="" href="years.html">换卷</a></div><section class="task" id="p1"><small>题目 1　·　20 分</small><p>求 <span class="math" data-tex="(a) T(n)=7T(n/7)+n">(a) T(n)=7T(n/7)+n</span>，<span class="math" data-tex="(b) T(n)=8T(n/6)+n^{3/2} \log  n">(b) T(n)=8T(n/6)+n^{3/2} \log  n</span>，<span class="math" data-tex="(c) T(n)=2T(n^{1/3})+1">(c) T(n)=2T(n^{1/3})+1</span> 的 <span class="math" data-tex="Θ">Θ</span> 界。 三小问分别为 6、7、7 分。</p>
+</section><details class="answer"><summary>查看本题参考解答</summary><h3><a class="" href="q0804.html">08-04 2015 春卷的三个递推式</a></h3><p>以下均假定足够小的规模取正常数。对 <span class="math" data-tex="aT(n/b)+f(n)">aT(n/b)+f(n)</span>，先令 <span class="math" data-tex="p=\log _b a">p=\log _b a</span>。若 <span class="math" data-tex="f">f</span> 比 <span class="math" data-tex="n^p">n^p</span> 小一个多项式因子，叶层主导。若同阶，乘一个 log n。若大一个多项式因子，且 <span class="math" data-tex="a f(n/b)\le c f(n)">a f(n/b)\le c f(n)</span>、<span class="math" data-tex="c&lt;1">c&lt;1</span>，根层主导。</p>
+<ol>
+<li><span class="math" data-tex="p=\log _{7}7=1">p=\log _{7}7=1</span>。每层代价 <span class="math" data-tex="n">n</span>，共 <span class="math" data-tex="Θ(\log  n)">Θ(\log  n)</span> 层，得 <strong><span class="math" data-tex="Θ(n \log  n)">Θ(n \log  n)</span></strong>。</li>
+<li><span class="math" data-tex="p=\log _{6}8\approx 1.161&lt;1.5">p=\log _{6}8\approx 1.161&lt;1.5</span>。比值 <span class="math" data-tex="\frac{8f(n/6)}{f(n)}\le \frac{8}{6^{1.5}}&lt;1">\frac{8f(n/6)}{f(n)}\le \frac{8}{6^{1.5}}&lt;1</span>，得 <strong><span class="math" data-tex="Θ(n^{3/2} \log  n)">Θ(n^{3/2} \log  n)</span></strong>。</li>
+<li>令 <span class="math" data-tex="m=\log _{2}n">m=\log _{2}n</span>，<span class="math" data-tex="S(m)=T(2^m)">S(m)=T(2^m)</span>。于是 <span class="math" data-tex="S(m)=2S(m/3)+1">S(m)=2S(m/3)+1</span>。临界指数 <span class="math" data-tex="\log _{3}2&gt;0">\log _{3}2&gt;0</span>，常数项更小，得 <strong><span class="math" data-tex="Θ((\log  n)^{\log _{3}2})">Θ((\log  n)^{\log _{3}2})</span></strong>。最后一定把 <span class="math" data-tex="m">m</span> 换回去。</li>
+</ol>
+<p><strong>答题要点</strong>　换元的题要把最后结果写回 <span class="math" data-tex="n">n</span>，三个答案都使用 <span class="math" data-tex="Θ">Θ</span>。</p>
+</details><div class="tags noPrint"><a data-exam href="q0804.html"><span class="leak">2015 春卷的三个递推式</span><span class="blindonly">做题</span></a>　</div><section class="task" id="p2"><small>题目 2　·　20 分</small><p><span class="math" data-tex="n">n</span> 件物品价值 <span class="math" data-tex="P_{i}">P_{i}</span>、重量 <span class="math" data-tex="W_{i}&gt;0">W_{i}&gt;0</span>，背包容量 <span class="math" data-tex="M">M</span>。选 <span class="math" data-tex="0\le X_{i}\le 1">0\le X_{i}\le 1</span> 使 <span class="math" data-tex="\sum W_{i}X_{i}\le M">\sum W_{i}X_{i}\le M</span>，最大化 <span class="math" data-tex="\sum P_{i}X_{i}">\sum P_{i}X_{i}</span>。输出比例并证明正确。</p>
+</section><details class="answer"><summary>查看本题参考解答</summary><h3><a class="" href="q0308.html">03-08 分数背包与单位重量价值</a></h3><p>先把所有 <span class="math" data-tex="X">X</span> 设为 0。按 <span class="math" data-tex="\frac{P_i}{W_i}">\frac{P_i}{W_i}</span> 从高到低排序，保留原编号。剩余容量为 <span class="math" data-tex="R">R</span> 时，取 <span class="math" data-tex="X_i=\min\left(1,\frac{R}{W_i}\right)">X_i=\min\left(1,\frac{R}{W_i}\right)</span>，扣除相应重量。满了或后续单位价值非正就停止。最终按原编号输出。</p>
+<p>例重量 <span class="math" data-tex="[10,20,30]">[10,20,30]</span>，价值 <span class="math" data-tex="[60,100,120]">[60,100,120]</span>，<span class="math" data-tex="M=50">M=50</span>。密度为 6、5、4，取 <span class="math" data-tex="[1,1,2/3]">[1,1,2/3]</span>，价值 <strong>240</strong>。</p>
+<p><strong>交换证明</strong>　若某可行解装了低密度的部分，而高密度还未装满，就用同重量高密度部分替换，价值不降。若仍有空间则可直接补装正价值物品。依次固定，可把某最优解变成贪心解。排序 <span class="math" data-tex="O(n \log  n)">O(n \log  n)</span>，扫描 <span class="math" data-tex="O(n)">O(n)</span>。原笔记用整件背包转移会漏掉最后一件的分数。</p>
+</details><div class="tags noPrint"><a data-exam href="q0308.html"><span class="leak">分数背包与单位重量价值</span><span class="blindonly">做题</span></a>　</div><section class="task" id="p3"><small>题目 3　·　15 分</small><p>左上、右上、左下、右下分别记为 <span class="math" data-tex="a">a</span>、<span class="math" data-tex="b">b</span>、<span class="math" data-tex="c">c</span>、<span class="math" data-tex="d">d</span>。边 sa 表示从源点 <span class="math" data-tex="s">s</span> 到 <span class="math" data-tex="a">a</span> 的有向边，<span class="math" data-tex="t">t</span> 为汇点。完整容量如下，求最大流及各边流量。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>边</th>
+<th style="text-align:right">sa</th>
+<th style="text-align:right">sc</th>
+<th style="text-align:right">cs</th>
+<th style="text-align:right">ca</th>
+<th style="text-align:right">ab</th>
+<th style="text-align:right">bc</th>
+<th style="text-align:right">cd</th>
+<th style="text-align:right">bd</th>
+<th style="text-align:right">db</th>
+<th style="text-align:right">bt</th>
+<th style="text-align:right">dt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>容量</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">2</td>
+</tr>
+</tbody>
+</table></div>
+</section><details class="answer"><summary>查看本题参考解答</summary><h3><a class="" href="q0403.html">04-03 2015 春卷逐边标注流量</a></h3><p>先 <span class="math" data-tex="s\to a\to b\to t">s\to a\to b\to t</span> 加 2，后 <span class="math" data-tex="s\to c\to d\to t">s\to c\to d\to t</span> 加 2。按表头顺序，流量为 <strong><span class="math" data-tex="[2,2,0,0,2,0,2,0,0,2,2]">[2,2,0,0,2,0,2,0,0,2,2]</span></strong>。总流 <strong>4</strong>。取源侧 <span class="math" data-tex="\{s,a\}">\{s,a\}</span>，仅 sc 和 ab 从内到外，割容量 <span class="math" data-tex="2+2=4">2+2=4</span>。尽管 <span class="math" data-tex="s">s</span> 总出容量有 5，<span class="math" data-tex="a">a</span> 往右只能送 2。</p>
+</details><div class="tags noPrint"><a data-exam href="q0403.html"><span class="leak">2015 春卷逐边标注流量</span><span class="blindonly">做题</span></a>　</div><section class="task" id="p4"><small>题目 4　·　15 分</small><p>两个非递减数组 <span class="math" data-tex="X">X</span>、<span class="math" data-tex="Y">Y</span> 各有 <span class="math" data-tex="n">n</span> 个数，要求用 <span class="math" data-tex="O(\log  n)">O(\log  n)</span> 的分治算法求合并后的中位数，并证明时间界。偶数个数取中间两数的均值。</p>
+</section><details class="answer"><summary>查看本题参考解答</summary><h3><a class="" href="q0103.html">01-03 两个等长有序数组的中位数</a></h3><p>把一条切线想成两个切口。左半必须有 <span class="math" data-tex="n">n</span> 个数。若 <span class="math" data-tex="X">X</span> 贡献 <span class="math" data-tex="i">i</span> 个，<span class="math" data-tex="Y">Y</span> 就贡献 <span class="math" data-tex="j=n-i">j=n-i</span> 个。只要左半所有数的最大值不大于右半所有数的最小值，切口就找对了。</p>
+<pre>lo = 0, hi = n                      # 数组下标从 0 开始
+while lo ≤ hi:
+    i = floor((lo+hi)/2), j = n-i
+    a,b = X[i-1],X[i]               # 左空用 −∞，右空用 +∞
+    c,d = Y[j-1],Y[j]               # 先判边界，再读数组
+    if a &gt; d: hi = i-1
+    else if c &gt; b: lo = i+1
+    else: return (max(a,c)+min(b,d))/2</pre><p><strong>为什么能删一半</strong>　若 <span class="math" data-tex="a&gt;d">a&gt;d</span>，再多拿 <span class="math" data-tex="X">X</span> 只会使 <span class="math" data-tex="a">a</span> 更大或不变、<span class="math" data-tex="d">d</span> 更小或不变，所有更大的 <span class="math" data-tex="i">i</span> 都无效。另一方向对称。合法时左侧恰为最小的 <span class="math" data-tex="n">n</span> 个，边界两数就是第 <span class="math" data-tex="n">n</span> 与第 <span class="math" data-tex="n+1">n+1</span> 小。每轮最多只读四个数，时间 <span class="math" data-tex="O(\log (n+1))">O(\log (n+1))</span>，额外空间 <span class="math" data-tex="O(1)">O(1)</span>。</p>
+<p><strong>手算</strong>　<span class="math" data-tex="X=[1,3,8]">X=[1,3,8]</span>，<span class="math" data-tex="Y=[2,7,9]">Y=[2,7,9]</span>。试 <span class="math" data-tex="i=1">i=1</span> 时 <span class="math" data-tex="7&gt;3">7&gt;3</span>，右移到 <span class="math" data-tex="i=2">i=2</span>，左侧最大 3，右侧最小 7，答案 <strong>5</strong>。</p>
+</details><div class="tags noPrint"><a data-exam href="q0103.html"><span class="leak">两个等长有序数组的中位数</span><span class="blindonly">做题</span></a>　</div><section class="task" id="p5"><small>题目 5　·　20 分</small><p><span class="math" data-tex="N">N</span> 个 1 至 9 的数字保持顺序，每两个相邻数字间放一个符号。恰用 <span class="math" data-tex="K">K</span> 个乘号和 <span class="math" data-tex="N-1-K">N-1-K</span> 个加号，括号任意。求最大值，说明最优子结构和重叠子问题。原例 <span class="math" data-tex="[1,2,3,4,5]">[1,2,3,4,5]</span>，<span class="math" data-tex="K=2">K=2</span>。</p>
+</section><details class="answer"><summary>查看本题参考解答</summary><h3><a class="" href="q0210.html">02-10 固定乘号数量使表达式最大</a></h3><p>最后算的一步把整个式子切成两个连续区间，两边可能都带乘号。令 <span class="math" data-tex="F(l,r,k)">F(l,r,k)</span> 为 <span class="math" data-tex="l\ldots r">l\ldots r</span> 恰用 <span class="math" data-tex="k">k</span> 个乘号的最大值。单个数字 <span class="math" data-tex="F(i,i,0)=a[i]">F(i,i,0)=a[i]</span>，其余不可行状态跳过。按区间长度递增填表。</p>
+<pre>for 每个切口 t = l … r−1:
+    for p = 0 … k:
+        若两段可行，尝试 F(l,t,p) + F(t+1,r,k−p)
+        若 p&lt;k 且两段可行，尝试 F(l,t,p) × F(t+1,r,k−1−p)
+F(l,r,k) 取所有合法候选的最大值</pre><p><strong>原例手算</strong>　先算 <span class="math" data-tex="F(1,3,0)=6">F(1,3,0)=6</span>，<span class="math" data-tex="F(4,5,1)=20">F(4,5,1)=20</span>。最外层用乘法，得到 <span class="math" data-tex="(1+2+3)\times (4\times 5)=120">(1+2+3)\times (4\times 5)=120</span>。还需要排除其他切法给出更大值的可能。下表逐个固定最后一次运算的位置。每格已在所有合法的乘号分配中取最大值。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>在哪个数后切开</th>
+<th style="text-align:right">最后做加法，两边共用 2 个乘号</th>
+<th style="text-align:right">最后做乘法，两边共用 1 个乘号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td style="text-align:right"><span class="math" data-tex="1+100=101">1+100=101</span></td>
+<td style="text-align:right"><span class="math" data-tex="1\times 45=45">1\times 45=45</span></td>
+</tr>
+<tr>
+<td>2</td>
+<td style="text-align:right"><span class="math" data-tex="3+60=63">3+60=63</span></td>
+<td style="text-align:right"><span class="math" data-tex="3\times 35=105">3\times 35=105</span></td>
+</tr>
+<tr>
+<td>3</td>
+<td style="text-align:right"><span class="math" data-tex="9+20=29">9+20=29</span></td>
+<td style="text-align:right"><span class="math" data-tex="6\times 20=120">6\times 20=120</span></td>
+</tr>
+<tr>
+<td>4</td>
+<td style="text-align:right"><span class="math" data-tex="36+5=41">36+5=41</span></td>
+<td style="text-align:right"><span class="math" data-tex="24\times 5=120">24\times 5=120</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>以第二行右格为例，左边只做加法得到 <span class="math" data-tex="1+2=3">1+2=3</span>。右边用一个乘号，取 <span class="math" data-tex="(3+4)\times 5=35">(3+4)\times 5=35</span>，两边相乘得到 105。把乘号让给左边只能得到 <span class="math" data-tex="(1\times 2)\times (3+4+5)=24">(1\times 2)\times (3+4+5)=24</span>。比较全表可知 <span class="math" data-tex="F(1,5,2)=">F(1,5,2)=</span><strong>120</strong>。最后两行都能达到这个值，写出一种最优括号方案即可。</p>
+<p><strong>证明</strong>　每个合法括号表达式都有最后一个运算，故枚举无遗漏。所有量为正，任一侧替换为同配额下更大的值都不会使结果变差。比如 <span class="math" data-tex="F(1,2,0)">F(1,2,0)</span> 会在不同外层切口中重复出现，存表只算一次。记录获胜的 (t,p,运算符) 可递归还原。按算术操作计，时间 <span class="math" data-tex="O(N^{3}(K+1)^{2})">O(N^{3}(K+1)^{2})</span>，空间 <span class="math" data-tex="O(N^{2}(K+1))">O(N^{2}(K+1))</span>。</p>
+<p>若 <span class="math" data-tex="N">N</span> 大到使表达式结果超过 64 位整数范围，需将状态值换成任意精度整数。下方函数用于能在 64 位内完成运算的输入。</p>
+</details><div class="tags noPrint"><a data-exam href="q0210.html"><span class="leak">固定乘号数量使表达式最大</span><span class="blindonly">做题</span></a>　</div><section class="task" id="p6"><small>题目 6　·　10 分</small><p><span class="math" data-tex="n">n</span> 个任务处理时间 <span class="math" data-tex="p_{i}">p_{i}</span>，两台相同机器。任务不可拆，每台同时只做一件，按输入顺序将下一件交给已分配总工时较少的一台。求最坏近似比并证明。</p>
+</section><details class="answer"><summary>查看本题参考解答</summary><h3><a class="" href="q1005.html">10-05 向负载较小的机器分配任务</a></h3><p>设总工时 <span class="math" data-tex="S">S</span>，最后完工的那个任务长度 <span class="math" data-tex="p">p</span>，开始时刻 <span class="math" data-tex="t">t</span>。它被分配时另一台负载至少 <span class="math" data-tex="t">t</span>，所以 <span class="math" data-tex="2t\le S-p">2t\le S-p</span>。算法工期 <span class="math" data-tex="A=t+p\le S/2+p/2">A=t+p\le S/2+p/2</span>。任何方案都满足 <span class="math" data-tex="\mathrm{OPT}\ge S/2">\mathrm{OPT}\ge S/2</span> 且 <span class="math" data-tex="\mathrm{OPT}\ge p">\mathrm{OPT}\ge p</span>，代入得 <strong><span class="math" data-tex="A\le \frac{3}{2}\mathrm{OPT}">A\le \frac{3}{2}\mathrm{OPT}</span></strong>。</p>
+<p>紧例 <span class="math" data-tex="[1,1,2]">[1,1,2]</span>。前两件各去一台，最后一件无论放哪台，工期都为 3。最优把两个 1 放一起，另台做 2，工期为 2。故最坏比恰为 <strong><span class="math" data-tex="3/2">3/2</span></strong>。时间 <span class="math" data-tex="O(n)">O(n)</span>，只求工期空间 <span class="math" data-tex="O(1)">O(1)</span>。</p>
+</details><div class="tags noPrint"><a data-exam href="q1005.html"><span class="leak">向负载较小的机器分配任务</span><span class="blindonly">做题</span></a>　</div><div class="controls noPrint"><button data-open="0">逐步学习 · 折叠答案</button><button data-open="1">直接复习 · 展开全部解析</button><button data-print="full">打印讲义</button><button data-print="exercise">打印练习卷</button></div><nav><a class="" href="years.html">回到卷目</a><a class="" href="questions.html">全部题目</a></nav><footer>算法设计与分析　·　复习讲义　 /　<a href="index.html">回到首页</a>　<a href="sources.html">资料与口径</a></footer></main></div><script src="assets/katex.min.js"></script><script src="assets/index.js"></script><script src="assets/demos.js"></script><script src="assets/more.js"></script><script src="assets/app.js"></script></body></html>

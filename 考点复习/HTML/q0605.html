@@ -1,0 +1,70 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>06-05 回溯寻找哈密顿环 · 算法设计与分析</title><link rel="stylesheet" href="assets/katex.min.css"><link rel="stylesheet" href="assets/site.css"><style>@media print{.task,.quiz{break-inside:avoid-page}.exercise .transfer,.exercise .noPrint,.exercise .lab+h3,.exercise section:has(> .lab){display:none!important}.exercise main:has(#task) .task:first-of-type{padding-bottom:8em}pre{word-break:break-word}.math .katex{white-space:normal}.scene{break-inside:avoid}}.blind main:has(#task) section:has(>.lab){display:none}.blind main:has(#task) .transfer{display:none}details:target{scroll-margin-top:14px}main h3+div.task{margin-top:.4em}</style></head><body><header><div><button data-nav aria-label="收起或打开目录">☰ 目录</button><a href="index.html" class="logo"><b>算法</b><span>设计与分析</span></a><a class="hdlinks" href="years.html">按卷练习</a><a class="hdlinks" href="compare.html">易混题</a><input id="find" type="search" placeholder="搜索题名、年份、知识点" aria-label="站内搜索" autocomplete="off"><section id="results"></section></div></header><div class="shell"><aside><strong>本页</strong><a class="" href="#try">我先试试</a><a class="" href="#transfer">易错与迁移</a><strong>本题</strong><a class="" href="#task">题目</a><a class="" href="#analysis">选法</a><a class="" href="#solution">详细解答</a><a class="" href="#exam">卷面答案</a><a class="" href="#program">参考程序</a><strong>查找与练习</strong><a class="" href="index.html">学习路线</a><a class="" href="years.html">按年份查题</a><a class="" href="compare.html">易混题对照</a><a class="" href="slides.html">按课件回查</a><a class="" href="questions.html">题目对照表</a><a class="" href="practice.html">随堂自测</a><a class="" href="formula.html">公式怎么读</a><strong>专题</strong><a class="" href="00.html">00 读懂第一段算法</a><a class="" href="c01.html">01 分治与排序</a><a class="" href="c02.html">02 动态规划</a><a class="" href="c03.html">03 贪心算法</a><a class="" href="c04.html">04 网络流与匹配</a><a class="" href="c05.html">05 图算法</a><a class="" href="c06.html">06 搜索与分支限界</a><a class="" href="c07.html">07 数组与数据结构</a><a class="" href="c08.html">08 复杂度与摊还分析</a><a class="" href="c09.html">09 随机算法与字符串匹配</a><a class="" href="c10.html">10 NP完全性与近似算法</a><a class="" href="c11.html">11 在线算法</a><a class="" href="c12.html">12 数学算法与博弈</a></aside><main data-study><div class="meta">课件练习　·　课件 12 第 8–11 页 · 课件 12 第 17 页 · 课件 08 第 6 页</div><section id="task" class="task"><small>题目　06-05</small><h1 class="leak">回溯寻找哈密顿环</h1><h1 class="blindonly">按卷练习</h1><p>课件七点图有无向边 12、16、13、23、34、45、47、57、56。是否有一条回路恰好访问每点一次再回起点？若另有一个顶点的度为 1 呢？</p>
+</section><div class="controls noPrint"><button data-open="0">逐步学习 · 折叠答案</button><button data-open="1">直接复习 · 展开全部解析</button><button data-print="full">打印讲义</button><button data-print="exercise">打印练习卷</button></div><h2 id="try">我先试试</h2><div class="task"><p>固定从顶点 1 起步，一条走过七个点的路径还缺哪一步？</p>
+</div><details class="answer"><summary>提示一 · 找到决定性条件</summary><p>哈密顿环要恰好访问每个顶点一次并回到起点。最后一次重复起点只用于表示闭环。</p>
+</details><details class="answer"><summary>提示二 · 写下第一步</summary><p>固定起点可消去同一环的循环平移。</p>
+</details><details class="answer" id="analysis"><summary>题目分析 · 怎样从条件选方法</summary><p>固定起点可消去同一环的循环平移。每一步只走向尚未访问的邻点，填满全部位置后还要检查末点能否回到起点。回退时取消刚才的访问标记，供其他路线使用。</p>
+<div class="note"><a class="" href="l063.html#read">回看这一步的知识点</a></div></details><details class="answer" id="solution"><summary>详细解答 · 分步推演与易错核对</summary><p>顶点 2 只有 1、3 两个邻点，在环中两条边都得用。顶点 7 同理，要连上 4 和 5。先串起这两段再试闭环。若新增一个度为 1 的点，它不能同时承担进入和离开两条边。</p>
+<h3>核对刚才那一步</h3><p>确认最后一个点能回到 1。若没检查闭合边，证明的只是哈密顿路径。固定起点消掉旋转重复，并不删掉任何环。</p>
+<p class="muted">再检查一次题目要求，下面的卷面解答给出完整结果和依据。</p></details><details class="answer" id="exam"><summary>考场怎么写 · 完整参考解答与依据</summary><p>固定 1 作起点。每次把末点的未访问邻居加入路径并标记。路径有 <span class="math" data-tex="n">n</span> 个点时还要检查最后一条回起点的边。失败就撤回点和标记。可得 <strong><span class="math" data-tex="1\to 2\to 3\to 4\to 7\to 5\to 6\to 1">1\to 2\to 3\to 4\to 7\to 5\to 6\to 1</span></strong>。度为 1 的点无法同时提供两条环边，直接排除。只问路径则不检查回边，起点也要枚举。固定起点至多枚举 <span class="math" data-tex="(n-1)!">(n-1)!</span> 个排列，逐一核验 <span class="math" data-tex="O(n!)">O(n!)</span>，栈和标记 <span class="math" data-tex="O(n)">O(n)</span>。</p>
+</details><details class="answer" id="program"><summary>完整 C++17 程序与运行结果</summary><p>无向简单图用 0/1 邻接矩阵表示，返回从 0 开始并回到 0 的环，无解返回空数组。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>vector&lt;vi&gt; g(7, vi(7));
+    for (int e : {12, 16, 13, 23, 34, 45, 47, 57, 56}) {
+        int u = e / 10 - 1, v = e % 10 - 1;
+        g[u][v] = g[v][u] = 1;
+    }
+    auto path = hamiltonCycle(g);
+    for (int&amp; v : path) ++v;
+    show(path);</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+using vi = vector&lt;int&gt;;
+
+vi hamiltonCycle(const vector&lt;vi&gt;&amp; edge) {
+    int n = edge.size();
+    if (n &lt; 3) return {};
+    vi used(n), path{0};
+    used[0] = 1;
+    auto rec = [&amp;](auto&amp;&amp; self) -&gt; bool {
+        int u = path.back();
+        if (int(path.size()) == n) return edge[u][0] != 0;
+        for (int v = 1; v &lt; n; v++)
+            if (!used[v] &amp;&amp; edge[u][v]) {
+                used[v] = 1;
+                path.push_back(v);
+                if (self(self)) return true;
+                path.pop_back();
+                used[v] = 0;
+            }
+        return false;
+    };
+    if (!rec(rec)) return {};
+    path.push_back(0);
+    return path;
+}
+
+template &lt;class Range&gt; void show(const Range&amp; row) {
+    bool first = true;
+    for (const auto&amp; x : row) {
+        if (!first) cout &lt;&lt; &#x27; &#x27;;
+        cout &lt;&lt; x;
+        first = false;
+    }
+    cout &lt;&lt; &#x27;\n&#x27;;
+}
+
+int main() {
+    vector&lt;vi&gt; g(7, vi(7));
+    for (int e : {12, 16, 13, 23, 34, 45, 47, 57, 56}) {
+        int u = e / 10 - 1, v = e % 10 - 1;
+        g[u][v] = g[v][u] = 1;
+    }
+    auto path = hamiltonCycle(g);
+    for (int&amp; v : path) ++v;
+    show(path);
+    return 0;
+}
+</code></pre><h3>运行结果</h3><pre>1 2 3 4 7 5 6 1
+</pre><h3>单文件版的自测</h3><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>hamiltonCycle({{0, 1, 1}, {1, 0, 1}, {1, 1, 0}}).size() == 4</pre></details><section class="transfer"><h2 id="transfer">易错与迁移</h2><h3>换个条件再试试</h3><div class="meta">补充自测 · 不计入原题组数</div><div class="quiz"><strong>从 1 出发已经不重复地走遍了每个顶点，但最后一个顶点没有到 1 的边。找到了哈密顿环吗？</strong><div class="line"><button data-choice="1">还没有</button><button data-choice="0">已经找到</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>当前走法构成一条路径。题目要求环，还要沿一条边回到出发点，不能跳过最后的闭合检查。</p>
+</div></div></section><div class="tags noPrint"><a class="" href="l063.html#read">回看知识点</a><a class="" href="#task">回到题目</a><a class="" href="c06.html#practice">本章练习</a><a class="" href="years.html">按卷查题</a></div><nav><a class="" href="q0604.html">← 上一题</a><a class="" href="q0606.html">下一题 →</a></nav><footer>算法设计与分析　·　复习讲义　 /　<a href="index.html">回到首页</a>　<a href="sources.html">资料与口径</a></footer></main></div><script src="assets/katex.min.js"></script><script src="assets/index.js"></script><script src="assets/demos.js"></script><script src="assets/more.js"></script><script src="assets/app.js"></script></body></html>

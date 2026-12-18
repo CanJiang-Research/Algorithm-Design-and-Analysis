@@ -1,0 +1,50 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>01-06 归并排序手算 · 算法设计与分析</title><link rel="stylesheet" href="assets/katex.min.css"><link rel="stylesheet" href="assets/site.css"><style>@media print{.task,.quiz{break-inside:avoid-page}.exercise .transfer,.exercise .noPrint,.exercise .lab+h3,.exercise section:has(> .lab){display:none!important}.exercise main:has(#task) .task:first-of-type{padding-bottom:8em}pre{word-break:break-word}.math .katex{white-space:normal}.scene{break-inside:avoid}}.blind main:has(#task) section:has(>.lab){display:none}.blind main:has(#task) .transfer{display:none}details:target{scroll-margin-top:14px}main h3+div.task{margin-top:.4em}</style></head><body><header><div><button data-nav aria-label="收起或打开目录">☰ 目录</button><a href="index.html" class="logo"><b>算法</b><span>设计与分析</span></a><a class="hdlinks" href="years.html">按卷练习</a><a class="hdlinks" href="compare.html">易混题</a><input id="find" type="search" placeholder="搜索题名、年份、知识点" aria-label="站内搜索" autocomplete="off"><section id="results"></section></div></header><div class="shell"><aside><strong>本页</strong><a class="" href="#try">我先试试</a><a class="" href="#transfer">易错与迁移</a><strong>本题</strong><a class="" href="#task">题目</a><a class="" href="#analysis">选法</a><a class="" href="#solution">详细解答</a><a class="" href="#exam">卷面答案</a><a class="" href="#program">参考程序</a><strong>查找与练习</strong><a class="" href="index.html">学习路线</a><a class="" href="years.html">按年份查题</a><a class="" href="compare.html">易混题对照</a><a class="" href="slides.html">按课件回查</a><a class="" href="questions.html">题目对照表</a><a class="" href="practice.html">随堂自测</a><a class="" href="formula.html">公式怎么读</a><strong>专题</strong><a class="" href="00.html">00 读懂第一段算法</a><a class="" href="c01.html">01 分治与排序</a><a class="" href="c02.html">02 动态规划</a><a class="" href="c03.html">03 贪心算法</a><a class="" href="c04.html">04 网络流与匹配</a><a class="" href="c05.html">05 图算法</a><a class="" href="c06.html">06 搜索与分支限界</a><a class="" href="c07.html">07 数组与数据结构</a><a class="" href="c08.html">08 复杂度与摊还分析</a><a class="" href="c09.html">09 随机算法与字符串匹配</a><a class="" href="c10.html">10 NP完全性与近似算法</a><a class="" href="c11.html">11 在线算法</a><a class="" href="c12.html">12 数学算法与博弈</a></aside><main data-study><div class="meta">课件练习　·　课件 03 第 5 页 · 扫描资料第 1 页</div><section id="task" class="task"><small>题目　01-06</small><h1 class="leak">归并排序手算</h1><h1 class="blindonly">按卷练习</h1><p>将 <span class="math" data-tex="[21,25,49,25&#x27;,16,8,31,41]">[21,25,49,25&#x27;,16,8,31,41]</span> 升序排列，两个 25 用撇号区分原始位置。</p>
+</section><div class="controls noPrint"><button data-open="0">逐步学习 · 折叠答案</button><button data-open="1">直接复习 · 展开全部解析</button><button data-print="full">打印讲义</button><button data-print="exercise">打印练习卷</button></div><h2 id="try">我先试试</h2><div class="task"><p>给相同的 25 加不同记号，写出第一次相遇时谁先出列。</p>
+</div><details class="answer"><summary>提示一 · 找到决定性条件</summary><p>归并排序先递归排好两个短序列，再把它们合成一条有序序列。稳定性指原先排在前面的相等元素仍在前。</p>
+</details><details class="answer"><summary>提示二 · 写下第一步</summary><p>右半先出队一次，可能一次贡献多个逆序对。</p>
+</details><details class="answer" id="analysis"><summary>题目分析 · 怎样从条件选方法</summary><p>用两个下标分别指向尚未取出的第一个元素。两段剩下的最小值必在这两个位置中。取走较小者时只移动该段下标。若相等先取左段，因为左段元素在原数组里先出现。</p>
+<div class="note"><a class="" href="l011.html#read">回看这一步的知识点</a></div></details><details class="answer" id="solution"><summary>详细解答 · 分步推演与易错核对</summary><p>先把 8 个数拆成 4 对，每对排好再两两合并。左半第二对会从 <span class="math" data-tex="[49,25&#x27;]">[49,25&#x27;]</span> 变为 <span class="math" data-tex="[25&#x27;,49]">[25&#x27;,49]</span>。接下来观察 25 与 <span class="math" data-tex="25&#x27;">25&#x27;</span> 相遇的那一步，仅写排好序的数字不能说明稳定性。</p>
+<h3>核对刚才那一步</h3><p>若值相等先取右边，数值表仍然有序，却把原来的次序颠倒了。保留标号才能发现这个错误。</p>
+<p class="muted">再检查一次题目要求，下面的卷面解答给出完整结果和依据。</p></details><details class="answer" id="exam"><summary>考场怎么写 · 完整参考解答与依据</summary><p>平分直至单元素。合并时每次取两表表头较小者，相等取左边，最后复制剩下的元素。左右半分别成为 <span class="math" data-tex="[21,25,25&#x27;,49]">[21,25,25&#x27;,49]</span>、<span class="math" data-tex="[8,16,31,41]">[8,16,31,41]</span>，最终为 <strong><span class="math" data-tex="[8,16,21,25,25&#x27;,31,41,49]">[8,16,21,25,25&#x27;,31,41,49]</span></strong>。每次取的都是未输出元素中最小的，且 25 和 <span class="math" data-tex="25&#x27;">25&#x27;</span> 保持原顺序。时间 <span class="math" data-tex="Θ(n \log  n)">Θ(n \log  n)</span>，辅助数组 <span class="math" data-tex="O(n)">O(n)</span>。</p>
+</details><details class="answer" id="program"><summary>完整 C++17 程序与运行结果</summary><p>返回稳定排序结果。区间均为左闭右开。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>show(mergeSorted({21, 25, 49, 25, 16, 8, 31, 41}));</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;algorithm&gt;
+#include &lt;iostream&gt;
+#include &lt;iterator&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+using vi = vector&lt;int&gt;;
+
+vi mergeSorted(vi a) {
+    vi b(a.size());
+    auto rec = [&amp;](auto&amp;&amp; self, int l, int r) -&gt; void {
+        if (r - l &lt;= 1) return;
+        int m = (l + r) / 2;
+        self(self, l, m);
+        self(self, m, r);
+        merge(a.begin() + l, a.begin() + m, a.begin() + m, a.begin() + r,
+              b.begin() + l);
+        copy(b.begin() + l, b.begin() + r, a.begin() + l);
+    };
+    rec(rec, 0, a.size());
+    return a;
+}
+
+template &lt;class Range&gt; void show(const Range&amp; row) {
+    bool first = true;
+    for (const auto&amp; x : row) {
+        if (!first) cout &lt;&lt; &#x27; &#x27;;
+        cout &lt;&lt; x;
+        first = false;
+    }
+    cout &lt;&lt; &#x27;\n&#x27;;
+}
+
+int main() {
+    show(mergeSorted({21, 25, 49, 25, 16, 8, 31, 41}));
+    return 0;
+}
+</code></pre><h3>运行结果</h3><pre>8 16 21 25 25 31 41 49
+</pre><h3>单文件版的自测</h3><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>mergeSorted({3, 1, 1}) == vi({1, 1, 3})</pre></details><section class="transfer"><h2 id="transfer">易错与迁移</h2><h3>换个条件再试试</h3><div class="meta">补充自测 · 不计入原题组数</div><div class="quiz"><strong>合并两个有序段，左右指针都指向数值 4。要保持相等元素的原顺序，应先取哪个？</strong><div class="line"><button data-choice="1">先取左段的 4</button><button data-choice="0">先取右段的 4</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>切分前，左段的 4 出现得更早。值相等时先取左段，合并后两个 4 的先后顺序就能保留。这叫稳定性。</p>
+</div></div></section><div class="tags noPrint"><a class="" href="l011.html#read">回看知识点</a><a class="" href="#task">回到题目</a><a class="" href="c01.html#practice">本章练习</a><a class="" href="years.html">按卷查题</a></div><nav><a class="" href="q0105.html">← 上一题</a><a class="" href="q0107.html">下一题 →</a></nav><footer>算法设计与分析　·　复习讲义　 /　<a href="index.html">回到首页</a>　<a href="sources.html">资料与口径</a></footer></main></div><script src="assets/katex.min.js"></script><script src="assets/index.js"></script><script src="assets/demos.js"></script><script src="assets/more.js"></script><script src="assets/app.js"></script></body></html>
