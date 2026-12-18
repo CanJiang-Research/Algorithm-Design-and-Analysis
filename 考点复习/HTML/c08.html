@@ -1,4 +1,14 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>08 复杂度与摊还分析 · 算法设计与分析</title><link rel="stylesheet" href="assets/katex.min.css"><link rel="stylesheet" href="assets/site.css"><style>@media print{.task,.quiz{break-inside:avoid-page}.exercise .transfer,.exercise .noPrint,.exercise .lab+h3,.exercise section:has(> .lab){display:none!important}.exercise main:has(#task) .task:first-of-type{padding-bottom:8em}pre{word-break:break-word}.math .katex{white-space:normal}.scene{break-inside:avoid}}.blind main:has(#task) section:has(>.lab){display:none}.blind main:has(#task) .transfer{display:none}details:target{scroll-margin-top:14px}main h3+div.task{margin-top:.4em}</style><link rel="stylesheet" href="assets/reading.css"></head><body data-page="c08"><header><div><button data-nav aria-label="打开目录" aria-haspopup="dialog" aria-controls="bookmenu" aria-expanded="false">☰ 目录</button><a href="index.html" class="logo" aria-label="算法设计与分析首页"><b>算法</b><span>设计与分析</span></a><input id="find" type="search" placeholder="搜索题名、年份、知识点" aria-label="站内搜索" autocomplete="off"><details class="print-choice"><summary aria-label="打印选项" title="打印"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM16 11.5h2"/></svg></summary><div><button data-print="full">打印讲义</button></div></details><section id="results"></section></div></header><div class="shell"><dialog id="bookmenu" aria-label="目录"><aside><div class="menu-head"><b>目录</b><button type="button" data-close aria-label="关闭目录">×</button></div><div class="menu-tabs"><button type="button" aria-pressed="true" aria-controls="menu0" data-tab="0">本页</button><button type="button" aria-pressed="false" aria-controls="menu1" data-tab="1">全书</button><button type="button" aria-pressed="false" aria-controls="menu2" data-tab="2">工具</button></div><section id="menu0"><a class="" href="#intro">课件知识精讲</a><a href="#lessons">分节学习</a><a class="" href="#practice">本章练习</a><a class="" href="#recall">易错点与自测</a><a href="r08.html">单独打开速记页</a></section><section id="menu1" hidden><a href="index.html">学习路线</a><a class="" href="00.html">00 读懂第一段算法</a><a class="" href="c01.html">01 分治与排序</a><a class="" href="c02.html">02 动态规划</a><a class="" href="c03.html">03 贪心算法</a><a class="" href="c04.html">04 网络流与匹配</a><a class="" href="c05.html">05 图算法</a><a class="" href="c06.html">06 搜索与分支限界</a><a class="" href="c07.html">07 数组与数据结构</a><a class="on" href="c08.html">08 复杂度与摊还分析</a><a class="" href="c09.html">09 随机算法与字符串匹配</a><a class="" href="c10.html">10 NP完全性与近似算法</a><a class="" href="c11.html">11 在线算法</a><a class="" href="c12.html">12 数学算法与博弈</a></section><section id="menu2" hidden><a class="" href="years.html">按年份查题</a><a class="" href="compare.html">易混题对照</a><a class="" href="slides.html">按课件回查</a><a class="" href="questions.html">题目对照表</a><a class="" href="practice.html">随堂自测</a><a class="" href="formula.html">公式怎么读</a><a href="sources.html">资料与口径</a></section></aside></dialog><main data-study><small>专题 08　/　6 节课 · 11 组原题</small><h1>复杂度与摊还分析</h1><nav class="jump noPrint" aria-label="本章阅读"><a href="#intro">概念</a><a href="#lessons">小课</a><a href="#practice">练习</a><a href="#recall">复习</a></nav><h2 id="intro">课件知识精讲</h2><p>同一个程序，换一台机器可能快一倍。分析算法时更关心输入规模扩大后，必须做的工作怎样增长。先说清 <span class="math" data-tex="n">n</span> 代表什么，再选基本操作。例如数组查找数关键字比较次数，大整数运算看二进制位数，图算法通常同时用点数 <span class="math" data-tex="V">V</span> 和边数 <span class="math" data-tex="E">E</span>。</p>
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>复杂度与摊还分析 · 算法设计与分析</title><link rel="stylesheet" href="assets/katex.min.css"><link rel="stylesheet" href="assets/book.css"></head>
+<body class="chapter"><header class="mast"><div class="bar">
+<a class="brand" href="index.html" aria-label="算法设计与分析首页"><svg viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#af1e21"/><path d="M16 25Q11 22 5 23V8Q11 7 16 10Q21 7 27 8V23Q21 22 16 25ZM16 10V25" stroke="white" stroke-width="1.9" stroke-linejoin="round"/><path d="M9 13L12 14M9 17L12 18" stroke="#ffda4a" stroke-linecap="round" stroke-width="2"/></svg><span>算法设计与分析</span></a><span class="ch-name">08　复杂度与摊还分析</span>
+<div class="search"><input type="search" placeholder="搜索题号、算法或年份" aria-label="搜索整本讲义" autocomplete="off" id="find"><div id="results" hidden></div></div>
+<details class="print-menu"><summary aria-label="打印选项" title="打印"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM16 11.5h2"/></svg></summary><div><button data-print="full">打印本章讲义</button><button data-print="exercise">打印本章练习</button></div></details></div></header>
+<dialog id="toc" aria-label="本章目录"><div class="toc-title"><b>复杂度与摊还分析</b><button id="dismiss" aria-label="关闭目录">×</button></div><nav><h3>本章内容</h3><a href="#intro" class="">概念</a><a href="#f08" class="">公式导读</a><a href="#l081" class="">8.1　把循环翻译成求和</a><a href="#l082" class="">8.2　写出递归树的每一层</a><a href="#l083" class="">8.3　主定理的三个条件</a><a href="#l084" class="">8.4　为何比较排序需要那么多次比较</a><a href="#l085" class="">8.5　同一次多重弹栈的三种分析</a><a href="#l086" class="">8.6　把同一思路迁移到计数器与单调栈</a><a href="#recall" class="">考前速记</a><h3>习题详解</h3><a href="#q0801" class="">1　可以把上界写松吗</a><a href="#q0802" class="">2　查找与找最大值各比较多少次</a><a href="#q0803" class="">3　估计求和</a><a href="#q0804" class="">4　2015 春卷的三个递推式</a><a href="#q0805" class="">5　2022 试卷的三道主定理速算</a><a href="#q0806" class="">6　两道递推判断题</a><a href="#q0807" class="">7　递归树与换元法处理主定理的边界</a><a href="#q0808" class="">8　为什么比较排序最快也有下界</a><a href="#q0809" class="">9　多重弹栈的三种摊还分析</a><a href="#q0810" class="">10　二进制计数器从零开始连续加一</a><a href="#q0811" class="">11　每天之后第一次升温的日期</a></nav></dialog>
+<main><div class="chapter-top"><div class="eyebrow">第 8 章　 /　6 节课　·　11 组题解</div><h1>复杂度与摊还分析</h1><p>输入规模翻倍，算法需要多做多少工作？</p></div>
+<nav class="chapter-nav" aria-label="本章分区"><a href="#intro" class="">概念</a><a href="#lessons" class="">知识学习</a><a href="#practice" class="">习题详解</a><button type="button" data-menu>本章目录 <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M7 5h10M7 10h10M7 15h10M3 5h.2M3 10h.2M3 15h.2"/></svg></button></nav>
+<section class="part concept"><h2 class="major" id="intro"><span>01</span>概念</h2><p class="definition">复杂度描述输入变大时，算法耗费的时间或额外空间如何增长。摊还分析先计算一串操作的总代价，再看每次操作平均分到了多少代价。</p><p>同一个程序，换一台机器可能快一倍。分析算法时更关心输入规模扩大后，必须做的工作怎样增长。先说清 <span class="math" data-tex="n">n</span> 代表什么，再选基本操作。例如数组查找数关键字比较次数，大整数运算看二进制位数，图算法通常同时用点数 <span class="math" data-tex="V">V</span> 和边数 <span class="math" data-tex="E">E</span>。</p>
 <p>固定规模 <span class="math" data-tex="n">n</span>，最坏时间是所有该规模输入上的最大代价，平均时间需要说明对哪些输入按什么概率求期望。<strong>摊还时间</strong>分析的是一整串连续操作，即使操作次序专门选得很不利，也要能约束总成本。它不需要输入分布。</p>
 <div class="scroll"><table>
 <thead>
@@ -28,5 +38,581 @@
 </table></div>
 <p>例如 <span class="math" data-tex="T(n)=3n^{2}+5n+2">T(n)=3n^{2}+5n+2</span>。当 <span class="math" data-tex="n\ge 1">n\ge 1</span> 时有 <span class="math" data-tex="3n^{2}\le T(n)\le 10n^{2}">3n^{2}\le T(n)\le 10n^{2}</span>，所以它是 <span class="math" data-tex="Θ(n^{2})">Θ(n^{2})</span>。写成 <span class="math" data-tex="O(n^{3})">O(n^{3})</span> 也对，但描述较松。大 <span class="math" data-tex="O">O</span> 本身没有指定分析最坏时间、平均时间还是空间，必须结合题面判断。</p>
 <div class="note"><p>课件 01 第 23–28 页、课件 02 的渐近界与递归方程、课件 03 的归并与比较次数、课件 06 第 2–12 页及期末考试分析第 5.1 节。</p>
-</div><h2 id="lessons">分节学习</h2><p class="hintline noPrint">点标题展开讲解，再点一次收起。</p><div class="read-row lesson"><a href="l081.html" class="row-title"><span class="ord">01</span><span class="row-name">把循环翻译成求和</span></a></div><div class="read-row lesson"><a href="l082.html" class="row-title"><span class="ord">02</span><span class="row-name">写出递归树的每一层</span></a></div><div class="read-row lesson"><a href="l083.html" class="row-title"><span class="ord">03</span><span class="row-name">主定理的三个条件</span></a></div><div class="read-row lesson"><a href="l084.html" class="row-title"><span class="ord">04</span><span class="row-name">为何比较排序需要那么多次比较</span></a></div><div class="read-row lesson"><a href="l085.html" class="row-title"><span class="ord">05</span><span class="row-name">同一次多重弹栈的三种分析</span></a></div><div class="read-row lesson"><a href="l086.html" class="row-title"><span class="ord">06</span><span class="row-name">把同一思路迁移到计数器与单调栈</span></a></div><h2 id="practice">本章练习</h2><p class="hintline noPrint">点题名展开题目。先自己做，需要时再看提示和解答。</p><h3>概念辨析</h3><div class="read-row q"><a href="q0801.html" class="row-title"><span class="ord">08-01</span><span class="row-name">可以把上界写松吗</span></a></div><div class="read-row q"><a href="q0802.html" class="row-title"><span class="ord">08-02</span><span class="row-name">查找与找最大值各比较多少次</span></a></div><h3 class="set-heading">把循环翻译成求和</h3><div class="read-row q"><a href="q0803.html" class="row-title"><span class="ord">08-03</span><span class="row-name">估计求和</span></a></div><h3 class="set-heading">主定理的三个条件</h3><div class="read-row q"><a href="q0804.html" class="row-title"><span class="ord">08-04</span><span class="row-name">2015 春卷的三个递推式</span></a></div><div class="read-row q"><a href="q0805.html" class="row-title"><span class="ord">08-05</span><span class="row-name">2022 试卷的三道主定理速算</span></a></div><div class="read-row q"><a href="q0806.html" class="row-title"><span class="ord">08-06</span><span class="row-name">两道递推判断题</span></a></div><div class="read-row q"><a href="q0807.html" class="row-title"><span class="ord">08-07</span><span class="row-name">递归树与换元法处理主定理的边界</span></a></div><h3 class="set-heading">为何比较排序需要那么多次比较</h3><div class="read-row q"><a href="q0808.html" class="row-title"><span class="ord">08-08</span><span class="row-name">为什么比较排序最快也有下界</span></a></div><h3 class="set-heading">同一次多重弹栈的三种分析</h3><div class="read-row q"><a href="q0809.html" class="row-title"><span class="ord">08-09</span><span class="row-name">多重弹栈的三种摊还分析</span></a></div><h3 class="set-heading">把同一思路迁移到计数器与单调栈</h3><div class="read-row q"><a href="q0810.html" class="row-title"><span class="ord">08-10</span><span class="row-name">二进制计数器从零开始连续加一</span></a></div><div class="read-row q"><a href="q0811.html" class="row-title"><span class="ord">08-11</span><span class="row-name">每天之后第一次升温的日期</span></a></div><h2 id="recall">易错点与自测</h2><div class="quiz"><strong>每个规模为 <span class="math" data-tex="n">n</span> 的问题分成 4 个规模为 <span class="math" data-tex="n/2">n/2</span> 的子问题，额外扫描一次。下一层的总扫描量相对本层怎样？</strong><div class="line"><button data-choice="0">保持相同</button><button data-choice="1">变成 2 倍</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>根层扫描 <span class="math" data-tex="n">n</span> 项，下一层共扫描 <span class="math" data-tex="4\times (n/2)=2n">4\times (n/2)=2n</span> 项。再下一层为 <span class="math" data-tex="4n">4n</span>，深层工作的增长不能忽略。</p>
-</div></div><div class="read-row review"><a href="r08.html" class="row-title"><span class="row-name">考前速记</span></a></div><nav class="chapter-end"><a class="" href="c01.html">继续学习　分治与排序 →</a></nav></main></div><script src="assets/katex.min.js"></script><script src="assets/index.js"></script><script src="assets/demos.js"></script><script src="assets/more.js"></script><script src="assets/app.js"></script><script src="assets/reading.js"></script></body></html>
+</div></section>
+<section class="part study"><h2 class="major" id="lessons"><span>02</span>知识学习</h2><article class="lesson formula-guide" id="f08"><h3><span>公式导读</span>求和 · 把一个大符号拆成小加法</h3>
+<div class="task"><strong>试着先算</strong><p>有四位同学，每两人握一次手。第一位与另三位握手后，第二位还要新握几次？</p>
+</div>
+<p>前两位已经握过手。第二位只和后两位新握手，第三位再握一次。这样每一对恰好出现一次。把三个数倒过来写，结果不变。</p>
+<div class="formula" data-tex="3+2+1=1+2+3=6">3+2+1=1+2+3=6</div>
+<details class="answer" open=""><summary>把数字换成符号</summary><p>大写希腊字母 <span class="math" data-tex="\sum ">\sum </span> 表示把一串数加起来。先看下方的 <span class="math" data-tex="i=1">i=1</span>，它说从 1 开始。再看上方的 3，它说数到 3 为止。右边的 <span class="math" data-tex="i">i</span> 是每次要加进去的数。</p>
+<div class="formula" data-tex="\sum_{i=1}^{3}i=1+2+3">\sum_{i=1}^{3}i=1+2+3</div><div class="formula" data-tex="2S=\underbrace{n+n+\cdots+n}_{n-1\text{ 个}}">2S=\underbrace{n+n+\cdots+n}_{n-1\text{ 个}}</div><div class="formula" data-tex="S=\sum_{i=1}^{n-1}i=\frac{n(n-1)}{2}">S=\sum_{i=1}^{n-1}i=\frac{n(n-1)}{2}</div><p>把正序的一行和倒序的一行上下对齐。第一列是 1 加 <span class="math" data-tex="n-1">n-1</span>，第二列是 2 加 <span class="math" data-tex="n-2">n-2</span>，每列都是 <span class="math" data-tex="n">n</span>，共 <span class="math" data-tex="n-1">n-1</span> 列。现在算了两遍，用分数线下方的 2 除回去。</p>
+</details>
+<div class="quiz"><strong>换成五位同学，按同样规则一共握几次？</strong><div class="line"><button data-choice="1">10 次</button><button data-choice="0">20 次</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>每个人都数四次会得到 20。同一次握手被两个人各数了一遍，除以 2 后才是 10。</p>
+</div></div></article><article class="lesson" id="l081"><h3><span>8.1</span>把循环翻译成求和</h3>
+<div class="meta">资料定位　02 p.9–15</div>
+<h4 id="l081-guess">先猜一次</h4>
+<div class="quiz"><strong>外层 <span class="math" data-tex="i">i</span> 从 1 到 4，内层执行 <span class="math" data-tex="i">i</span> 次，一共 16 次吗？</strong><div class="line"><button data-choice="0">正好 16 次</button><button data-choice="1">只有 10 次</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>逐行写 1、2、3、4，和是 10。用最大值乘行数只给一个上界。若去掉短的前半段，后半仍有约一半的行、每行至少一半长度，因此上下同阶。</p>
+</div></div>
+<h4 id="l081-read">从例子推到规则</h4>
+<p>外层 <span class="math" data-tex="i">i</span> 从 1 到 <span class="math" data-tex="n">n</span>，内层运行 <span class="math" data-tex="i">i</span> 次，总次数为 <span class="math" data-tex="1+2+\cdots+n=\frac{n(n+1)}{2}">1+2+\cdots+n=\frac{n(n+1)}{2}</span>。若内层每次都把下标翻倍，单次从 1 走到 <span class="math" data-tex="n">n</span> 只需约 <span class="math" data-tex="\log _{2}n">\log _{2}n</span> 步。若外层规模每次减半、内层逐个扫描当前规模，总量是 <span class="math" data-tex="n+n/2+n/4+\ldots ">n+n/2+n/4+\ldots </span>，小于 <span class="math" data-tex="2n">2n</span>。都是两层循环，增长速度却可能不同。</p>
+<p>调和和 <span class="math" data-tex="H_n=1+\frac12+\cdots+\frac1n">H_n=1+\frac12+\cdots+\frac1n</span> 可以分块理解。分母 2 到 3 有两项，每项至少 <span class="math" data-tex="1/4">1/4</span>。分母 4 到 7 有四项，每项至少 <span class="math" data-tex="1/8">1/8</span>。一般从 <span class="math" data-tex="2^{k}">2^{k}</span> 到 <span class="math" data-tex="2^{k+1}-1">2^{k+1}-1</span> 的整块总和在 <span class="math" data-tex="1/2">1/2</span> 与 1 之间，完整块数是对数量级，所以 <span class="math" data-tex="H_{n}=Θ(\log  n)">H_{n}=Θ(\log  n)</span>。</p>
+<p>遇到无穷级数，先取相邻项的比值。只要从某项起都不超过固定的 <span class="math" data-tex="q&lt;1">q&lt;1</span>，就能用公比 <span class="math" data-tex="q">q</span> 的几何级数控制尾部。开始几项单独计算即可。比值小于 1 但不断趋近 1 时，不能直接套这个结论，调和级数就是一个提醒。</p>
+<h4 id="l081-method">把推理写成步骤</h4>
+<pre>先用小规模列出每次外循环对应的内层次数
+保持外层变量不变，计算一行的真实工作
+把各行相加，等差可倒序配对，倒数可按倍增分组
+比较上下界是否同阶</pre>
+<p>若 <span class="math" data-tex="i">i</span> 从 1 到 <span class="math" data-tex="n">n</span>，第 <span class="math" data-tex="i">i</span> 行恰做 <span class="math" data-tex="i">i</span> 次，那么正反两行每列和为 <span class="math" data-tex="n+1">n+1</span>，得到 <span class="math" data-tex="n(n+1)/2">n(n+1)/2</span>。它落在 <span class="math" data-tex="n^{2}/2">n^{2}/2</span> 与 <span class="math" data-tex="n^{2}">n^{2}</span> 之间，故为紧确平方阶。嵌套循环本身不必同时存下所有行。</p>
+<h4 id="l081-check">例题导读</h4>
+<div class="task"><strong>示例　估计求和</strong><p>给出 <span class="math" data-tex="\sum k">\sum k</span>、<span class="math" data-tex="\sum 1/k">\sum 1/k</span>（<span class="math" data-tex="k">k</span> 从 1 到 <span class="math" data-tex="n">n</span>）的量级，以及无穷和 <span class="math" data-tex="\sum\frac{k}{3^k}">\sum\frac{k}{3^k}</span>、<span class="math" data-tex="\sum\frac{k^2}{2^k}">\sum\frac{k^2}{2^k}</span> 的常数上界。</p>
+<p><strong>先试一步</strong>　把调和和的分母按 1、2 到 3、4 到 7 分组。</p>
+</div>
+<details class="answer"><summary>核对这一小步</summary><p>每组项数翻倍，每项约缩半，组和夹在常数之间。组数按对数增长。带指数分母的两项级数则可用几何级数求导求和。</p>
+</details></article><article class="lesson" id="l082"><h3><span>8.2</span>写出递归树的每一层</h3>
+<div class="meta">资料定位　02 p.16–32</div>
+<h4 id="l082-guess">先猜一次</h4>
+<div class="quiz"><strong>一段分成两段，每段再分成两段，第 3 次分完有几个节点？</strong><div class="line"><button data-choice="1">8</button><button data-choice="0">6</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>每层每个节点都要生两个孩子，数量从 1 到 2 到 4 到 8。这些节点规模变小，因此不能直接把节点数乘最顶层的工作量。</p>
+</div></div>
+<h4 id="l082-demo">纸上推一遍</h4>
+<div class="lab" data-lab="tree" aria-label="逐步推演，左右方向键也能切换"></div>
+<h4 id="l082-read">从例子推到规则</h4>
+<p>对 <span class="math" data-tex="T(n)=aT(n/b)+f(n)">T(n)=aT(n/b)+f(n)</span>，假定规模足够小时代价为正常数。第 <span class="math" data-tex="i">i</span> 层有 <span class="math" data-tex="a^{i}">a^{i}</span> 个节点，每个规模 <span class="math" data-tex="n/b^{i}">n/b^{i}</span>，合计非递归代价是 <span class="math" data-tex="a^{i}f(n/b^{i})">a^{i}f(n/b^{i})</span>。递归深度约为 <span class="math" data-tex="\log _b n">\log _b n</span>，叶子数量约为 <span class="math" data-tex="n^{\log _b a}">n^{\log _b a}</span>。最后要把每层额外工作和叶子基本操作相加。</p>
+<p>看 <span class="math" data-tex="T(n)=2T(n/2)+n">T(n)=2T(n/2)+n</span>，令 <span class="math" data-tex="n=8">n=8</span>。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align:right">层次</th>
+<th style="text-align:right">节点数</th>
+<th style="text-align:right">单个问题规模</th>
+<th style="text-align:right">本层合计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">8</td>
+</tr>
+<tr>
+<td style="text-align:right">1</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">8</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">8</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">8 个基本操作</td>
+</tr>
+</tbody>
+</table></div>
+<p>推广后每层线性，共对数层，得到 <span class="math" data-tex="Θ(n \log  n)">Θ(n \log  n)</span>。还可用代入法核验。猜测 <span class="math" data-tex="T(n)\le cn \log _{2}n+dn">T(n)\le cn \log _{2}n+dn</span>，代入两份半长问题，得到 <span class="math" data-tex="cn \log _{2}n+dn+(1-c)n">cn \log _{2}n+dn+(1-c)n</span>。取 <span class="math" data-tex="c\ge 1">c\ge 1</span> 并让 <span class="math" data-tex="d">d</span> 覆盖基本情况，即得上界。要声称紧确界，还需下界，逐层都有 <span class="math" data-tex="n">n</span> 的工作已经给出了这一点。</p>
+<h4 id="l082-method">把推理写成步骤</h4>
+<pre>把递推式中子问题以外的工作写在根上
+每层写节点数、单点规模和单点额外工作
+令单点规模降到 1 得深度
+求和所有非叶工作，再加叶子数量乘基例代价</pre>
+<p>递归树数出的是总工作量，调用栈数的是一条尚未返回的链。对二分归并，树上有线性多个节点，但平衡时同时悬挂的调用只有对数多个。</p>
+<h4 id="l082-check">例题导读</h4>
+<div class="task"><strong>示例　2015 春卷的三个递推式</strong><p>求 <span class="math" data-tex="(a) T(n)=7T(n/7)+n">(a) T(n)=7T(n/7)+n</span>，<span class="math" data-tex="(b) T(n)=8T(n/6)+n^{3/2} \log  n">(b) T(n)=8T(n/6)+n^{3/2} \log  n</span>，<span class="math" data-tex="(c) T(n)=2T(n^{1/3})+1">(c) T(n)=2T(n^{1/3})+1</span> 的 <span class="math" data-tex="Θ">Θ</span> 界。</p>
+<p><strong>先试一步</strong>　第三式把 <span class="math" data-tex="n">n</span> 取成 2 的 <span class="math" data-tex="m">m</span> 次方，开立方后指数变成什么？</p>
+</div>
+<details class="answer"><summary>核对这一小步</summary><p>指数变为 <span class="math" data-tex="m/3">m/3</span>。定义新函数后递归规模才按常数倍缩小。求完新变量的量级，最后还要把 <span class="math" data-tex="m">m</span> 换回对数。</p>
+</details></article><article class="lesson" id="l083"><h3><span>8.3</span>主定理的三个条件</h3>
+<div class="meta">资料定位　02 p.16–32</div>
+<h4 id="l083-guess">先猜一次</h4>
+<div class="quiz"><strong><span class="math" data-tex="T(n)=4T(n/2)+n">T(n)=4T(n/2)+n</span>，叶子约有多少？</strong><div class="line"><button data-choice="0">线性级</button><button data-choice="1">平方级</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>减半两次，规模缩为四分之一，节点却增到 16。把 <span class="math" data-tex="n">n</span> 写成 2 的幂，叶数是 4 的同次幂，即 <span class="math" data-tex="n^{2}">n^{2}</span>。根的线性代价比它低一个多项式因子。</p>
+</div></div>
+<h4 id="l083-read">从例子推到规则</h4>
+<p>先令 <span class="math" data-tex="p=\log _b a">p=\log _b a</span>，比较 <span class="math" data-tex="f(n)">f(n)</span> 与 <span class="math" data-tex="n">n</span>ᵖ。下表使用课件中的基础形式，<span class="math" data-tex="ε">ε</span> 为某个固定正数。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>条件</th>
+<th>哪部分贡献最大</th>
+<th>紧确界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math" data-tex="f(n)=O(n^{p-ε})">f(n)=O(n^{p-ε})</span></td>
+<td>叶子附近</td>
+<td>Θ(nᵖ)</td>
+</tr>
+<tr>
+<td>f(n)=Θ(nᵖ)</td>
+<td>每层同阶</td>
+<td>Θ(nᵖ log n)</td>
+</tr>
+<tr>
+<td><span class="math" data-tex="f(n)=Ω(n^{p+ε})">f(n)=Ω(n^{p+ε})</span> 且 <span class="math" data-tex="a f(n/b)\le c f(n)">a f(n/b)\le c f(n)</span>，固定 <span class="math" data-tex="c&lt;1">c&lt;1</span></td>
+<td>根附近</td>
+<td><span class="math" data-tex="Θ(f(n))">Θ(f(n))</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>若 <span class="math" data-tex="f(n)=n^{k}">f(n)=n^{k}</span>，下一层总代价和本层之比恰好为 <span class="math" data-tex="a/b^{k}">a/b^{k}</span>。以 <span class="math" data-tex="9T(n/3)+n^{3}">9T(n/3)+n^{3}</span> 为例，比值是 <span class="math" data-tex="9/27=1/3">9/27=1/3</span>。每层合计只有上一层的三分之一，求和就与第一层同阶。若把它改成 <span class="math" data-tex="9T(n/3)+n^{2}">9T(n/3)+n^{2}</span>，比值变成 1，每层都要算进去。</p>
+<p>注意两种边界。<span class="math" data-tex="T(n)=2T(\sqrt{n})+\log  n">T(n)=2T(\sqrt{n})+\log  n</span> 的子规模并非 <span class="math" data-tex="n">n</span> 除以常数，可设 <span class="math" data-tex="m=\log _{2}n">m=\log _{2}n</span>，把它化为 <span class="math" data-tex="S(m)=2S(m/2)+m">S(m)=2S(m/2)+m</span>，解出后再换回 <span class="math" data-tex="n">n</span>。另一个是 <span class="math" data-tex="2T(n/2)+n \log  n">2T(n/2)+n \log  n</span>，额外的 log n 达不到固定正幂差距。第 <span class="math" data-tex="i">i</span> 层总工作为 <span class="math" data-tex="n(\log _{2}n-i)">n(\log _{2}n-i)</span>，按等差数列求和即可得到 <span class="math" data-tex="Θ(n \log ^{2}n)">Θ(n \log ^{2}n)</span>。</p>
+<h4 id="l083-method">把推理写成步骤</h4>
+<pre>把递推式整理成固定分支和固定比例缩小的形式
+先比较叶子数量的幂次和额外工作的幂次
+同阶看层数；根层更大时另查正则条件
+缩小方式不同就先换元或直接按层求和</pre>
+<p>判断根层主导时，需要子层合计至多是父层的某个固定比例且小于 1，才能用收敛几何和控制总量。只大一个对数不能冒充多项式差距。</p>
+<h4 id="l083-check">例题导读</h4>
+<div class="task"><strong>示例　2015 春卷的三个递推式</strong><p>求 <span class="math" data-tex="(a) T(n)=7T(n/7)+n">(a) T(n)=7T(n/7)+n</span>，<span class="math" data-tex="(b) T(n)=8T(n/6)+n^{3/2} \log  n">(b) T(n)=8T(n/6)+n^{3/2} \log  n</span>，<span class="math" data-tex="(c) T(n)=2T(n^{1/3})+1">(c) T(n)=2T(n^{1/3})+1</span> 的 <span class="math" data-tex="Θ">Θ</span> 界。</p>
+<p><strong>先试一步</strong>　第三式把 <span class="math" data-tex="n">n</span> 取成 2 的 <span class="math" data-tex="m">m</span> 次方，开立方后指数变成什么？</p>
+</div>
+<details class="answer"><summary>核对这一小步</summary><p>指数变为 <span class="math" data-tex="m/3">m/3</span>。定义新函数后递归规模才按常数倍缩小。求完新变量的量级，最后还要把 <span class="math" data-tex="m">m</span> 换回对数。</p>
+</details></article><article class="lesson" id="l084"><h3><span>8.4</span>为何比较排序需要那么多次比较</h3>
+<div class="meta">资料定位　02 p.3–8；2016 秋 Q4</div>
+<h4 id="l084-guess">先猜一次</h4>
+<div class="quiz"><strong>三个互异数有六种相对次序。只做两次大小比较够吗？</strong><div class="line"><button data-choice="1">不够，最多区分四种</button><button data-choice="0">够，三个数只有两条相邻关系</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>一次二选一，连续两次最多四条路径。要输出六种不同的排列，至少要有六个叶子。若允许直接用键值当桶编号，二叉比较模型便不适用。</p>
+</div></div>
+<h4 id="l084-read">从例子推到规则</h4>
+<p>先限制在 <span class="math" data-tex="n">n</span> 个互异元素上。任意两项比较只有两个可能结果，算法根据结果决定下一次比较，于是整个过程是一棵二叉决策树。每条根到叶的路径代表一组比较结果，叶子确定应当怎样重排输入位置。</p>
+<p>三个数有 6 种相对次序，做两次比较最多得到 4 条不同路径，无法保证全部排对。推广到 <span class="math" data-tex="n">n</span> 个数，若最坏比较 <span class="math" data-tex="h">h</span> 次，则 2ʰ<span class="math" data-tex="\ge n!">\ge n!</span>。只看阶乘中较大的约一半因子，每项至少 <span class="math" data-tex="n/2">n/2</span>，因此 <span class="math" data-tex="h\ge \log _{2}(n!)=Ω(n \log  n)">h\ge \log _{2}(n!)=Ω(n \log  n)</span>。归并排序达到这一量级。计数排序借助数值范围直接定位，使用了比较以外的信息，适用的模型不同。</p>
+<h4 id="l084-method">把推理写成步骤</h4>
+<pre>限定只比较互异键，画第一次比较的两条分支
+每种相对次序都需要一个能判清顺序的叶子
+高度为 h 的二叉树至多有 2 的 h 次幂个叶子
+比较叶数并取对数，得到最坏高度下界</pre>
+<p>阶乘的后半段至少有约 <span class="math" data-tex="n/2">n/2</span> 项，每项至少 <span class="math" data-tex="n/2">n/2</span>。取对数得到至少线性乘对数量级的比较次数。这个下界不直接约束允许用键值作地址的计数排序。</p>
+<h4 id="l084-check">例题导读</h4>
+<div class="task"><strong>示例　为什么比较排序最快也有下界</strong><p>只允许比较两个关键字决定次序的排序算法，其最坏时间下界是多少？给出证明。</p>
+<p><strong>先试一步</strong>　取四个不同元素，排好序需区分多少种相对顺序？</p>
+</div>
+<details class="answer"><summary>核对这一小步</summary><p>共有 24 种。四层二叉比较树最多 16 个叶子，最坏至少五次比较。推广时只取阶乘后半部分就足以证明下界。</p>
+</details></article><article class="lesson" id="l085"><h3><span>8.5</span>同一次多重弹栈的三种分析</h3>
+<div class="meta">资料定位　06 p.2–12</div>
+<h4 id="l085-guess">先猜一次</h4>
+<div class="quiz"><strong>空栈压入三个数再要求弹十个，真正弹出几个？</strong><div class="line"><button data-choice="0">10</button><button data-choice="1">3</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>只有事先压入的项才能被弹出。把弹出成本挂在对应的压入上，就能对任意操作序列求界，不需要假定随机输入。</p>
+</div></div>
+<h4 id="l085-demo">纸上推一遍</h4>
+<div class="lab" data-lab="stack" aria-label="逐步推演，左右方向键也能切换"></div>
+<h4 id="l085-read">从例子推到规则</h4>
+<p>从空栈起依次执行三次 PUSH 和一次 <span class="math" data-tex="\mathrm{MULTIPOP}(10)">\mathrm{MULTIPOP}(10)</span>。先只数元素进出栈的次数，不数每条命令的固定检查成本。最后一条命令只能弹三个元素，总共移动六次。</p>
+<ul>
+<li><strong>聚合法</strong>看总量。每个元素先入栈，最多再出栈一次。<span class="math" data-tex="n">n</span> 条命令至多产生 <span class="math" data-tex="n">n</span> 次入栈和 <span class="math" data-tex="n">n</span> 次出栈，加上每条命令的固定成本，仍是 <span class="math" data-tex="O(n)">O(n)</span>。</li>
+<li><strong>记账法</strong>在每次 PUSH 时收两份费用，一份现在用，另一份跟着元素留给将来出栈。若尚未出栈，费用只是暂时没用掉，从不需要借未来的费用。</li>
+<li><strong>势能法</strong>给当前状态定义 <span class="math" data-tex="Φ=">Φ=</span>栈中元素数。一次操作的摊还代价等于实际代价加操作后的 <span class="math" data-tex="Φ">Φ</span> 再减操作前的 <span class="math" data-tex="Φ">Φ</span>。压入时得到 <span class="math" data-tex="1+1=2">1+1=2</span>，弹出 <span class="math" data-tex="t">t</span> 个时得到 <span class="math" data-tex="t-t=0">t-t=0</span>。</li>
+</ul>
+<p>把每步的势能变化加起来，中间相邻项会抵消，只剩最后势能减初始势能。以空栈开始，初始势能是 0，末势能非负，所以摊还总代价确实盖住了实际总代价。这一步解释了为什么可以让一次昂贵的弹栈在账上只付常数费用。</p>
+<h4 id="l085-method">把推理写成步骤</h4>
+<pre>逐次登记操作前后的栈高
+实际费用只数本次真正移动的元素
+算出新栈高减旧栈高，再加本次实际费用
+累加各次摊还费用，检查初末势能</pre>
+<p>中间时刻的势能一正一负相互抵消。初始为零、最后非负，所以摊还总和盖住实际总和。每次压栈摊还 2，弹多少项摊还都为 0，另加每次检查的常数费用。</p>
+<h4 id="l085-check">例题导读</h4>
+<div class="task"><strong>示例　多重弹栈的三种摊还分析</strong><p>空栈执行 <span class="math" data-tex="n">n</span> 次 PUSH、POP、<span class="math" data-tex="\mathrm{MULTIPOP}(k)">\mathrm{MULTIPOP}(k)</span>。多重弹栈最多弹 <span class="math" data-tex="k">k</span> 个，空了即停止。用聚合、记账和势能法分析。</p>
+<p><strong>先试一步</strong>　空栈执行一次多重弹栈，参数再大能实际弹出多少项？</p>
+</div>
+<details class="answer"><summary>核对这一小步</summary><p>一项也没有。加上固定的检查费用仍只算常数。对整串操作，把每次真正弹出与一次先前的压入一一配对。</p>
+</details></article><article class="lesson" id="l086"><h3><span>8.6</span>把同一思路迁移到计数器与单调栈</h3>
+<div class="meta">资料定位　06 p.3–12；2018 秋 Q7</div>
+<h4 id="l086-guess">先猜一次</h4>
+<div class="quiz"><strong>二进制 0111 加一，哪几位变化？</strong><div class="line"><button data-choice="1">四位全变</button><button data-choice="0">只有最高位变</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>尾部三个 1 变成 0，再把左侧的 0 变成 1。每个被清除的 1 都曾被设成 1，清零费用可以从当时的存款支付。</p>
+</div></div>
+<h4 id="l086-read">从例子推到规则</h4>
+<p>二进制计数器由 0111 加到 1000，一次翻四位。取势能为当前二进制中 1 的个数，操作前为 3，之后为 1，这次摊还代价为 <span class="math" data-tex="4+1-3=2">4+1-3=2</span>。一般有 <span class="math" data-tex="t">t</span> 个末尾 1 时，翻 <span class="math" data-tex="t+1">t+1</span> 位，势能变化为 <span class="math" data-tex="1-t">1-t</span>，所以同样得到 2。也可以按位统计，最低位每次翻，第二位每两次翻，合计小于 <span class="math" data-tex="2n">2n</span>。</p>
+<p>升温日期题则用栈保存尚未遇到更高温的下标。一天可能让很多日期同时出栈，但每个日期只会入栈一次、出栈至多一次，所以扫描总成本线性。严格升温时相等温度不能弹栈，还要看清题目要的是实际日期还是相隔天数。</p>
+<h4 id="l086-method">把推理写成步骤</h4>
+<pre>从低位向高位处理一次加一
+连续遇到 1 就清零，遇到第一个 0 就置 1 并停止
+记录实际翻转数，势能取当前 1 的个数
+对所有加一求总账</pre>
+<p>若清除了 <span class="math" data-tex="t">t</span> 个 1 并设置一个 1，实际费用 <span class="math" data-tex="t+1">t+1</span>，势能增量 <span class="math" data-tex="1-t">1-t</span>，摊还为 2。全为 1 时溢出要按固定字长另算。<span class="math" data-tex="n">n</span> 次加一总翻转 <span class="math" data-tex="O(n)">O(n)</span>，存 <span class="math" data-tex="k">k</span> 位。</p>
+<h4 id="l086-check">例题导读</h4>
+<div class="task"><strong>示例　二进制计数器从零开始连续加一</strong><p>一个 <span class="math" data-tex="k">k</span> 位二进制计数器从 0 开始执行 <span class="math" data-tex="n">n</span> 次加一，以翻转一位为单位代价。给最坏单次与摊还代价。</p>
+<p><strong>先试一步</strong>　计数器从 000 变到 100，逐位数共翻转几次。</p>
+</div>
+<details class="answer"><summary>核对这一小步</summary><p>最低位变四次，第二位两次，第三位一次，共七次。单次最坏翻很多位与长期每次常数量级并不冲突。</p>
+</details></article><div class="checkpoint"><h3>学完先自测</h3><div class="quiz"><strong>每个规模为 <span class="math" data-tex="n">n</span> 的问题分成 4 个规模为 <span class="math" data-tex="n/2">n/2</span> 的子问题，额外扫描一次。下一层的总扫描量相对本层怎样？</strong><div class="line"><button data-choice="0">保持相同</button><button data-choice="1">变成 2 倍</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>根层扫描 <span class="math" data-tex="n">n</span> 项，下一层共扫描 <span class="math" data-tex="4\times (n/2)=2n">4\times (n/2)=2n</span> 项。再下一层为 <span class="math" data-tex="4n">4n</span>，深层工作的增长不能忽略。</p>
+</div></div></div><details class="recap" id="recall"><summary>考前速记与易错点</summary><h4 id="prompt">从题设辨认解法</h4>
+<h5>把循环翻译成求和</h5>
+<p>逐行写 1、2、3、4，和是 10。用最大值乘行数只给一个上界。若去掉短的前半段，后半仍有约一半的行、每行至少一半长度，因此上下同阶。</p>
+<h5>写出递归树的每一层</h5>
+<p>每层每个节点都要生两个孩子，数量从 1 到 2 到 4 到 8。这些节点规模变小，因此不能直接把节点数乘最顶层的工作量。</p>
+<h5>主定理的三个条件</h5>
+<p>减半两次，规模缩为四分之一，节点却增到 16。把 <span class="math" data-tex="n">n</span> 写成 2 的幂，叶数是 4 的同次幂，即 <span class="math" data-tex="n^{2}">n^{2}</span>。根的线性代价比它低一个多项式因子。</p>
+<h5>为何比较排序需要那么多次比较</h5>
+<p>一次二选一，连续两次最多四条路径。要输出六种不同的排列，至少要有六个叶子。若允许直接用键值当桶编号，二叉比较模型便不适用。</p>
+<h5>同一次多重弹栈的三种分析</h5>
+<p>只有事先压入的项才能被弹出。把弹出成本挂在对应的压入上，就能对任意操作序列求界，不需要假定随机输入。</p>
+<h5>把同一思路迁移到计数器与单调栈</h5>
+<p>尾部三个 1 变成 0，再把左侧的 0 变成 1。每个被清除的 1 都曾被设成 1，清零费用可以从当时的存款支付。</p>
+<h4 id="write">合上笔记，写四句话</h4>
+<p>写清输入限制和要返回的结果，列出关键步骤，证明每一步没有漏掉合法解，最后数清时间和额外空间。遇到指定方法的题，优先满足原卷要求。</p></details></section><section class="part problems"><h2 class="major" id="practice"><span>03</span>习题详解</h2><div class="problem-options noPrint"><span>共 11 题，按知识点排列</span><button id="test-mode" type="button" aria-pressed="false">只看题目</button></div><article class="problem" id="q0801" data-q="0801">
+<div class="q-src">原题 08-01　·　历年试题 · 按原意重述　·　2017 秋 Q1 · 7 分 · 2018 秋 Q1d · 2 分 · 课件 02 第 4–6 页</div><div class="task statement" id="q0801-task"><h3><span>题目 1</span>可以把上界写松吗</h3><p>已知 <span class="math" data-tex="T(n)=O(n \log  n)">T(n)=O(n \log  n)</span>。2017 问写成 <span class="math" data-tex="O(n^{2} \log  n)">O(n^{2} \log  n)</span> 是否正确，2018 问写成 <span class="math" data-tex="O(n^{2})">O(n^{2})</span> 是否正确。</p>
+<p><strong>原题要求</strong>　两道题都问较松的上界能否成立。只需给出定义或不等式。</p></div><div class="think task"><b>先想一步</b><p>将两个候选上界分别除以 <span class="math" data-tex="n \log  n">n \log  n</span>，看比值最终是否有正下界。</p>
+</div>
+<div class="workings">
+<section class="analysis" id="q0801-analysis"><h4>题目分析</h4><p>渐近上界只要求在足够大的输入上不超过某个常数倍。紧确界还要保证增长速度不会比该量级慢。</p><p><span class="math" data-tex="O">O</span> 是上界，<span class="math" data-tex="Θ">Θ</span> 同时要求上界和下界。</p><p>从已知上界继续推出新上界，可检查旧函数除以新函数的比值是否最终有界。若比值趋于零，新上界更宽松但仍然成立。若要求紧确界，还需反方向的常数倍不等式。</p></section>
+<section class="solution" id="q0801-solution"><h4>解答</h4><div id="q0801-try"></div><p>分别化简 <span class="math" data-tex="n \log  n">n \log  n</span> 除以 <span class="math" data-tex="n^{2} \log  n">n^{2} \log  n</span> 和 <span class="math" data-tex="n^{2}">n^{2}</span>，得到 <span class="math" data-tex="1/n">1/n</span> 与 <span class="math" data-tex="\log  n/n">\log  n/n</span>。两个比值都趋于零。这足够回答能否写成大 <span class="math" data-tex="O">O</span>，却不足以断言实际运行时间达到平方级。</p>
+<h5>核对刚才那一步</h5>
+<p>一个比值为 <span class="math" data-tex="n">n</span>，另一个为 <span class="math" data-tex="n">n</span> 除以对数，都最终不小于 1。上界可以放松，但两个上界同时正确推不出紧确阶相同。</p>
+<div class="written" id="q0801-exam"><h5>卷面参考答案</h5><p><strong>两题都正确</strong>。原条件保证存在 <span class="math" data-tex="c&gt;0">c&gt;0</span>、<span class="math" data-tex="n_{0}">n_{0}</span>，使充分大的 <span class="math" data-tex="n">n</span> 有 <span class="math" data-tex="0\le T(n)\le cn \log  n">0\le T(n)\le cn \log  n</span>。由 <span class="math" data-tex="n\le n^{2}">n\le n^{2}</span> 且 <span class="math" data-tex="\log _{2}n\le n">\log _{2}n\le n</span>，分别推出 <span class="math" data-tex="T(n)\le cn^{2} \log  n">T(n)\le cn^{2} \log  n</span> 和 <span class="math" data-tex="T(n)\le cn^{2}">T(n)\le cn^{2}</span>。两条都成立，但不能据此声称 <span class="math" data-tex="Θ(n^{2})">Θ(n^{2})</span>。</p>
+<p>若充分大时 <span class="math" data-tex="T(n)\ge c\cdot g(n)">T(n)\ge c\cdot g(n)</span> 则为 <span class="math" data-tex="Ω(g(n))">Ω(g(n))</span>。上下界同阶为 <span class="math" data-tex="Θ">Θ</span>。大 <span class="math" data-tex="O">O</span> 本身不指定最坏还是平均，先明确被分析的是哪个函数。</p>
+<p><strong>答题要点</strong>　<span class="math" data-tex="O">O</span> 表示上界。把正确的上界放宽仍然正确，写成 <span class="math" data-tex="Θ">Θ</span> 则要另证下界。</p></div></section>
+
+<details class="transfer" id="q0801-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>某算法总步数是 <span class="math" data-tex="3n+2">3n+2</span>。说它属于平方级的渐近上界，正确吗？</strong><div class="line"><button data-choice="1">正确，但界不紧</button><button data-choice="0">错误，线性时间不能用平方作上界</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>当 <span class="math" data-tex="n">n</span> 至少为 1 时，<span class="math" data-tex="3n+2">3n+2</span> 不超过 <span class="math" data-tex="5n">5n</span>，也不超过 <span class="math" data-tex="5n^{2}">5n^{2}</span>。上界可以放宽，若求紧确增长率才要写线性。</p>
+</div></div></details>
+</div></article><article class="problem" id="q0802" data-q="0802">
+<div class="q-src">原题 08-02　·　课件练习　·　课件 01 第 23–28 页 · 课件 03 第 6 页</div><div class="task statement" id="q0802-task"><h3><span>题目 2</span>查找与找最大值各比较多少次</h3><p>顺序表有 <span class="math" data-tex="n">n</span> 个元素，成功查找的位置等概率。比较顺序查找、二分查找的平均和最坏情况。再用分治找 <span class="math" data-tex="[21,25,49,25,16,8,31,41]">[21,25,49,25,16,8,31,41]</span> 的最大值。</p></div><div class="think task"><b>先想一步</b><p>只有六个互异候选，淘汰到剩一个至少需要几次两两比较？</p>
+</div>
+<div class="workings">
+<section class="analysis" id="q0802-analysis"><h4>题目分析</h4><p>比较次数由输入位置和算法决定。平均次数需要说明各输入的概率，最坏次数只看最难的输入。</p><p>顺序查找成功在第 <span class="math" data-tex="i">i</span> 项时要看 <span class="math" data-tex="i">i</span> 次，等概率时取这些数的平均。</p><p>顺序查找成功在第 <span class="math" data-tex="i">i</span> 项时要看 <span class="math" data-tex="i">i</span> 次，等概率时取这些数的平均。二分查找按判定树各层的人数加权。寻找最大值时，每次比较至多淘汰一个仍可能最大的元素。</p></section>
+<section class="solution" id="q0802-solution"><h4>解答</h4><div id="q0802-try"></div><p>先分清“找指定值”和“确认全局最大”。即使第一个数恰好最大，若没有顺序保证，也要让其余候选都输过一次。八个数可按四对、两对、一对比赛，场次数之和就是比较次数。</p>
+<h5>核对刚才那一步</h5>
+<p>一次最多淘汰一名最大值候选，所以至少五次。查找的平均次数则要把各个可能位置的实际比较次数加起来再除以位置数。</p>
+<div class="written" id="q0802-exam"><h5>卷面参考答案</h5><p>顺序查找最坏 <span class="math" data-tex="n">n</span> 次，成功平均 <span class="math" data-tex="(1+\ldots +n)/n=(n+1)/2">(1+\ldots +n)/n=(n+1)/2</span>，均为 <span class="math" data-tex="Θ(n)">Θ(n)</span>。二分要求有序且可随机访问，每次折半，最坏 <span class="math" data-tex="Θ(\log  n)">Θ(\log  n)</span>。平衡查找树的前半高度只能容纳 <span class="math" data-tex="O(\sqrt{n})">O(\sqrt{n})</span> 个元素，大部分元素需要 <span class="math" data-tex="Ω(\log  n)">Ω(\log  n)</span> 次比较，故平均也是 <span class="math" data-tex="Θ(\log  n)">Θ(\log  n)</span>。</p>
+<p>找最大值时两两比较，第一轮留下 25、49、16、41，第二轮剩 49、41，末轮得 <strong>49</strong>。每轮淘汰一个候选只需一次比较，总数恰为 <span class="math" data-tex="n-1">n-1</span>。</p></div></section>
+<details class="answer" id="q0802-program"><summary>完整 C++17 程序与运行结果</summary><p>给定非空数组，用分治返回最大值和实际比较次数。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>auto [value, comparisons] = maximumComparisons({21, 25, 49, 25, 16, 8, 31, 41});
+    cout &lt;&lt; value &lt;&lt; " " &lt;&lt; comparisons &lt;&lt; endl;</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;algorithm&gt;
+#include &lt;iostream&gt;
+#include &lt;utility&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+using vi = vector&lt;int&gt;;
+using pii = pair&lt;int, int&gt;;
+
+pii maximumComparisons(const vi&amp; a) {
+    auto rec = [&amp;](auto&amp;&amp; self, int l, int r) -&gt; pii {
+        if (r - l == 1) return {a[l], 0};
+        int m = (l + r) / 2;
+        auto [x, s] = self(self, l, m);
+        auto [y, t] = self(self, m, r);
+        return {max(x, y), s + t + 1};
+    };
+    return rec(rec, 0, a.size());
+}
+
+int main() {
+    auto [value, comparisons] = maximumComparisons({21, 25, 49, 25, 16, 8, 31, 41});
+    cout &lt;&lt; value &lt;&lt; " " &lt;&lt; comparisons &lt;&lt; endl;
+    return 0;
+}
+</code></pre><h5>运行结果</h5><pre>49 7
+</pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>maximumComparisons({21, 25, 49, 25, 16, 8, 31, 41}) == pii(49, 7)</pre></details>
+<details class="transfer" id="q0802-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>在 8 个互异数中只通过比较找最大值，最少需要几次比较才能保证找对？</strong><div class="line"><button data-choice="0">3 次</button><button data-choice="1">7 次</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>除最大值外，其余 7 个数都得至少输一次。一次比较只能淘汰一个最大值候选。比赛有 3 轮，但每轮可以有多场。</p>
+</div></div></details>
+</div></article><article class="problem" id="q0803" data-q="0803">
+<div class="q-src">原题 08-03　·　课件练习　·　课件 02 第 8–16 页</div><div class="task statement" id="q0803-task"><h3><span>题目 3</span>估计求和</h3><p>给出 <span class="math" data-tex="\sum k">\sum k</span>、<span class="math" data-tex="\sum 1/k">\sum 1/k</span>（<span class="math" data-tex="k">k</span> 从 1 到 <span class="math" data-tex="n">n</span>）的量级，以及无穷和 <span class="math" data-tex="\sum\frac{k}{3^k}">\sum\frac{k}{3^k}</span>、<span class="math" data-tex="\sum\frac{k^2}{2^k}">\sum\frac{k^2}{2^k}</span> 的常数上界。</p></div><div class="think task"><b>先想一步</b><p>把调和和的分母按 1、2 到 3、4 到 7 分组。</p>
+</div>
+<div class="workings">
+<section class="analysis" id="q0803-analysis"><h4>题目分析</h4><p>有穷和随上限 <span class="math" data-tex="n">n</span> 增长，需要估计增长速度。无穷级数要求常数上界时，只需控制整个尾部，不必求出精确和。</p><p>线性项首尾配对，递减正函数可用上下矩形和积分夹逼。</p><p>线性项首尾配对，递减正函数可用上下矩形和积分夹逼。对指数分母，试算后一项与前一项的比值。若从某项起比值都不超过固定的 <span class="math" data-tex="q&lt;1">q&lt;1</span>，尾部便受首项乘 <span class="math" data-tex="\frac{1}{1-q}">\frac{1}{1-q}</span> 控制。</p></section>
+<section class="solution" id="q0803-solution"><h4>解答</h4><div id="q0803-try"></div><p><span class="math" data-tex="k^{2}/2^{k}">k^{2}/2^{k}</span> 在最开始可能上升，不能直接把第一对比值当作整个序列的公比。写出 <span class="math" data-tex="(1+1/k)^{2}/2">(1+1/k)^{2}/2</span> 后观察它随 <span class="math" data-tex="k">k</span> 下降，从 <span class="math" data-tex="k=3">k=3</span> 开始统一估计，前两项另外相加。</p>
+<h5>核对刚才那一步</h5>
+<p>每组项数翻倍，每项约缩半，组和夹在常数之间。组数按对数增长。带指数分母的两项级数则可用几何级数求导求和。</p>
+<div class="written" id="q0803-exam"><h5>卷面参考答案</h5><p>等差和 <span class="math" data-tex="n(n+1)/2=Θ(n^{2})">n(n+1)/2=Θ(n^{2})</span>。对 <span class="math" data-tex="1/x">1/x</span> 画宽为 1 的矩形，得到 <span class="math" data-tex="\ln (n+1)\le H_{n}\le 1+\ln  n">\ln (n+1)\le H_{n}\le 1+\ln  n</span>，故 <span class="math" data-tex="H_{n}=Θ(\log  n)">H_{n}=Θ(\log  n)</span>。从 <span class="math" data-tex="k=1">k=1</span> 起，<span class="math" data-tex="k/3^{k}">k/3^{k}</span> 的相邻项比 <span class="math" data-tex="\le 2/3">\le 2/3</span>，总和 <span class="math" data-tex="\le (1/3)/(1-2/3)=1">\le (1/3)/(1-2/3)=1</span>。<span class="math" data-tex="k^{2}/2^{k}">k^{2}/2^{k}</span> 从 <span class="math" data-tex="k=3">k=3</span> 起相邻项比 <span class="math" data-tex="\le 8/9">\le 8/9</span>，前两项为 <span class="math" data-tex="1/2">1/2</span> 和 1，尾和 <span class="math" data-tex="\le (9/8)/(1-8/9)=81/8">\le (9/8)/(1-8/9)=81/8</span>。分开有限前缀即可证明总和有界。</p>
+<p><strong>答题要点</strong>　有穷和可直接求式或积分夹逼，无穷和只需证明尾部被收敛几何级数控制。</p></div></section>
+
+<details class="transfer" id="q0803-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>外层 <span class="math" data-tex="i">i</span> 从 1 到 4，内层恰好执行 <span class="math" data-tex="i">i</span> 次。内层一共执行多少次？</strong><div class="line"><button data-choice="1">10 次</button><button data-choice="0">16 次</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>逐轮写出工作量 1、2、3、4，再相加。16 是每轮都按最大值 4 估算的上界，不能当成精确执行次数。</p>
+</div></div></details>
+</div></article><article class="problem" id="q0804" data-q="0804">
+<div class="q-src">原题 08-04　·　历年试题 · 按原意重述　·　2015 春 Q1 · 20 分 · 课件 02 第 19–23 页 · 课件 02 第 32 页</div><div class="task statement" id="q0804-task"><h3><span>题目 4</span>2015 春卷的三个递推式</h3><p>求 <span class="math" data-tex="(a) T(n)=7T(n/7)+n">(a) T(n)=7T(n/7)+n</span>，<span class="math" data-tex="(b) T(n)=8T(n/6)+n^{3/2} \log  n">(b) T(n)=8T(n/6)+n^{3/2} \log  n</span>，<span class="math" data-tex="(c) T(n)=2T(n^{1/3})+1">(c) T(n)=2T(n^{1/3})+1</span> 的 <span class="math" data-tex="Θ">Θ</span> 界。 三个小问依次为 6、7、7 分。</p>
+<p><strong>原题要求</strong>　对三个递推式分别给出 <span class="math" data-tex="Θ">Θ</span> 紧确界。第三式先换元。</p></div><div class="think task"><b>先想一步</b><p>第三式把 <span class="math" data-tex="n">n</span> 取成 2 的 <span class="math" data-tex="m">m</span> 次方，开立方后指数变成什么？</p>
+</div>
+<div class="workings">
+<section class="analysis" id="q0804-analysis"><h4>题目分析</h4><p>主定理研究同一规模按固定比例缩小的递归。临界指数 <span class="math" data-tex="p">p</span> 满足 <span class="math" data-tex="b">b</span>ᵖ<span class="math" data-tex="=a">=a</span>，反映递归树叶子数量的增长。</p><p>先算临界指数 <span class="math" data-tex="p=\log _b a">p=\log _b a</span>。根号或立方根递归先对规模取对数。</p><p>先写 <span class="math" data-tex="a">a</span>、<span class="math" data-tex="b">b</span>、<span class="math" data-tex="f(n)">f(n)</span>，再把非递归工作与 <span class="math" data-tex="n">n</span>ᵖ 比较。若子问题规模是 <span class="math" data-tex="n">n</span> 的分数次幂，缩小比例随 <span class="math" data-tex="n">n</span> 变化，可把规模取对数，使开方或开立方变成除以常数。</p></section>
+<section class="solution" id="q0804-solution"><h4>解答</h4><div id="q0804-try"></div><p>第一式七个子问题各缩到七分之一，整层线性代价不变。第二式要把 <span class="math" data-tex="3/2">3/2</span> 与 <span class="math" data-tex="\log _{6}8">\log _{6}8</span> 比较。第三式的参数是立方根，令 <span class="math" data-tex="n=2^{m}">n=2^{m}</span> 后子问题规模就变为 2 的 <span class="math" data-tex="m/3">m/3</span> 次幂。</p>
+<h5>核对刚才那一步</h5>
+<p>指数变为 <span class="math" data-tex="m/3">m/3</span>。定义新函数后递归规模才按常数倍缩小。求完新变量的量级，最后还要把 <span class="math" data-tex="m">m</span> 换回对数。</p>
+<div class="written" id="q0804-exam"><h5>卷面参考答案</h5><p>以下均假定足够小的规模取正常数。对 <span class="math" data-tex="aT(n/b)+f(n)">aT(n/b)+f(n)</span>，先令 <span class="math" data-tex="p=\log _b a">p=\log _b a</span>。若 <span class="math" data-tex="f">f</span> 比 <span class="math" data-tex="n^p">n^p</span> 小一个多项式因子，叶层主导。若同阶，乘一个 log n。若大一个多项式因子，且 <span class="math" data-tex="a f(n/b)\le c f(n)">a f(n/b)\le c f(n)</span>、<span class="math" data-tex="c&lt;1">c&lt;1</span>，根层主导。</p>
+<ol>
+<li><span class="math" data-tex="p=\log _{7}7=1">p=\log _{7}7=1</span>。每层代价 <span class="math" data-tex="n">n</span>，共 <span class="math" data-tex="Θ(\log  n)">Θ(\log  n)</span> 层，得 <strong><span class="math" data-tex="Θ(n \log  n)">Θ(n \log  n)</span></strong>。</li>
+<li><span class="math" data-tex="p=\log _{6}8\approx 1.161&lt;1.5">p=\log _{6}8\approx 1.161&lt;1.5</span>。比值 <span class="math" data-tex="\frac{8f(n/6)}{f(n)}\le \frac{8}{6^{1.5}}&lt;1">\frac{8f(n/6)}{f(n)}\le \frac{8}{6^{1.5}}&lt;1</span>，得 <strong><span class="math" data-tex="Θ(n^{3/2} \log  n)">Θ(n^{3/2} \log  n)</span></strong>。</li>
+<li>令 <span class="math" data-tex="m=\log _{2}n">m=\log _{2}n</span>，<span class="math" data-tex="S(m)=T(2^m)">S(m)=T(2^m)</span>。于是 <span class="math" data-tex="S(m)=2S(m/3)+1">S(m)=2S(m/3)+1</span>。临界指数 <span class="math" data-tex="\log _{3}2&gt;0">\log _{3}2&gt;0</span>，常数项更小，得 <strong><span class="math" data-tex="Θ((\log  n)^{\log _{3}2})">Θ((\log  n)^{\log _{3}2})</span></strong>。最后一定把 <span class="math" data-tex="m">m</span> 换回去。</li>
+</ol>
+<p><strong>答题要点</strong>　换元的题要把最后结果写回 <span class="math" data-tex="n">n</span>，三个答案都使用 <span class="math" data-tex="Θ">Θ</span>。</p></div></section>
+
+<details class="transfer" id="q0804-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>规模 8 的任务每次分成两个等大的子任务，每个规模为 <span class="math" data-tex="m">m</span> 的非叶节点要做 <span class="math" data-tex="m">m</span> 次合并操作。第二层的两个节点合计做几次？</strong><div class="line"><button data-choice="0">4 次</button><button data-choice="1">8 次</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>根算第一层，第二层有两个规模为 4 的节点。单个节点的工作减半了，节点数却变为两倍，整层还是 8。</p>
+</div></div></details>
+</div></article><article class="problem" id="q0805" data-q="0805">
+<div class="q-src">原题 08-05　·　历年试题 · 按原意重述　·　2022 人工智能应用 Q2 · 12 分</div><div class="task statement" id="q0805-task"><h3><span>题目 5</span>2022 试卷的三道主定理速算</h3><p>求 <span class="math" data-tex="(a) 8T(n/8)+n">(a) 8T(n/8)+n</span>，<span class="math" data-tex="(b) 4T(n/2)+n">(b) 4T(n/2)+n</span>，<span class="math" data-tex="(c) 9T(n/3)+n^{3}">(c) 9T(n/3)+n^{3}</span> 对应的 <span class="math" data-tex="T(n)">T(n)</span> 紧确界。 三个小问各 4 分。</p>
+<p><strong>原题要求</strong>　求出三个紧确渐近界。写出临界指数即可说明判断依据。</p></div><div class="think task"><b>先想一步</b><p>先求三个递推式各自的临界指数。</p>
+</div>
+<div class="workings">
+<section class="analysis" id="q0805-analysis"><h4>题目分析</h4><p>同样是分治，根层、每一层或叶子都可能决定总成本。关键是每深入一层，全部子问题的工作量合起来如何变化。</p><p>若每个节点的额外代价为 <span class="math" data-tex="n^{k}">n^{k}</span>，下一层的总代价与当前层之比就是 <span class="math" data-tex="a/b^{k}">a/b^{k}</span>。</p><p>若每个节点的额外代价为 <span class="math" data-tex="n^{k}">n^{k}</span>，下一层的总代价与当前层之比就是 <span class="math" data-tex="a/b^{k}">a/b^{k}</span>。比值为 1 时各层相同，小于 1 时按几何级数下降，大于 1 时越接近叶子越贵。</p></section>
+<section class="solution" id="q0805-solution"><h4>解答</h4><div id="q0805-try"></div><p>将三道题依次代入，层间比例为 <span class="math" data-tex="8/8=1">8/8=1</span>、<span class="math" data-tex="4/2=2">4/2=2</span>、<span class="math" data-tex="9/27=1/3">9/27=1/3</span>。先判断哪一部分占主要成本，再决定是否应额外乘以层数。这样不必凭分支数量猜答案。</p>
+<h5>核对刚才那一步</h5>
+<p>依次为 1、2、2。比较额外工作 <span class="math" data-tex="n">n</span>、<span class="math" data-tex="n">n</span>、<span class="math" data-tex="n^{3}">n^{3}</span>，三题正好分别由各层、叶层、根层主导，第三题还要验证缩小比。</p>
+<div class="written" id="q0805-exam"><h5>卷面参考答案</h5><p><span class="math" data-tex="(a) p=1">(a) p=1</span>，与 <span class="math" data-tex="n">n</span> 同阶，得 <strong><span class="math" data-tex="Θ(n \log  n)">Θ(n \log  n)</span></strong>。<span class="math" data-tex="(b) p=2">(b) p=2</span>，线性项比 <span class="math" data-tex="n^{2}">n^{2}</span> 低一阶，得 <strong><span class="math" data-tex="Θ(n^{2})">Θ(n^{2})</span></strong>。<span class="math" data-tex="(c) p=2">(c) p=2</span>，<span class="math" data-tex="n^{3}">n^{3}</span> 高一阶且下一层总工作为本层的 <span class="math" data-tex="9/27">9/27</span>，得 <strong><span class="math" data-tex="Θ(n^{3})">Θ(n^{3})</span></strong>。同样是加 <span class="math" data-tex="n">n</span>，分支数和缩小比例不同，答案也会变。</p>
+<p><strong>答题要点</strong>　逐式比较 <span class="math" data-tex="n">n</span> 的临界幂与非递归代价。第三题还需说明每层代价按 <span class="math" data-tex="1/3">1/3</span> 递减。</p></div></section>
+
+<details class="transfer" id="q0805-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>每个规模为 <span class="math" data-tex="n">n</span> 的问题分成 4 个规模为 <span class="math" data-tex="n/2">n/2</span> 的子问题，额外扫描一次。下一层的总扫描量相对本层怎样？</strong><div class="line"><button data-choice="1">变成 2 倍</button><button data-choice="0">保持相同</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>根层扫描 <span class="math" data-tex="n">n</span> 项，下一层共扫描 <span class="math" data-tex="4\times (n/2)=2n">4\times (n/2)=2n</span> 项。再下一层为 <span class="math" data-tex="4n">4n</span>，深层工作的增长不能忽略。</p>
+</div></div></details>
+</div></article><article class="problem" id="q0806" data-q="0806">
+<div class="q-src">原题 08-06　·　历年试题 · 按原意重述　·　2019 南京 Q1a · 2 分 · 2020 南京 Q1a · 2 分</div><div class="task statement" id="q0806-task"><h3><span>题目 6</span>两道递推判断题</h3><p>判断 2019 的 <span class="math" data-tex="T(n)=n+7T(n/5)=Θ(n)">T(n)=n+7T(n/5)=Θ(n)</span> 和 2020 的 <span class="math" data-tex="T(n)=n^{2}+10T(n/3)=Θ(n^{2})">T(n)=n^{2}+10T(n/3)=Θ(n^{2})</span>。</p>
+<p><strong>原题要求</strong>　分别判断两个 <span class="math" data-tex="Θ">Θ</span> 等式，说明临界指数和附加项谁更大。</p></div><div class="think task"><b>先想一步</b><p>对两个判断分别算下一层总代价与当前层代价的比。</p>
+</div>
+<div class="workings">
+<section class="analysis" id="q0806-analysis"><h4>题目分析</h4><p>判断递推式给出的紧确界时，不能只看递归外写出的那一项。所有子调用累积的代价可能超过它。</p><p>对 <span class="math" data-tex="aT(n/b)+n^{k}">aT(n/b)+n^{k}</span>，拿 <span class="math" data-tex="a">a</span> 与 <span class="math" data-tex="b^{k}">b^{k}</span> 直接比较即可判断临界指数和 <span class="math" data-tex="k">k</span> 的大小。</p><p>对 <span class="math" data-tex="aT(n/b)+n^{k}">aT(n/b)+n^{k}</span>，拿 <span class="math" data-tex="a">a</span> 与 <span class="math" data-tex="b^{k}">b^{k}</span> 直接比较即可判断临界指数和 <span class="math" data-tex="k">k</span> 的大小。若 <span class="math" data-tex="a&gt;b^{k}">a&gt;b^{k}</span>，每层额外代价随深度增加，光是叶节点就有约 <span class="math" data-tex="n^{\log _b a}">n^{\log _b a}</span> 个。</p></section>
+<section class="solution" id="q0806-solution"><h4>解答</h4><div id="q0806-try"></div><p>第一式 7 个子问题的线性工作合起来是上一层的 <span class="math" data-tex="7/5">7/5</span>。第二式是 <span class="math" data-tex="10/9">10/9</span> 倍。后一个比值虽然只比 1 大一点，递归层数却随 <span class="math" data-tex="n">n</span> 增长，不能把积累出来的因子当作常数。</p>
+<h5>核对刚才那一步</h5>
+<p>分别为 <span class="math" data-tex="7/5">7/5</span> 和 <span class="math" data-tex="10/9">10/9</span>，都大于 1。根层不能主导。只读加在递归外面的那一项会把两题都判断错。</p>
+<div class="written" id="q0806-exam"><h5>卷面参考答案</h5><p><strong>均错</strong>。前者 <span class="math" data-tex="\log _{5}7&gt;1">\log _{5}7&gt;1</span>，临界项压过 <span class="math" data-tex="n">n</span>，得 <span class="math" data-tex="Θ(n^{\log _{5}7})">Θ(n^{\log _{5}7})</span>。后者 <span class="math" data-tex="10&gt;3^{2}">10&gt;3^{2}</span>，故 <span class="math" data-tex="\log _{3}10&gt;2">\log _{3}10&gt;2</span>，得 <span class="math" data-tex="Θ(n^{\log _{3}10})">Θ(n^{\log _{3}10})</span>。指数只多一点，仍然多了一个多项式因子。</p>
+<p><strong>答题要点</strong>　两个等式都错。指数比较应在取近似值之前完成，避免把略大于 2 的指数误当成 2。</p></div></section>
+
+<details class="transfer" id="q0806-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>一次递归只处理原规模一半，分割本身只花固定时间。从规模 16 到 1 要缩小几次？</strong><div class="line"><button data-choice="0">5 次</button><button data-choice="1">4 次</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>依次经过 16、8、4、2、1，共五个规模，只有四次减半。数清节点数与下降次数的差别。</p>
+</div></div></details>
+</div></article><article class="problem" id="q0807" data-q="0807">
+<div class="q-src">原题 08-07　·　课件练习　·　课件 02 第 17–19 页 · 课件 02 第 24–27 页</div><div class="task statement" id="q0807-task"><h3><span>题目 7</span>递归树与换元法处理主定理的边界</h3><p>分别求以下六个递推式的紧确界。特别解释最后一式为什么不能直接用基础版主定理第三条。假定规模充分小时代价为正常数。</p>
+<ol>
+<li><span class="math" data-tex="T(n)=3T(n/4)+n">T(n)=3T(n/4)+n</span></li>
+<li><span class="math" data-tex="T(n)=2T(\sqrt{n})+\log  n">T(n)=2T(\sqrt{n})+\log  n</span></li>
+<li><span class="math" data-tex="T(n)=9T(n/3)+n">T(n)=9T(n/3)+n</span></li>
+<li><span class="math" data-tex="T(n)=T(2n/3)+1">T(n)=T(2n/3)+1</span></li>
+<li><span class="math" data-tex="T(n)=3T(n/4)+n \log  n">T(n)=3T(n/4)+n \log  n</span></li>
+<li><span class="math" data-tex="T(n)=2T(n/2)+n \log  n">T(n)=2T(n/2)+n \log  n</span></li>
+</ol></div><div class="think task"><b>先想一步</b><p>额外工作只比临界项多一个对数，是否已经满足多项式地更大？</p>
+</div>
+<div class="workings">
+<section class="analysis" id="q0807-analysis"><h4>题目分析</h4><p>递归树把同一深度所有子问题的工作量相加，再对层求和。遇到主定理基础版未覆盖的函数，逐层求和仍然适用。</p><p>写出第 <span class="math" data-tex="i">i</span> 层的节点数、单个规模和单个代价，再相乘。</p><p>写出第 <span class="math" data-tex="i">i</span> 层的节点数、单个规模和单个代价，再相乘。遇到平方根先对规模取对数。若非递归代价只比临界幂多一个对数因子，要保留它随深度的变化。</p></section>
+<section class="solution" id="q0807-solution"><h4>解答</h4><div id="q0807-try"></div><p>最后一式的前三层分别花 <span class="math" data-tex="n \log _{2}n">n \log _{2}n</span>、<span class="math" data-tex="n(\log _{2}n-1)">n(\log _{2}n-1)</span>、<span class="math" data-tex="n(\log _{2}n-2)">n(\log _{2}n-2)</span>。每层少 <span class="math" data-tex="n">n</span>，构成等差数列。它们的比值趋近于 1，无法用固定小于 1 的比例控制，所以要把各层直接相加。</p>
+<h5>核对刚才那一步</h5>
+<p>对数增长慢于任意正幂，不能直接用基础第三种情形。把各层的对数分别写出再求和，可以看到多出来的因子。</p>
+<div class="written" id="q0807-exam"><h5>卷面参考答案</h5><div class="scroll"><table>
+<thead>
+<tr>
+<th><span class="math" data-tex="T(n)">T(n)</span> 右侧</th>
+<th>推导</th>
+<th>紧确界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math" data-tex="3T(n/4)+n">3T(n/4)+n</span></td>
+<td>第 <span class="math" data-tex="i">i</span> 层 <span class="math" data-tex="n(3/4)^{i}">n(3/4)^{i}</span></td>
+<td><span class="math" data-tex="Θ(n)">Θ(n)</span></td>
+</tr>
+<tr>
+<td><span class="math" data-tex="2T(\sqrt{n})+\log  n">2T(\sqrt{n})+\log  n</span></td>
+<td>令 <span class="math" data-tex="m=\log  n">m=\log  n</span>，变为 <span class="math" data-tex="2S(m/2)+m">2S(m/2)+m</span></td>
+<td><span class="math" data-tex="Θ(\log  n\cdot \log  \log  n)">Θ(\log  n\cdot \log  \log  n)</span></td>
+</tr>
+<tr>
+<td><span class="math" data-tex="9T(n/3)+n">9T(n/3)+n</span></td>
+<td><span class="math" data-tex="p=2">p=2</span>，叶层主导</td>
+<td><span class="math" data-tex="Θ(n^{2})">Θ(n^{2})</span></td>
+</tr>
+<tr>
+<td><span class="math" data-tex="T(2n/3)+1">T(2n/3)+1</span></td>
+<td>每层常数，缩小比例 <span class="math" data-tex="2/3">2/3</span></td>
+<td><span class="math" data-tex="Θ(\log  n)">Θ(\log  n)</span></td>
+</tr>
+<tr>
+<td><span class="math" data-tex="3T(n/4)+n \log  n">3T(n/4)+n \log  n</span></td>
+<td>下层代价至多上层 <span class="math" data-tex="3/4">3/4</span></td>
+<td><span class="math" data-tex="Θ(n \log  n)">Θ(n \log  n)</span></td>
+</tr>
+<tr>
+<td><span class="math" data-tex="2T(n/2)+n \log  n">2T(n/2)+n \log  n</span></td>
+<td>第 <span class="math" data-tex="i">i</span> 层为 <span class="math" data-tex="n(\log _{2}n-i)">n(\log _{2}n-i)</span>，等差求和</td>
+<td><span class="math" data-tex="Θ(n \log ^{2}n)">Θ(n \log ^{2}n)</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>最后一式中 log n 不超过任何正幂的渐近量级，无法提供固定多项式差距。令 <span class="math" data-tex="h=\log _{2}n">h=\log _{2}n</span>，求和 <span class="math" data-tex="n(h+\ldots +1)=nh(h+1)/2">n(h+\ldots +1)=nh(h+1)/2</span>，再加线性叶成本即可。</p>
+<p><strong>答题要点</strong>　主定理的基础版要求多项式差距。只差对数因子时用递归树求和。</p></div></section>
+
+<details class="transfer" id="q0807-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>递归把规模从 <span class="math" data-tex="n">n</span> 变为它的平方根。起始 65536，以不大于 2 为终点，需要几次开方？</strong><div class="line"><button data-choice="1">4 次</button><button data-choice="0">8 次</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>65536 到 256，再到 16、4、2。写成 2 的幂，指数依次是 16、8、4、2、1，所以指数每次减半。</p>
+</div></div></details>
+</div></article><article class="problem" id="q0808" data-q="0808">
+<div class="q-src">原题 08-08　·　历年试题 · 按原意重述　·　2016 秋 Q4 · 15 分 · 课件 02 第 13–14 页 · 课件 03 第 20 页</div><div class="task statement" id="q0808-task"><h3><span>题目 8</span>为什么比较排序最快也有下界</h3><p>只允许比较两个关键字决定次序的排序算法，其最坏时间下界是多少？给出证明。</p>
+<p><strong>原题要求</strong>　写明比较模型，给出下界及论证。</p></div><div class="think task"><b>先想一步</b><p>取四个不同元素，排好序需区分多少种相对顺序？</p>
+</div>
+<div class="workings">
+<section class="analysis" id="q0808-analysis"><h4>题目分析</h4><p>比较决策树把每次比较看成一次分支。根到叶的一条路径描述算法面对某类输入时做过的全部判断。</p><p>先数可能的排列，再问二叉树至少需要多高。</p><p>只考虑互异元素，单次比较最多区分两种结果。若两种相对顺序走到同一片叶子，算法会对它们作相同的位置重排，至少有一组排错。因此树要容得下全部排列。</p></section>
+<section class="solution" id="q0808-solution"><h4>解答</h4><div id="q0808-try"></div><p>先试三个数，有六种相对顺序。两次比较最多分出四种情况，必定有输入需要第三次比较。推广到 <span class="math" data-tex="n">n</span> 个数，先从叶子数得到树高，再估计阶乘的对数。</p>
+<h5>核对刚才那一步</h5>
+<p>共有 24 种。四层二叉比较树最多 16 个叶子，最坏至少五次比较。推广时只取阶乘后半部分就足以证明下界。</p>
+<div class="written" id="q0808-exam"><h5>卷面参考答案</h5><p>取 <span class="math" data-tex="n">n</span> 个互异元素。每次比较只有两种结果，对应决策树一次二分。每个叶子确定一种输入位置重排方式，不同相对次序不能共享同一正确输出排列。因此至少有 <span class="math" data-tex="n!">n!</span> 个叶子。</p>
+<p>若最坏比较 <span class="math" data-tex="h">h</span> 次，树最多有 2ʰ 个叶子，故 <span class="math" data-tex="h\ge \lceil \log _{2}(n!)\rceil ">h\ge \lceil \log _{2}(n!)\rceil </span>。只看最大的约一半因子，每个都至少 <span class="math" data-tex="n/2">n/2</span>，所以 <span class="math" data-tex="\log _{2}(n!)\ge \lfloor n/2\rfloor  \log _{2}(n/2)=Ω(n \log  n)">\log _{2}(n!)\ge \lfloor n/2\rfloor  \log _{2}(n/2)=Ω(n \log  n)</span>。归并排序达到这一量级，下界是紧的。</p>
+<p>例如 4 个数有 24 种排列，4 次比较最多区分 16 种，至少有输入需要 5 次。计数排序利用键值域信息，超出了纯比较模型。</p>
+<p><strong>答题要点</strong>　结论只适用于比较模型。计数排序使用键值作为数组下标，因此不受这一下界限制。</p></div></section>
+
+<details class="transfer" id="q0808-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>三个互异数有 6 种排列。每次比较只有两种结果，最坏只比较两次能排好所有输入吗？</strong><div class="line"><button data-choice="0">能</button><button data-choice="1">不能</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>两次比较最多区分 4 种结果序列，少于 6 种排列。至少有一种输入要进行第 3 次比较。</p>
+</div></div></details>
+</div></article><article class="problem" id="q0809" data-q="0809">
+<div class="q-src">原题 08-09　·　课件练习　·　课件 06 第 2–12 页 · 课件 06e 第 2–12 页</div><div class="task statement" id="q0809-task"><h3><span>题目 9</span>多重弹栈的三种摊还分析</h3><p>空栈执行 <span class="math" data-tex="n">n</span> 次 PUSH、POP、<span class="math" data-tex="\mathrm{MULTIPOP}(k)">\mathrm{MULTIPOP}(k)</span>。多重弹栈最多弹 <span class="math" data-tex="k">k</span> 个，空了即停止。用聚合、记账和势能法分析。</p></div><div class="think task"><b>先想一步</b><p>空栈执行一次多重弹栈，参数再大能实际弹出多少项？</p>
+</div>
+<div class="workings">
+<section class="analysis" id="q0809-analysis"><h4>题目分析</h4><p>摊还分析把一串操作的总成本分到每次操作上，无需假设输入随机。某次操作即使很贵，整串操作仍可能有常数摊还代价。</p><p>一次弹很多不代表每次都能弹很多。</p><p>聚合法直接统计总工作量，记账法给每个对象预付未来成本，势能法用状态函数保存尚未用掉的预算。三者都要解释为什么同一笔昂贵操作不能在没有积累的情况下反复发生。</p></section>
+<section class="solution" id="q0809-solution"><h4>解答</h4><div id="q0809-try"></div><p>设先压入三个元素，再要求一次弹出一百个。实际最多弹出三个，下一次若没再压入就一个也弹不出。每个被弹出的元素都能对应到此前一次不同的压入，这就是三种证明共用的事实。</p>
+<h5>核对刚才那一步</h5>
+<p>一项也没有。加上固定的检查费用仍只算常数。对整串操作，把每次真正弹出与一次先前的压入一一配对。</p>
+<div class="written" id="q0809-exam"><h5>卷面参考答案</h5><p>按实际进出元素数计费，外加每条命令 <span class="math" data-tex="O(1)">O(1)</span> 的判断。</p>
+<ul>
+<li><strong>聚合法</strong>　总入栈<span class="math" data-tex="\le n">\le n</span>，总出栈≤总入栈，故元素移动<span class="math" data-tex="\le 2n">\le 2n</span>。</li>
+<li><strong>记账法</strong>　每次入栈收 2，一份支付当次，另一份跟着元素留给将来弹出。账面从不透支。</li>
+<li><strong>势能法</strong>　<span class="math" data-tex="Φ=">Φ=</span>栈大小。摊还代价为实际代价加势能变化。入栈 <span class="math" data-tex="1+1=2">1+1=2</span>，弹出 <span class="math" data-tex="t">t</span> 个是 <span class="math" data-tex="t-t=0">t-t=0</span>。初始为 0，末势非负，摊还总代价覆盖实际总代价。</li>
+</ul>
+<p>例如压 3 次，再 <span class="math" data-tex="\mathrm{MULTIPOP}(100)">\mathrm{MULTIPOP}(100)</span>，只弹 3 个。三法都得总时间 <span class="math" data-tex="O(n)">O(n)</span>，每次摊还 <span class="math" data-tex="O(1)">O(1)</span>，无需随机分布。</p></div></section>
+<details class="answer" id="q0809-program"><summary>完整 C++17 程序与运行结果</summary><p>用数组末端模拟栈顶，返回本次弹出的元素个数。普通 POP 相当于传入 1。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>vi a{2, 4, 6};
+    cout &lt;&lt; multiPop(a, 5) &lt;&lt; " " &lt;&lt; a.size() &lt;&lt; endl;</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+using vi = vector&lt;int&gt;;
+
+int multiPop(vi&amp; stack, int k) {
+    int popped = 0;
+    while (!stack.empty() &amp;&amp; popped &lt; k) {
+        stack.pop_back();
+        ++popped;
+    }
+    return popped;
+}
+
+int main() {
+    vi a{2, 4, 6};
+    cout &lt;&lt; multiPop(a, 5) &lt;&lt; " " &lt;&lt; a.size() &lt;&lt; endl;
+    return 0;
+}
+</code></pre><h5>运行结果</h5><pre>3 0
+</pre></details>
+<details class="transfer" id="q0809-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>空栈先压入 5 项，再连续执行两次“最多弹出 5 项”。实际总共弹出几项？</strong><div class="line"><button data-choice="1">5 项</button><button data-choice="0">10 项</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>第一次操作后栈已经空了，第二次没有元素可弹。给每次入栈预留一次出栈成本，就能覆盖所有实际弹出动作。</p>
+</div></div></details>
+</div></article><article class="problem" id="q0810" data-q="0810">
+<div class="q-src">原题 08-10　·　课件练习　·　课件 06 第 2–12 页 · 课件 06e 第 2–12 页</div><div class="task statement" id="q0810-task"><h3><span>题目 10</span>二进制计数器从零开始连续加一</h3><p>一个 <span class="math" data-tex="k">k</span> 位二进制计数器从 0 开始执行 <span class="math" data-tex="n">n</span> 次加一，以翻转一位为单位代价。给最坏单次与摊还代价。</p></div><div class="think task"><b>先想一步</b><p>计数器从 000 变到 100，逐位数共翻转几次。</p>
+</div>
+<div class="workings">
+<section class="analysis" id="q0810-analysis"><h4>题目分析</h4><p>二进制加一会把末尾连续的 1 清零，再把遇到的第一个 0 置为 1。单次成本随进位链长度变化。</p><p>低位经常翻转，高位很少翻转。</p><p>把所有操作按位重新统计。最低位每次翻转，第二位每两次，第三位每四次。各位翻转次数的上界组成公比为一半的几何级数。也可让每个新出现的 1 为将来被清零存一份费用。</p></section>
+<section class="solution" id="q0810-solution"><h4>解答</h4><div id="q0810-try"></div><p>从 0000 开始加到 1000，八次代价为 1、2、1、3、1、2、1、4。总共 15 次，平均不到两次。最后一次的四次翻转不能代表每一步的成本。</p>
+<h5>核对刚才那一步</h5>
+<p>最低位变四次，第二位两次，第三位一次，共七次。单次最坏翻很多位与长期每次常数量级并不冲突。</p>
+<div class="written" id="q0810-exam"><h5>卷面参考答案</h5><p><span class="math" data-tex="0111\to 1000">0111\to 1000</span> 要翻 4 位，单次最坏 <span class="math" data-tex="Θ(k)">Θ(k)</span>。但最低位每次翻，下一位每两次翻。总翻转数 <span class="math" data-tex="\sum \lfloor n/2^{i}\rfloor ">\sum \lfloor n/2^{i}\rfloor </span>（<span class="math" data-tex="i=0\ldots k-1">i=0\ldots k-1</span>）小于 <span class="math" data-tex="2n">2n</span>。</p>
+<p>记账时每次把 0 变 1 收 2，一份留到该位复位。势能取当前 1 的个数。若有 <span class="math" data-tex="t">t</span> 个末尾 1，实际翻 <span class="math" data-tex="t+1">t+1</span> 位，势变化 <span class="math" data-tex="1-t">1-t</span>，摊还代价恰为 2。固定宽度全 1 溢出时翻 <span class="math" data-tex="k">k</span> 位、势降 <span class="math" data-tex="k">k</span>，摊还为 0。因此总时间 <span class="math" data-tex="O(n)">O(n)</span>，每次摊还 <span class="math" data-tex="O(1)">O(1)</span>。</p></div></section>
+<details class="answer" id="q0810-program"><summary>完整 C++17 程序与运行结果</summary><p><span class="math" data-tex="\mathrm{bits}[0]">\mathrm{bits}[0]</span> 是最低位。返回本次翻转的位数，溢出时按固定位宽回到全零。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>vi bits(4, 0);
+    for (int i = 1; i &lt;= 8; i++) {
+        int flips = increment(bits);
+        cout &lt;&lt; i &lt;&lt; " " &lt;&lt; flips &lt;&lt; endl;
+    }</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+using vi = vector&lt;int&gt;;
+
+int increment(vi&amp; bits) {
+    int flips = 0;
+    for (int&amp; b : bits) {
+        b ^= 1;
+        ++flips;
+        if (b) break;
+    }
+    return flips;
+}
+
+int main() {
+    vi bits(4, 0);
+    for (int i = 1; i &lt;= 8; i++) {
+        int flips = increment(bits);
+        cout &lt;&lt; i &lt;&lt; " " &lt;&lt; flips &lt;&lt; endl;
+    }
+    return 0;
+}
+</code></pre><h5>运行结果</h5><pre>1 1
+2 2
+3 1
+4 3
+5 1
+6 2
+7 1
+8 4
+</pre></details>
+<details class="transfer" id="q0810-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>二进制计数器从 0111 加到 1000，这一次翻转了多少位？</strong><div class="line"><button data-choice="0">1 位</button><button data-choice="1">4 位</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>末尾三个 1 变成 0，前面的 0 变成 1。某一次可以很贵，但高位很少翻转，所以长序列中每次操作的平均代价仍有常数界。</p>
+</div></div></details>
+</div></article><article class="problem" id="q0811" data-q="0811">
+<div class="q-src">原题 08-11　·　历年试题 · 按原意重述　·　2018 秋 Q7 · 10 分 · 扫描资料第 2 页</div><div class="task statement" id="q0811-task"><h3><span>题目 11</span>每天之后第一次升温的日期</h3><p><span class="math" data-tex="T=[33,24,24,32,35,29,36]">T=[33,24,24,32,35,29,36]</span>。<span class="math" data-tex="\mathrm{Warmer}[i]">\mathrm{Warmer}[i]</span> 为下一次气温严格大于当天的日期，没有就填 <span class="math" data-tex="n+1">n+1</span>。给普通方法（6 分）及 <span class="math" data-tex="O(n)">O(n)</span> 方法（10 分）。</p>
+<p><strong>原题要求</strong>　普通方法 6 分，线性方法 10 分。原题输出未来第一次升温的日期。</p></div><div class="think task"><b>先想一步</b><p>两个相邻的 24，后一个能否让前一个等到升温？</p>
+</div>
+<div class="workings">
+<section class="analysis" id="q0811-analysis"><h4>题目分析</h4><p>下一个严格更大元素问题要求找到右侧第一个满足条件的位置。单调栈保存还没找到答案的日期，温度相同的日期也要分别保留。</p><p>栈中只保留还没等到升温的日期，相等不能弹出。</p><p>若新温度超过栈顶温度，对应日期现在第一次等到更热的一天。弹出后继续比较上一项，直到栈顶不再低于新温度。扫描结束仍留在栈内的日期都没有答案。</p></section>
+<section class="solution" id="q0811-solution"><h4>解答</h4><div id="q0811-try"></div><p>第二天和第三天同为 24，第三天不能替第二天作答。第四天 32 到来时，两天都要填 4。若存温度而不存日期，就不容易同时更新这两个位置。题目要日期，不能填等待天数。</p>
+<h5>核对刚才那一步</h5>
+<p>不行，必须严格更暖。读到 32 才同时解决这两个下标，分别等待 2 天与 1 天，但两项要填的都是日期 4。题目要日期，不能写成等待天数。</p>
+<div class="written" id="q0811-exam"><h5>卷面参考答案</h5><p>普通法对每一天向后逐日查到第一个更高温度。全降时 <span class="math" data-tex="O(n^{2})">O(n^{2})</span>。线性法用栈存下标，栈内温度从底到顶非递增。</p>
+<pre>W 全填 n+1，栈 S 置空
+for i = 1 … n:
+    while S 非空 且 T[S.top] &lt; T[i]:
+        j = S.pop()
+        W[j] = i
+    S.push(i)</pre>
+<p>第 4 天的 32 让第 3、2 天一起出栈。第 5 天 35 解决第 4、1 天，第 7 天解决第 6、5 天。答案 <strong><span class="math" data-tex="[5,4,4,5,7,7,8]">[5,4,4,5,7,7,8]</span></strong>。填的是日期，不用减 <span class="math" data-tex="i">i</span>。</p>
+<p>仍在栈里的日期以前没有遇到更高温度，首次被弹出即所求。每个下标入栈一次、出栈至多一次，总时间 <span class="math" data-tex="O(n)">O(n)</span>，空间 <span class="math" data-tex="O(n)">O(n)</span>。</p></div></section>
+<details class="answer" id="q0811-program"><summary>完整 C++17 程序与运行结果</summary><p>返回的日期从 1 开始。没有更高气温时填 <span class="math" data-tex="n+1">n+1</span>，不能填相隔天数。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>vi t{33, 24, 24, 32, 35, 29, 36};
+    show(warmerSlow(t));
+    show(warmer(t));</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+using vi = vector&lt;int&gt;;
+
+vi warmerSlow(const vi&amp; t) {
+    int n = t.size();
+    vi ans(n, n + 1);
+    for (int i = 0; i &lt; n; i++)
+        for (int j = i + 1; j &lt; n; j++)
+            if (t[j] &gt; t[i]) {
+                ans[i] = j + 1;
+                break;
+            }
+    return ans;
+}
+
+vi warmer(const vi&amp; t) {
+    int n = t.size();
+    vi ans(n, n + 1), st;
+    for (int i = 0; i &lt; n; i++) {
+        while (!st.empty() &amp;&amp; t[st.back()] &lt; t[i]) {
+            ans[st.back()] = i + 1;
+            st.pop_back();
+        }
+        st.push_back(i);
+    }
+    return ans;
+}
+
+template &lt;class Range&gt; void show(const Range&amp; row) {
+    bool first = true;
+    for (const auto&amp; x : row) {
+        if (!first) cout &lt;&lt; ' ';
+        cout &lt;&lt; x;
+        first = false;
+    }
+    cout &lt;&lt; '\n';
+}
+
+int main() {
+    vi t{33, 24, 24, 32, 35, 29, 36};
+    show(warmerSlow(t));
+    show(warmer(t));
+    return 0;
+}
+</code></pre><h5>运行结果</h5><pre>5 4 4 5 7 7 8
+5 4 4 5 7 7 8
+</pre></details>
+<details class="transfer" id="q0811-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>气温为 <span class="math" data-tex="[20,20,21]">[20,20,21]</span>，要求第一次严格升温。第 1 天要等多久？</strong><div class="line"><button data-choice="1">2 天</button><button data-choice="0">1 天</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>第 2 天温度相等，不能完成第 1 天的等待。到第 3 天，两个 20 才同时找到更高温度，分别等待 2 天和 1 天。</p>
+</div></div></details>
+</div></article></section><nav class="finish"><a href="index.html" class="">← 回到首页</a><a href="c09.html" class="">下一章　随机算法与字符串匹配 →</a></nav></main>
+<script src="assets/katex.min.js"></script><script src="assets/index.js"></script><script src="assets/demos.js"></script><script src="assets/more.js"></script>
+<script src="assets/book.js"></script></body></html>

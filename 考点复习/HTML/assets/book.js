@@ -33,64 +33,6 @@ if(a.dataset.choice)$('[data-move="1"]',node).disabled=i===max
 node.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();$('[data-move="'+(e.key==='ArrowRight'?1:-1)+'"]',node).click()}})
 show(0)
 }
-document.addEventListener('click',e=>{
-let a=e.target.closest('button');if(!a)return
-if(a.dataset.choice){let p=a.closest('.quiz'),yes=a.dataset.choice==='1',o=$('.reply',p);o.className='reply '+(yes?'yes':'no');o.innerHTML='<b>'+(yes?'✓ 判断正确。':'再看一步。')+'</b> '+$('.answer',p).innerHTML;all('[data-choice]',p).forEach(b=>b.setAttribute('aria-pressed',b===a?'true':'false'))}
-
-if(a.hasAttribute('data-open')){
- const host=a.closest('.row-body,main')
- const open=a.dataset.open==='1'
- for(const d of all(':scope > details.answer',host)) d.open=open
- syncAnswers(host)
- const other=$('[data-open="'+(open?'0':'1')+'"]',a.parentNode)
- if(other)other.focus({preventScroll:true})
-}
-if(a.dataset.print){const menu=a.closest('.print-choice');if(menu)menu.open=false;document.body.classList.toggle('exercise',a.dataset.print==='exercise');window.print()}
-if(a.hasAttribute('data-copy')){let s=$('pre code',a.closest('details')).textContent;let copy=()=>{let t=document.createElement('textarea');t.value=s;document.body.append(t);t.select();let ok=document.execCommand('copy');t.remove();a.textContent=ok?'已复制':'请选中代码复制'};if(navigator.clipboard)navigator.clipboard.writeText(s).then(()=>a.textContent='已复制').catch(copy);else copy()}
-if(a.hasAttribute('data-blind')){let v=document.body.classList.toggle('blind');a.textContent=v?'显示题型':'隐藏题型';for(let x of all('a[data-exam]'))x.href=x.getAttribute('href').split('?')[0]+(v?'?blind=1':'')}
-})
-window.addEventListener('beforeprint',()=>{for(let x of all('main details.answer')){x.dataset.orig=x.open?1:0;x.open=true}})
-window.addEventListener('afterprint',()=>{for(let x of all('main details.answer'))x.open=x.dataset.orig==='1';document.body.classList.remove('exercise')})
-let find=$('#find'),results=$('#results')
-function match(t,q){return q.trim().toLowerCase().split(/\s+/).every(s=>t.toLowerCase().includes(s))}
-find.oninput=()=>{
- const q=find.value.trim().toLowerCase()
- if(!q){results.innerHTML='';return}
- // Put title hits ahead of terms found only in a source tag.
- const rank=r=>r[1].toLowerCase().startsWith(q)?0:match(r[1],q)?1:2
- results.innerHTML=(window.idx||[]).filter(r=>match(r.join(' '),q)).sort((a,b)=>rank(a)-rank(b)).slice(0,25).map(([url,t])=>link(url,t)).join('')||'<span>没有匹配项，请缩短关键词。</span>'
-}
-find.onkeydown=e=>{if(e.key==='Escape')results.innerHTML='';if(e.key==='Enter')$('a',results)?.click()}
-document.addEventListener('click',e=>{if(!e.target.closest('header'))results.innerHTML='';})
-for(let f of all('[data-filter]'))f.oninput=()=>{for(let r of all('[data-row]'))r.hidden=!match(r.textContent+' '+r.dataset.row,f.value)}
-if($(".lab")){register();for(let n of all(".lab"))initLab(n)}
-math()
-if(location.search.includes('blind=1')){document.body.classList.add('blind');document.title='按卷练习';if($('[data-blind]'))$('[data-blind]').textContent='显示题型'}
-// Open linked answers, including when the same sidebar link is chosen again.
-function revealTarget(hash){
- if (!hash || hash==='#') return
- let target
- try {target=document.getElementById(decodeURIComponent(hash.slice(1)))} catch {return}
- if (!target) return
- let section=target.closest('details')
- while(section){section.open=true;section=section.parentElement.closest('details')}
- requestAnimationFrame(()=>target.scrollIntoView({block:'start'}))
-}
-window.addEventListener('hashchange',()=>revealTarget(location.hash))
-document.addEventListener('click',e=>{
- const anchor=e.target.closest('a[href^="#"]')
- if(anchor && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey)revealTarget(anchor.hash)
-})
-if(location.hash)revealTarget(location.hash)
-let targets=all('main [id]').filter(el=>$('aside a[href="#'+el.id+'"]'))
-function where(){
- const threshold=($('nav.jump')?.getBoundingClientRect().bottom || $('header').offsetHeight)+32
- let a=targets.filter(x=>x.getBoundingClientRect().top<threshold).pop()||targets[0];
- if(innerHeight+scrollY>=document.documentElement.scrollHeight-3 && targets.length)a=targets.at(-1);
- for(let x of all('aside a[href^="#"]'))x.classList.toggle('on',!!a&&x.hash==='#'+a.id)}
-where();window.addEventListener('scroll',where,{passive:true})
-try{if(document.querySelector('main[data-study]'))localStorage.setItem('ada-last',location.pathname.split('/').pop());else if($('#last')){let u=localStorage.getItem('ada-last'),row=window.idx.find(r=>r[0]===u);if(row)$('#last').innerHTML='上次读到　'+link(row[0],row[1])}}catch{}
-// Worked examples built from the original exercises. The text, labels and playback use the same state.
 function mountCase(id,root,uid=''){
 
  if(!['0108','0403','0404','0405','0406','0509','0510'].includes(id))return
@@ -190,9 +132,177 @@ function mountCase(id,root,uid=''){
   F.push([2,graph(),'全部 7 个点已经连通，所选 6 条边没有环。',used.map(i=>weights[i]).join(' + ')+' = '+total+'。','比较另一种选法，哪一步的顺序最早出现差别？'])
  }
  const node=document.createElement('section')
- node.innerHTML='<h3>跟图手算　'+title+'</h3><div class="lab" id="'+uid+'case-steps" data-lab="q'+id+'" aria-label="'+title+'"></div>'
+ node.innerHTML='<h5>跟图手算　'+title+'</h5><div class="lab" id="'+uid+'case-steps" data-lab="q'+id+'" aria-label="'+title+'"></div>'
  el.before(node);lab('q'+id,code,F);initLab(node.querySelector('.lab'))
  const printing=node.querySelector('.print')
  if(printing)printing.insertAdjacentHTML('afterbegin',F[0][1])
 }
-mountCase((location.pathname.match(/q(\d{4})\.html$/)||[])[1],document)
+
+// All lessons, questions and solutions are in the chapter HTML itself.
+if($('.lab')){
+  register()
+  for(const demo of all('.lab'))initLab(demo)
+}
+for(const p of all('.problem'))mountCase(p.dataset.q,p,p.id+'-')
+math()
+
+function copyProgram(b){
+  const s=$('pre code',b.closest('details')).textContent
+  function fallback(){
+    const t=document.createElement('textarea')
+    t.value=s;document.body.append(t);t.select()
+    const ok=document.execCommand('copy')
+    t.remove();b.textContent=ok?'已复制':'请选中代码复制'
+    b.focus({preventScroll:true})
+  }
+  if(navigator.clipboard)navigator.clipboard.writeText(s).then(()=>b.textContent='已复制').catch(fallback)
+  else fallback()
+}
+const quizMode=$('#test-mode')
+function practiceMode(v){
+  document.body.classList.toggle('try-first',v)
+  quizMode.setAttribute('aria-pressed',String(v))
+  quizMode.textContent=v?'显示全部解析':'只看题目'
+  for(const el of all('.problem')){
+    el.classList.remove('solved')
+    $('.peek',el).textContent='查看本题分析和解答'
+  }
+}
+if(quizMode){
+  for(const el of all('.problem')){
+    const b=document.createElement('button')
+    b.type='button';b.className='peek noPrint';b.textContent='查看本题分析和解答'
+    $('.workings',el).before(b)
+    b.onclick=()=>{
+      b.textContent=el.classList.toggle('solved')?'收起本题分析和解答':'查看本题分析和解答'
+    }
+  }
+  quizMode.onclick=()=>practiceMode(!document.body.classList.contains('try-first'))
+}
+
+const drawer=$('#toc'),menu=$('[data-menu]')
+if(drawer){
+  menu.onclick=()=>{
+    drawer.showModal()
+    const list=all('#toc a')
+    const visible=list.filter(a=>$(a.hash).getBoundingClientRect().top<148)
+    const here=visible.at(-1)||list[0]
+    for(const a of list)a.classList.toggle('here',a===here)
+    drawer.scrollTop=Math.max(0,here.offsetTop-105)
+  }
+  drawer.addEventListener('click',ev=>{
+    if(ev.target.closest('a,#dismiss')||(ev.target===drawer&&ev.clientX>drawer.getBoundingClientRect().right))drawer.close()
+  })
+  const nav=all('.chapter-nav a')
+  function mark(){
+    const pos=$('.chapter-nav').getBoundingClientRect().bottom+28
+    const next=nav.filter(t=>$(t.hash).getBoundingClientRect().top<=pos).at(-1)||nav[0]
+    for(const t of nav){
+      if(t===next)t.setAttribute('aria-current','location')
+      else t.removeAttribute('aria-current')
+    }
+  }
+  mark();window.addEventListener('scroll',mark,{passive:true});window.addEventListener('resize',mark)
+}
+const search=$('#find'), hits=$('#results')
+function clearResults(){hits.hidden=true;hits.replaceChildren()}
+function matchText(s,q){return q.trim().toLowerCase().split(/\s+/).every(word=>s.toLowerCase().includes(word))}
+search.oninput=()=>{
+  const q=search.value.trim().toLowerCase()
+  if(!q)return clearResults()
+  const rank=r=>r[1].toLowerCase().startsWith(q)?0:matchText(r[1],q)?1:2
+  const found=window.idx.filter(r=>matchText(r.join(' '),q))
+  hits.innerHTML=found.sort((a,b)=>rank(a)-rank(b)).slice(0,24).map(([url,name])=>link(url,name)).join('')||'<span>没有找到，试试更短的题名或原题号。</span>'
+  hits.hidden=false
+}
+search.onfocus=search.oninput
+search.onkeydown=ev=>{
+  if(ev.isComposing)return
+  if(ev.key==='Enter')$('a',hits)?.click()
+  if(ev.key==='ArrowDown'){ev.preventDefault();$('a',hits)?.focus()}
+}
+for(const input of all('[data-filter]')){
+  input.oninput=()=>{for(const r of all('[data-row]',input.closest('.tool-content')))r.hidden=!matchText(r.textContent+' '+r.dataset.row,input.value)}
+}
+function showTarget(hash){
+  if(!hash)return
+  const element=document.getElementById(hash.slice(1))
+  if(!element)return
+  if(element.closest('.workings')&&quizMode)practiceMode(false)
+  for(let node=element;node;node=node.parentElement)if(node.tagName==='DETAILS')node.open=true
+  requestAnimationFrame(()=>element.scrollIntoView({block:'start'}))
+}
+window.addEventListener('hashchange',()=>showTarget(location.hash))
+if(location.hash){
+  showTarget(location.hash)
+  document.fonts.ready.then(()=>showTarget(location.hash))
+}
+document.addEventListener('keydown',ev=>{
+  if(ev.key==='Escape'){clearResults();const popup=$('.print-menu');if(popup)popup.open=false}
+})
+document.addEventListener('click',ev=>{
+  const a=ev.target.closest('a')
+  if(!ev.target.closest('.search')||a)clearResults()
+  if(!ev.target.closest('.print-menu')&&$('.print-menu'))$('.print-menu').open=false
+  if(a&&!ev.ctrlKey&&!ev.metaKey&&!ev.shiftKey&&a.pathname===location.pathname&&a.hash&&a.hash===location.hash)showTarget(a.hash)
+  const b=ev.target.closest('button')
+  if(!b)return
+  if(b.dataset.choice){
+    const p=b.closest('.quiz'),yes=b.dataset.choice==='1',o=$('.reply',p)
+    o.className='reply '+(yes?'yes':'no')
+    o.innerHTML='<b>'+(yes?'✓ 判断正确。':'再看一步。')+'</b> '+$('.answer',p).innerHTML
+    all('[data-choice]',p).forEach(x=>x.setAttribute('aria-pressed',String(x===b)))
+  }
+  if(b.hasAttribute('data-copy'))copyProgram(b)
+  if(b.hasAttribute('data-show')){
+    const details=all('details.answer',b.closest('.paper')),open=details.some(x=>!x.open)
+    details.forEach(x=>x.open=open)
+    b.textContent=open?'收起全卷解答':'展开全卷解答'
+  }
+  if(b.dataset.orderMode){
+    const key=b.dataset.orderMode
+    const grid=$('.cards')
+    for(const c of all('.chapter-card',grid).sort((x,y)=>Number(x.dataset[key])-Number(y.dataset[key]))){
+      grid.append(c)
+      c.search=key==='basic'?'?order=basic':''
+    }
+    for(const x of all('[data-order-mode]'))x.setAttribute('aria-pressed',String(b===x))
+    $('#route-tip').hidden=key!=='basic'
+  }
+  if(b.dataset.print){
+    if($('.print-menu'))$('.print-menu').open=false
+    const paper=b.closest('.paper')
+    if(paper){document.body.classList.add('printing-paper');paper.classList.add('selected')}
+    document.body.classList.toggle('exercise',b.dataset.print==='exercise')
+    window.print()
+  }
+})
+let previouslyClosed=[]
+window.addEventListener('beforeprint',()=>{
+  if(document.body.classList.contains('exercise'))return
+  const scope=$('.paper.selected')||$('main')
+  for(const d of all('details.answer,details.transfer,details.recap',scope)){
+    if(!d.open){previouslyClosed.push(d);d.open=true}
+  }
+})
+window.addEventListener('afterprint',()=>{
+  for(const d of previouslyClosed)d.open=false
+  previouslyClosed=[]
+  document.body.classList.remove('exercise','printing-paper')
+  $('.paper.selected')?.classList.remove('selected')
+})
+
+
+if(new URLSearchParams(location.search).get('order')==='basic'){
+  const id=location.pathname.match(/c(\d\d)\.html$/)?.[1]
+  if(id){
+    const i=window.basicRoute.findIndex(row=>row[0]===id),next=window.basicRoute[i+1]
+    const back=$('.finish a:first-child'),forward=$('.finish a:last-child')
+    back.search='?order=basic'
+    $('.brand').search='?order=basic'
+    if(next){
+      forward.href='c'+next[0]+'.html?order=basic'
+      forward.textContent='接着学　'+next[1]+' →'
+    }
+  }else $('[data-order-mode="basic"]')?.click()
+}
