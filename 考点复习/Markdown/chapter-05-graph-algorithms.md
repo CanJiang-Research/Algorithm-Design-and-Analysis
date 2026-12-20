@@ -1191,6 +1191,9 @@ int main() {
 ~~~mermaid
 flowchart LR
   L["左块：1—2<br/>2 个点"] -. 删除 3 .- C(("3 已删除")) -. 删除 3 .- R["右块：4—5<br/>2 个点"]
+  classDef mono fill:#fff,stroke:#111,color:#111,stroke-width:2px;
+  class L,C,R mono;
+  linkStyle default stroke:#111,stroke-width:2px;
 ~~~
 
 删除 3 后两侧互不连通，最大连通块大小为 max(2, 2) = 2。
