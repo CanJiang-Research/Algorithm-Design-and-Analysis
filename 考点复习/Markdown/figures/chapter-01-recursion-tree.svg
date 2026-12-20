@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" role="img" aria-labelledby="title desc"><title id="title">Recursion tree and level cost</title><desc id="desc">Recursion tree and level cost</desc><rect width="900" height="360" fill="#fff"/><g fill="#111" font-family="Arial,Helvetica,sans-serif">
+<g stroke="#111" stroke-width="2" fill="#fff"><path d="M450 86L240 150M450 86L450 150M450 86L660 150M240 188L150 245M240 188L240 245M240 188L330 245M450 188L360 245M450 188L450 245M450 188L540 245M660 188L570 245M660 188L660 245M660 188L750 245"/>
+<rect x="368" y="40" width="164" height="48" rx="8"/><rect x="180" y="150" width="120" height="40" rx="8"/><rect x="390" y="150" width="120" height="40" rx="8"/><rect x="600" y="150" width="120" height="40" rx="8"/></g>
+<text x="450" y="71" text-anchor="middle" font-size="22">T(n)</text><text x="240" y="176" text-anchor="middle" font-size="18">T(n/b)</text><text x="450" y="176" text-anchor="middle" font-size="18">T(n/b)</text><text x="660" y="176" text-anchor="middle" font-size="18">T(n/b)</text>
+<text x="450" y="220" text-anchor="middle" font-size="25">⋯</text>
+<text x="90" y="280" font-size="18">Level k: aᵏ subproblems, each of size n/bᵏ</text>
+<text x="90" y="312" font-size="18">Level cost: aᵏ f(n/bᵏ)   ·   depth: ⌈logᵦ n⌉</text>
+<text x="90" y="342" font-size="16" fill="#555">Sum the non-recursive work at every level, then add the leaves.</text></g></svg>
