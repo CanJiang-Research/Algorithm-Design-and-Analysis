@@ -881,6 +881,8 @@ flowchart TB
       direction LR
       bc["BC：100×5×50 = 25,000"] --> abc2["再乘 A：10×100×50 = 50,000<br/>总计 75,000"]
     end
+    style left fill:#fff,stroke:#222,color:#111,stroke-width:1.4px
+    style right fill:#fff,stroke:#222,color:#111,stroke-width:1.4px
     classDef bw fill:#fff,stroke:#222,color:#111,stroke-width:1.4px;
     class ab,abc,bc,abc2 bw;
 ```
