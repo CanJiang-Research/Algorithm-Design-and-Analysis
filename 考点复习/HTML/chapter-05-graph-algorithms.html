@@ -273,7 +273,7 @@ int main() {
 <div class="q-src">原题 05-02　·　课件练习　·　课件 05 第 43–45 页 · 扫描资料第 7 页</div><div class="task statement" id="q0502-task"><h3><span>题目 02</span>用 Dijkstra 求单源最短路并记录前驱</h3><p>边为 <span class="math" data-tex="0\to 1(10)">0\to 1(10)</span>、<span class="math" data-tex="0\to 3(30)">0\to 3(30)</span>、<span class="math" data-tex="0\to 4(100)">0\to 4(100)</span>、<span class="math" data-tex="1\to 2(50)">1\to 2(50)</span>、<span class="math" data-tex="3\to 2(20)">3\to 2(20)</span>、<span class="math" data-tex="2\to 4(10)">2\to 4(10)</span>。求 0 到 4 的最短路线。</p></div><div class="think task"><b>先想一步</b><p>先处理 0 的所有出边，写下下一次应确定的点。</p>
 </div>
 <div class="workings">
-<section class="analysis" id="q0502-analysis"><h4>题目分析</h4><p>Dijkstra 在非负边权图上求单源最短路。暂定距离是目前已找到的路径长度，确定的距离则不会被后续路径改小。</p><p>每轮找未确定点中距离最小的 <span class="math" data-tex="u">u</span>，尝试用到 <span class="math" data-tex="u">u</span> 的距离加边权来改进邻点。</p><p>每轮找未确定点中距离最小的 <span class="math" data-tex="u">u</span>，尝试用到 <span class="math" data-tex="u">u</span> 的距离加边权来改进邻点。只有真的改短时才把前驱一并改成 <span class="math" data-tex="u">u</span>。非负边保证绕到其他未确定点再回来不会更短。</p></section>
+<section class="analysis" id="q0502-analysis"><h4>题目分析</h4><p>Dijkstra 在非负边权图上求单源最短路。暂定距离是目前已找到的路径长度，确定的距离则不会被后续路径改小。</p><p>每轮找未确定点中距离最小的 <span class="math" data-tex="u">u</span>，尝试用到 <span class="math" data-tex="u">u</span> 的距离加边权来改进邻点。只有真的改短时才把前驱一并改成 <span class="math" data-tex="u">u</span>。非负边保证绕到其他未确定点再回来不会更短。</p></section>
 <section class="solution" id="q0502-solution"><h4>解答</h4><div id="q0502-try"></div><p>从 0 直接到 4 得 100。经 1 到 2 先得到 60，随后经 3 到 2 可改成 50，因此 2 的前驱也要从 1 改为 3。最后检查 <span class="math" data-tex="2\to 4">2\to 4</span>，不能在第一次见到终点时就停。</p>
 <h5>核对刚才那一步</h5>
 <p>1 的距离是 10，先确定它。它给 2 的候选为 60，之后 3 又把它改为 50，最后 4 由 100 变为 60。</p>
