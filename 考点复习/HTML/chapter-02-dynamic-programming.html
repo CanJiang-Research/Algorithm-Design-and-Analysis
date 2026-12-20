@@ -486,7 +486,31 @@
 <div class="route-grid"><article class="route-stage"><h3>Foundation / 入门</h3><ul><li><a href="#q0201">01 钢条怎样切割才能获得最大收益</a></li><li><a href="#q0214">14 零一背包的最大价值</a></li><li><a href="#q0218">18 整数集合能否凑出 B</a></li></ul></article><article class="route-stage"><h3>Core practice / 核心</h3><ul><li><a href="#q0204">04 最长公共子序列与回溯</a></li><li><a href="#q0209">09 矩阵连乘怎样加括号</a></li><li><a href="#q0223">23 总权重最大的不冲突活动</a></li></ul></article><article class="route-stage"><h3>Advanced / 提高</h3><ul><li><a href="#q0210">10 固定乘号数量使表达式最大</a></li><li><a href="#q0230">30 最大子矩阵的和与行列范围</a></li></ul></article><article class="route-stage"><h3>Extension / 拓展</h3><ul><li><a href="#q0234">34 蒙德里安的梦想与骨牌铺法计数</a></li><li><a href="#q0235">35 用状态压缩求最短哈密顿路径</a></li></ul></article></div>
 </section>
 <section class="part problems"><h2 class="major" id="practice"><span>03</span>习题详解</h2><div class="problem-options noPrint"><span>共 35 题，按知识点排列</span><button id="test-mode" type="button" aria-pressed="false">只看题目</button></div><article class="problem" id="q0201" data-q="0201">
-<div class="q-src">原题 02-01　·　课件练习　·　课件 04 第 14–19 页</div><div class="task statement" id="q0201-task"><h3><span>题目 1</span>钢条怎样切割才能获得最大收益</h3><p>一根长 <span class="math" data-tex="n">n</span> 的钢条切成整数长度出售，长度 1、2、3、4 的售价依次为 1、5、8、9。长 4 时求最大收益及切法。</p></div><div class="think task"><b>先想一步</b><p>写出长度 2 的整卖和切开两种收益。</p>
+<div class="q-src">原题 02-01　·　课件练习　·　课件 04 第 14–19 页</div><div class="task statement" id="q0201-task"><h3><span>题目 1</span>钢条怎样切割才能获得最大收益</h3><p>一根长 <span class="math" data-tex="n">n</span> 的钢条切成整数长度出售，长度 1、2、3、4 的售价依次为 1、5、8、9。长 4 时求最大收益及切法。</p></div><figure class="study-figure" role="img" aria-label="长度四的钢条切割候选收益比较">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" width="760" height="250" aria-labelledby="q0201-fig-title">
+<title id="q0201-fig-title">长度四的首段选择与收益</title>
+<defs><marker id="q0201-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#111"/></marker></defs>
+<g fill="#fff" stroke="#111" stroke-width="1.5">
+<rect x="18" y="91" width="150" height="68" rx="5"/>
+<rect x="226" y="8" width="240" height="48" rx="5"/>
+<rect x="226" y="66" width="240" height="48" rx="5" stroke-width="2.5"/>
+<rect x="226" y="124" width="240" height="48" rx="5"/>
+<rect x="226" y="182" width="240" height="48" rx="5"/>
+<rect x="540" y="58" width="195" height="68" rx="5" stroke-width="2"/>
+</g>
+<g stroke="#111" stroke-width="1.5" fill="none" marker-end="url(#q0201-arrow)">
+<path d="M168 125L226 32"/><path d="M168 125L226 90"/><path d="M168 125L226 148"/><path d="M168 125L226 206"/><path d="M466 90L540 92"/>
+</g>
+<g fill="#111" font-family="sans-serif" text-anchor="middle" font-size="15">
+<text x="93" y="119"><tspan x="93">长度 4</tspan><tspan x="93" dy="21">枚举首段</tspan></text>
+<text x="346" y="38">首段 1：1 + R(3) = 9</text>
+<text x="346" y="96">首段 2：5 + R(2) = 10</text>
+<text x="346" y="154">首段 3：8 + R(1) = 9</text>
+<text x="346" y="212">整段出售：9</text>
+<text x="637" y="85"><tspan x="637">最优切法</tspan><tspan x="637" dy="21">2 + 2，收入 10</tspan></text>
+</g>
+</svg>
+<figcaption>只需比较四种首段长度；首段为 2 时，余下长度 2 也取最优切法。</figcaption></figure><div class="think task"><b>先想一步</b><p>写出长度 2 的整卖和切开两种收益。</p>
 </div>
 <div class="workings">
 <section class="analysis" id="q0201-analysis"><h4>题目分析</h4><p>最优子结构指固定第一步后，余下部分在相同条件下也必须最优。切钢条时，卖出第一段后只需知道还剩多长。</p><p>第一段卖多少加上剩余长度最多能卖多少。</p><p>从短到长记表。长度 0 收入是 0。长 1 只能卖 1，长 2 可整卖得 5 或分开卖得 2，故记 5。长 3 再用已知答案，取 <span class="math" data-tex="1+5">1+5</span>、<span class="math" data-tex="5+1">5+1</span>、8 中最大值。</p></section>
@@ -1266,7 +1290,30 @@ int main() {
 <details class="transfer" id="q0208-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>插入、删除、替换的代价均为 1。空串变成 CAT 要多少次？</strong><div class="line"><button data-choice="0">0 次</button><button data-choice="1">3 次</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>即使一个字符都还没有读，目标串仍要求插入 <span class="math" data-tex="C">C</span>、<span class="math" data-tex="A">A</span>、<span class="math" data-tex="T">T</span>。编辑距离表的第一行要填写 0、1、2、3。</p>
 </div></div></details>
 </div></article><article class="problem" id="q0209" data-q="0209">
-<div class="q-src">原题 02-09　·　课件练习　·　课件 04 第 5–13 页</div><div class="task statement" id="q0209-task"><h3><span>题目 14</span>矩阵连乘怎样加括号</h3><p>矩阵 <span class="math" data-tex="A">A</span>、<span class="math" data-tex="B">B</span>、<span class="math" data-tex="C">C</span> 的维数为 <span class="math" data-tex="10\times 100">10\times 100</span>、<span class="math" data-tex="100\times 5">100\times 5</span>、<span class="math" data-tex="5\times 50">5\times 50</span>。两种括号各用多少次标量乘法？推广到 <span class="math" data-tex="n">n</span> 个矩阵。</p></div><div class="think task"><b>先想一步</b><p>只算 AB 的成本，并写出乘积的尺寸。</p>
+<div class="q-src">原题 02-09　·　课件练习　·　课件 04 第 5–13 页</div><div class="task statement" id="q0209-task"><h3><span>题目 14</span>矩阵连乘怎样加括号</h3><p>矩阵 <span class="math" data-tex="A">A</span>、<span class="math" data-tex="B">B</span>、<span class="math" data-tex="C">C</span> 的维数为 <span class="math" data-tex="10\times 100">10\times 100</span>、<span class="math" data-tex="100\times 5">100\times 5</span>、<span class="math" data-tex="5\times 50">5\times 50</span>。两种括号各用多少次标量乘法？推广到 <span class="math" data-tex="n">n</span> 个矩阵。</p></div><figure class="study-figure" role="img" aria-label="矩阵链两种括号顺序的标量乘法代价">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 230" width="780" height="230" aria-labelledby="q0209-fig-title">
+<title id="q0209-fig-title">矩阵链两种相乘顺序</title>
+<defs><marker id="q0209-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#111"/></marker></defs>
+<g fill="#fff" stroke="#111" stroke-width="1.4">
+<rect x="18" y="25" width="100" height="60" rx="4"/><rect x="160" y="18" width="215" height="74" rx="4"/><rect x="415" y="18" width="220" height="74" rx="4"/><rect x="660" y="25" width="105" height="60" rx="4"/>
+<rect x="18" y="145" width="100" height="60" rx="4"/><rect x="160" y="138" width="215" height="74" rx="4"/><rect x="415" y="138" width="220" height="74" rx="4"/><rect x="660" y="145" width="105" height="60" rx="4"/>
+</g>
+<g stroke="#111" stroke-width="1.4" fill="none" marker-end="url(#q0209-arrow)">
+<path d="M118 55L160 55"/><path d="M375 55L415 55"/><path d="M635 55L660 55"/>
+<path d="M118 175L160 175"/><path d="M375 175L415 175"/><path d="M635 175L660 175"/>
+</g>
+<g fill="#111" font-family="sans-serif" text-anchor="middle" font-size="14">
+<text x="68" y="50"><tspan x="68">路线</tspan><tspan x="68" dy="20">(AB)C</tspan></text>
+<text x="267" y="47"><tspan x="267">先算 AB</tspan><tspan x="267" dy="20">10×100×5 = 5,000</tspan></text>
+<text x="525" y="47"><tspan x="525">再乘 C</tspan><tspan x="525" dy="20">10×5×50 = 2,500</tspan></text>
+<text x="712" y="50"><tspan x="712">总计</tspan><tspan x="712" dy="20">7,500</tspan></text>
+<text x="68" y="170"><tspan x="68">路线</tspan><tspan x="68" dy="20">A(BC)</tspan></text>
+<text x="267" y="167"><tspan x="267">先算 BC</tspan><tspan x="267" dy="20">100×5×50 = 25,000</tspan></text>
+<text x="525" y="167"><tspan x="525">再乘 A</tspan><tspan x="525" dy="20">10×100×50 = 50,000</tspan></text>
+<text x="712" y="170"><tspan x="712">总计</tspan><tspan x="712" dy="20">75,000</tspan></text>
+</g>
+</svg>
+<figcaption>最终矩阵相同，先乘哪一对会改变中间矩阵的尺寸和总运算量。</figcaption></figure><div class="think task"><b>先想一步</b><p>只算 AB 的成本，并写出乘积的尺寸。</p>
 </div>
 <div class="workings">
 <section class="analysis" id="q0209-analysis"><h4>题目分析</h4><p>矩阵乘法满足结合律。括号能改变中间矩阵的尺寸和计算成本，矩阵在乘积中的先后顺序保持不变。</p><p>矩阵顺序固定，枚举最后相乘的左右两块。</p><p>一个 <span class="math" data-tex="p\times q">p\times q</span> 矩阵乘 <span class="math" data-tex="q\times r">q\times r</span> 矩阵，结果有 pr 个位置，每个位置做 <span class="math" data-tex="q">q</span> 次标量乘法。对任意连续子链，最终的行数由最左矩阵决定，列数由最右矩阵决定，可以提前确定。</p></section>
@@ -1503,7 +1550,25 @@ int main() {
 <details class="transfer" id="q0211-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>字符串 abca 的首尾都是 <span class="math" data-tex="a">a</span>。只允许插入字符，最少插入几次能得到回文串？</strong><div class="line"><button data-choice="1">1 次</button><button data-choice="0">2 次</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>首尾已经配好，剩下 bc。给 bc 补一个 <span class="math" data-tex="b">b</span> 可变成 bcb，整串得到 abcba。原串并非回文，所以 1 次就是最少。</p>
 </div></div></details>
 </div></article><article class="problem" id="q0212" data-q="0212">
-<div class="q-src">原题 02-12　·　补充练习　·　扫描资料第 16 页</div><div class="task statement" id="q0212-task"><h3><span>题目 17</span>相邻石堆合并的最小费用</h3><p>一行 <span class="math" data-tex="n">n</span> 堆石子，每次只能合并相邻两堆，代价为两堆重量之和，合为一堆的最少总代价是多少？</p></div><div class="think task"><b>先想一步</b><p>先列出三堆 <span class="math" data-tex="[1,2,3]">[1,2,3]</span> 最后一次合并的两种切口。</p>
+<div class="q-src">原题 02-12　·　补充练习　·　扫描资料第 16 页</div><div class="task statement" id="q0212-task"><h3><span>题目 17</span>相邻石堆合并的最小费用</h3><p>一行 <span class="math" data-tex="n">n</span> 堆石子，每次只能合并相邻两堆，代价为两堆重量之和，合为一堆的最少总代价是多少？</p></div><figure class="study-figure" role="img" aria-label="三堆相邻石子最后一次合并的两种切口和费用">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 190" width="760" height="190" aria-labelledby="q0212-fig-title">
+<title id="q0212-fig-title">相邻石堆最后一次合并</title>
+<defs><marker id="q0212-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#111"/></marker></defs>
+<g fill="#fff" stroke="#111" stroke-width="1.5">
+<rect x="245" y="10" width="270" height="48" rx="4"/>
+<rect x="24" y="112" width="315" height="55" rx="4" stroke-width="2.4"/>
+<rect x="421" y="112" width="315" height="55" rx="4"/>
+</g>
+<g stroke="#111" stroke-width="1.4" fill="none" marker-end="url(#q0212-arrow)">
+<path d="M330 58L190 112"/><path d="M430 58L570 112"/>
+</g>
+<g fill="#111" font-family="sans-serif" text-anchor="middle" font-size="15">
+<text x="380" y="40">最后合并 [3,1,2]：整段重量 6</text>
+<text x="181" y="136"><tspan x="181">切在 k=1：[3] | [1,2]</tspan><tspan x="181" dy="20">0 + 3 + 6 = 9，先合右边</tspan></text>
+<text x="578" y="136"><tspan x="578">切在 k=2：[3,1] | [2]</tspan><tspan x="578" dy="20">4 + 0 + 6 = 10，先合左边</tspan></text>
+</g>
+</svg>
+<figcaption>每个切口都再加一次整段重量 6；选子区间费用较小的切法。</figcaption></figure><div class="think task"><b>先想一步</b><p>先列出三堆 <span class="math" data-tex="[1,2,3]">[1,2,3]</span> 最后一次合并的两种切口。</p>
 </div>
 <div class="workings">
 <section class="analysis" id="q0212-analysis"><h4>题目分析</h4><p>相邻合并使每一堆始终代表原数组的一个连续区间。每次合并收费等于被并成的新堆的重量。</p><p>最后一次合并一定把某个连续区间的左右两块合到一起。</p><p>想象只剩最后一次操作。无论此前怎样合并，最终两堆总能写成一个前缀和一个后缀，且最后一次费用固定为整段重量。用前缀和预处理区间重量后，每个切口只需两次查表再加一次固定费用。</p></section>
@@ -2381,7 +2446,30 @@ int main() {
 <details class="transfer" id="q0233-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>两条路线，一条只有一段，安全率 0.8。另一条有两段，安全率都是 0.9。按沿途乘积评价，哪条更安全？</strong><div class="line"><button data-choice="1">两段路线</button><button data-choice="0">一段路线</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>两段路线的安全率为 <span class="math" data-tex="0.9\times 0.9=0.81">0.9\times 0.9=0.81</span>，略高于 0.8。比较的是整条路线的乘积，不能只数边数。</p>
 </div></div></details>
 </div></article><article class="problem" id="q0234" data-q="0234">
-<div class="q-src">原题 02-34　·　补充练习　·　扫描资料第 17 页</div><div class="task statement" id="q0234-task"><h3><span>题目 34</span>蒙德里安的梦想与骨牌铺法计数</h3><p>用无限张 <span class="math" data-tex="1\times 2">1\times 2</span> 或 <span class="math" data-tex="2\times 1">2\times 1</span> 的骨牌恰好铺满 <span class="math" data-tex="n">n</span> 行 <span class="math" data-tex="m">m</span> 列的矩形，问铺法数。这里骨牌没有点数和编号。</p></div><div class="think task"><b>先想一步</b><p>画两行三列的棋盘，先把最左一列两格都用横牌伸向右边。</p>
+<div class="q-src">原题 02-34　·　补充练习　·　扫描资料第 17 页</div><div class="task statement" id="q0234-task"><h3><span>题目 34</span>蒙德里安的梦想与骨牌铺法计数</h3><p>用无限张 <span class="math" data-tex="1\times 2">1\times 2</span> 或 <span class="math" data-tex="2\times 1">2\times 1</span> 的骨牌恰好铺满 <span class="math" data-tex="n">n</span> 行 <span class="math" data-tex="m">m</span> 列的矩形，问铺法数。这里骨牌没有点数和编号。</p></div><figure class="study-figure" role="img" aria-label="两行三列骨牌铺法中的列边界掩码">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" width="720" height="280" aria-labelledby="q0234-fig-title">
+<title id="q0234-fig-title">两行三列棋盘和列边界掩码</title>
+<g fill="#fff" stroke="#111" stroke-width="1.4">
+<rect x="55" y="42" width="60" height="60"/><rect x="115" y="42" width="60" height="60"/><rect x="175" y="42" width="60" height="60"/>
+<rect x="55" y="102" width="60" height="60"/><rect x="115" y="102" width="60" height="60"/><rect x="175" y="102" width="60" height="60"/>
+</g>
+<g fill="#fff" stroke="#111" stroke-width="2">
+<rect x="55" y="42" width="120" height="60" rx="4"/><rect x="55" y="102" width="120" height="60" rx="4"/>
+<rect x="175" y="42" width="60" height="120" rx="4"/>
+</g>
+<line x1="115" y1="30" x2="115" y2="174" stroke="#111" stroke-width="2" stroke-dasharray="5,4"/>
+<g fill="#111" font-family="sans-serif" font-size="14">
+<text x="44" y="24">当前列 j=1</text>
+<text x="130" y="24">下一列 j+1</text>
+<text x="315" y="64">两张横牌从第 1 列</text>
+<text x="315" y="84">伸入第 2 列</text>
+<text x="315" y="116">边界掩码 b = 11</text>
+<text x="315" y="148">第 3 列再放一张竖牌</text>
+<text x="55" y="205">每列转移先检查旧占用 a 与新伸出 b 不重叠；剩余空行必须成偶数段。</text>
+<text x="55" y="232">图中示例：2×3 棋盘的一种铺法。</text>
+</g>
+</svg>
+<figcaption>边界掩码只记录跨到下一列的横牌占用位置；末列的输出掩码必须为 0。</figcaption></figure><div class="think task"><b>先想一步</b><p>画两行三列的棋盘，先把最左一列两格都用横牌伸向右边。</p>
 </div>
 <div class="workings">
 <section class="analysis" id="q0234-analysis"><h4>题目分析</h4><p>铺砖时按列推进，已铺区域影响未来的唯一信息是哪些格子被从左伸来的横骨牌占住。这一列的占用情况可以编码成二进制掩码。</p><p>一列处理完，只需记住伸到下一列的横骨牌占了哪些行。</p><p>给当前列画两组标记，一组来自左列，另一组伸向右列。两组不能重叠。剩下的连续空格只能用竖骨牌填，所以每段空格数必须为偶数。给定这两组标记，竖放方式就唯一确定。</p></section>
