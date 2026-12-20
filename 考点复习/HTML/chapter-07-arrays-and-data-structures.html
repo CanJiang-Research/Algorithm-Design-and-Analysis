@@ -298,7 +298,7 @@ true
 <p><strong>原题要求</strong>　统计严格大于 0 的下标对，分析时间。不同位置分别计数。</p></div><div class="think task"><b>先想一步</b><p>升序 <span class="math" data-tex="[-2,0,2,3]">[-2,0,2,3]</span> 中，固定右端 3 能一次数几对？</p>
 </div>
 <div class="workings">
-<section class="analysis" id="q0702-analysis"><h4>题目分析</h4><p>按下标对计数时，相等的值出现在不同位置也分别计数。排序会改变顺序，但每一对元素的和保持不变。</p><p>把数组升序排好，若两端和为正，右端与当前范围内其余每个数的和都为正，一次就能确定一批。</p><p>把数组升序排好，若两端和为正，右端与当前范围内其余每个数的和都为正，一次就能确定一批。若两端和不为正，左端找不到任何搭档，直接跳过。</p></section>
+<section class="analysis" id="q0702-analysis"><h4>题目分析</h4><p>按下标对计数时，相等的值出现在不同位置也分别计数。排序会改变顺序，但每一对元素的和保持不变。</p><p>把数组升序排好，若两端和为正，右端与当前范围内其余每个数的和都为正，一次就能确定一批。若两端和不为正，左端找不到任何搭档，直接跳过。</p></section>
 <section class="solution" id="q0702-solution"><h4>解答</h4><div id="q0702-try"></div><p><span class="math" data-tex="[3,-2,1]">[3,-2,1]</span> 排成 <span class="math" data-tex="[-2,1,3]">[-2,1,3]</span>。<span class="math" data-tex="-2">-2</span> 加 3 已经大于零，故 3 同时贡献两对。移除 3 后只剩 <span class="math" data-tex="-2">-2</span> 和 1，不能再加。若恰好等于零也必须排除。</p>
 <h5>核对刚才那一步</h5>
 <p>与其余三个数相加都为正，一次加 3。接着 <span class="math" data-tex="-2">-2</span> 加 2 恰为 0，严格为正时不能计入，应移动左端。</p>
