@@ -42,12 +42,12 @@ if(has('flow')){
  let edges=[],id=prefix+'arr'+idx+(res?'r':'o')
  E.forEach((uv,k)=>{let [u,v]=uv.split('');if(!res)edges.push([u,v,f[k]+'/'+C[k],false])
  else{if(C[k]>f[k])edges.push([u,v,C[k]-f[k],f[k]>0]);if(f[k])edges.push([v,u,f[k],f[k]<C[k]])}})
- let svg='<svg viewBox="0 0 302 202" role="img" aria-label="'+(res?'残余容量':'流量和容量')+'"><defs><marker id="'+id+'" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#53403b"/></marker></defs>'
+ let svg='<svg viewBox="0 0 302 202" role="img" aria-label="'+(res?'残余容量':'流量和容量')+'"><defs><marker id="'+id+'" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#444444"/></marker></defs>'
  for(let [u,v,val,dual] of edges){
  let [x,y]=P[u],[a,b]=P[v],d=Math.hypot(x-a,y-b),dx=(a-x)/d,dy=(b-y)/d,off=dual?9:0,c=path.includes(u+v)||(!res&&path.includes(v+u)),col=c?'#c51a24':'#665049',k=dual?21:12
  svg+='<line marker-end="url(#'+id+')" x1="'+(x+18*dx-dy*off)+'" y1="'+(y+18*dy+dx*off)+'" x2="'+(a-19*dx-dy*off)+'" y2="'+(b-19*dy+dx*off)+'" stroke="'+col+'" stroke-width="'+(c?3.8:1.6)+'"/><text text-anchor="middle" font-size="15" font-weight="650" fill="'+col+'" stroke="white" stroke-width="4" paint-order="stroke" x="'+((x+a)/2-dy*k)+'" y="'+((y+b)/2+dx*k+5)+'">'+val+'</text>'
  }
- for(let [u,[x,y]] of Object.entries(P))svg+='<circle cx="'+x+'" cy="'+y+'" r="16" fill="#ffe483" stroke="#9f1c21"/><text x="'+x+'" y="'+(y+6)+'" font-size="18" text-anchor="middle">'+u+'</text>'
+ for(let [u,[x,y]] of Object.entries(P))svg+='<circle cx="'+x+'" cy="'+y+'" r="16" fill="#e3e3e3" stroke="#383838"/><text x="'+x+'" y="'+(y+6)+'" font-size="18" text-anchor="middle">'+u+'</text>'
  return '<figure><figcaption>'+(res?'残余图 · 还能调整多少':'原图 · 已用 / 容量')+'</figcaption>'+svg+'</svg></figure>'
  }
  let f=[0,0,0,0,0],S=[]

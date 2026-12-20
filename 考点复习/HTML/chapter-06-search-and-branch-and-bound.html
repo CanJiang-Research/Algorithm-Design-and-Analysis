@@ -1,0 +1,1240 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 06 · Search and Branch and Bound · Algorithm Design and Analysis</title><link rel="stylesheet" href="assets/katex.min.css"><link rel="stylesheet" href="assets/book.css"></head>
+<body class="chapter"><header class="mast"><div class="bar">
+<a class="brand" href="index.html" aria-label="算法设计与分析首页"><svg viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#3d3d3d"/><path d="M16 25Q11 22 5 23V8Q11 7 16 10Q21 7 27 8V23Q21 22 16 25ZM16 10V25" stroke="white" stroke-width="1.9" stroke-linejoin="round"/><path d="M9 13L12 14M9 17L12 18" stroke="#d7d7d7" stroke-linecap="round" stroke-width="2"/></svg><span>算法设计与分析</span></a><span class="ch-name">06　Search and Branch and Bound</span>
+<div class="search"><input type="search" placeholder="搜索题号、算法或年份" aria-label="搜索整本讲义" autocomplete="off" id="find"><div id="results" hidden></div></div>
+<details class="print-menu"><summary aria-label="打印选项" title="打印"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM16 11.5h2"/></svg></summary><div><button data-print="full">打印本章讲义</button><button data-print="exercise">打印本章练习</button></div></details></div></header>
+<dialog id="toc" aria-label="本章目录"><div class="toc-title"><b>Search and Branch and Bound</b><button id="dismiss" aria-label="关闭目录">×</button></div><nav><h3>本章内容</h3><a href="#intro" class="">概念</a><a href="#f06" class="">公式导读</a><a href="#l061" class="">6.1　先写节点、动作和合法性</a><a href="#l062" class="">6.2　用同一张图比较广度优先和深度优先</a><a href="#l063" class="">6.3　回溯时哪些信息需要恢复</a><a href="#l064" class="">6.4　分支限界怎样证明一个分支可以不搜</a><a href="#l065" class="">6.5　旅行商约简需要额外防止小环</a><a href="#l066" class="">6.6　启发式怎样影响下一步</a><a href="#recall" class="">考前速记</a><h3>习题详解</h3><a href="#q0601" class="">1　狐狸与母鸡过河</a><a href="#q0602" class="">2　八数码的最短路径</a><a href="#q0603" class="">3　子集和的搜索树</a><a href="#q0604" class="">4　布尔公式的搜索树</a><a href="#q0605" class="">5　回溯寻找哈密顿环</a><a href="#q0606" class="">6　全排列与 n 皇后</a><a href="#q0607" class="">7　从点数网格还原全部骨牌</a><a href="#q0608" class="">8　一般无向图的最少着色</a><a href="#q0609" class="">9　四人四作业的最低分配成本</a><a href="#q0610" class="">10　七城旅行商的矩阵约简</a><a href="#q0611" class="">11　手推带权图中的 A 星搜索</a><a href="#q0612" class="">12　爬山与最佳优先及 A 星搜索的区别</a></nav></dialog>
+<main><div class="chapter-top"><div class="eyebrow">CHAPTER 06　/　6 lessons · 12 worked problems</div><h1>Search and Branch and Bound</h1><p class="chapter-title-zh">搜索与分支限界</p><p>答案太多试不完，哪些分支可以提前排除？</p></div>
+<nav class="chapter-nav" aria-label="本章分区"><a href="#intro" class="">概念</a><a href="#lessons" class="">知识学习</a><a href="#difficulty">Difficulty route</a><a href="#practice" class="">习题详解</a><button type="button" data-menu>本章目录 <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M7 5h10M7 10h10M7 15h10M3 5h.2M3 10h.2M3 15h.2"/></svg></button></nav>
+<section class="part concept"><h2 class="major" id="intro"><span>01</span>概念</h2><p class="definition">搜索把一次选择画成一条分支。走到一个节点时，我们已经做完一部分选择。若能证明这一支不可能产生合法解，或不可能改进当前最优值，就可以剪枝。</p><p>拿八数码想一想。把空格向左移，再向右移，棋盘就回到了原样。若每多走一步都画成搜索树的一层，这个棋盘会一再出现。若把每个不同棋盘只记成一个节点，得到的就是一张可能带环的状态图。</p>
+<p><strong>状态</strong>要保留会影响下一步的全部信息。八数码需要整个棋盘，单记空格位置不够。过河问题需要左岸的动物数量和船在哪边，右岸数量可由总数推出。哈密顿回路除了当前顶点，还要知道已经用过哪些顶点。</p>
+<p><strong>搜索</strong>就是从初态出发，按合法动作产生后继，并决定先检查谁、哪些分支可以排除、何时能够结束。找到一个可行解、列出全部解、证明某个解最优，所需的停止条件各不相同。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>希望得到什么</th>
+<th>找到第一个完整解时能否停</th>
+<th>还需要保证什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任意合法赋值</td>
+<td>可以</td>
+<td>所有约束都通过</td>
+</tr>
+<tr>
+<td>所有皇后摆法</td>
+<td>不能</td>
+<td>回溯后完整尝试其余分支</td>
+</tr>
+<tr>
+<td>等代价移动的最少步数</td>
+<td>按层 BFS 首次到达即可</td>
+<td>相同状态按第一次到达去重</td>
+</tr>
+<tr>
+<td>最小成本方案</td>
+<td>一般不能</td>
+<td>剩余候选都不可能取得更低成本</td>
+</tr>
+</tbody>
+</table></div>
+<div class="note"><p>课件 12 的解空间树、人员分配、旅行商和 <span class="math" data-tex="A">A</span> 星搜索，MSC 第 1 段后半与第 2 段，以及期末考试分析中的过河、骨牌和图着色练习。</p>
+</div></section>
+<section class="part study"><h2 class="major" id="lessons"><span>02</span>知识学习</h2><article class="lesson formula-guide" id="f06"><h3><span>公式导读</span>上下界 · 怎么算到一半就能停</h3>
+<div class="task"><strong>试着先算</strong><p>正在寻找最省钱的派工方案。已经有一个完整安排，总成本 18。另一条分支花了 12，剩下两个工人最少还要 3 和 4。还要继续试这条分支吗？</p>
+</div>
+<p>为了估计最省的可能，暂时允许两个工人挑中同一任务。这样限制更少，算出来的费用只可能偏低或持平。这个乐观数字叫下界。完整可行方案的 18 是目前保证能做到的上界。</p>
+<div class="formula" data-tex="12+3+4=19&gt;18">12+3+4=19&gt;18</div>
+<details class="answer" open=""><summary>把数字换成符号</summary><p>即使按最乐观的算法都要 19，补回互不冲突的限制也不可能更低。可以停止展开这一支。这里用 LB 表示下界，UB 表示目前最好完整方案的成本。</p>
+<div class="formula" data-tex="\mathrm{LB}=\text{已经花掉的成本}+\text{剩余成本下界}">\mathrm{LB}=\text{已经花掉的成本}+\text{剩余成本下界}</div><div class="formula" data-tex="\mathrm{LB}\ge\mathrm{UB}\ \Longrightarrow\ \text{无更优解}">\mathrm{LB}\ge\mathrm{UB}\ \Longrightarrow\ \text{无更优解}</div><p>大于等于号的等号很重要。如果只找一个最优方案，打平也不能改善当前最好成绩。若要找出所有并列的最优方案，等号处就不能直接丢弃。</p>
+</details>
+<div class="quiz"><strong>某分支下界为 17，现有可行方案花费 18。能断定这一支一定更好吗？</strong><div class="line"><button data-choice="0">能，17 比 18 更低</button><button data-choice="1">不能，17 只是最低可能成本</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>剩下的两个工人可能都想选同一任务。解开冲突后也许要 20，当前只能说这条分支值得继续看。</p>
+</div></div></article><article class="lesson" id="l061"><h3><span>6.1</span>先写节点、动作和合法性</h3>
+<div class="meta">资料定位　12 p.3–12</div>
+<h4 id="l061-guess">先猜一次</h4>
+<div class="quiz"><strong>两次过河后左岸人数相同但船在不同岸，可以合并成同一状态吗？</strong><div class="line"><button data-choice="0">可以，人数已确定</button><button data-choice="1">不能，能上船的人不同</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>下一步取决于船在哪边。只有未来的合法动作和后果都相同，才可把两段历史合并。还要在每次动作完成后同时检查两岸是否安全。</p>
+</div></div>
+<h4 id="l061-read">从例子推到规则</h4>
+<p>以过河为例，状态 <span class="math" data-tex="(f,c,b)">(f,c,b)</span> 中 <span class="math" data-tex="f">f</span>、<span class="math" data-tex="c">c</span> 为左岸狐狸和母鸡数，<span class="math" data-tex="b">b</span> 表示船所在岸。船从左岸出发就减去本次载荷，从右岸出发就加回来，再把 <span class="math" data-tex="b">b</span> 翻转。载荷不能超过出发岸数量，船上总数为 1 或 2。动作结束以后，两岸都要检查有鸡时狐狸是否过多。</p>
+<p>把这些条件写全，便可以用同一个后继生成函数支持不同目标。只问状态空间时写出初态、终态与连边条件即可。要求最少过河次数时，再让 BFS 逐层展开。若还要求给出具体过程，第一次发现状态就记录父状态和动作，最后从终点回溯。</p>
+<h4 id="l061-method">把推理写成步骤</h4>
+<pre>过河状态写左岸两类数量与船的位置
+枚举一只或两只动物的组成，按船的方向增减
+越界或任一岸不安全即丢弃，否则加入有向边
+从初态逐边走到指定目标</pre>
+<p>只要左岸和总数确定，右岸就能相减得出。每个实际动作恰对应一条边。三狐三鸡有至多 <span class="math" data-tex="4\times 4\times 2=32">4\times 4\times 2=32</span> 种编码，逐个检查五种载法即可，不必枚举完整路线。</p>
+<h4 id="l061-check">例题导读</h4>
+<div class="task"><strong>示例　狐狸与母鸡过河</strong><p>先简述回溯与分支限界（4 分）。再描述 3 只狐狸、3 只母鸡过河的状态空间（6 分）。船一次载 1 至 2 只动物，任一岸有鸡时狐狸不能比鸡多。</p>
+<p><strong>先试一步</strong>　左岸初始三狐三鸡，若先送一只鸡，左岸安全吗？</p>
+</div>
+<details class="answer"><summary>核对这一小步</summary><p>剩三狐两鸡，不安全。只看接收岸会放行错误动作。每一步要核对船容量、出发岸数量与两岸的安全条件。</p>
+</details></article><article class="lesson" id="l062"><h3><span>6.2</span>用同一张图比较广度优先和深度优先</h3>
+<div class="meta">资料定位　12 p.3–26</div>
+<h4 id="l062-guess">先猜一次</h4>
+<div class="quiz"><strong>从起点能直达终点，也能绕两个站到达。每步费用相同时哪种顺序保证第一次就最短？</strong><div class="line"><button data-choice="1">队列逐层扩展</button><button data-choice="0">一条路走到底</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>队首先放入的节点先取出，所以走一步的全被处理后才轮到两步。若费用不同，边数不再等于代价，应根据费用调整优先级。</p>
+</div></div>
+<h4 id="l062-read">从例子推到规则</h4>
+<p>假定 <span class="math" data-tex="S">S</span> 可以到 <span class="math" data-tex="A">A</span>、<span class="math" data-tex="B">B</span>，<span class="math" data-tex="A">A</span> 到 <span class="math" data-tex="C">C</span>，<span class="math" data-tex="C">C</span> 到 <span class="math" data-tex="T">T</span>，<span class="math" data-tex="B">B</span> 也到 <span class="math" data-tex="T">T</span>。每步代价都是 1，按字母顺序检查邻居。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>本次出队</th>
+<th>新发现的点</th>
+<th>操作后的队列</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math" data-tex="S">S</span></td>
+<td><span class="math" data-tex="A">A</span>、<span class="math" data-tex="B">B</span></td>
+<td><span class="math" data-tex="A">A</span>，<span class="math" data-tex="B">B</span></td>
+</tr>
+<tr>
+<td><span class="math" data-tex="A">A</span></td>
+<td><span class="math" data-tex="C">C</span></td>
+<td><span class="math" data-tex="B">B</span>，<span class="math" data-tex="C">C</span></td>
+</tr>
+<tr>
+<td><span class="math" data-tex="B">B</span></td>
+<td><span class="math" data-tex="T">T</span></td>
+<td><span class="math" data-tex="C">C</span>，<span class="math" data-tex="T">T</span></td>
+</tr>
+<tr>
+<td><span class="math" data-tex="C">C</span></td>
+<td><span class="math" data-tex="T">T</span> 已发现，不重复入队</td>
+<td><span class="math" data-tex="T">T</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>BFS 在入队时标记，先扩展距离 1 的点，后扩展距离 2 的点，因此第一次到达 <span class="math" data-tex="T">T</span> 就得到 <span class="math" data-tex="S\to B\to T">S\to B\to T</span> 两步。DFS 若优先从 <span class="math" data-tex="A">A</span> 深入，会先找到 <span class="math" data-tex="S\to A\to C\to T">S\to A\to C\to T</span> 三步。它适合快速试出一条可行路径，若要证明最短还需继续比较。</p>
+<p>图已显式给出且每个点只访问一次时，两种遍历都用 <span class="math" data-tex="O(V+E)">O(V+E)</span> 时间。八数码的图却需要边搜边生成，九个位置的排列就有 <span class="math" data-tex="9!">9!</span> 种。写复杂度时要说明 <span class="math" data-tex="V">V</span> 代表所有可达棋盘的数量。</p>
+<h4 id="l062-method">把推理写成步骤</h4>
+<pre>把初态入队并登记已经发现
+每次取队首，枚举一步能到的合法状态
+第一次见到就写前驱与动作，再放到队尾
+发现目标沿前驱反向恢复；队列空则无解</pre>
+<p>队列按距离不降取出，先前各层产生不了更短路径，故第一次到达的步数最少。状态图 <span class="math" data-tex="V">V</span> 个节点、<span class="math" data-tex="E">E</span> 条边，时间 <span class="math" data-tex="O(V+E)">O(V+E)</span>，额外 <span class="math" data-tex="O(V)">O(V)</span>。带权图不能这样保证费用。</p>
+<h4 id="l062-check">例题导读</h4>
+<div class="task"><strong>示例　八数码的最短路径</strong><p>用 0 表示空格。初始三行 <span class="math" data-tex="230 / 514 / 687">230 / 514 / 687</span>，目标 <span class="math" data-tex="123 / 804 / 765">123 / 804 / 765</span>。给出一种最少移动方案。</p>
+<p><strong>先试一步</strong>　找到初态的 0，枚举它第一步能和哪些相邻格交换。</p>
+</div>
+<details class="answer"><summary>核对这一小步</summary><p>空格在右上角，只能向左或向下。把九格布局编码成完整状态，入队时记录前驱。一个状态只按第一次的层数计步。</p>
+</details></article><article class="lesson" id="l063"><h3><span>6.3</span>回溯时哪些信息需要恢复</h3>
+<div class="meta">资料定位　12 p.3–26、57</div>
+<h4 id="l063-guess">先猜一次</h4>
+<div class="quiz"><strong>把第 1 行皇后试放第 2 列，再试第 4 列，要先做什么？</strong><div class="line"><button data-choice="0">继续保留所有标记</button><button data-choice="1">撤掉第 2 列和两条斜线标记</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>两种放法是同一层的不同分支，不会同时发生。忘记撤销会让后面的合法方案被虚假的冲突挡住。</p>
+</div></div>
+<h4 id="l063-read">从例子推到规则</h4>
+<p>设在一条路径上逐步作出选择，每次先检查是否合法，再修改状态，递归处理下一步，回来后撤销修改。以选数为例，从 <span class="math" data-tex="[2,4,5]">[2,4,5]</span> 中凑 7。先选 2 再选 4，若接着选 5 就会超过 7。退回到只选 2 的节点，跳过 4，再选 5 就找到一组解。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>任务</th>
+<th>本层决定</th>
+<th>何时可以提前退回</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>子集和</td>
+<td>取或不取当前数</td>
+<td>非负输入下已超目标，或剩余数全取仍不足</td>
+</tr>
+<tr>
+<td>SAT</td>
+<td>一个变量的真假</td>
+<td>某个子句中每个文字都已确定为假</td>
+</tr>
+<tr>
+<td>哈密顿环</td>
+<td>下一顶点</td>
+<td>不相邻、已用过，或走完后不能回到起点</td>
+</tr>
+<tr>
+<td>皇后与骨牌</td>
+<td>一个列号或一个方向</td>
+<td>列、斜线冲突，或占用格子、牌号发生冲突</td>
+</tr>
+<tr>
+<td>图着色</td>
+<td>当前点用哪种颜色</td>
+<td>与已着色邻点同色，或用色数已无法改善当前解</td>
+</tr>
+</tbody>
+</table></div>
+<p>BFS 找一条最短路时，同一棋盘第一次到达就可以永久标记。回溯枚举路径时，“已用过”往往只针对当前路径。退出分支时应恢复它，否则下一条路径本可使用的顶点会被误删。颜色编号还可以消除对称，已经用了两色时，只要尝试这两色及一种新颜色，无需枚举新颜色所有可能的名字。</p>
+<h4 id="l063-method">把推理写成步骤</h4>
+<pre>按固定顺序找第一个未决定的位置
+依次试每种不冲突的选择，登记本次占用
+递归到下一层，返回后撤销全部登记
+填完就记录，穷尽候选仍不行则回退</pre>
+<p>每个完整方案有唯一的选择顺序。只排除已经违反约束的前缀，才不会漏掉可行解。深度 <span class="math" data-tex="d">d</span>、分支上限 <span class="math" data-tex="b">b</span> 时，最多遍历各层节点数之和，逐层复用标记可把栈控制在 <span class="math" data-tex="O(d)">O(d)</span>。</p>
+<h4 id="l063-check">例题导读</h4>
+<div class="task"><strong>示例　子集和的搜索树</strong><p>给 <span class="math" data-tex="S=\{7,5,1,2,10\}">S=\{7,5,1,2,10\}</span>，是否有子集和为 9？写出状态、分支和剪枝。</p>
+<p><strong>先试一步</strong>　先选 7 后，下一项 5 能不能接上？</p>
+</div>
+<details class="answer"><summary>核对这一小步</summary><p>一旦加 5 就超过 9，余项都为正，无法降回去。跳过 5 再取 2 刚好满足。若有负数，超额剪枝需重新设计。</p>
+</details></article><article class="lesson" id="l064"><h3><span>6.4</span>分支限界怎样证明一个分支可以不搜</h3>
+<div class="meta">资料定位　12 p.27–37</div>
+<h4 id="l064-guess">先猜一次</h4>
+<div class="quiz"><strong>已有费用 10 的完整分配，另一个分支即使放宽条件也要 11。还值得展开吗？</strong><div class="line"><button data-choice="1">只求最低费用时可以剪去</button><button data-choice="0">放宽条件就不能比较</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>放宽条件后可选范围更大，算出的最低费用只会偏低。连偏低的估计都超过 10，真实费用只会更高。</p>
+</div></div>
+<h4 id="l064-demo">纸上推一遍</h4>
+<div class="lab" data-lab="bound" aria-label="逐步推演，左右方向键也能切换"></div>
+<h4 id="l064-read">从例子推到规则</h4>
+<p>最小化问题中，完整可行解给出<strong>上界</strong> <span class="math" data-tex="U">U</span>，说明最优值至多这么大。部分解的<strong>下界</strong> <span class="math" data-tex="L">L</span> 则必须乐观，说明沿这个分支无论怎样完成，代价至少为 <span class="math" data-tex="L">L</span>。若 <span class="math" data-tex="L\ge U">L\ge U</span>，且只求一个最优解，就可以剪枝。若还需列出全部并列最优解，等号时应保留。</p>
+<p>拿两人两作业的费用表练习约简。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>费用</th>
+<th style="text-align:right">作业甲</th>
+<th style="text-align:right">作业乙</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>人员一</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">8</td>
+</tr>
+<tr>
+<td>人员二</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">6</td>
+</tr>
+</tbody>
+</table></div>
+<p>每个人都得做一件，所以先从两行分别减去 5 和 2，所有方案共同要付的费用已达 7。剩下两行 <span class="math" data-tex="[0,3]">[0,3]</span>、<span class="math" data-tex="[0,4]">[0,4]</span>。每个作业也必须分配一次，乙列还能减 3，下界变成 10。两人都挑甲看似只需 7，却不是合法分配。让人员一做乙、人员二做甲，实际正好是 <span class="math" data-tex="8+2=10">8+2=10</span>，已达到下界。</p>
+<p>有前置关系时，按人员顺序展开，只分配当前入度为零且未用过的作业。暂时放宽偏序得到的矩阵下界仍然有效，因为限制越少，最小成本只会更低。回溯时把删去的入度贡献加回来。</p>
+<h4 id="l064-method">把推理写成步骤</h4>
+<pre>把根的乐观下界放入最小优先队列
+取下界最小者，若不优于已有可行值就跳过
+完整解更新最好费用，否则扩展合法孩子并估下界
+队列空时输出最好方案，未找到就报无解</pre>
+<p>若某个最优方案被剪掉，剪枝时已有不比它差的完整解，所以至少能保住一个最优值。最坏仍可能生成指数多个节点，队列空间取决于同时等待扩展的节点数。</p>
+<h4 id="l064-check">例题导读</h4>
+<div class="task"><strong>示例　四人四作业的最低分配成本</strong><p>按人员 <span class="math" data-tex="P_{1}">P_{1}</span> 至 <span class="math" data-tex="P_{4}">P_{4}</span> 各分配一个不同作业。<span class="math" data-tex="J_{1}">J_{1}</span> 必须早于 <span class="math" data-tex="J_{3}">J_{3}</span>、<span class="math" data-tex="J_{4}">J_{4}</span>，<span class="math" data-tex="J_{2}">J_{2}</span> 必须早于 <span class="math" data-tex="J_{4}">J_{4}</span>。下列为按人员分行、作业分列的代价。求拓扑序、根下界与最优分配。</p>
+<div class="formula" data-tex="\begin{bmatrix}29&amp;19&amp;17&amp;12\\32&amp;30&amp;26&amp;28\\3&amp;21&amp;7&amp;9\\18&amp;13&amp;10&amp;15\end{bmatrix}">\begin{bmatrix}29&amp;19&amp;17&amp;12\\32&amp;30&amp;26&amp;28\\3&amp;21&amp;7&amp;9\\18&amp;13&amp;10&amp;15\end{bmatrix}</div><p><strong>先试一步</strong>　写下每个作业尚未完成的前置作业数，先看哪些为零。</p>
+</div>
+<details class="answer"><summary>核对这一小步</summary><p>第一层只有 <span class="math" data-tex="J_{1}">J_{1}</span>、<span class="math" data-tex="J_{2}">J_{2}</span> 可选。约简得到的低费用如果违反偏序，不能用来更新最好可行方案，但仍可作下界。</p>
+</details></article><article class="lesson" id="l065"><h3><span>6.5</span>旅行商约简需要额外防止小环</h3>
+<div class="meta">资料定位　12 p.38–49</div>
+<h4 id="l065-guess">先猜一次</h4>
+<div class="quiz"><strong>四座城中选了 <span class="math" data-tex="A">A</span> 到 <span class="math" data-tex="B">B</span> 后，可以紧接着也选 <span class="math" data-tex="B">B</span> 到 <span class="math" data-tex="A">A</span> 吗？</strong><div class="line"><button data-choice="0">可以，每个点恰有一入一出</button><button data-choice="1">不能，这会过早闭环</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>两城已经自成小环，另外两城无法并入。行列删除只能保证出入度，不能保证整条路线连通。</p>
+</div></div>
+<h4 id="l065-read">从例子推到规则</h4>
+<p>旅行商矩阵每行表示从一座城市出发，每列表示到达一座城市。完整回路每行每列各用一格，因此可以像作业分配一样减行最小值、再减列最小值。每行每列各用一次仍可能形成两个互不相通的小环，约简值通常只是下界。</p>
+<p>选择 <span class="math" data-tex="u\to v">u\to v</span> 时，删去 <span class="math" data-tex="u">u</span> 的出发行和 <span class="math" data-tex="v">v</span> 的到达列，把该格的约简费用加回父下界，再禁止提前闭环的边。刚选一条边时要防 <span class="math" data-tex="v\to u">v\to u</span>，若已有链 <span class="math" data-tex="a\to \ldots \to b">a\to \ldots \to b</span>，就要防止在未覆盖全部城市前选 <span class="math" data-tex="b\to a">b\to a</span>。不选 <span class="math" data-tex="u\to v">u\to v</span> 时，仅把那一格设为无穷。两支分别重新约简，将新减去的量计入各自下界。</p>
+<h4 id="l065-method">把推理写成步骤</h4>
+<pre>行列分别代表出发城与到达城，禁止边填无穷
+先逐行再逐列扣有限最小值，累计下界
+选边就删出发行和到达列，禁止过早闭合成小环
+不选边就把该格禁用，两个分支都重新约简</pre>
+<p>完整回路在每行每列恰用一次，所以扣掉的是所有候选共有的费用。每个 <span class="math" data-tex="n">n</span> 阶矩阵约简花 <span class="math" data-tex="O(n^{2})">O(n^{2})</span>，还要乘实际展开节点数。需要出边的行全为无穷时该支不可行。</p>
+<h4 id="l065-check">例题导读</h4>
+<div class="task"><strong>示例　七城旅行商的矩阵约简</strong><p>城市从 1 编号。按下列费用求根下界，分别选入和排除边 <span class="math" data-tex="4\to 6">4\to 6</span> 后求下界。已有一条费用 126 的可行回路，可以剪掉哪一支？</p>
+<div class="formula" data-tex="\begin{bmatrix}\infty&amp;3&amp;93&amp;13&amp;33&amp;9&amp;57\\4&amp;\infty&amp;77&amp;42&amp;21&amp;16&amp;34\\45&amp;17&amp;\infty&amp;36&amp;16&amp;28&amp;25\\39&amp;90&amp;80&amp;\infty&amp;56&amp;7&amp;91\\28&amp;46&amp;88&amp;33&amp;\infty&amp;25&amp;57\\3&amp;88&amp;18&amp;46&amp;92&amp;\infty&amp;7\\44&amp;26&amp;33&amp;27&amp;84&amp;39&amp;\infty\end{bmatrix}">\begin{bmatrix}\infty&amp;3&amp;93&amp;13&amp;33&amp;9&amp;57\\4&amp;\infty&amp;77&amp;42&amp;21&amp;16&amp;34\\45&amp;17&amp;\infty&amp;36&amp;16&amp;28&amp;25\\39&amp;90&amp;80&amp;\infty&amp;56&amp;7&amp;91\\28&amp;46&amp;88&amp;33&amp;\infty&amp;25&amp;57\\3&amp;88&amp;18&amp;46&amp;92&amp;\infty&amp;7\\44&amp;26&amp;33&amp;27&amp;84&amp;39&amp;\infty\end{bmatrix}</div><p><strong>先试一步</strong>　先从第一行和第二行分别减去最小有限项。</p>
+</div>
+<details class="answer"><summary>核对这一小步</summary><p>前两行贡献 3 与 4。等所有行都减完再算列最小，不能把原表行最小和原表列最小直接相加。根下界为 96。</p>
+</details></article><article class="lesson" id="l066"><h3><span>6.6</span>启发式怎样影响下一步</h3>
+<div class="meta">资料定位　12 p.50–56</div>
+<h4 id="l066-guess">先猜一次</h4>
+<div class="quiz"><strong>路线甲已走 9、估计还需 1，乙已走 2、估计还需 4。按 <span class="math" data-tex="A">A</span> 星谁在前？</strong><div class="line"><button data-choice="1">乙，合计 6</button><button data-choice="0">甲，离目标似乎更近</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>只看剩余距离忽略了已付成本。<span class="math" data-tex="A">A</span> 星比较两部分之和。估计从不高估才有乐观下界；若关闭节点后不重开，还要留意一致性。</p>
+</div></div>
+<h4 id="l066-read">从例子推到规则</h4>
+<p>在八数码中，用放错位置的数字块数 <span class="math" data-tex="h">h</span> 估计还需多少步，不计空格。一次移动最多让一个数字块归位，所以 <span class="math" data-tex="h">h</span> 不会高估。这种从不高估余下最小代价的性质叫<strong>可采纳性</strong>。</p>
+<p>爬山法只看当前点的孩子，容易困在局部最优。贪心最佳优先搜索在全部候选中找 <span class="math" data-tex="h">h</span> 最小的。<span class="math" data-tex="A">A</span> 星搜索则比较 <span class="math" data-tex="f=g+h">f=g+h</span>，其中 <span class="math" data-tex="g">g</span> 是从起点实际走到这里的费用。若甲的 <span class="math" data-tex="g=8">g=8</span>、<span class="math" data-tex="h=1">h=1</span>，乙的 <span class="math" data-tex="g=3">g=3</span>、<span class="math" data-tex="h=4">h=4</span>，贪心法选甲，<span class="math" data-tex="A">A</span> 星会先查估计总价为 7 的乙。</p>
+<p>对每条边都满足 <span class="math" data-tex="h(u)\le w(u,v)+h(v)">h(u)\le w(u,v)+h(v)</span> 且目标估计为 0 时，启发函数具有一致性，沿路径的 <span class="math" data-tex="f">f</span> 不下降。用最小堆取出有效的目标记录时即可结束。若只保证可采纳，发现更小的 <span class="math" data-tex="g">g</span> 时要允许重新打开节点。令 <span class="math" data-tex="h">h</span> 恒为 0，就退化为按实际距离扩展的 Dijkstra。</p>
+<h4 id="l066-method">把推理写成步骤</h4>
+<pre>起点已走费用 0，按已走加估计的和入堆
+弹出优先级最小的有效记录，弹到目标才停止
+新路径更便宜则改写费用与前驱并重新入堆
+若估计不一致，允许已经展开的节点重开</pre>
+<p>低估不高估时，尚未走完的最优路径上总有候选的估价不超过最优值。若估计一致，节点无需重开；使用重复入堆时空间可到 <span class="math" data-tex="O(V+E)">O(V+E)</span>，每次入堆费用为对数级。</p>
+<h4 id="l066-check">例题导读</h4>
+<div class="task"><strong>示例　手推带权图中的 A 星搜索</strong><p>课件以 <span class="math" data-tex="S">S</span> 为起点、<span class="math" data-tex="T">T</span> 为终点。<span class="math" data-tex="S">S</span> 到 <span class="math" data-tex="V_{1}">V_{1}</span>、<span class="math" data-tex="V_{2}">V_{2}</span>、<span class="math" data-tex="V_{3}">V_{3}</span> 分别为 2、3、4。<span class="math" data-tex="V_{1}">V_{1}</span> 到 <span class="math" data-tex="V_{2}">V_{2}</span>、<span class="math" data-tex="V_{4}">V_{4}</span> 为 3、2，<span class="math" data-tex="V_{2}">V_{2}</span> 到 <span class="math" data-tex="V_{4}">V_{4}</span>、<span class="math" data-tex="V_{5}">V_{5}</span> 均为 2，<span class="math" data-tex="V_{3}">V_{3}</span> 到 <span class="math" data-tex="V_{5}">V_{5}</span> 为 2，<span class="math" data-tex="V_{4}">V_{4}</span> 到 <span class="math" data-tex="V_{5}">V_{5}</span>、<span class="math" data-tex="T">T</span> 为 1、3，<span class="math" data-tex="V_{5}">V_{5}</span> 到 <span class="math" data-tex="T">T</span> 为 5。以每个点最小出边为启发值，目标取 0，求最短路。</p>
+<p><strong>先试一步</strong>　当新路径使同一点的已走费用更小时，估计值相同，队列优先级要变吗？</p>
+</div>
+<details class="answer"><summary>核对这一小步</summary><p>要随已走费用一起降低。若保留旧堆项，取出时要跳过过期记录，前驱也要随新路径更新。</p>
+</details></article><div class="checkpoint"><h3>学完先自测</h3><div class="quiz"><strong>最小化分配成本，已经有总成本 18 的完整方案。某分支已花 12，剩余至少还要 7，能否剪掉？</strong><div class="line"><button data-choice="0">不能，12 小于 18</button><button data-choice="1">能</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>这个分支的最终成本至少是 <span class="math" data-tex="12+7=19">12+7=19</span>。即使达到下界也不如已有的 18，因此无需继续搜索。</p>
+</div></div></div><details class="recap" id="recall"><summary>考前速记与易错点</summary><h4 id="prompt">从题设辨认解法</h4>
+<h5>先写节点、动作和合法性</h5>
+<p>下一步取决于船在哪边。只有未来的合法动作和后果都相同，才可把两段历史合并。还要在每次动作完成后同时检查两岸是否安全。</p>
+<h5>用同一张图比较广度优先和深度优先</h5>
+<p>队首先放入的节点先取出，所以走一步的全被处理后才轮到两步。若费用不同，边数不再等于代价，应根据费用调整优先级。</p>
+<h5>回溯时哪些信息需要恢复</h5>
+<p>两种放法是同一层的不同分支，不会同时发生。忘记撤销会让后面的合法方案被虚假的冲突挡住。</p>
+<h5>分支限界怎样证明一个分支可以不搜</h5>
+<p>放宽条件后可选范围更大，算出的最低费用只会偏低。连偏低的估计都超过 10，真实费用只会更高。</p>
+<h5>旅行商约简需要额外防止小环</h5>
+<p>两城已经自成小环，另外两城无法并入。行列删除只能保证出入度，不能保证整条路线连通。</p>
+<h5>启发式怎样影响下一步</h5>
+<p>只看剩余距离忽略了已付成本。<span class="math" data-tex="A">A</span> 星比较两部分之和。估计从不高估才有乐观下界；若关闭节点后不重开，还要留意一致性。</p>
+<h4 id="write">合上笔记，写四句话</h4>
+<p>写清输入限制和要返回的结果，列出关键步骤，证明每一步没有漏掉合法解，最后数清时间和额外空间。遇到指定方法的题，优先满足原卷要求。</p></details></section><section class="part roadmap" id="difficulty">
+<h2 class="major"><span>↗</span>Progressive difficulty route / 难度路线</h2>
+<p>Read the course concepts first. Move from a short warm-up to the core method, then try the proof-heavy and extension problems. Attempt each question before opening its analysis.</p>
+<div class="route-grid"><article class="route-stage"><h3>Foundation / 入门</h3><ul><li><a href="#q0601">01 狐狸与母鸡过河</a></li><li><a href="#q0603">03 子集和的搜索树</a></li><li><a href="#q0606">06 全排列与 n 皇后</a></li></ul></article><article class="route-stage"><h3>Core practice / 核心</h3><ul><li><a href="#q0602">02 八数码的最短路径</a></li><li><a href="#q0605">05 回溯寻找哈密顿环</a></li><li><a href="#q0608">08 一般无向图的最少着色</a></li></ul></article><article class="route-stage"><h3>Advanced / 提高</h3><ul><li><a href="#q0609">09 四人四作业的最低分配成本</a></li><li><a href="#q0610">10 七城旅行商的矩阵约简</a></li><li><a href="#q0611">11 手推带权图中的 A 星搜索</a></li></ul></article><article class="route-stage"><h3>Extension / 拓展</h3><ul><li><a href="#q0604">04 布尔公式的搜索树</a></li><li><a href="#q0607">07 从点数网格还原全部骨牌</a></li><li><a href="#q0612">12 爬山与最佳优先及 A 星搜索的区别</a></li></ul></article></div>
+</section>
+<section class="part problems"><h2 class="major" id="practice"><span>03</span>习题详解</h2><div class="problem-options noPrint"><span>共 12 题，按知识点排列</span><button id="test-mode" type="button" aria-pressed="false">只看题目</button></div><article class="problem" id="q0601" data-q="0601">
+<div class="q-src">原题 06-01　·　历年试题 · 按原意重述　·　2022 人工智能应用 Q7 · 10 分 · 课件 12 第 12–15 页 · 课件 12 第 26 页 · MSC 第 1 段 58:00–1:06:00</div><div class="task statement" id="q0601-task"><h3><span>题目 1</span>狐狸与母鸡过河</h3><p>先简述回溯与分支限界（4 分）。再描述 3 只狐狸、3 只母鸡过河的状态空间（6 分）。船一次载 1 至 2 只动物，任一岸有鸡时狐狸不能比鸡多。</p>
+<p><strong>原题要求</strong>　先简述回溯和分支限界。过河部分只写状态空间的节点与有向边，无需列出过河过程。</p></div><div class="think task"><b>先想一步</b><p>左岸初始三狐三鸡，若先送一只鸡，左岸安全吗？</p>
+</div>
+<div class="workings">
+<section class="analysis" id="q0601-analysis"><h4>题目分析</h4><p>状态空间用节点表示一个局面，用有向边表示一次合法操作。只要当前状态能决定下一步，过去的完整历史就不必放进节点。</p><p>状态包含影响下一步的全部信息，单位步长问题用队列分层找最短解。</p><p>总数已知，记录左岸数量就能推出右岸。还要记录船停在哪侧，因为相同的动物分布从不同岸开船允许的动作不同。先检查载荷能否装上船，再检查过河后两岸是否都安全。</p></section>
+<section class="solution" id="q0601-solution"><h4>解答</h4><div id="q0601-try"></div><p>在初态试送一只鸡，左岸剩三狐两鸡，立即违规。试送两只狐狸，左岸一狐三鸡，右岸无鸡，合法。把五种允许载荷都按此规则检查，就得到了初态的后继。</p>
+<h5>核对刚才那一步</h5>
+<p>剩三狐两鸡，不安全。只看接收岸会放行错误动作。每一步要核对船容量、出发岸数量与两岸的安全条件。</p>
+<div class="written" id="q0601-exam"><h5>卷面参考答案</h5><p>回溯通常用 DFS，逐步加入选择，若已违反约束或无法完成则撤销。分支限界维护当前最优可行值，对部分解求乐观界，最小化时若下界≥已知上界且只求一个最优解即可剪枝。</p>
+<p><strong>节点</strong>　<span class="math" data-tex="(f,c,b)">(f,c,b)</span> 为左岸狐狸数、母鸡数及船所在岸，右岸为 <span class="math" data-tex="(3-f,3-c)">(3-f,3-c)</span>。<span class="math" data-tex="f,c\in \{0,1,2,3\}">f,c\in \{0,1,2,3\}</span>。合法条件为 (c=0 或 f≤c) 且 (3−c=0 或 3−f≤3−c)。初态 (3,3,左)，终态 (0,0,右)。</p>
+<p><strong>有向边</strong>　载荷 (狐狸数,鸡数) 可取 <span class="math" data-tex="(1,0)">(1,0)</span>、<span class="math" data-tex="(0,1)">(0,1)</span>、<span class="math" data-tex="(2,0)">(2,0)</span>、<span class="math" data-tex="(0,2)">(0,2)</span>、<span class="math" data-tex="(1,1)">(1,1)</span>。船在左岸就减去载荷并改为右岸，反向则加上，不能超出出发岸库存，且新状态两岸安全。只有满足这些条件才连边。无鸡的一岸无需限制狐数。最多 32 个候选状态，每个试 5 种动作。</p></div></section>
+<details class="answer" id="q0601-program"><summary>完整 C++17 程序与运行结果</summary><p>过河小问只需描述状态与边。程序生成合法后继，left 为 1 表示船在左岸。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>auto path = crossings(3, 3, 1);
+    for (auto state : path) show(state);</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;array&gt;
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+
+using Bank = array&lt;int, 3&gt;;
+
+vector&lt;Bank&gt; crossings(int fox, int hen, int left) {
+    vector&lt;Bank&gt; ans;
+    int sign = left ? -1 : 1;
+    for (int x = 0; x &lt;= 2; x++)
+        for (int y = 0; y + x &lt;= 2; y++)
+            if (x + y) {
+                int f = fox + sign * x, h = hen + sign * y;
+                if (0 &lt;= f &amp;&amp; f &lt;= 3 &amp;&amp; 0 &lt;= h &amp;&amp; h &lt;= 3 &amp;&amp; (h == 0 || f &lt;= h) &amp;&amp;
+                    (h == 3 || 3 - f &lt;= 3 - h))
+                    ans.push_back({f, h, 1 - left});
+            }
+    return ans;
+}
+
+template &lt;class Range&gt; void show(const Range&amp; row) {
+    bool first = true;
+    for (const auto&amp; x : row) {
+        if (!first) cout &lt;&lt; ' ';
+        cout &lt;&lt; x;
+        first = false;
+    }
+    cout &lt;&lt; '\n';
+}
+
+int main() {
+    auto path = crossings(3, 3, 1);
+    for (auto state : path) show(state);
+    return 0;
+}
+</code></pre><h5>运行结果</h5><pre>2 3 0
+2 2 0
+1 3 0
+</pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>crossings(3, 3, 1).size() == 3</pre></details>
+<details class="transfer" id="q0601-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>初始三只狐狸、三只母鸡都在左岸。第一步只送一只鸡去右岸，是否合法？</strong><div class="line"><button data-choice="1">不合法，左岸三只狐狸多于两只鸡</button><button data-choice="0">合法，右岸只有一只鸡</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>每次过河都要检查两岸。右岸安全，左岸却留下三只狐狸和两只鸡。只看船抵达的一侧会漏掉风险。</p>
+</div></div></details>
+</div></article><article class="problem" id="q0602" data-q="0602">
+<div class="q-src">原题 06-02　·　课件练习　·　课件 12 第 6–7 页 · 课件 12 第 14 页 · 扫描资料第 6 页 · MSC 第 1 段 1:06:00–1:18:00</div><div class="task statement" id="q0602-task"><h3><span>题目 2</span>八数码的最短路径</h3><p>用 0 表示空格。初始三行 <span class="math" data-tex="230 / 514 / 687">230 / 514 / 687</span>，目标 <span class="math" data-tex="123 / 804 / 765">123 / 804 / 765</span>。给出一种最少移动方案。</p></div><div class="think task"><b>先想一步</b><p>找到初态的 0，枚举它第一步能和哪些相邻格交换。</p>
+</div>
+<div class="workings">
+<section class="analysis" id="q0602-analysis"><h4>题目分析</h4><p>八数码可视为一个无权图。每个棋盘是一点，每次把空格与相邻方块交换就是一条长度为 1 的边。</p><p>广度优先搜索先处理离起点一步的全部棋盘，再处理两步的。</p><p>广度优先搜索先处理离起点一步的全部棋盘，再处理两步的。第一次发现新棋盘就标记并保存父棋盘及移动方向，能避免立刻走回原局面。目标出现后沿父指针逆推。</p></section>
+<section class="solution" id="q0602-solution"><h4>解答</h4><div id="q0602-try"></div><p>初态 0 位于第一行第三列，第一步只能向左或向下。若向左会得到 <span class="math" data-tex="203 / 514 / 687">203 / 514 / 687</span>。题目要最少步数，应保留另一条分支并按层比较。方向统一按空格移动来记。</p>
+<h5>核对刚才那一步</h5>
+<p>空格在右上角，只能向左或向下。把九格布局编码成完整状态，入队时记录前驱。一个状态只按第一次的层数计步。</p>
+<div class="written" id="q0602-exam"><h5>卷面参考答案</h5><p>将九位排列作为键，初态入队并标记。每次取队首，对空格的上下左右合法邻居交换，未访问过的棋盘记录父状态和空格方向，立即标记入队。命中目标时沿父指针回溯并反转。队空仍未达到即无解。</p>
+<p><strong>本例最短为 20 步</strong>，以下每字表示空格移动方向，每五步分一组。</p>
+<p>左下左上右  右下左左下  右右上上左  下左下右上</p>
+<p>队列按移动次数非降出队，同一棋盘第一次到达即最短。状态图时间 <span class="math" data-tex="O(V+E)">O(V+E)</span>，空间 <span class="math" data-tex="O(V)">O(V)</span>，九块至多 <span class="math" data-tex="9!">9!</span> 种排列。扫描资料中的无权迷宫同理，键换成行列坐标，只向界内非墙邻格移动。</p></div></section>
+<details class="answer" id="q0602-program"><summary>完整 C++17 程序与运行结果</summary><p>输入为逐行拼接的九位字符串。返回空格的移动序列 <span class="math" data-tex="U">U</span>、<span class="math" data-tex="D">D</span>、<span class="math" data-tex="L">L</span>、<span class="math" data-tex="R">R</span>，无解返回 nullopt。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>auto path = puzzle("230514687", "123804765");
+    if (path)
+        cout &lt;&lt; path-&gt;size() &lt;&lt; " " &lt;&lt; *path &lt;&lt; endl;
+    else
+        cout &lt;&lt; "无解" &lt;&lt; endl;</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;algorithm&gt;
+#include &lt;iostream&gt;
+#include &lt;iterator&gt;
+#include &lt;optional&gt;
+#include &lt;queue&gt;
+#include &lt;string&gt;
+#include &lt;unordered_map&gt;
+#include &lt;utility&gt;
+
+using namespace std;
+
+optional&lt;string&gt; puzzle(string start, string goal) {
+    queue&lt;string&gt; q;
+    unordered_map&lt;string, pair&lt;string, char&gt;&gt; pre;
+    q.push(start);
+    pre[start] = {"", ' '};
+    while (!q.empty()) {
+        auto a = q.front();
+        q.pop();
+        if (a == goal) {
+            string path;
+            while (a != start) {
+                auto [parent, c] = pre.at(a);
+                path += c;
+                a = parent;
+            }
+            reverse(path.begin(), path.end());
+            return path;
+        }
+        int i = a.find('0');
+        int delta[] = {-3, 3, -1, 1};
+        for (int k = 0; k &lt; 4; k++) {
+            int j = i + delta[k];
+            if (j &lt; 0 || j &gt;= 9 || (k &gt;= 2 &amp;&amp; i / 3 != j / 3)) continue;
+            string b = a;
+            swap(b[i], b[j]);
+            if (!pre.count(b)) {
+                pre[b] = {a, "UDLR"[k]};
+                q.push(b);
+            }
+        }
+    }
+    return nullopt;
+}
+
+int main() {
+    auto path = puzzle("230514687", "123804765");
+    if (path)
+        cout &lt;&lt; path-&gt;size() &lt;&lt; " " &lt;&lt; *path &lt;&lt; endl;
+    else
+        cout &lt;&lt; "无解" &lt;&lt; endl;
+    return 0;
+}
+</code></pre><h5>运行结果</h5><pre>20 LDLURRDLLDRRUULDLDRU
+</pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>puzzle("230514687", "123804765")-&gt;size() == 20</pre></details>
+<details class="transfer" id="q0602-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>八数码每移动一格代价为 1，要求找到最少步数。按层做广度优先搜索，哪一层先被展开？</strong><div class="line"><button data-choice="0">距离初态 3 步的一层</button><button data-choice="1">距离初态 2 步的一层</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>先进先出的队列让同样深度的状态先被处理。未来若各次移动代价有差异，步数最少就未必总代价最低。</p>
+</div></div></details>
+</div></article><article class="problem" id="q0603" data-q="0603">
+<div class="q-src">原题 06-03　·　课件练习　·　课件 12 第 16 页 · MSC 第 1 段 1:18:00–1:31:00</div><div class="task statement" id="q0603-task"><h3><span>题目 3</span>子集和的搜索树</h3><p>给 <span class="math" data-tex="S=\{7,5,1,2,10\}">S=\{7,5,1,2,10\}</span>，是否有子集和为 9？写出状态、分支和剪枝。</p></div><div class="think task"><b>先想一步</b><p>先选 7 后，下一项 5 能不能接上？</p>
+</div>
+<div class="workings">
+<section class="analysis" id="q0603-analysis"><h4>题目分析</h4><p>子集搜索每层决定一个元素取或不取。节点由当前处理位置、已选和以及当前选中的元素确定。</p><p>选择、递归、撤销。撤销能让兄弟分支使用自己的合法候选。</p><p>若剩下的数非负，当前和超过目标就不可能再减回来。若把后面全部加上仍不够，也可立即回退。用后缀和预处理剩余总量，可以在每个节点常数时间完成这两个检验。</p></section>
+<section class="solution" id="q0603-solution"><h4>解答</h4><div id="q0603-try"></div><p>先选 7，再选 5 会到 12，撤销 5。再考虑 1 和 2，若一起取会到 10，退掉 1 后只取 2 则正好到 9。若数组允许负数，超过目标就回退的规则需要重新论证。</p>
+<h5>核对刚才那一步</h5>
+<p>一旦加 5 就超过 9，余项都为正，无法降回去。跳过 5 再取 2 刚好满足。若有负数，超额剪枝需重新设计。</p>
+<div class="written" id="q0603-exam"><h5>卷面参考答案</h5><p><span class="math" data-tex="\mathrm{dfs}(i,s)">\mathrm{dfs}(i,s)</span> 表示前 <span class="math" data-tex="i">i</span> 个元素已决定，当前和为 <span class="math" data-tex="s">s</span>。初态 <span class="math" data-tex="(0,0)">(0,0)</span>，<span class="math" data-tex="s=9">s=9</span> 成功，用完元素仍未达到则失败。递归试不选与选择下一项，选择时将它记入路径，失败要弹出。取 7、跳过 5 和 1、再取 2 得 <strong>9</strong>。</p>
+<p>全为正数，<span class="math" data-tex="s&gt;9">s&gt;9</span> 或 <span class="math" data-tex="s">s</span> 加剩余所有数仍小于 9 均可剪。预处理后缀和后每步判断 <span class="math" data-tex="O(1)">O(1)</span>，最坏 <span class="math" data-tex="O(2^{n})">O(2^{n})</span> 时间，递归栈 <span class="math" data-tex="O(n)">O(n)</span>。若允许负数，这两个界要改成剩余负数和与正数和。</p></div></section>
+<details class="answer" id="q0603-program"><summary>完整 C++17 程序与运行结果</summary><p>仅适用于非负数。返回选中元素，无解返回 nullopt。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>auto ids = subsetSearch({7, 5, 1, 2, 10}, 9);
+    if (ids)
+        show(*ids);
+    else
+        cout &lt;&lt; "无解" &lt;&lt; endl;</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;iostream&gt;
+#include &lt;optional&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+using ll = long long;
+using vi = vector&lt;int&gt;;
+using vl = vector&lt;ll&gt;;
+
+optional&lt;vi&gt; subsetSearch(const vi&amp; a, ll target) {
+    int n = a.size();
+    vl suffix(n + 1);
+    for (int i = n - 1; i &gt;= 0; i--) suffix[i] = a[i] + suffix[i + 1];
+    vi ans;
+    auto rec = [&amp;](auto&amp;&amp; self, int i, ll left) -&gt; bool {
+        if (!left) return true;
+        if (i == n || left &lt; 0 || left &gt; suffix[i]) return false;
+        ans.push_back(a[i]);
+        if (self(self, i + 1, left - a[i])) return true;
+        ans.pop_back();
+        return self(self, i + 1, left);
+    };
+    if (rec(rec, 0, target)) return ans;
+    return nullopt;
+}
+
+template &lt;class Range&gt; void show(const Range&amp; row) {
+    bool first = true;
+    for (const auto&amp; x : row) {
+        if (!first) cout &lt;&lt; ' ';
+        cout &lt;&lt; x;
+        first = false;
+    }
+    cout &lt;&lt; '\n';
+}
+
+int main() {
+    auto ids = subsetSearch({7, 5, 1, 2, 10}, 9);
+    if (ids)
+        show(*ids);
+    else
+        cout &lt;&lt; "无解" &lt;&lt; endl;
+    return 0;
+}
+</code></pre><h5>运行结果</h5><pre>7 2
+</pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>subsetSearch({7, 5, 1, 2, 10}, 9).has_value()</pre></details>
+<details class="transfer" id="q0603-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>目标和是 5，当前和是 7，剩余数字还有 <span class="math" data-tex="-2">-2</span>。能因为当前和过大就剪枝吗？</strong><div class="line"><button data-choice="1">不能</button><button data-choice="0">能</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>把 <span class="math" data-tex="-2">-2</span> 加进来刚好得到 5。只有当剩余选择不可能使和减小时，才可仅凭已经超标排除整棵子树。</p>
+</div></div></details>
+</div></article><article class="problem" id="q0604" data-q="0604">
+<div class="q-src">原题 06-04　·　课件练习　·　课件 12 第 4–5 页 · 课件 08 第 4 页</div><div class="task statement" id="q0604-task"><h3><span>题目 4</span>布尔公式的搜索树</h3><p>判断 (¬<span class="math" data-tex="x_{1}">x_{1}</span>∨<span class="math" data-tex="x_{2}">x_{2}</span>∨x₃)∧(x₁∨<span class="math" data-tex="x_{2}">x_{2}</span>∨x₃)∧(x₁∨¬<span class="math" data-tex="x_{2}">x_{2}</span>∨¬x₃) 是否可满足。</p></div><div class="think task"><b>先想一步</b><p>把三个变量都设为真，逐个算三个子句。</p>
+</div>
+<div class="workings">
+<section class="analysis" id="q0604-analysis"><h4>题目分析</h4><p>合取范式要求所有子句都为真，每个子句内部只需至少一个文字为真。部分赋值时，子句有已满足、未确定和已冲突三种状态。</p><p>给变量依次尝试假与真。</p><p>给变量依次尝试假与真。检查一个子句时，如果还存在没有赋值的文字，就不能仅因其余文字为假而剪掉它。只有整条子句已经为假，后续选择才无法补救。</p></section>
+<section class="solution" id="q0604-solution"><h4>解答</h4><div id="q0604-try"></div><p>先令 <span class="math" data-tex="x_{1}">x_{1}</span> 和 <span class="math" data-tex="x_{2}">x_{2}</span> 都为假。第一句由非 <span class="math" data-tex="x_{1}">x_{1}</span> 满足，第三句由非 <span class="math" data-tex="x_{2}">x_{2}</span> 满足。第二句只剩 <span class="math" data-tex="x_{3}">x_{3}</span> 可用，令它为真即可。这也解释了为什么程序找到的赋值可能与手算不同。</p>
+<h5>核对刚才那一步</h5>
+<p>每个子句至少一个真文字，所以是满足赋值。若某子句已有真文字就不用继续满足它，但要继续检查其余子句。</p>
+<div class="written" id="q0604-exam"><h5>卷面参考答案</h5><p>深度 <span class="math" data-tex="i">i</span> 代表已确定 <span class="math" data-tex="i">i</span> 个变量，每层按 0、1 分支。只要一个子句的全部文字都已确定为假，立即回退。若每个子句已至少有一个真文字，可提前成功。例如 <span class="math" data-tex="(0,1,0)">(0,1,0)</span> 使三个子句分别由 ¬<span class="math" data-tex="x_{1}">x_{1}</span>、<span class="math" data-tex="x_{2}">x_{2}</span>、¬<span class="math" data-tex="x_{3}">x_{3}</span> 为真，故 <strong>可满足</strong>。<span class="math" data-tex="m">m</span> 个三文字子句逐节点扫描最坏 <span class="math" data-tex="O(m\cdot 2^{n})">O(m\cdot 2^{n})</span>，路径空间 <span class="math" data-tex="O(n)">O(n)</span>。</p></div></section>
+<details class="answer" id="q0604-program"><summary>完整 C++17 程序与运行结果</summary><p>用正负整数表示文字，例如 <span class="math" data-tex="-2">-2</span> 表示非 <span class="math" data-tex="x_{2}">x_{2}</span>。变量从 1 开始。返回一个满足赋值，位置 0 留空。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>auto x = satSearch(3, {{-1, 2, 3}, {1, 2, 3}, {1, -2, -3}});
+    if (x)
+        show(vi(x-&gt;begin() + 1, x-&gt;end()));
+    else
+        cout &lt;&lt; "无解" &lt;&lt; endl;</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;cmath&gt;
+#include &lt;cstdlib&gt;
+#include &lt;iostream&gt;
+#include &lt;iterator&gt;
+#include &lt;optional&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+using vi = vector&lt;int&gt;;
+
+optional&lt;vi&gt; satSearch(int n, const vector&lt;vi&gt;&amp; clauses) {
+    vi x(n + 1, -1);
+    auto rec = [&amp;](auto&amp;&amp; self, int i) -&gt; bool {
+        for (const auto&amp; clause : clauses) {
+            bool possible = false;
+            for (int v : clause) {
+                int b = x[abs(v)];
+                if (b &lt; 0 || b == (v &gt; 0)) {
+                    possible = true;
+                    break;
+                }
+            }
+            if (!possible) return false;
+        }
+        if (i &gt; n) return true;
+        for (int b : {0, 1}) {
+            x[i] = b;
+            if (self(self, i + 1)) return true;
+        }
+        x[i] = -1;
+        return false;
+    };
+    if (rec(rec, 1)) return x;
+    return nullopt;
+}
+
+template &lt;class Range&gt; void show(const Range&amp; row) {
+    bool first = true;
+    for (const auto&amp; x : row) {
+        if (!first) cout &lt;&lt; ' ';
+        cout &lt;&lt; x;
+        first = false;
+    }
+    cout &lt;&lt; '\n';
+}
+
+int main() {
+    auto x = satSearch(3, {{-1, 2, 3}, {1, 2, 3}, {1, -2, -3}});
+    if (x)
+        show(vi(x-&gt;begin() + 1, x-&gt;end()));
+    else
+        cout &lt;&lt; "无解" &lt;&lt; endl;
+    return 0;
+}
+</code></pre><h5>运行结果</h5><pre>0 0 1
+</pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>satSearch(3, {{-1, 2, 3}, {1, 2, 3}, {1, -2, -3}}).has_value()</pre></details>
+<details class="transfer" id="q0604-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>子句是“甲为真或乙为真”。现在甲已被赋为假，乙尚未赋值，能判定这条子句失败吗？</strong><div class="line"><button data-choice="0">能，已有一个条件为假</button><button data-choice="1">不能，乙还可赋为真</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>或运算只需有一个条件为真。要等所有文字都已确定为假，才能据此剪除分支。</p>
+</div></div></details>
+</div></article><article class="problem" id="q0605" data-q="0605">
+<div class="q-src">原题 06-05　·　课件练习　·　课件 12 第 8–11 页 · 课件 12 第 17 页 · 课件 08 第 6 页</div><div class="task statement" id="q0605-task"><h3><span>题目 5</span>回溯寻找哈密顿环</h3><p>课件七点图有无向边 12、16、13、23、34、45、47、57、56。是否有一条回路恰好访问每点一次再回起点？若另有一个顶点的度为 1 呢？</p></div><div class="think task"><b>先想一步</b><p>固定从顶点 1 起步，一条走过七个点的路径还缺哪一步？</p>
+</div>
+<div class="workings">
+<section class="analysis" id="q0605-analysis"><h4>题目分析</h4><p>哈密顿环要恰好访问每个顶点一次并回到起点。最后一次重复起点只用于表示闭环。</p><p>固定起点可消去同一环的循环平移。</p><p>固定起点可消去同一环的循环平移。每一步只走向尚未访问的邻点，填满全部位置后还要检查末点能否回到起点。回退时取消刚才的访问标记，供其他路线使用。</p></section>
+<section class="solution" id="q0605-solution"><h4>解答</h4><div id="q0605-try"></div><p>顶点 2 只有 1、3 两个邻点，在环中两条边都得用。顶点 7 同理，要连上 4 和 5。先串起这两段再试闭环。若新增一个度为 1 的点，它不能同时承担进入和离开两条边。</p>
+<h5>核对刚才那一步</h5>
+<p>确认最后一个点能回到 1。若没检查闭合边，证明的只是哈密顿路径。固定起点消掉旋转重复，并不删掉任何环。</p>
+<div class="written" id="q0605-exam"><h5>卷面参考答案</h5><p>固定 1 作起点。每次把末点的未访问邻居加入路径并标记。路径有 <span class="math" data-tex="n">n</span> 个点时还要检查最后一条回起点的边。失败就撤回点和标记。可得 <strong><span class="math" data-tex="1\to 2\to 3\to 4\to 7\to 5\to 6\to 1">1\to 2\to 3\to 4\to 7\to 5\to 6\to 1</span></strong>。度为 1 的点无法同时提供两条环边，直接排除。只问路径则不检查回边，起点也要枚举。固定起点至多枚举 <span class="math" data-tex="(n-1)!">(n-1)!</span> 个排列，逐一核验 <span class="math" data-tex="O(n!)">O(n!)</span>，栈和标记 <span class="math" data-tex="O(n)">O(n)</span>。</p></div></section>
+<details class="answer" id="q0605-program"><summary>完整 C++17 程序与运行结果</summary><p>无向简单图用 0/1 邻接矩阵表示，返回从 0 开始并回到 0 的环，无解返回空数组。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>vector&lt;vi&gt; g(7, vi(7));
+    for (int e : {12, 16, 13, 23, 34, 45, 47, 57, 56}) {
+        int u = e / 10 - 1, v = e % 10 - 1;
+        g[u][v] = g[v][u] = 1;
+    }
+    auto path = hamiltonCycle(g);
+    for (int&amp; v : path) ++v;
+    show(path);</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+using vi = vector&lt;int&gt;;
+
+vi hamiltonCycle(const vector&lt;vi&gt;&amp; edge) {
+    int n = edge.size();
+    if (n &lt; 3) return {};
+    vi used(n), path{0};
+    used[0] = 1;
+    auto rec = [&amp;](auto&amp;&amp; self) -&gt; bool {
+        int u = path.back();
+        if (int(path.size()) == n) return edge[u][0] != 0;
+        for (int v = 1; v &lt; n; v++)
+            if (!used[v] &amp;&amp; edge[u][v]) {
+                used[v] = 1;
+                path.push_back(v);
+                if (self(self)) return true;
+                path.pop_back();
+                used[v] = 0;
+            }
+        return false;
+    };
+    if (!rec(rec)) return {};
+    path.push_back(0);
+    return path;
+}
+
+template &lt;class Range&gt; void show(const Range&amp; row) {
+    bool first = true;
+    for (const auto&amp; x : row) {
+        if (!first) cout &lt;&lt; ' ';
+        cout &lt;&lt; x;
+        first = false;
+    }
+    cout &lt;&lt; '\n';
+}
+
+int main() {
+    vector&lt;vi&gt; g(7, vi(7));
+    for (int e : {12, 16, 13, 23, 34, 45, 47, 57, 56}) {
+        int u = e / 10 - 1, v = e % 10 - 1;
+        g[u][v] = g[v][u] = 1;
+    }
+    auto path = hamiltonCycle(g);
+    for (int&amp; v : path) ++v;
+    show(path);
+    return 0;
+}
+</code></pre><h5>运行结果</h5><pre>1 2 3 4 7 5 6 1
+</pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>hamiltonCycle({{0, 1, 1}, {1, 0, 1}, {1, 1, 0}}).size() == 4</pre></details>
+<details class="transfer" id="q0605-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>从 1 出发已经不重复地走遍了每个顶点，但最后一个顶点没有到 1 的边。找到了哈密顿环吗？</strong><div class="line"><button data-choice="1">还没有</button><button data-choice="0">已经找到</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>当前走法构成一条路径。题目要求环，还要沿一条边回到出发点，不能跳过最后的闭合检查。</p>
+</div></div></details>
+</div></article><article class="problem" id="q0606" data-q="0606">
+<div class="q-src">原题 06-06　·　补充练习　·　扫描资料第 5 页</div><div class="task statement" id="q0606-task"><h3><span>题目 6</span>全排列与 n 皇后</h3><p>如何枚举 <span class="math" data-tex="1\ldots n">1\ldots n</span> 的所有排列？若每行放一个皇后，怎样额外保证互不攻击？</p></div><div class="think task"><b>先想一步</b><p>在第 1 行第 2 列与第 2 行第 3 列放两个皇后，会冲突吗？</p>
+</div>
+<div class="workings">
+<section class="analysis" id="q0606-analysis"><h4>题目分析</h4><p>排列要求每列只用一次。把排列的第 <span class="math" data-tex="i">i</span> 项解释成第 <span class="math" data-tex="i">i</span> 行皇后的列号，再禁止两条对角线上出现冲突，就得到皇后问题。</p><p>按行放置自然排除了同行冲突。</p><p>按行放置自然排除了同行冲突。两格在同一条斜线上时，行减列或行加列相同，可以用两张标记表常数时间判断。撤销一个皇后时三种标记都要恢复。</p></section>
+<section class="solution" id="q0606-solution"><h4>解答</h4><div id="q0606-try"></div><p>四皇后先试第 1 行第 2 列。第 2 行的第 1、3 列在斜线上，第 2 列已占，只能去第 4 列。再推两行得到 2、4、1、3。关闭对角线检查就回到普通全排列。</p>
+<h5>核对刚才那一步</h5>
+<p>虽然列号不同，行号减列号同为 <span class="math" data-tex="-1">-1</span>，仍在同一条斜线上。回溯时列和两组斜线的标记都要恢复。</p>
+<div class="written" id="q0606-exam"><h5>卷面参考答案</h5><p>每层选择一个尚未用过的数字作为下一位，最后输出并回溯。共 <span class="math" data-tex="n!">n!</span> 个结果，完整输出 <span class="math" data-tex="Θ(n\cdot n!)">Θ(n\cdot n!)</span>。皇后将第 <span class="math" data-tex="i">i</span> 位的数 <span class="math" data-tex="j">j</span> 解释为第 <span class="math" data-tex="i">i</span> 行的列号。除列标记外，再维护 <span class="math" data-tex="i+j">i+j</span>、<span class="math" data-tex="i-j">i-j</span> 两类对角线集合。三者都未被占用才递归，返回时全部撤销。<span class="math" data-tex="n=4">n=4</span> 解为 <span class="math" data-tex="[2,4,1,3]">[2,4,1,3]</span>、<span class="math" data-tex="[3,1,4,2]">[3,1,4,2]</span>。逐行扫描 <span class="math" data-tex="n">n</span> 列，最坏 <span class="math" data-tex="O(n\cdot n!)">O(n\cdot n!)</span>，标记和递归栈 <span class="math" data-tex="O(n)">O(n)</span>。</p></div></section>
+<details class="answer" id="q0606-program"><summary>完整 C++17 程序与运行结果</summary><p>queens 为假时枚举排列，为真时枚举每行皇后的列号。解用 1 到 <span class="math" data-tex="n">n</span> 编号，逐个交给 emit。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>enumerateRows(4, true, [](const vi&amp; row) { show(row); });</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;functional&gt;
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+using vi = vector&lt;int&gt;;
+
+void enumerateRows(int n, bool queens, function&lt;void(const vi&amp;)&gt; emit) {
+    vi col(n), up(2 * n + 1), down(2 * n + 1), ans;
+    auto rec = [&amp;](auto&amp;&amp; self, int r) -&gt; void {
+        if (r == n) {
+            emit(ans);
+            return;
+        }
+        for (int j = 0; j &lt; n; j++) {
+            int a = r + j, b = r - j + n;
+            if (col[j] || (queens &amp;&amp; (up[a] || down[b]))) continue;
+            col[j] = 1;
+            up[a]++;
+            down[b]++;
+            ans.push_back(j + 1);
+            self(self, r + 1);
+            col[j] = 0;
+            up[a]--;
+            down[b]--;
+            ans.pop_back();
+        }
+    };
+    rec(rec, 0);
+}
+
+template &lt;class Range&gt; void show(const Range&amp; row) {
+    bool first = true;
+    for (const auto&amp; x : row) {
+        if (!first) cout &lt;&lt; ' ';
+        cout &lt;&lt; x;
+        first = false;
+    }
+    cout &lt;&lt; '\n';
+}
+
+int main() {
+    enumerateRows(4, true, [](const vi&amp; row) { show(row); });
+    return 0;
+}
+</code></pre><h5>运行结果</h5><pre>2 4 1 3
+3 1 4 2
+</pre></details>
+<details class="transfer" id="q0606-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>在棋盘第 2 行第 3 列已有皇后。想在第 4 行第 5 列再放一个，是否合法？</strong><div class="line"><button data-choice="0">合法</button><button data-choice="1">不合法</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>行差和列差的绝对值都是 2，说明两个位置在同一条对角线上。仅检查列是否重复还不够。</p>
+</div></div></details>
+</div></article><article class="problem" id="q0607" data-q="0607">
+<div class="q-src">原题 06-07　·　历年试题 · 按原意重述　·　2018 秋 Q9 · 10 分 · 课件 12 第 57 页</div><div class="task statement" id="q0607-task"><h3><span>题目 7</span>从点数网格还原全部骨牌</h3><p><span class="math" data-tex="0\ldots 6">0\ldots 6</span> 的无序数对（含相同数字）各一张，按 <span class="math" data-tex="(0,0),(0,1),\ldots ,(0,6),(1,1),\ldots ,(6,6)">(0,0),(0,1),\ldots ,(0,6),(1,1),\ldots ,(6,6)</span> 编号 <span class="math" data-tex="1\ldots 28">1\ldots 28</span>。每张覆盖两个上下或左右相邻格子。由以下 <span class="math" data-tex="7\times 8">7\times 8</span> 点数网格求每个格子对应的牌号，说明状态空间与剪枝。</p>
+<div class="formula" data-tex="\begin{bmatrix}6&amp;6&amp;2&amp;6&amp;5&amp;2&amp;4&amp;1\\1&amp;3&amp;2&amp;0&amp;1&amp;0&amp;3&amp;4\\1&amp;3&amp;2&amp;4&amp;6&amp;6&amp;5&amp;4\\1&amp;0&amp;4&amp;3&amp;2&amp;1&amp;1&amp;2\\5&amp;1&amp;3&amp;6&amp;0&amp;4&amp;5&amp;5\\5&amp;5&amp;4&amp;0&amp;2&amp;6&amp;0&amp;3\\6&amp;0&amp;5&amp;3&amp;4&amp;2&amp;0&amp;3\end{bmatrix}">\begin{bmatrix}6&amp;6&amp;2&amp;6&amp;5&amp;2&amp;4&amp;1\\1&amp;3&amp;2&amp;0&amp;1&amp;0&amp;3&amp;4\\1&amp;3&amp;2&amp;4&amp;6&amp;6&amp;5&amp;4\\1&amp;0&amp;4&amp;3&amp;2&amp;1&amp;1&amp;2\\5&amp;1&amp;3&amp;6&amp;0&amp;4&amp;5&amp;5\\5&amp;5&amp;4&amp;0&amp;2&amp;6&amp;0&amp;3\\6&amp;0&amp;5&amp;3&amp;4&amp;2&amp;0&amp;3\end{bmatrix}</div>
+<p><strong>原题要求</strong>　明确要求搜索，说明状态空间如何组织，并尽可能给出剪枝办法。</p></div><div class="think task"><b>先想一步</b><p>若相邻格上写 2 和 5，牌 <span class="math" data-tex="(5,2)">(5,2)</span> 能再用一次吗？</p>
+</div>
+<div class="workings">
+<section class="analysis" id="q0607-analysis"><h4>题目分析</h4><p>骨牌还原同时要求每个格子恰被覆盖一次，每种点数组合也恰好使用一次。无序数对要先把小的点数放在前面。</p><p>选择首个空格后，只需尝试向右或向下配对。</p><p>按行扫描第一个空格。它的上方和左方若存在就已被处理，不能再配，所以只需试右邻和下邻。一次选择要同时标记两个格子和一个牌号，失败时三者一起恢复。</p></section>
+<section class="solution" id="q0607-solution"><h4>解答</h4><div id="q0607-try"></div><p>左上角为 6。横放会配到 6，使用 <span class="math" data-tex="(6,6)">(6,6)</span> 即 28 号。竖放会配到 1，使用 <span class="math" data-tex="(1,6)">(1,6)</span> 即 13 号。两个方向都要检查牌号是否还能用，局部能放下不代表剩余网格能铺完。</p>
+<h5>核对刚才那一步</h5>
+<p>无序数对共用一张牌。按编号去重还不够，还要确保两格未占。核验终局时每个编号恰好占一对相邻格。</p>
+<div class="written" id="q0607-exam"><h5>卷面参考答案</h5><p>状态为已填牌号的棋盘与已用牌集合。根状态全空。按行优先找第一个空格，它上方和左边必已填。尝试向右、向下连接未填邻居，将两端数字按小到大查表。若牌未用，填两格、标记，递归失败就清两格并撤销标记。全部填满即成功。</p>
+<p><strong>剪枝</strong>　若剩余空格中有奇数大小的四连通块，无法二格一组。若某张未用牌已经没有任何合法位置，也可立即回退。每次都覆盖首个空格且枚举了它的全部可能搭档，故不会漏解。深度 28，至多 <span class="math" data-tex="2^{28}">2^{28}</span> 条候选分支，每个节点扫描棋盘另计线性开销。</p>
+<p><strong>一组完整的牌号表</strong>　左上 6、6 对应第 28 号。每个牌号刚好在两个相邻格出现。</p>
+<div class="formula" data-tex="\begin{bmatrix}28&amp;28&amp;14&amp;7&amp;17&amp;17&amp;11&amp;11\\10&amp;10&amp;14&amp;7&amp;2&amp;2&amp;21&amp;23\\8&amp;4&amp;16&amp;25&amp;25&amp;13&amp;21&amp;23\\8&amp;4&amp;16&amp;15&amp;15&amp;13&amp;9&amp;9\\12&amp;12&amp;22&amp;22&amp;5&amp;5&amp;26&amp;26\\27&amp;24&amp;24&amp;3&amp;3&amp;18&amp;1&amp;19\\27&amp;6&amp;6&amp;20&amp;20&amp;18&amp;1&amp;19\end{bmatrix}">\begin{bmatrix}28&amp;28&amp;14&amp;7&amp;17&amp;17&amp;11&amp;11\\10&amp;10&amp;14&amp;7&amp;2&amp;2&amp;21&amp;23\\8&amp;4&amp;16&amp;25&amp;25&amp;13&amp;21&amp;23\\8&amp;4&amp;16&amp;15&amp;15&amp;13&amp;9&amp;9\\12&amp;12&amp;22&amp;22&amp;5&amp;5&amp;26&amp;26\\27&amp;24&amp;24&amp;3&amp;3&amp;18&amp;1&amp;19\\27&amp;6&amp;6&amp;20&amp;20&amp;18&amp;1&amp;19\end{bmatrix}</div></div></section>
+<details class="answer" id="q0607-program"><summary>完整 C++17 程序与运行结果</summary><p>输入 <span class="math" data-tex="7\times 8">7\times 8</span> 点数表，返回完整牌号表。第一个未填格只能向右或向下配对。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>auto board = dominoMap({{6, 6, 2, 6, 5, 2, 4, 1},
+                            {1, 3, 2, 0, 1, 0, 3, 4},
+                            {1, 3, 2, 4, 6, 6, 5, 4},
+                            {1, 0, 4, 3, 2, 1, 1, 2},
+                            {5, 1, 3, 6, 0, 4, 5, 5},
+                            {5, 5, 4, 0, 2, 6, 0, 3},
+                            {6, 0, 5, 3, 4, 2, 0, 3}});
+    if (board) {
+        for (const auto&amp; row : *board) show(row);
+    } else
+        cout &lt;&lt; "无解" &lt;&lt; endl;</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;iostream&gt;
+#include &lt;iterator&gt;
+#include &lt;optional&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+using vi = vector&lt;int&gt;;
+
+optional&lt;vector&lt;vi&gt;&gt; dominoMap(const vector&lt;vi&gt;&amp; a) {
+    int id[7][7]{}, next = 0;
+    for (int x = 0; x &lt; 7; x++)
+        for (int y = x; y &lt; 7; y++) id[x][y] = id[y][x] = ++next;
+    vector&lt;vi&gt; ans(7, vi(8));
+    vi used(29);
+    auto rec = [&amp;](auto&amp;&amp; self, int k) -&gt; bool {
+        while (k &lt; 56 &amp;&amp; ans[k / 8][k % 8]) ++k;
+        if (k == 56) return true;
+        int i = k / 8, j = k % 8;
+        for (int dir = 0; dir &lt; 2; dir++) {
+            int r = i + dir, c = j + 1 - dir;
+            if (r &gt;= 7 || c &gt;= 8 || ans[r][c]) continue;
+            int b = id[a[i][j]][a[r][c]];
+            if (used[b]) continue;
+            ans[i][j] = ans[r][c] = b;
+            used[b] = 1;
+            if (self(self, k + 1)) return true;
+            ans[i][j] = ans[r][c] = used[b] = 0;
+        }
+        return false;
+    };
+    if (rec(rec, 0)) return ans;
+    return nullopt;
+}
+
+template &lt;class Range&gt; void show(const Range&amp; row) {
+    bool first = true;
+    for (const auto&amp; x : row) {
+        if (!first) cout &lt;&lt; ' ';
+        cout &lt;&lt; x;
+        first = false;
+    }
+    cout &lt;&lt; '\n';
+}
+
+int main() {
+    auto board = dominoMap({{6, 6, 2, 6, 5, 2, 4, 1},
+                            {1, 3, 2, 0, 1, 0, 3, 4},
+                            {1, 3, 2, 4, 6, 6, 5, 4},
+                            {1, 0, 4, 3, 2, 1, 1, 2},
+                            {5, 1, 3, 6, 0, 4, 5, 5},
+                            {5, 5, 4, 0, 2, 6, 0, 3},
+                            {6, 0, 5, 3, 4, 2, 0, 3}});
+    if (board) {
+        for (const auto&amp; row : *board) show(row);
+    } else
+        cout &lt;&lt; "无解" &lt;&lt; endl;
+    return 0;
+}
+</code></pre><h5>运行结果</h5><pre>28 28 14 7 17 17 11 11
+10 10 14 7 2 2 21 23
+8 15 15 20 18 13 21 23
+8 5 5 20 18 13 9 9
+12 12 22 22 3 25 26 26
+27 24 24 4 3 25 1 19
+27 6 6 4 16 16 1 19
+</pre></details>
+<details class="transfer" id="q0607-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>一张骨牌标的是 2 和 5，已覆盖一对格子。后面又遇到相邻的 5 和 2，能再用一张吗？</strong><div class="line"><button data-choice="1">不能</button><button data-choice="0">能，两个数字顺序相反</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>题设每个无序数对只有一张。把较小点数放在前面，就能把两个方向都映射到同一个使用标记。</p>
+</div></div></details>
+</div></article><article class="problem" id="q0608" data-q="0608">
+<div class="q-src">原题 06-08　·　历年试题 · 按原意重述　·　2024–2025-2 Q7 · 15 分 · 扫描资料第 19 页</div><div class="task statement" id="q0608-task"><h3><span>题目 8</span>一般无向图的最少着色</h3><p>给无向图，为每个顶点分配一种颜色，相邻顶点必须异色，使用尽量少的颜色。给出方法和时间复杂度。</p>
+<p><strong>原题要求</strong>　使用尽量少的颜色，写清思路与时间复杂度。这里给出能证明最优的搜索法。</p></div><div class="think task"><b>先想一步</b><p>用三角形试两色，给相邻两点不同颜色后，第三点还有颜色吗？</p>
+</div>
+<div class="workings">
+<section class="analysis" id="q0608-analysis"><h4>题目分析</h4><p>合法着色要求每条边的两个端点不同色。最少颜色数称为色数，颜色的名字可以交换而不改变方案。</p><p>先判断给定 <span class="math" data-tex="k">k</span> 色能否完成，再寻找最小可行的 <span class="math" data-tex="k">k</span>。</p><p>依次给点着色，先排除已着色邻居的颜色。若已有 <span class="math" data-tex="k">k</span> 色，尝试现有合法颜色以及一个新颜色 <span class="math" data-tex="k+1">k+1</span> 就够了，其他新名字都与它对称。已有可行方案时可剪去无法用更少颜色的分支。</p></section>
+<section class="solution" id="q0608-solution"><h4>解答</h4><div id="q0608-try"></div><p>三角形中，第一点固定为色 1，第二点必须用色 2，第三点同时看到前两种颜色，只能开第三色。三点两两相邻也直接给出三色下界，和构造的上界相同。</p>
+<h5>核对刚才那一步</h5>
+<p>两种颜色都被邻居占用，只能开第三色。找到一组着色只给上界，必须排除更少颜色才说明最优。</p>
+<div class="written" id="q0608-exam"><h5>卷面参考答案</h5><p>求严格最优时，从 <span class="math" data-tex="k=1">k=1</span> 逐一试到 <span class="math" data-tex="n">n</span>。每次清空颜色，按度数从大到小安排顶点。对当前点试 <span class="math" data-tex="1\ldots k">1\ldots k</span> 的颜色，已着色邻居用过的颜色跳过。合法就标色并递归，失败撤销，全部点着色即成功。首次成功时输出 <span class="math" data-tex="k">k</span> 和着色数组。</p>
+<pre>paint(i,k):
+    if i == n: return true
+    u = order[i]
+    used = 已着色邻居的颜色集合
+    for c = 1 … k:
+        if c 属于 used: continue
+        color[u] = c
+        if paint(i+1,k): return true
+        color[u] = 0
+    return false</pre>
+<p>任一合法 <span class="math" data-tex="k">k</span> 着色在树中都有对应分支，冲突剪枝不会误删它。故首次成功的 <span class="math" data-tex="k">k</span> 必最小。三角形两色失败，三色可行，答案 <strong>3</strong>。孤立点可复用颜色，空图为 0，自环无解。</p>
+<p>固定 <span class="math" data-tex="k">k</span> 最多 <span class="math" data-tex="k^{n}">k^{n}</span> 个完整赋值，逐个核验的保守上界 <span class="math" data-tex="O((n+E)k^{n})">O((n+E)k^{n})</span>，多次试色仍为指数级。可先贪心染一遍得上界，固定首顶点颜色为 1 消除对称。仅按顺序取最小可用色未必最优。</p>
+<p>代码按首次使用的顺序给颜色编号。若一个方案用了颜色 1 和 3 而没用 2，把 3 改名为 2 不影响相邻关系，因此每一步只需多试一个新颜色。</p></div></section>
+<details class="answer" id="q0608-program"><summary>完整 C++17 程序与运行结果</summary><p>无向邻接表，返回最少颜色数和每点颜色，自环导致无解时返回 <span class="math" data-tex="-1">-1</span>。只开放一个全新的颜色编号以消除对称。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>auto [k, colors] = minimumColors({{1, 2}, {0, 2}, {0, 1}});
+    cout &lt;&lt; k &lt;&lt; endl;
+    show(colors);</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;algorithm&gt;
+#include &lt;iostream&gt;
+#include &lt;iterator&gt;
+#include &lt;utility&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+using vi = vector&lt;int&gt;;
+
+pair&lt;int, vi&gt; minimumColors(const vector&lt;vi&gt;&amp; g) {
+    int n = g.size();
+    if (!n) return {0, {}};
+    vi order(n), color(n);
+    for (int i = 0; i &lt; n; i++) {
+        order[i] = i;
+        for (int v : g[i])
+            if (i == v) return {-1, {}};
+    }
+    sort(order.begin(), order.end(),
+         [&amp;](int x, int y) { return g[x].size() &gt; g[y].size(); });
+    for (int k = 1; k &lt;= n; k++) {
+        auto rec = [&amp;](auto&amp;&amp; self, int i, int used) -&gt; bool {
+            if (i == n) return true;
+            int u = order[i];
+            vi banned(k + 1);
+            for (int v : g[u]) banned[color[v]] = 1;
+            for (int c = 1; c &lt;= min(used + 1, k); c++)
+                if (!banned[c]) {
+                    color[u] = c;
+                    if (self(self, i + 1, max(used, c))) return true;
+                    color[u] = 0;
+                }
+            return false;
+        };
+        if (rec(rec, 0, 0)) return {k, color};
+    }
+    return {-1, {}};
+}
+
+template &lt;class Range&gt; void show(const Range&amp; row) {
+    bool first = true;
+    for (const auto&amp; x : row) {
+        if (!first) cout &lt;&lt; ' ';
+        cout &lt;&lt; x;
+        first = false;
+    }
+    cout &lt;&lt; '\n';
+}
+
+int main() {
+    auto [k, colors] = minimumColors({{1, 2}, {0, 2}, {0, 1}});
+    cout &lt;&lt; k &lt;&lt; endl;
+    show(colors);
+    return 0;
+}
+</code></pre><h5>运行结果</h5><pre>3
+1 2 3
+</pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>minimumColors({{1, 2}, {0, 2}, {0, 1}}).first == 3</pre></details>
+<details class="transfer" id="q0608-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>三角形的每个顶点都和另两个相连。只有黑白两色，要求相邻不同色，可以成功吗？</strong><div class="line"><button data-choice="0">可以</button><button data-choice="1">不能</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>先给一条边的两个端点分配不同颜色，第三个点与两者都相邻，黑白都不能选。这说明一般图未必能像树一样二染色。</p>
+</div></div></details>
+</div></article><article class="problem" id="q0609" data-q="0609">
+<div class="q-src">原题 06-09　·　课件练习　·　课件 12 第 27–37 页 · MSC 第 2 段 00:00–11:00</div><div class="task statement" id="q0609-task"><h3><span>题目 9</span>四人四作业的最低分配成本</h3><p>按人员 <span class="math" data-tex="P_{1}">P_{1}</span> 至 <span class="math" data-tex="P_{4}">P_{4}</span> 各分配一个不同作业。<span class="math" data-tex="J_{1}">J_{1}</span> 必须早于 <span class="math" data-tex="J_{3}">J_{3}</span>、<span class="math" data-tex="J_{4}">J_{4}</span>，<span class="math" data-tex="J_{2}">J_{2}</span> 必须早于 <span class="math" data-tex="J_{4}">J_{4}</span>。下列为按人员分行、作业分列的代价。求拓扑序、根下界与最优分配。</p>
+<div class="formula" data-tex="\begin{bmatrix}29&amp;19&amp;17&amp;12\\32&amp;30&amp;26&amp;28\\3&amp;21&amp;7&amp;9\\18&amp;13&amp;10&amp;15\end{bmatrix}">\begin{bmatrix}29&amp;19&amp;17&amp;12\\32&amp;30&amp;26&amp;28\\3&amp;21&amp;7&amp;9\\18&amp;13&amp;10&amp;15\end{bmatrix}</div></div><div class="think task"><b>先想一步</b><p>写下每个作业尚未完成的前置作业数，先看哪些为零。</p>
+</div>
+<div class="workings">
+<section class="analysis" id="q0609-analysis"><h4>题目分析</h4><p>分支限界把“哪些分配合法”和“哪些分配仍可能更好”分开处理。拓扑序控制先后关系，成本下界控制是否继续搜索。</p><p>入度决定哪些作业能选，矩阵约简决定哪些分支值得继续。</p><p>每个人恰做一个作业，每个作业恰分给一人。从一行或一列统一减去一个数，所有完整方案的代价都减少同样多。把能减掉的最小值相加得到下界，矩阵里的剩余费用则表示还需补付的部分。</p></section>
+<section class="solution" id="q0609-solution"><h4>解答</h4><div id="q0609-try"></div><p>初始只有 <span class="math" data-tex="J_{1}">J_{1}</span>、<span class="math" data-tex="J_{2}">J_{2}</span> 无前置条件。第一行最小的 12 对应 <span class="math" data-tex="J_{4}">J_{4}</span>，此时不能选，但保留它参与放宽后的下界仍然安全。得到可行成本 70 后，再用约简矩阵判断以 <span class="math" data-tex="J_{1}">J_{1}</span> 开头是否还值得尝试。</p>
+<h5>核对刚才那一步</h5>
+<p>第一层只有 <span class="math" data-tex="J_{1}">J_{1}</span>、<span class="math" data-tex="J_{2}">J_{2}</span> 可选。约简得到的低费用如果违反偏序，不能用来更新最好可行方案，但仍可作下界。</p>
+<div class="written" id="q0609-exam"><h5>卷面参考答案</h5><p>每层只选未分配且当前入度为 0 的作业，删其出边，回溯恢复。根可选 <span class="math" data-tex="J_{1}">J_{1}</span> 或 <span class="math" data-tex="J_{2}">J_{2}</span>。这样生成且只生成合法拓扑序。</p>
+<p>每行分别减 12、26、3、10，再给第二列减 3。完整方案每行每列恰取一个，所有方案共同扣去 <strong>54</strong>。剩下非负，54 就是下界。</p>
+<div class="formula" data-tex="\begin{bmatrix}17&amp;4&amp;5&amp;0\\6&amp;1&amp;0&amp;2\\0&amp;15&amp;4&amp;6\\8&amp;0&amp;0&amp;5\end{bmatrix}">\begin{bmatrix}17&amp;4&amp;5&amp;0\\6&amp;1&amp;0&amp;2\\0&amp;15&amp;4&amp;6\\8&amp;0&amp;0&amp;5\end{bmatrix}</div>
+<p>选中一项就把该约简值加回当前下界。先试 <span class="math" data-tex="J_{2}\to J_{1}\to J_{3}\to J_{4}">J_{2}\to J_{1}\to J_{3}\to J_{4}</span>，原成本 <span class="math" data-tex="19+32+7+15=73">19+32+7+15=73</span>。改为 <strong><span class="math" data-tex="J_{2}\to J_{1}\to J_{4}\to J_{3}">J_{2}\to J_{1}\to J_{4}\to J_{3}</span></strong>，原成本 <strong><span class="math" data-tex="19+32+9+10=70">19+32+9+10=70</span></strong>。此时以 <span class="math" data-tex="J_{1}">J_{1}</span> 开头的所有分支下界 <span class="math" data-tex="54+17=71">54+17=71</span>，可以剪掉。</p>
+<p>独立枚举核对，1234、1243、1324、2134、2143 的总成本依次为 81、78、91、73、70。约简 <span class="math" data-tex="O(n^{2})">O(n^{2})</span>，最坏仍可有 <span class="math" data-tex="n!">n!</span> 个完整方案。若只求一个拓扑序，每步任选入度 0 点，用队列 <span class="math" data-tex="O(V+E)">O(V+E)</span>。</p></div></section>
+<details class="answer" id="q0609-program"><summary>完整 C++17 程序与运行结果</summary><p>reduceCost 对费用矩阵做行列约简。precedence 为 (先做,后做)，返回根下界、最优成本和作业顺序。作业从 0 编号，无法排完时最优成本为 INF。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>auto [bound, cost, jobs] =
+        jobOrder({{29, 19, 17, 12}, {32, 30, 26, 28}, {3, 21, 7, 9}, {18, 13, 10, 15}},
+                 {{0, 2}, {0, 3}, {1, 3}});
+    cout &lt;&lt; bound &lt;&lt; " " &lt;&lt; cost &lt;&lt; endl;
+    show(jobs);</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;algorithm&gt;
+#include &lt;iostream&gt;
+#include &lt;iterator&gt;
+#include &lt;tuple&gt;
+#include &lt;utility&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+using ll = long long;
+constexpr ll INF = 1LL &lt;&lt; 60;
+using vi = vector&lt;int&gt;;
+using vl = vector&lt;ll&gt;;
+using pii = pair&lt;int, int&gt;;
+using Matrix = vector&lt;vl&gt;;
+
+ll reduceCost(Matrix&amp; a) {
+    int n = a.size();
+    ll cost = 0;
+    for (int pass = 0; pass &lt; 2; pass++)
+        for (int i = 0; i &lt; n; i++) {
+            auto cell = [&amp;](int j) -&gt; ll&amp; { return pass ? a[j][i] : a[i][j]; };
+            ll v = INF;
+            for (int j = 0; j &lt; n; j++) v = min(v, cell(j));
+            if (v == INF) return INF;
+            cost += v;
+            for (int j = 0; j &lt; n; j++)
+                if (cell(j) != INF) cell(j) -= v;
+        }
+    return cost;
+}
+
+tuple&lt;ll, ll, vi&gt; jobOrder(Matrix a, const vector&lt;pii&gt;&amp; precedence) {
+    int n = a.size();
+    vector&lt;vi&gt; next(n);
+    vi deg(n), used(n), path, ans;
+    for (auto [u, v] : precedence) {
+        next[u].push_back(v);
+        deg[v]++;
+    }
+    ll base = reduceCost(a), best = INF;
+    auto rec = [&amp;](auto&amp;&amp; self, int i, ll value) -&gt; void {
+        if (value &gt;= best) return;
+        if (i == n) {
+            best = value;
+            ans = path;
+            return;
+        }
+        for (int j = 0; j &lt; n; j++)
+            if (!used[j] &amp;&amp; !deg[j] &amp;&amp; a[i][j] != INF) {
+                used[j] = 1;
+                path.push_back(j);
+                for (int v : next[j]) --deg[v];
+                self(self, i + 1, value + a[i][j]);
+                for (int v : next[j]) ++deg[v];
+                path.pop_back();
+                used[j] = 0;
+            }
+    };
+    rec(rec, 0, base);
+    return {base, best, ans};
+}
+
+template &lt;class Range&gt; void show(const Range&amp; row) {
+    bool first = true;
+    for (const auto&amp; x : row) {
+        if (!first) cout &lt;&lt; ' ';
+        cout &lt;&lt; x;
+        first = false;
+    }
+    cout &lt;&lt; '\n';
+}
+
+int main() {
+    auto [bound, cost, jobs] =
+        jobOrder({{29, 19, 17, 12}, {32, 30, 26, 28}, {3, 21, 7, 9}, {18, 13, 10, 15}},
+                 {{0, 2}, {0, 3}, {1, 3}});
+    cout &lt;&lt; bound &lt;&lt; " " &lt;&lt; cost &lt;&lt; endl;
+    show(jobs);
+    return 0;
+}
+</code></pre><h5>运行结果</h5><pre>54 70
+1 0 3 2
+</pre></details>
+<details class="transfer" id="q0609-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>最小化分配成本，已经有总成本 18 的完整方案。某分支已花 12，剩余至少还要 7，能否剪掉？</strong><div class="line"><button data-choice="1">能</button><button data-choice="0">不能，12 小于 18</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>这个分支的最终成本至少是 <span class="math" data-tex="12+7=19">12+7=19</span>。即使达到下界也不如已有的 18，因此无需继续搜索。</p>
+</div></div></details>
+</div></article><article class="problem" id="q0610" data-q="0610">
+<div class="q-src">原题 06-10　·　课件练习　·　课件 12 第 38–49 页 · MSC 第 2 段 11:00–21:00</div><div class="task statement" id="q0610-task"><h3><span>题目 10</span>七城旅行商的矩阵约简</h3><p>城市从 1 编号。按下列费用求根下界，分别选入和排除边 <span class="math" data-tex="4\to 6">4\to 6</span> 后求下界。已有一条费用 126 的可行回路，可以剪掉哪一支？</p>
+<div class="formula" data-tex="\begin{bmatrix}\infty&amp;3&amp;93&amp;13&amp;33&amp;9&amp;57\\4&amp;\infty&amp;77&amp;42&amp;21&amp;16&amp;34\\45&amp;17&amp;\infty&amp;36&amp;16&amp;28&amp;25\\39&amp;90&amp;80&amp;\infty&amp;56&amp;7&amp;91\\28&amp;46&amp;88&amp;33&amp;\infty&amp;25&amp;57\\3&amp;88&amp;18&amp;46&amp;92&amp;\infty&amp;7\\44&amp;26&amp;33&amp;27&amp;84&amp;39&amp;\infty\end{bmatrix}">\begin{bmatrix}\infty&amp;3&amp;93&amp;13&amp;33&amp;9&amp;57\\4&amp;\infty&amp;77&amp;42&amp;21&amp;16&amp;34\\45&amp;17&amp;\infty&amp;36&amp;16&amp;28&amp;25\\39&amp;90&amp;80&amp;\infty&amp;56&amp;7&amp;91\\28&amp;46&amp;88&amp;33&amp;\infty&amp;25&amp;57\\3&amp;88&amp;18&amp;46&amp;92&amp;\infty&amp;7\\44&amp;26&amp;33&amp;27&amp;84&amp;39&amp;\infty\end{bmatrix}</div></div><div class="think task"><b>先想一步</b><p>先从第一行和第二行分别减去最小有限项。</p>
+</div>
+<div class="workings">
+<section class="analysis" id="q0610-analysis"><h4>题目分析</h4><p>旅行商回路每座城市恰好离开一次、进入一次。矩阵约简先利用行列约束估算最低可能费用，暂时放宽必须形成单个大环的条件。</p><p>选边时固定一行一列，排除时禁用该格，两边都要重新计算下界。</p><p>决定选边 <span class="math" data-tex="u\to v">u\to v</span> 后，<span class="math" data-tex="u">u</span> 的其他出边和 <span class="math" data-tex="v">v</span> 的其他入边都失效，还得阻止过早形成小环。决定不选时，只把这一格设为不可用。两种操作都会改变某些行列的最小值，需要分别重新约简。</p></section>
+<section class="solution" id="q0610-solution"><h4>解答</h4><div id="q0610-try"></div><p>观察第 4 行，去 6 的费用 7 特别低。若禁掉这条边，该行必须承担更高费用。已有 126 的可行路线时，只能剪掉下界至少为 126 的分支。比 126 小的下界还不能作为一条实际路线。</p>
+<h5>核对刚才那一步</h5>
+<p>前两行贡献 3 与 4。等所有行都减完再算列最小，不能把原表行最小和原表列最小直接相加。根下界为 96。</p>
+<div class="written" id="q0610-exam"><h5>卷面参考答案</h5><p>回路每城恰有一条出边、一条入边，必从每行每列各取一次。先减行最小值 3、4、16、7、25、3、26，合计 84。再从列 3、4、7 分别减 7、1、4，得根下界 <strong>96</strong>。</p>
+<ul>
+<li><strong>选 <span class="math" data-tex="4\to 6">4\to 6</span></strong>　该格约简值为 0，删行 4、列 6，禁 <span class="math" data-tex="6\to 4">6\to 4</span> 以免早闭环。原第 5 行失去唯一的 0，需再减 3，得 <strong>99</strong>。</li>
+<li><strong>不选 <span class="math" data-tex="4\to 6">4\to 6</span></strong>　把该格设为 <span class="math" data-tex="\infty ">\infty </span>，第 4 行下一最小值为 <span class="math" data-tex="39-7=32">39-7=32</span>，得 <strong>128</strong>。已经有 126，因此剪掉该支。下界 99 只能说明还值得搜索。</li>
+</ul>
+<p>一般选入边还要加其父矩阵约简成本，并禁止已连路径过早首尾相接。遇全 <span class="math" data-tex="\infty ">\infty </span> 的待选行或列直接判不可行。分支最坏指数级，每次矩阵约简 <span class="math" data-tex="O(n^{2})">O(n^{2})</span>。</p>
+<p><strong>原矩阵结果</strong>　<span class="math" data-tex="1\to 4\to 6\to 7\to 3\to 2\to 5\to 1">1\to 4\to 6\to 7\to 3\to 2\to 5\to 1</span> 的成本为 <span class="math" data-tex="13+7+7+33+17+21+28=">13+7+7+33+17+21+28=</span><strong>126</strong>。固定起点枚举其余 <span class="math" data-tex="6!">6!</span> 个排列也可核验这是最优值。</p></div></section>
+<details class="answer" id="q0610-program"><summary>完整 C++17 程序与运行结果</summary><p>给定至少三城的费用矩阵、起点下标 <span class="math" data-tex="u">u</span> 和终点下标 <span class="math" data-tex="v">v</span>，返回根、选边、禁边三个下界。调用 reduceCost。原题 <span class="math" data-tex="4\to 6">4\to 6</span> 传入 <span class="math" data-tex="(3,5)">(3,5)</span>。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>Matrix a{{INF, 3, 93, 13, 33, 9, 57},   {4, INF, 77, 42, 21, 16, 34},
+             {45, 17, INF, 36, 16, 28, 25}, {39, 90, 80, INF, 56, 7, 91},
+             {28, 46, 88, 33, INF, 25, 57}, {3, 88, 18, 46, 92, INF, 7},
+             {44, 26, 33, 27, 84, 39, INF}};
+    show(tourBounds(a, 3, 5));</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;algorithm&gt;
+#include &lt;array&gt;
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+using ll = long long;
+constexpr ll INF = 1LL &lt;&lt; 60;
+using vl = vector&lt;ll&gt;;
+using Matrix = vector&lt;vl&gt;;
+
+ll reduceCost(Matrix&amp; a) {
+    int n = a.size();
+    ll cost = 0;
+    for (int pass = 0; pass &lt; 2; pass++)
+        for (int i = 0; i &lt; n; i++) {
+            auto cell = [&amp;](int j) -&gt; ll&amp; { return pass ? a[j][i] : a[i][j]; };
+            ll v = INF;
+            for (int j = 0; j &lt; n; j++) v = min(v, cell(j));
+            if (v == INF) return INF;
+            cost += v;
+            for (int j = 0; j &lt; n; j++)
+                if (cell(j) != INF) cell(j) -= v;
+        }
+    return cost;
+}
+
+array&lt;ll, 3&gt; tourBounds(Matrix a, int u, int v) {
+    int n = a.size();
+    ll base = reduceCost(a);
+    if (base == INF) return {INF, INF, INF};
+    Matrix b;
+    for (int i = 0; i &lt; n; i++)
+        if (i != u) {
+            vl row;
+            for (int j = 0; j &lt; n; j++)
+                if (j != v) row.push_back(i == v &amp;&amp; j == u ? INF : a[i][j]);
+            b.push_back(row);
+        }
+    ll delta = reduceCost(b);
+    ll yes = delta == INF || a[u][v] == INF ? INF : base + a[u][v] + delta;
+    a[u][v] = INF;
+    ll no = reduceCost(a);
+    return {base, yes, no == INF ? INF : base + no};
+}
+
+template &lt;class Range&gt; void show(const Range&amp; row) {
+    bool first = true;
+    for (const auto&amp; x : row) {
+        if (!first) cout &lt;&lt; ' ';
+        cout &lt;&lt; x;
+        first = false;
+    }
+    cout &lt;&lt; '\n';
+}
+
+int main() {
+    Matrix a{{INF, 3, 93, 13, 33, 9, 57},   {4, INF, 77, 42, 21, 16, 34},
+             {45, 17, INF, 36, 16, 28, 25}, {39, 90, 80, INF, 56, 7, 91},
+             {28, 46, 88, 33, INF, 25, 57}, {3, 88, 18, 46, 92, INF, 7},
+             {44, 26, 33, 27, 84, 39, INF}};
+    show(tourBounds(a, 3, 5));
+    return 0;
+}
+</code></pre><h5>运行结果</h5><pre>96 99 128
+</pre></details>
+<details class="transfer" id="q0610-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>旅行商问题有 7 座城市。已经选了甲→乙，接着选乙→甲会形成什么问题？</strong><div class="line"><button data-choice="0">只要两条边都便宜就应该选</button><button data-choice="1">提前形成只含两座城市的环</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>两座城市各自的进出边都已用完，其余五座城市无法再接入同一圈。矩阵约简之外还需要防止提前闭环。</p>
+</div></div></details>
+</div></article><article class="problem" id="q0611" data-q="0611">
+<div class="q-src">原题 06-11　·　课件练习　·　课件 12 第 50–56 页 · MSC 第 2 段 21:00–30:00</div><div class="task statement" id="q0611-task"><h3><span>题目 11</span>手推带权图中的 A 星搜索</h3><p>课件以 <span class="math" data-tex="S">S</span> 为起点、<span class="math" data-tex="T">T</span> 为终点。<span class="math" data-tex="S">S</span> 到 <span class="math" data-tex="V_{1}">V_{1}</span>、<span class="math" data-tex="V_{2}">V_{2}</span>、<span class="math" data-tex="V_{3}">V_{3}</span> 分别为 2、3、4。<span class="math" data-tex="V_{1}">V_{1}</span> 到 <span class="math" data-tex="V_{2}">V_{2}</span>、<span class="math" data-tex="V_{4}">V_{4}</span> 为 3、2，<span class="math" data-tex="V_{2}">V_{2}</span> 到 <span class="math" data-tex="V_{4}">V_{4}</span>、<span class="math" data-tex="V_{5}">V_{5}</span> 均为 2，<span class="math" data-tex="V_{3}">V_{3}</span> 到 <span class="math" data-tex="V_{5}">V_{5}</span> 为 2，<span class="math" data-tex="V_{4}">V_{4}</span> 到 <span class="math" data-tex="V_{5}">V_{5}</span>、<span class="math" data-tex="T">T</span> 为 1、3，<span class="math" data-tex="V_{5}">V_{5}</span> 到 <span class="math" data-tex="T">T</span> 为 5。以每个点最小出边为启发值，目标取 0，求最短路。</p></div><div class="think task"><b>先想一步</b><p>当新路径使同一点的已走费用更小时，估计值相同，队列优先级要变吗？</p>
+</div>
+<div class="workings">
+<section class="analysis" id="q0611-analysis"><h4>题目分析</h4><p><span class="math" data-tex="A">A</span> 星搜索按已走代价 <span class="math" data-tex="g">g</span> 加剩余估计 <span class="math" data-tex="h">h</span> 排序。可采纳要求 <span class="math" data-tex="h">h</span> 不高估实际剩余代价，一致性还要求沿任意一条边满足三角不等式。</p><p>A* 按已走距离加剩余代价下界排序，目标出队时才确认。</p><p>一个非终点要到目标至少得先走一条出边。非负权图中取最小出边权作为 <span class="math" data-tex="h">h</span>，既不超过这一步的代价，也不超过这一步加下一点的估计。目标设为零。发现同一点的更小 <span class="math" data-tex="g">g</span> 时要更新前驱。</p></section>
+<section class="solution" id="q0611-solution"><h4>解答</h4><div id="q0611-try"></div><p>从 <span class="math" data-tex="S">S</span> 扩展后，三个候选的估计总价是 4、5、6。先扩展 <span class="math" data-tex="V_{1}">V_{1}</span>，经它到 <span class="math" data-tex="V_{2}">V_{2}</span> 要花 5，比原有的 3 大，无需覆盖。经它到 <span class="math" data-tex="V_{4}">V_{4}</span> 只花 4，应加入候选并记录来路。</p>
+<h5>核对刚才那一步</h5>
+<p>要随已走费用一起降低。若保留旧堆项，取出时要跳过过期记录，前驱也要随新路径更新。</p>
+<div class="written" id="q0611-exam"><h5>卷面参考答案</h5><p><span class="math" data-tex="g">g</span> 为已发现的最短到达代价，<span class="math" data-tex="h">h</span> 为剩余估计。堆按 <span class="math" data-tex="f=g+h">f=g+h</span> 从小到大弹出。发现更小 <span class="math" data-tex="g">g</span> 就更新前驱和堆中的优先级，跳过过期项。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>弹出</th>
+<th>发生的有效更新，括号内为 <span class="math" data-tex="g+h">g+h</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math" data-tex="S">S</span></td>
+<td><span class="math" data-tex="V_{1}(2+2=4)">V_{1}(2+2=4)</span>，<span class="math" data-tex="V_{2}(3+2=5)">V_{2}(3+2=5)</span>，<span class="math" data-tex="V_{3}(4+2=6)">V_{3}(4+2=6)</span></td>
+</tr>
+<tr>
+<td><span class="math" data-tex="V_{1}">V_{1}</span></td>
+<td><span class="math" data-tex="V_{4}(4+1=5)">V_{4}(4+1=5)</span>，经 <span class="math" data-tex="V_{1}">V_{1}</span> 到 <span class="math" data-tex="V_{2}">V_{2}</span> 更长，忽略</td>
+</tr>
+<tr>
+<td><span class="math" data-tex="V_{2}">V_{2}</span></td>
+<td><span class="math" data-tex="V_{5}(5+5=10)">V_{5}(5+5=10)</span>，到 <span class="math" data-tex="V_{4}">V_{4}</span> 不改善</td>
+</tr>
+<tr>
+<td><span class="math" data-tex="V_{4}">V_{4}</span></td>
+<td><span class="math" data-tex="T(7+0=7)">T(7+0=7)</span>，到 <span class="math" data-tex="V_{5}">V_{5}</span> 打平</td>
+</tr>
+<tr>
+<td><span class="math" data-tex="V_{3}">V_{3}</span></td>
+<td>没有改善</td>
+</tr>
+<tr>
+<td><span class="math" data-tex="T">T</span></td>
+<td>停止</td>
+</tr>
+</tbody>
+</table></div>
+<p>表中同分时先取 <span class="math" data-tex="V_{2}">V_{2}</span>。回溯得 <strong><span class="math" data-tex="S\to V_{1}\to V_{4}\to T">S\to V_{1}\to V_{4}\to T</span>，长度 7</strong>。所有边权非负，任何非目标点都要先走一条出边，所以最小出边不高估，而且 <span class="math" data-tex="h(u)\le w(u,v)+h(v)">h(u)\le w(u,v)+h(v)</span>，满足一致性。若仅可采纳而不一致，应允许更短路径重新打开已处理节点。在本题的一致启发下，用索引堆时间 <span class="math" data-tex="O((V+E) \log  V)">O((V+E) \log  V)</span>，额外空间 <span class="math" data-tex="O(V)">O(V)</span>。</p></div></section>
+<details class="answer" id="q0611-program"><summary>完整 C++17 程序与运行结果</summary><p>邻接表保存 (终点,非负权重)，<span class="math" data-tex="h">h</span> 为不高估剩余距离的启发值且 <span class="math" data-tex="h[t]=0">h[t]=0</span>。允许重复入队。返回最短距离和路径。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>auto [distance, path] = aStar({{{1, 2}, {2, 3}, {3, 4}},
+                                   {{2, 3}, {4, 2}},
+                                   {{4, 2}, {5, 2}},
+                                   {{5, 2}},
+                                   {{5, 1}, {6, 3}},
+                                   {{6, 5}},
+                                   {}},
+                                  {2, 2, 2, 2, 1, 5, 0}, 0, 6);
+    cout &lt;&lt; distance &lt;&lt; endl;
+    show(path);</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;algorithm&gt;
+#include &lt;functional&gt;
+#include &lt;iostream&gt;
+#include &lt;iterator&gt;
+#include &lt;queue&gt;
+#include &lt;tuple&gt;
+#include &lt;utility&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+using ll = long long;
+constexpr ll INF = 1LL &lt;&lt; 60;
+using vi = vector&lt;int&gt;;
+using vl = vector&lt;ll&gt;;
+using pii = pair&lt;int, int&gt;;
+
+pair&lt;ll, vi&gt; aStar(const vector&lt;vector&lt;pii&gt;&gt;&amp; g, const vl&amp; h, int s, int t) {
+    using State = tuple&lt;ll, ll, int&gt;;
+    priority_queue&lt;State, vector&lt;State&gt;, greater&lt;State&gt;&gt; q;
+    vl d(g.size(), INF);
+    vi pre(g.size(), -1), path;
+    d[s] = 0;
+    q.emplace(h[s], 0, s);
+    while (!q.empty()) {
+        auto [score, len, u] = q.top();
+        q.pop();
+        if (len != d[u]) continue;
+        if (u == t) break;
+        for (auto [v, w] : g[u])
+            if (len + w &lt; d[v]) {
+                d[v] = len + w;
+                pre[v] = u;
+                q.emplace(d[v] + h[v], d[v], v);
+            }
+    }
+    if (d[t] != INF)
+        for (int i = t; i &gt;= 0; i = pre[i]) path.push_back(i);
+    reverse(path.begin(), path.end());
+    return {d[t], path};
+}
+
+template &lt;class Range&gt; void show(const Range&amp; row) {
+    bool first = true;
+    for (const auto&amp; x : row) {
+        if (!first) cout &lt;&lt; ' ';
+        cout &lt;&lt; x;
+        first = false;
+    }
+    cout &lt;&lt; '\n';
+}
+
+int main() {
+    auto [distance, path] = aStar({{{1, 2}, {2, 3}, {3, 4}},
+                                   {{2, 3}, {4, 2}},
+                                   {{4, 2}, {5, 2}},
+                                   {{5, 2}},
+                                   {{5, 1}, {6, 3}},
+                                   {{6, 5}},
+                                   {}},
+                                  {2, 2, 2, 2, 1, 5, 0}, 0, 6);
+    cout &lt;&lt; distance &lt;&lt; endl;
+    show(path);
+    return 0;
+}
+</code></pre><h5>运行结果</h5><pre>7
+0 1 4 6
+</pre></details>
+<details class="transfer" id="q0611-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong><span class="math" data-tex="A">A</span> 星搜索的两个候选，甲已花 3、估计还要 6，乙已花 6、估计还要 2。下一步优先展开谁？</strong><div class="line"><button data-choice="1">乙</button><button data-choice="0">甲</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>把实际花费和估计剩余花费相加，甲是 9，乙是 8。小的先出队。只看已经花费的部分会选甲。</p>
+</div></div></details>
+</div></article><article class="problem" id="q0612" data-q="0612">
+<div class="q-src">原题 06-12　·　课件练习　·　课件 12 第 18–25 页 · MSC 第 1 段 1:31:00–1:38:00</div><div class="task statement" id="q0612-task"><h3><span>题目 12</span>爬山与最佳优先及 A 星搜索的区别</h3><p>给八数码状态，用错位数字块个数 <span class="math" data-tex="W">W</span> 评价。三种搜索分别如何决定下一个节点？能否保证步数最少？</p></div><div class="think task"><b>先想一步</b><p>两个候选的已走步数为 1 和 8，错位数为 3 和 1，三种规则偏爱谁？</p>
+</div>
+<div class="workings">
+<section class="analysis" id="q0612-analysis"><h4>题目分析</h4><p>启发式搜索需要同时说明在哪一批候选中选点，以及用什么分数排序。错位块数 <span class="math" data-tex="W">W</span> 衡量棋盘距离目标还差多少块，通常不计空格。</p><p>一次移动只能让一个数字块归位，故 <span class="math" data-tex="W">W</span> 不会大于实际还需的步数。</p><p>一次移动只能让一个数字块归位，故 <span class="math" data-tex="W">W</span> 不会大于实际还需的步数。爬山只看眼前孩子，贪心最佳优先会保留其他分支，<span class="math" data-tex="A">A</span> 星还会把已经付出的步数加到 <span class="math" data-tex="W">W</span> 上。</p></section>
+<section class="solution" id="q0612-solution"><h4>解答</h4><div id="q0612-try"></div><p>候选甲已走 5 步且 <span class="math" data-tex="W=0">W=0</span>，乙已走 2 步且 <span class="math" data-tex="W=1">W=1</span>。仅看 <span class="math" data-tex="W">W</span> 会选甲，按总估计会先试乙，因为它可能三步就完成。这个比较也说明，搜索中刚生成目标局面并不一定代表已经找到最短路。</p>
+<h5>核对刚才那一步</h5>
+<p>在全局候选中只看错位数会挑第二个，加上已走步数后比较 4 与 9，挑第一个。爬山法还限定只能挑当前点的邻居。</p>
+<div class="written" id="q0612-exam"><h5>卷面参考答案</h5><p>按课件的爬山式 DFS，先在当前节点的孩子里挑 <span class="math" data-tex="W">W</span> 小的深入。若保留其他分支可以回溯，纯局部爬山则可能停在局部最优。贪心最佳优先从全部待扩展节点中取 <span class="math" data-tex="W">W</span> 最小者。两者都可能忽略已走代价。A* 用 <span class="math" data-tex="g+W">g+W</span>，<span class="math" data-tex="g">g</span> 是已走步数。<span class="math" data-tex="W">W</span> 不计空格，一步至多纠正一个数字块，所以 <span class="math" data-tex="W">W</span> 是下界且一致。配合去重及更新，可保证最少步数。</p></div></section>
+<details class="answer" id="q0612-program"><summary>完整 C++17 程序与运行结果</summary><p>这是三种选择规则的核心。传入候选棋盘和已走步数，返回被选下标。爬山只传当前孩子，最佳优先和 <span class="math" data-tex="A">A</span> 星传全部待扩展节点，只有 <span class="math" data-tex="A">A</span> 星把 useG 设为真。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>vector&lt;pair&lt;string, int&gt;&gt; open{{"123804765", 5}, {"123840765", 2}};
+    string goal = "123804765";
+    cout &lt;&lt; chooseBoard(open, goal, false) &lt;&lt; " " &lt;&lt; chooseBoard(open, goal, true)
+         &lt;&lt; endl;</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;utility&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+using ll = long long;
+constexpr ll INF = 1LL &lt;&lt; 60;
+
+int chooseBoard(const vector&lt;pair&lt;string, int&gt;&gt;&amp; candidates, const string&amp; goal,
+                bool useG) {
+    int id = -1;
+    ll best = INF;
+    for (int i = 0; i &lt; int(candidates.size()); i++) {
+        auto&amp; [board, steps] = candidates[i];
+        ll value = useG ? steps : 0;
+        for (int j = 0; j &lt; 9; j++)
+            if (board[j] != '0' &amp;&amp; board[j] != goal[j]) value++;
+        if (value &lt; best) {
+            id = i;
+            best = value;
+        }
+    }
+    return id;
+}
+
+int main() {
+    vector&lt;pair&lt;string, int&gt;&gt; open{{"123804765", 5}, {"123840765", 2}};
+    string goal = "123804765";
+    cout &lt;&lt; chooseBoard(open, goal, false) &lt;&lt; " " &lt;&lt; chooseBoard(open, goal, true)
+         &lt;&lt; endl;
+    return 0;
+}
+</code></pre><h5>运行结果</h5><pre>0 1
+</pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>chooseBoard({{"123804765", 5}, {"123840765", 2}}, "123804765", true) == 1</pre></details>
+<details class="transfer" id="q0612-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>当前点的所有邻居都比它差，但穿过一段下坡后有更高的峰。只接受严格改善的爬山法会怎样？</strong><div class="line"><button data-choice="0">一定会到达最高峰</button><button data-choice="1">停在当前点</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>没有满足规则的下一步，搜索就在这里结束。愿意暂时接受较差位置或保留多个候选，才有机会越过这段下坡。</p>
+</div></div></details>
+</div></article></section><nav class="finish"><a href="index.html" class="">← 回到首页</a><a href="c07.html" class="">下一章　数组与数据结构 →</a></nav></main>
+<script src="assets/katex.min.js"></script><script src="assets/index.js"></script><script src="assets/demos.js"></script><script src="assets/more.js"></script>
+<script src="assets/book.js"></script></body></html>

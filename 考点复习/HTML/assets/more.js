@@ -3,8 +3,8 @@ let frame=x=>'<div class="frame">'+x+'</div>'
 let diagram=(nodes,edges=[],sel=[])=>{
 let s='<svg viewBox="0 0 380 148" role="img" aria-label="当前节点和有向边">'
 for(let [u,v,z] of edges){let [x,y]=nodes[u],[a,b]=nodes[v],l=Math.hypot(a-x,b-y),dx=(a-x)/l,dy=(b-y)/l,xx=a-18*dx,yy=b-18*dy,c=sel.includes(u+'>'+v)?'#c81a23':'#84726c'
-s+='<path d="M'+x+' '+y+' L'+xx+' '+yy+'" stroke="'+c+'" stroke-width="2.4"/><path fill="'+c+'" d="M'+xx+' '+yy+' l'+(-9*dx-4*dy)+' '+(-9*dy+4*dx)+' l'+(8*dy)+' '+(-8*dx)+'Z"/><text x="'+((x+a)/2)+'" y="'+((y+b)/2-3)+'" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="5" fill="#632728" font-size="14">'+(z??'')+'</text>'}
-for(let [u,[x,y]] of Object.entries(nodes))s+='<circle cx="'+x+'" cy="'+y+'" r="16" fill="'+(sel.includes(u)?'#ffdd56':'white')+'" stroke="#a32124" stroke-width="1.4"/><text x="'+x+'" y="'+(y+5)+'" font-size="14" text-anchor="middle">'+u+'</text>'
+s+='<path d="M'+x+' '+y+' L'+xx+' '+yy+'" stroke="'+c+'" stroke-width="2.4"/><path fill="'+c+'" d="M'+xx+' '+yy+' l'+(-9*dx-4*dy)+' '+(-9*dy+4*dx)+' l'+(8*dy)+' '+(-8*dx)+'Z"/><text x="'+((x+a)/2)+'" y="'+((y+b)/2-3)+'" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="5" fill="#343434" font-size="14">'+(z??'')+'</text>'}
+for(let [u,[x,y]] of Object.entries(nodes))s+='<circle cx="'+x+'" cy="'+y+'" r="16" fill="'+(sel.includes(u)?'#ffdd56':'white')+'" stroke="#3d3d3d" stroke-width="1.4"/><text x="'+x+'" y="'+(y+5)+'" font-size="14" text-anchor="middle">'+u+'</text>'
 return s+'</svg>'}
 if(has('merge')){
 let S=[],t=0

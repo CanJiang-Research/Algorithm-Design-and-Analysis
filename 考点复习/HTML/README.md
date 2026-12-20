@@ -1,31 +1,24 @@
-# 算法设计与分析 · 交互复习讲义
+# Interactive Study Guide
 
-**[下载离线讲义 ZIP](./离线讲义.zip?raw=true)**，完整解压后用浏览器打开 `HTML/index.html`。如果已经下载整个仓库，直接打开 `考点复习/HTML/index.html` 即可。请保留同目录下的 `assets/`，其中包含公式字体和演示脚本。无需联网或启动服务器。
+Open [index.html](./index.html) for search and the chapter list. Every chapter also has a standalone English-named HTML file.
 
-讲义共 **13 个页面**。首页提供章节目录和复习工具，12 个章节各占一页。每章从上到下依次是概念、知识学习和习题详解。每道题的蓝色题干、分析、推导和卷面参考答案放在一起，可以连续阅读。
+The visual style uses a white background, black text, and gray dividers. Formulae are rendered with the bundled KaTeX files; chapter demos work locally with the complete `assets/` directory.
 
-## 第一次学习
+## Chapter pages
 
-1. 展开首页的“零基础准备课”，跟着五张牌读懂循环，再用一组全负数检查初始值。
-2. 在“章节目录”选择“入门顺序”，从数组与复杂度开始。章号与原讲义一致。
-3. 在第 2 章跟着演示填写零一背包表，在第 4 章观察反向边怎样撤回已经分配的流量。
-4. 到首页的“随堂自测”做六道入门题。答完看理由，再选择“重练错题”。
+| No. | Chapter | Interactive HTML | Markdown notes |
+|---:|---|---|---|
+| 01 | Divide-and-Conquer and Sorting / 分治与排序 | [Open chapter](./chapter-01-divide-and-conquer-and-sorting.html) | [Read Markdown](../Markdown/chapter-01-divide-and-conquer-and-sorting.md) |
+| 02 | Dynamic Programming / 动态规划 | [Open chapter](./chapter-02-dynamic-programming.html) | [Read Markdown](../Markdown/chapter-02-dynamic-programming.md) |
+| 03 | Greedy Algorithms / 贪心算法 | [Open chapter](./chapter-03-greedy-algorithms.html) | [Read Markdown](../Markdown/chapter-03-greedy-algorithms.md) |
+| 04 | Network Flow and Matching / 网络流与匹配 | [Open chapter](./chapter-04-network-flow-and-matching.html) | [Read Markdown](../Markdown/chapter-04-network-flow-and-matching.md) |
+| 05 | Graph Algorithms / 图算法 | [Open chapter](./chapter-05-graph-algorithms.html) | [Read Markdown](../Markdown/chapter-05-graph-algorithms.md) |
+| 06 | Search and Branch and Bound / 搜索与分支限界 | [Open chapter](./chapter-06-search-and-branch-and-bound.html) | [Read Markdown](../Markdown/chapter-06-search-and-branch-and-bound.md) |
+| 07 | Arrays and Data Structures / 数组与数据结构 | [Open chapter](./chapter-07-arrays-and-data-structures.html) | [Read Markdown](../Markdown/chapter-07-arrays-and-data-structures.md) |
+| 08 | Complexity and Amortized Analysis / 复杂度与摊还分析 | [Open chapter](./chapter-08-complexity-and-amortized-analysis.html) | [Read Markdown](../Markdown/chapter-08-complexity-and-amortized-analysis.md) |
+| 09 | Randomized Algorithms and String Matching / 随机算法与字符串匹配 | [Open chapter](./chapter-09-randomized-algorithms-and-string-matching.html) | [Read Markdown](../Markdown/chapter-09-randomized-algorithms-and-string-matching.md) |
+| 10 | NP-Completeness and Approximation / NP完全性与近似算法 | [Open chapter](./chapter-10-np-completeness-and-approximation.html) | [Read Markdown](../Markdown/chapter-10-np-completeness-and-approximation.md) |
+| 11 | Online Algorithms / 在线算法 | [Open chapter](./chapter-11-online-algorithms.html) | [Read Markdown](../Markdown/chapter-11-online-algorithms.md) |
+| 12 | Mathematical Algorithms and Games / 数学算法与博弈 | [Open chapter](./chapter-12-mathematical-algorithms-and-games.html) | [Read Markdown](../Markdown/chapter-12-mathematical-algorithms-and-games.md) |
 
-## 查题与复习
-
-| 想做什么 | 怎么操作 |
-| --- | --- |
-| 找一题或一个算法 | 用顶部搜索框输入原题号、算法或年份。例如输入“02-14 零一背包”，按回车即可定位到第 2 章的相应题目。 |
-| 先独立作答 | 在“习题详解”选“只看题目”，做完逐题查看分析和解答。参考程序和变式练习可按需展开。 |
-| 看推导和演示 | 用“本章目录”定位到公式导读或具体小节。27 个分步演示支持前进、回退和重置。 |
-| 模拟考试 | 首页展开“历年试卷”选择一套卷，可打印练习卷或含答案版。每章也可通过右上角打印图标单独打印。 |
-
-全书含 71 节课、177 组题解、177 道变式自测和 164 份 C++17 示例。按题意整理仓库中的 9 套试卷，并补入 2024–2025 学年第二学期试题，共 10 套、77 道计分大题。原题歧义与解题假设见首页的“资料与纠错”。
-
-## 文件结构
-
-- `index.html` 包含首页、零基础准备课、随堂自测、历年试卷和索引。
-- `c01.html` 至 `c12.html` 各包含一章的完整正文和题解。
-- `assets/` 包含样式、搜索索引、交互程序及 [KaTeX 许可](./assets/KaTeX-LICENSE.txt) 与字体。
-
-旧版独立题页的书签需要更新。例如原题 02-14 现在位于 `c02.html#q0214`。修改讲义后，请同步更新相关索引和离线包。压缩包中只需保留 `HTML/` 下的 13 个网页及 `assets/`。
+Each chapter proceeds through course concepts, guided learning, and worked problems. Use the roadmap near the problem section to move from foundational examples to harder proofs and extensions.
