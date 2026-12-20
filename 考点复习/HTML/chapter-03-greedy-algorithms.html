@@ -280,7 +280,7 @@ int main() {
 <p><strong>原题要求</strong>　两间教室固定，求最多场次。原题未指定具体算法。</p></div><div class="think task"><b>先想一步</b><p>画两条教室时间线，当前空闲时刻是 2、5，来一场 <span class="math" data-tex="[5,8)">[5,8)</span> 放哪里？</p>
 </div>
 <div class="workings">
-<section class="analysis" id="q0302-analysis"><h4>题目分析</h4><p>两个教室允许两场重叠，目标仍为最多场次。每个教室只需记录它最后一次被占用到何时。</p><p>按结束时间排序后，新活动的开始时间仍可能比上一场更早。</p><p>按结束时间排序后，新活动的开始时间仍可能比上一场更早。两间都能接纳当前活动时，把较早空出的教室留下，它还能接纳那些开始得更早、结束得更晚的活动。</p></section>
+<section class="analysis" id="q0302-analysis"><h4>题目分析</h4><p>两个教室允许两场重叠，目标仍为最多场次。每个教室只需记录它最后一次被占用到何时。</p><p>按结束时间排序后，新活动的开始时间仍可能比上一场更早。两间都能接纳当前活动时，把较早空出的教室留下，它还能接纳那些开始得更早、结束得更晚的活动。</p></section>
 <section class="solution" id="q0302-solution"><h4>解答</h4><div id="q0302-try"></div><p>模拟两间分别排完 <span class="math" data-tex="[0,2)">[0,2)</span>、<span class="math" data-tex="[0,5)">[0,5)</span> 的情形。接下来 <span class="math" data-tex="[6,8)">[6,8)</span> 放哪间都行，但 <span class="math" data-tex="[3,9)">[3,9)</span> 只能用 2 时空出的那间。若简单轮流分配，结果就可能从四场降到三场。</p>
 <h5>核对刚才那一步</h5>
 <p>用第二间。若随后出现 <span class="math" data-tex="[3,9)">[3,9)</span>，只能用第一间。提前用掉时刻 2 的空档会少排一场。</p>
