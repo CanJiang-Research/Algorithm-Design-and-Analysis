@@ -1889,6 +1889,9 @@ flowchart LR
   a -->|容量 1，费用 3| b
   a -->|容量 2，费用 7| t((t))
   b -->|容量 4，费用 1| t
+  classDef mono fill:#fff,stroke:#111,color:#111,stroke-width:2px;
+  class s,a,b,t mono;
+  linkStyle default stroke:#111,stroke-width:2px;
 ~~~
 
 每条边标签按“容量，单位费用”读取；图中 a→b 的容量为 1，所以低价路线只能送 1 单位。
