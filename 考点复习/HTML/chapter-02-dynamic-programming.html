@@ -1737,8 +1737,13 @@ int main() {
 <section class="solution" id="q0216-solution"><h4>解答</h4><div id="q0216-try"></div><p>判断全称命题时找一个反例即可。让容量为 <span class="math" data-tex="2^{b}">2^{b}</span>，写出来只用 <span class="math" data-tex="b+1">b+1</span> 位，按容量展开的背包表却有 <span class="math" data-tex="2^{b}+1">2^{b}+1</span> 列。即使每格只用常数步，填完整张表也不能按 <span class="math" data-tex="b">b</span> 的固定次幂估计。</p>
 <h5>核对刚才那一步</h5>
 <p>1000 和 10000 只差一位，开表宽度却接近翻倍。还要问状态数相对于输入位数是否有多项式上界。</p>
-<div class="written" id="q0216-exam"><h5>卷面参考答案</h5><p><strong>错</strong>。复杂度取决于状态数与转移代价。二进制表示容量 <span class="math" data-tex="C">C</span> 只用 <span class="math" data-tex="Θ(\log (C+1))">Θ(\log (C+1))</span> 位，<span class="math" data-tex="O(nC)">O(nC)</span> 随 <span class="math" data-tex="C">C</span> 的位数可呈指数增长，是伪多项式时间。旅行商的子集状态也有指数多个。</p>
-<p><strong>答题要点</strong>　举容量编码长度与状态数量不一致的反例，已经足以否定全称命题。</p></div></section>
+<div class="written" id="q0216-exam"><h5>卷面参考答案</h5><ol>
+<li>取物品数固定的背包实例（例如 <span class="math" data-tex="n=1">n=1</span>），令容量 <span class="math" data-tex="C=2^{b}">C=2^{b}</span>。</li>
+<li>容量的二进制写法是 1 后接 b 个 0，只需 <span class="math" data-tex="b+1">b+1</span> 位；这就是输入中容量所占的编码长度。</li>
+<li>按容量建表时，需要表示 <span class="math" data-tex="0,1,\ldots,C">0,1,\ldots,C</span>，每一行有 <span class="math" data-tex="C+1=2^{b}+1">C+1=2^{b}+1</span> 个容量状态。</li>
+<li>常见背包动态规划要扫描这些状态，运行时间为 <span class="math" data-tex="O(nC)">O(nC)</span>；在 <span class="math" data-tex="n=1">n=1</span> 时是 <span class="math" data-tex="O(2^{b})">O(2^{b})</span>，随输入位数 <span class="math" data-tex="b+1">b+1</span> 指数增长。</li>
+<li>因此它是伪多项式时间，不是输入长度的多项式时间；“动态规划都能在多项式时间内求解”是错的。</li>
+</ol></div></section>
 
 <details class="transfer" id="q0216-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>容量从 7 增至 15，二进制长度只多一位。若把容量逐个列成表，包含 0 的列数如何变化？</strong><div class="line"><button data-choice="0">从 8 列变成 9 列</button><button data-choice="1">从 8 列变成 16 列</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>二进制从 111 变为 1111。容量数值近乎翻倍，表格列数恰好翻倍。这解释了为什么按容量数值计时需要说明伪多项式复杂度。</p>
 </div></div></details>
@@ -1874,10 +1879,10 @@ int main() {
 <h5>核对刚才那一步</h5>
 <p>两件。更新容量 4 时应该能使用已经含一件的容量 2 状态。倒序会让它只看见旧的 0。</p>
 <div class="written" id="q0219-exam"><h5>卷面参考答案</h5><p>令 <span class="math" data-tex="D[b]">D[b]</span> 为不超过 <span class="math" data-tex="b">b</span> 的最大价值，初始全 0。外层遍历物品，内层 <span class="math" data-tex="b">b</span> 从 <span class="math" data-tex="v_{i}">v_{i}</span> 到 <span class="math" data-tex="C">C</span> 递增，更新 <span class="math" data-tex="D[b]=\max (D[b],D[b-v_{i}]+w_{i})">D[b]=\max (D[b],D[b-v_{i}]+w_{i})</span>。容量递增意味着右侧状态可能已含本种物品，恰好允许重复。</p>
-<p>例仅有体积 2、价值 3 的物品，容量 6。依次得到 <span class="math" data-tex="D[2]=3">D[2]=3</span>、<span class="math" data-tex="D[4]=6">D[4]=6</span>、<span class="math" data-tex="D[6]=">D[6]=</span><strong>9</strong>。任一非空最优方案拿掉一件后必是余下容量的最优方案，故递推正确。时间 <span class="math" data-tex="O(nC)">O(nC)</span>，空间 <span class="math" data-tex="O(C)">O(C)</span>。</p></div></section>
+<p>例仅有体积 2、价值 3 的物品，容量 6。依次得到 <span class="math" data-tex="D[2]=3">D[2]=3</span>、<span class="math" data-tex="D[4]=6">D[4]=6</span>、<span class="math" data-tex="D[6]=9">D[6]=9</span>。任一非空最优方案拿掉一件后必是余下容量的最优方案，故递推正确。时间 <span class="math" data-tex="O(nC)">O(nC)</span>，空间 <span class="math" data-tex="O(C)">O(C)</span>。</p></div></section>
 <details class="answer" id="q0219-program"><summary>完整 C++17 程序与运行结果</summary><p>输入体积、价值与总容量，体积为正整数。</p>
 <p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
-<pre>cout &lt;&lt; unboundedBag({2}, {3}, 5) &lt;&lt; endl;</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;algorithm&gt;
+<pre>cout &lt;&lt; unboundedBag({2}, {3}, 6) &lt;&lt; endl;</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;algorithm&gt;
 #include &lt;iostream&gt;
 #include &lt;vector&gt;
 
@@ -1895,11 +1900,10 @@ ll unboundedBag(const vi&amp; volume, const vl&amp; value, int C) {
 }
 
 int main() {
-    cout &lt;&lt; unboundedBag({2}, {3}, 5) &lt;&lt; endl;
+    cout &lt;&lt; unboundedBag({2}, {3}, 6) &lt;&lt; endl;
     return 0;
 }
-</code></pre><h5>运行结果</h5><pre>6
-</pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>unboundedBag({2}, {3}, 5) == 6</pre></details>
+</code></pre><h5>运行结果</h5><pre>9</pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>unboundedBag({2}, {3}, 6) == 6</pre></details>
 <details class="transfer" id="q0219-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>只有一种重 2 值 3 的物品，数量不限，容量为 5。最大价值是多少？</strong><div class="line"><button data-choice="1">6</button><button data-choice="0">7.5</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>可以拿两件，占重 4，剩余 1 放不下整件。数量不限依然要求每件完整拿取。</p>
 </div></div></details>
 </div></article><article class="problem" id="q0220" data-q="0220">
