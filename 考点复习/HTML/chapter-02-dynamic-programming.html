@@ -1509,7 +1509,7 @@ int main() {
 <p><strong>原题要求</strong>　判断全称命题。给出一个反例即可。</p></div><div class="think task"><b>先想一步</b><p>将容量 8 和容量 16 写成二进制，比一比长度。</p>
 </div>
 <div class="workings">
-<section class="analysis" id="q0216-analysis"><h4>题目分析</h4><p>多项式时间以输入的编码长度为尺度。伪多项式算法对某个数值本身是多项式，对表示它所需的位数却可能呈指数增长。</p><p>先数状态，再乘每个状态的转移代价。</p><p>先数状态，再乘每个状态的转移代价。若输入为二进制整数，新增一位可让其数值扩大约一倍。记忆化只保证相同状态无需重复求解，不能保证不同状态的总数很少。</p></section>
+<section class="analysis" id="q0216-analysis"><h4>题目分析</h4><p>多项式时间以输入的编码长度为尺度。伪多项式算法对某个数值本身是多项式，对表示它所需的位数却可能呈指数增长。</p><p>先数状态，再乘每个状态的转移代价。若输入为二进制整数，新增一位可让其数值扩大约一倍。记忆化只保证相同状态无需重复求解，不能保证不同状态的总数很少。</p></section>
 <section class="solution" id="q0216-solution"><h4>解答</h4><div id="q0216-try"></div><p>判断全称命题时找一个反例即可。让容量为 <span class="math" data-tex="2^{b}">2^{b}</span>，写出来只用 <span class="math" data-tex="b+1">b+1</span> 位，按容量展开的背包表却有 <span class="math" data-tex="2^{b}+1">2^{b}+1</span> 列。即使每格只用常数步，填完整张表也不能按 <span class="math" data-tex="b">b</span> 的固定次幂估计。</p>
 <h5>核对刚才那一步</h5>
 <p>1000 和 10000 只差一位，开表宽度却接近翻倍。还要问状态数相对于输入位数是否有多项式上界。</p>
