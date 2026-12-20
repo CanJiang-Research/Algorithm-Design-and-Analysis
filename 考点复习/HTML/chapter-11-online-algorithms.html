@@ -209,159 +209,8 @@
 <p>Read the course concepts first. Move from a short warm-up to the core method, then try the proof-heavy and extension problems. Attempt each question before opening its analysis.</p>
 <div class="route-grid"><article class="route-stage"><h3>Foundation / 入门</h3><ul><li><a href="#q1101">01 秘书问题与摘到最大麦穗的概率</a></li><li><a href="#q1103">03 不知道雪何时融化时租还是买</a></li></ul></article><article class="route-stage"><h3>Core practice / 核心</h3><ul><li><a href="#q1104">04 多家商店的租买策略</a></li><li><a href="#q1105">05 从地铁站回宿舍该等车还是走路</a></li><li><a href="#q1106">06 容量 3 手推 LRU</a></li></ul></article><article class="route-stage"><h3>Advanced / 提高</h3><ul><li><a href="#q1102">02 不知道围栏缺口在哪边时如何寻找</a></li><li><a href="#q1107">07 构造 LIFO 与 LFU 反例</a></li></ul></article></div>
 </section>
-<section class="part problems"><h2 class="major" id="practice"><span>03</span>习题详解</h2><div class="problem-options noPrint"><span>共 7 题，按知识点排列</span><button id="test-mode" type="button" aria-pressed="false">只看题目</button></div><article class="problem" id="q1103" data-q="1103">
-<div class="q-src">原题 11-03　·　课件练习　·　课件 11 第 17–22 页 · MSC 第 1 段 20:00–39:00</div><div class="task statement" id="q1103-task"><h3><span>题目 1</span>不知道雪何时融化时租还是买</h3><p>每天租金 1，买价为正整数 <span class="math" data-tex="T">T</span>，总滑雪天数 <span class="math" data-tex="L">L</span> 未知。分析先租 <span class="math" data-tex="T">T</span> 天、若还继续就在第 <span class="math" data-tex="T+1">T+1</span> 天购买的竞争比。</p></div><div class="think task"><b>先想一步</b><p>令购买价为 5，分别算只滑 5 天和刚好滑到第 6 天的费用。</p>
-</div>
-<div class="workings">
-<section class="analysis" id="q1103-analysis"><h4>题目分析</h4><p>租买问题的关键在于停止时间未知。知道总天数的人可在从头购买和一直租用之间取总费用较低的一项。</p><p>对手提前知道会滑几天，因此先写离线成本 <span class="math" data-tex="\min (L,T)">\min (L,T)</span>。</p><p>先把离线成本写成 <span class="math" data-tex="\min (L,T)">\min (L,T)</span>。在线策略以已付租金达到买价作为阈值，只有再来一天才实际购买。分析时按购买是否发生分段，已经付出的租金不能退回。</p></section>
-<section class="solution" id="q1103-solution"><h4>解答</h4><div id="q1103-try"></div><p><span class="math" data-tex="T=5">T=5</span> 时，第 5 天结束只花 5。第 6 天一来立刻购买，还要再花 5。之后滑多久费用都不再增加。最容易算错的是把“租满五天后买”当成“第五天一开始买”。</p>
-<h5>核对刚才那一步</h5>
-<p>按先租满五天的规则，前者花 5，后者花 10，离线都只花 5。第六天应买而不再交当天租金。</p>
-<div class="written" id="q1103-exam"><h5>卷面参考答案</h5><p><span class="math" data-tex="L\le T">L\le T</span> 时花 <span class="math" data-tex="L">L</span>，与最优相同。<span class="math" data-tex="L&gt;T">L&gt;T</span> 时花 <span class="math" data-tex="T+T=2T">T+T=2T</span>，离线直接买只花 <span class="math" data-tex="T">T</span>，故最坏比为 <strong>2</strong>。例如 <span class="math" data-tex="T=5">T=5</span>，滑 4 天花 4，滑 6 天花 10，离线分别花 4、5。</p>
-<p>第 <span class="math" data-tex="T">T</span> 天就买是另一种阈值，先租 <span class="math" data-tex="T-1">T-1</span> 天再买，最坏成本 <span class="math" data-tex="2T-1">2T-1</span>，比值 <span class="math" data-tex="2-1/T">2-1/T</span>。答题时把买入日和证明对应起来。每天 <span class="math" data-tex="O(1)">O(1)</span> 时间与空间。</p></div></section>
-<details class="answer" id="q1103-program"><summary>完整 C++17 程序与运行结果</summary><p>实际天数 <span class="math" data-tex="L">L</span> 仅用来模拟停止时刻。返回 (策略成本,离线最优成本)，买入发生在第 <span class="math" data-tex="T+1">T+1</span> 天。</p>
-<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
-<pre>auto [online, offline] = skiRental(6, 5);
-    cout &lt;&lt; online &lt;&lt; " " &lt;&lt; offline &lt;&lt; endl;</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;algorithm&gt;
-#include &lt;iostream&gt;
-#include &lt;utility&gt;
-
-using namespace std;
-using ll = long long;
-
-pair&lt;ll, ll&gt; skiRental(ll L, ll T) { return {L &lt;= T ? L : 2 * T, min(L, T)}; }
-
-int main() {
-    auto [online, offline] = skiRental(6, 5);
-    cout &lt;&lt; online &lt;&lt; " " &lt;&lt; offline &lt;&lt; endl;
-    return 0;
-}
-</code></pre><h5>运行结果</h5><pre>10 5
-</pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>skiRental(6, 5) == make_pair(10LL, 5LL)</pre></details>
-<details class="transfer" id="q1103-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>每天租金 1，买价 5。规定先租足 5 天，还要使用才买。只用 5 天共付多少？</strong><div class="line"><button data-choice="1">5</button><button data-choice="0">10</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>第 5 天结束时没有第 6 次需求，尚未触发购买。若多用一天，费用才会从 5 跳到 10。</p>
-</div></div></details>
-</div></article><article class="problem" id="q1104" data-q="1104">
-<div class="q-src">原题 11-04　·　课件练习　·　课件 11 第 23 页</div><div class="task statement" id="q1104-task"><h3><span>题目 2</span>多家商店的租买策略</h3><p>各店租价和买价不同，怎样决定去哪家、何时买？</p></div><div class="think task"><b>先想一步</b><p>一家租得便宜、另一家买得便宜，两笔最低价总能自由拼起来吗？</p>
-</div>
-<div class="workings">
-<section class="analysis" id="q1104-analysis"><h4>题目分析</h4><p>多商店租买增加了一个约束问题，租赁和购买能否分别在不同商店完成。只有允许自由切换时，两次最低价选择才可以独立进行。</p><p>若换店免费，任何更贵的租赁日都可换成最低日租，购买也可换成最低买价。</p><p>若换店免费，任何更贵的租赁日都可换成最低日租，购买也可换成最低买价。将最低买价除以最低日租并向下取整，就得到租满多少天后再买的策略。</p></section>
-<section class="solution" id="q1104-solution"><h4>解答</h4><div id="q1104-try"></div><p>两店日租分别 2、5，买价 20、9。先在第一店租四天花 8，第五天仍有需要就去第二店买，总计 17。若规定必须同店交易，<span class="math" data-tex="8+9">8+9</span> 这个方案就不合法，不能直接套用。</p>
-<h5>核对刚才那一步</h5>
-<p>若开始即固定商店就不能混用。先确定是否允许转店，再单独写长短两种输入下的离线下界和策略成本。</p>
-<div class="written" id="q1104-exam"><h5>卷面参考答案</h5><p>原页将此作为开放问题。若每天可自由换店且无手续费，就分别找最低日租金 <span class="math" data-tex="a">a</span> 和最低购买价 <span class="math" data-tex="b">b</span>。先租 <span class="math" data-tex="\lfloor b/a\rfloor ">\lfloor b/a\rfloor </span> 天，再向买价最低的店买。早停时付 La，继续时花费不超过 <span class="math" data-tex="2b">2b</span>，而离线成本为 <span class="math" data-tex="\min (La,b)">\min (La,b)</span>。找两种价格 O(店数)。若必须从开始固定同一家店，两种最低价不能混用，需把选店也作为决策。</p></div></section>
-<details class="answer" id="q1104-program"><summary>完整 C++17 程序与运行结果</summary><p>允许无手续费换店，所有价格均为正整数。返回 (租赁店下标,购买店下标,购买日)，若该日未到就结束则不买。</p>
-<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
-<pre>auto [rent, buy, day] = shops({2, 5}, {20, 9});
-    cout &lt;&lt; rent &lt;&lt; " " &lt;&lt; buy &lt;&lt; " " &lt;&lt; day &lt;&lt; endl;</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;algorithm&gt;
-#include &lt;iostream&gt;
-#include &lt;iterator&gt;
-#include &lt;tuple&gt;
-#include &lt;vector&gt;
-
-using namespace std;
-using ll = long long;
-using vl = vector&lt;ll&gt;;
-
-tuple&lt;int, int, ll&gt; shops(const vl&amp; rent, const vl&amp; buy) {
-    int x = min_element(rent.begin(), rent.end()) - rent.begin(),
-        y = min_element(buy.begin(), buy.end()) - buy.begin();
-    return {x, y, buy[y] / rent[x] + 1};
-}
-
-int main() {
-    auto [rent, buy, day] = shops({2, 5}, {20, 9});
-    cout &lt;&lt; rent &lt;&lt; " " &lt;&lt; buy &lt;&lt; " " &lt;&lt; day &lt;&lt; endl;
-    return 0;
-}
-</code></pre><h5>运行结果</h5><pre>0 1 5
-</pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>get&lt;2&gt;(shops({2, 5}, {20, 9})) == 5</pre></details>
-<details class="transfer" id="q1104-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>甲店租金低，乙店买价低。签约后不得换店，能直接采用甲的租金和乙的买价算总费用吗？</strong><div class="line"><button data-choice="0">能</button><button data-choice="1">不能</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>这个组合需要中途换店。先列出允许的操作，再比较固定在各家店内的可行策略，否则纸面的低价可能无法实现。</p>
-</div></div></details>
-</div></article><article class="problem" id="q1105" data-q="1105">
-<div class="q-src">原题 11-05　·　课件练习　·　课件 11 第 24–26 页 · MSC 第 1 段 20:00–39:00</div><div class="task statement" id="q1105-task"><h3><span>题目 3</span>从地铁站回宿舍该等车还是走路</h3><p>接驳车车程 <span class="math" data-tex="B=10">B=10</span> 分钟，步行 <span class="math" data-tex="F=30">F=30</span> 分钟。车到站时间未知。分析最多等 20 分钟的策略。</p></div><div class="think task"><b>先想一步</b><p>车在第 21 分钟才到，最多等 20 分钟的人何时到达？</p>
-</div>
-<div class="workings">
-<section class="analysis" id="q1105-analysis"><h4>题目分析</h4><p>等车问题比较的是从现在起到达宿舍的总时间。即使最后决定步行，已经等待的时间仍然计入成本。</p><p>到车等待时间加车程等于步行时间时，恰好达到离线分界。</p><p>若预先知道到车时间 <span class="math" data-tex="t">t</span>，坐车需 <span class="math" data-tex="t+B">t+B</span>，步行需 <span class="math" data-tex="F">F</span>。令两者相等可得分界时刻 <span class="math" data-tex="F-B">F-B</span>。在线策略只要看表，到了分界还没车就离开。计算竞争比时按到车是否超过阈值分别讨论。</p></section>
-<section class="solution" id="q1105-solution"><h4>解答</h4><div id="q1105-try"></div><p>恰好第 20 分钟来车，等车再坐总计 30 分钟。晚一分钟来，策略已开始步行，实际是先等 20 再走 30。离线的人知道会迟到，出站就走，只花 30。这两例能核对等号和最坏比。</p>
-<h5>核对刚才那一步</h5>
-<p>已等 20 再走 30，共 50 分钟。事后立刻走只需 30。把等过的时间删掉会错误地把这次决策当成最优。</p>
-<div class="written" id="q1105-exam"><h5>卷面参考答案</h5><p>设到车时间为 <span class="math" data-tex="t">t</span>。知道 <span class="math" data-tex="t">t</span> 的人会花 <span class="math" data-tex="\min (t+10,30)">\min (t+10,30)</span>。当 <span class="math" data-tex="t\le 20">t\le 20</span> 时等到车再坐，总用时 <span class="math" data-tex="t+10">t+10</span>，正好最优。当 <span class="math" data-tex="t&gt;20">t&gt;20</span> 时已等 20 分钟再走 30 分钟，花 <strong>50</strong>，离线只花 30。故最坏竞争比为 <strong><span class="math" data-tex="5/3">5/3</span></strong>。</p>
-<p>一般 <span class="math" data-tex="B&lt;F">B&lt;F</span> 时等待阈值 <span class="math" data-tex="F-B">F-B</span> 对应最坏比 <span class="math" data-tex="\frac{2F-B}{F}">\frac{2F-B}{F}</span>。若第 21 分钟车才来，在线仍需 50 分钟，不能忽略已经花去的等待时间。决策只需 <span class="math" data-tex="O(1)">O(1)</span> 空间。</p></div></section>
-<details class="answer" id="q1105-program"><summary>完整 C++17 程序与运行结果</summary><p>前提是步行耗时 <span class="math" data-tex="F">F</span> 大于车程 <span class="math" data-tex="B">B</span>。到车时间 <span class="math" data-tex="t">t</span> 用于复盘，在线时只需等到 <span class="math" data-tex="F-B">F-B</span>。</p>
-<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
-<pre>for (double t : {20., 21.}) {
-        auto [online, offline] = waitBus(t);
-        cout &lt;&lt; online &lt;&lt; " " &lt;&lt; offline &lt;&lt; endl;
-    }</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;algorithm&gt;
-#include &lt;iostream&gt;
-#include &lt;utility&gt;
-
-using namespace std;
-
-pair&lt;double, double&gt; waitBus(double t, double B = 10, double F = 30) {
-    double threshold = F - B;
-    return {t &lt;= threshold ? t + B : threshold + F, min(t + B, F)};
-}
-
-int main() {
-    for (double t : {20., 21.}) {
-        auto [online, offline] = waitBus(t);
-        cout &lt;&lt; online &lt;&lt; " " &lt;&lt; offline &lt;&lt; endl;
-    }
-    return 0;
-}
-</code></pre><h5>运行结果</h5><pre>30 30
-50 30
-</pre></details>
-<details class="transfer" id="q1105-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>最多等待 20 分钟，没等到就步行 30 分钟。车在第 21 分钟到，已经出发步行且不能折返。实际总用时是多少？</strong><div class="line"><button data-choice="1">50 分钟</button><button data-choice="0">31 分钟</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>前 20 分钟是已经花掉的时间，再步行 30 分钟才到。31 分钟是假设继续等待并坐车 10 分钟的另一种做法。</p>
-</div></div></details>
-</div></article><article class="problem" id="q1102" data-q="1102">
-<div class="q-src">原题 11-02　·　课件练习　·　课件 11 第 13–16 页 · MSC 第 1 段 20:00–39:00</div><div class="task statement" id="q1102-task"><h3><span>题目 4</span>不知道围栏缺口在哪边时如何寻找</h3><p>从长栅栏上的原点出发，唯一缺口在未知方向，距离 <span class="math" data-tex="D\ge d&gt;0">D\ge d&gt;0</span>。只能沿栅栏行走，找到即停。给在线策略并证明竞争比。</p></div><div class="think task"><b>先想一步</b><p>依次向右 1、左 2 后回到原点，两次失败花了多少路程？</p>
-</div>
-<div class="workings">
-<section class="analysis" id="q1102-analysis"><h4>题目分析</h4><p>在线搜索不知道目标在哪个方向，离线最优则能直接沿正确方向走到目标。竞争比衡量在线策略比这段必走距离多走了多少。</p><p>方向轮流变，探测距离每次翻倍。</p><p>交替探测能照顾左右两侧，每次把半径加倍能控制此前失败的总路程。失败的一轮要走出去再回来，成功那轮到缺口就停。估计目标距离下界时要看上一次往同一侧走了多远。</p></section>
-<section class="solution" id="q1102-solution"><h4>解答</h4><div id="q1102-try"></div><p>若 <span class="math" data-tex="d=1">d=1</span>、缺口在左侧 3，依次向右 1、左 2、右 4 都失败，最后向左走 3 就到。实际走 <span class="math" data-tex="2+4+8+3=17">2+4+8+3=17</span>。最后计划探到 8，但并未走满，也不必回原点。</p>
-<h5>核对刚才那一步</h5>
-<p>每次都要往返，共 6。最后成功那一轮只走到缺口即可。下界要看上一次同方向的距离，不能照搬上一轮反方向的长度。</p>
-<div class="written" id="q1102-exam"><h5>卷面参考答案</h5><p>向右走 <span class="math" data-tex="d">d</span>，未遇缺口则回原点。随后依次向左 <span class="math" data-tex="2d">2d</span>、右 <span class="math" data-tex="4d">4d</span>、左 <span class="math" data-tex="8d\ldots \ldots ">8d\ldots \ldots </span>每次失败都回来。若第 <span class="math" data-tex="i">i</span> 轮找到（从 0 数），总距离为 <span class="math" data-tex="2d(2^{i}-1)+D">2d(2^{i}-1)+D</span>。</p>
-<p><span class="math" data-tex="i\ge 2">i\ge 2</span> 时上次同方向探测失败，所以 <span class="math" data-tex="D&gt;2^{i-2}d">D&gt;2^{i-2}d</span>。代入总路程小于 <span class="math" data-tex="8D+D=9D">8D+D=9D</span>。前两轮分别花 <span class="math" data-tex="D">D</span> 或 <span class="math" data-tex="2d+D\le 3D">2d+D\le 3D</span>。离线最短为 <span class="math" data-tex="D">D</span>，故策略 <strong>9 竞争</strong>。</p>
-<p>例如 <span class="math" data-tex="d=1">d=1</span>、缺口在右边 5，前四轮往返花 <span class="math" data-tex="2+4+8+16">2+4+8+16</span>，最后右走 5，总计 35。若目标刚超过很远的同向旧端点，比值趋近 9。探测轮数 <span class="math" data-tex="O(1+\log (D/d))">O(1+\log (D/d))</span>，必须区分轮数和总行程。</p></div></section>
-<details class="answer" id="q1102-program"><summary>完整 C++17 程序与运行结果</summary><p>模拟在线行走。<span class="math" data-tex="\mathrm{probe}(x)">\mathrm{probe}(x)</span> 表示从原点走向有符号位置 <span class="math" data-tex="x">x</span>，途中遇到缺口就返回其距离，否则返回 nullopt。决策只用已经走过的轮次。</p>
-<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
-<pre>auto probe = [](double x) -&gt; optional&lt;double&gt; {
-        if (x &lt;= -3) return 3;
-        return nullopt;
-    };
-    cout &lt;&lt; cowSearch(1, probe) &lt;&lt; endl;</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;cmath&gt;
-#include &lt;cstdlib&gt;
-#include &lt;functional&gt;
-#include &lt;iostream&gt;
-#include &lt;optional&gt;
-
-using namespace std;
-
-double cowSearch(double d, function&lt;optional&lt;double&gt;(double)&gt; probe) {
-    double total = 0;
-    for (double x = d;; x *= -2) {
-        if (auto hit = probe(x)) return total + *hit;
-        total += 2 * abs(x);
-    }
-}
-
-int main() {
-    auto probe = [](double x) -&gt; optional&lt;double&gt; {
-        if (x &lt;= -3) return 3;
-        return nullopt;
-    };
-    cout &lt;&lt; cowSearch(1, probe) &lt;&lt; endl;
-    return 0;
-}
-</code></pre><h5>运行结果</h5><pre>17
-</pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>cowSearch(1, [](double x)-&gt;optional&lt;double&gt;{if(x&lt;=-3)return 3;return nullopt;}) == 17</pre></details>
-<details class="transfer" id="q1102-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>先向右找 1 米，无果后返回，再向左找 2 米。缺口在左侧 1.5 米处，实际走了多远？</strong><div class="line"><button data-choice="0">5 米</button><button data-choice="1">3.5 米</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>右边往返花了 2 米，左边一到 1.5 米就停。最后一轮找到目标后，无需走满半径或返回。</p>
-</div></div></details>
-</div></article><article class="problem" id="q1101" data-q="1101">
-<div class="q-src">原题 11-01　·　课件练习　·　课件 11 第 5–12 页 · MSC 第 1 段 04:00–20:00</div><div class="task statement" id="q1101-task"><h3><span>题目 5</span>秘书问题与摘到最大麦穗的概率</h3><p><span class="math" data-tex="n">n</span> 颗大小互异的麦穗随机排列，只能顺序观察，错过不能回头。先观察前 <span class="math" data-tex="r-1">r-1</span> 颗，从第 <span class="math" data-tex="r">r</span> 颗开始摘第一颗超过观察纪录的麦穗。求成功率和大规模下的最佳阈值。</p></div><div class="think task"><b>先想一步</b><p>最大全场第 <span class="math" data-tex="i">i</span> 位才来，前 <span class="math" data-tex="i-1">i-1</span> 位的最高值必须在哪里才能避免提前选择？</p>
+<section class="part problems"><h2 class="major" id="practice"><span>03</span>习题详解</h2><div class="problem-options noPrint"><span>共 7 题，按知识点排列</span><button id="test-mode" type="button" aria-pressed="false">只看题目</button></div><article class="problem" id="q1101" data-q="1101">
+<div class="q-src">原题 11-01　·　课件练习　·　课件 11 第 5–12 页 · MSC 第 1 段 04:00–20:00</div><div class="task statement" id="q1101-task"><h3><span>题目 01</span>秘书问题与摘到最大麦穗的概率</h3><p><span class="math" data-tex="n">n</span> 颗大小互异的麦穗随机排列，只能顺序观察，错过不能回头。先观察前 <span class="math" data-tex="r-1">r-1</span> 颗，从第 <span class="math" data-tex="r">r</span> 颗开始摘第一颗超过观察纪录的麦穗。求成功率和大规模下的最佳阈值。</p></div><div class="think task"><b>先想一步</b><p>最大全场第 <span class="math" data-tex="i">i</span> 位才来，前 <span class="math" data-tex="i-1">i-1</span> 位的最高值必须在哪里才能避免提前选择？</p>
 </div>
 <div class="workings">
 <section class="analysis" id="q1101-analysis"><h4>题目分析</h4><p>秘书问题是在随机到达、拒绝后不可反悔的条件下，最大化选中全局最佳对象的概率。前一段样本用于建立比较标准。</p><p>成功需要全局最大值落在观察期之后，且它前面的纪录保持者落在观察期内。</p><p>设先观察 <span class="math" data-tex="k">k</span> 个。若最大值在观察期内，必然错过。若它在之后的第 <span class="math" data-tex="i">i</span> 位，要等到它出现才出手，前 <span class="math" data-tex="i-1">i-1</span> 个中的最大值就必须已经在观察期出现，否则中途会有人先打破纪录。</p></section>
@@ -420,8 +269,159 @@ int main() {
 </pre></details>
 <details class="transfer" id="q1101-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>先观察前两人，以后录用首位超过观察期最高分的人。分数依次为 3、5、6、9，最后选中谁？</strong><div class="line"><button data-choice="1">6</button><button data-choice="0">9</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>前两人把门槛定为 5。第 3 人得 6，已经满足规则，决策在此结束。事先看不到后面还会出现 9。</p>
 </div></div></details>
+</div></article><article class="problem" id="q1102" data-q="1102">
+<div class="q-src">原题 11-02　·　课件练习　·　课件 11 第 13–16 页 · MSC 第 1 段 20:00–39:00</div><div class="task statement" id="q1102-task"><h3><span>题目 02</span>不知道围栏缺口在哪边时如何寻找</h3><p>从长栅栏上的原点出发，唯一缺口在未知方向，距离 <span class="math" data-tex="D\ge d&gt;0">D\ge d&gt;0</span>。只能沿栅栏行走，找到即停。给在线策略并证明竞争比。</p></div><div class="think task"><b>先想一步</b><p>依次向右 1、左 2 后回到原点，两次失败花了多少路程？</p>
+</div>
+<div class="workings">
+<section class="analysis" id="q1102-analysis"><h4>题目分析</h4><p>在线搜索不知道目标在哪个方向，离线最优则能直接沿正确方向走到目标。竞争比衡量在线策略比这段必走距离多走了多少。</p><p>方向轮流变，探测距离每次翻倍。</p><p>交替探测能照顾左右两侧，每次把半径加倍能控制此前失败的总路程。失败的一轮要走出去再回来，成功那轮到缺口就停。估计目标距离下界时要看上一次往同一侧走了多远。</p></section>
+<section class="solution" id="q1102-solution"><h4>解答</h4><div id="q1102-try"></div><p>若 <span class="math" data-tex="d=1">d=1</span>、缺口在左侧 3，依次向右 1、左 2、右 4 都失败，最后向左走 3 就到。实际走 <span class="math" data-tex="2+4+8+3=17">2+4+8+3=17</span>。最后计划探到 8，但并未走满，也不必回原点。</p>
+<h5>核对刚才那一步</h5>
+<p>每次都要往返，共 6。最后成功那一轮只走到缺口即可。下界要看上一次同方向的距离，不能照搬上一轮反方向的长度。</p>
+<div class="written" id="q1102-exam"><h5>卷面参考答案</h5><p>向右走 <span class="math" data-tex="d">d</span>，未遇缺口则回原点。随后依次向左 <span class="math" data-tex="2d">2d</span>、右 <span class="math" data-tex="4d">4d</span>、左 <span class="math" data-tex="8d\ldots \ldots ">8d\ldots \ldots </span>每次失败都回来。若第 <span class="math" data-tex="i">i</span> 轮找到（从 0 数），总距离为 <span class="math" data-tex="2d(2^{i}-1)+D">2d(2^{i}-1)+D</span>。</p>
+<p><span class="math" data-tex="i\ge 2">i\ge 2</span> 时上次同方向探测失败，所以 <span class="math" data-tex="D&gt;2^{i-2}d">D&gt;2^{i-2}d</span>。代入总路程小于 <span class="math" data-tex="8D+D=9D">8D+D=9D</span>。前两轮分别花 <span class="math" data-tex="D">D</span> 或 <span class="math" data-tex="2d+D\le 3D">2d+D\le 3D</span>。离线最短为 <span class="math" data-tex="D">D</span>，故策略 <strong>9 竞争</strong>。</p>
+<p>例如 <span class="math" data-tex="d=1">d=1</span>、缺口在右边 5，前四轮往返花 <span class="math" data-tex="2+4+8+16">2+4+8+16</span>，最后右走 5，总计 35。若目标刚超过很远的同向旧端点，比值趋近 9。探测轮数 <span class="math" data-tex="O(1+\log (D/d))">O(1+\log (D/d))</span>，必须区分轮数和总行程。</p></div></section>
+<details class="answer" id="q1102-program"><summary>完整 C++17 程序与运行结果</summary><p>模拟在线行走。<span class="math" data-tex="\mathrm{probe}(x)">\mathrm{probe}(x)</span> 表示从原点走向有符号位置 <span class="math" data-tex="x">x</span>，途中遇到缺口就返回其距离，否则返回 nullopt。决策只用已经走过的轮次。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>auto probe = [](double x) -&gt; optional&lt;double&gt; {
+        if (x &lt;= -3) return 3;
+        return nullopt;
+    };
+    cout &lt;&lt; cowSearch(1, probe) &lt;&lt; endl;</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;cmath&gt;
+#include &lt;cstdlib&gt;
+#include &lt;functional&gt;
+#include &lt;iostream&gt;
+#include &lt;optional&gt;
+
+using namespace std;
+
+double cowSearch(double d, function&lt;optional&lt;double&gt;(double)&gt; probe) {
+    double total = 0;
+    for (double x = d;; x *= -2) {
+        if (auto hit = probe(x)) return total + *hit;
+        total += 2 * abs(x);
+    }
+}
+
+int main() {
+    auto probe = [](double x) -&gt; optional&lt;double&gt; {
+        if (x &lt;= -3) return 3;
+        return nullopt;
+    };
+    cout &lt;&lt; cowSearch(1, probe) &lt;&lt; endl;
+    return 0;
+}
+</code></pre><h5>运行结果</h5><pre>17
+</pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>cowSearch(1, [](double x)-&gt;optional&lt;double&gt;{if(x&lt;=-3)return 3;return nullopt;}) == 17</pre></details>
+<details class="transfer" id="q1102-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>先向右找 1 米，无果后返回，再向左找 2 米。缺口在左侧 1.5 米处，实际走了多远？</strong><div class="line"><button data-choice="0">5 米</button><button data-choice="1">3.5 米</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>右边往返花了 2 米，左边一到 1.5 米就停。最后一轮找到目标后，无需走满半径或返回。</p>
+</div></div></details>
+</div></article><article class="problem" id="q1103" data-q="1103">
+<div class="q-src">原题 11-03　·　课件练习　·　课件 11 第 17–22 页 · MSC 第 1 段 20:00–39:00</div><div class="task statement" id="q1103-task"><h3><span>题目 03</span>不知道雪何时融化时租还是买</h3><p>每天租金 1，买价为正整数 <span class="math" data-tex="T">T</span>，总滑雪天数 <span class="math" data-tex="L">L</span> 未知。分析先租 <span class="math" data-tex="T">T</span> 天、若还继续就在第 <span class="math" data-tex="T+1">T+1</span> 天购买的竞争比。</p></div><div class="think task"><b>先想一步</b><p>令购买价为 5，分别算只滑 5 天和刚好滑到第 6 天的费用。</p>
+</div>
+<div class="workings">
+<section class="analysis" id="q1103-analysis"><h4>题目分析</h4><p>租买问题的关键在于停止时间未知。知道总天数的人可在从头购买和一直租用之间取总费用较低的一项。</p><p>对手提前知道会滑几天，因此先写离线成本 <span class="math" data-tex="\min (L,T)">\min (L,T)</span>。</p><p>先把离线成本写成 <span class="math" data-tex="\min (L,T)">\min (L,T)</span>。在线策略以已付租金达到买价作为阈值，只有再来一天才实际购买。分析时按购买是否发生分段，已经付出的租金不能退回。</p></section>
+<section class="solution" id="q1103-solution"><h4>解答</h4><div id="q1103-try"></div><p><span class="math" data-tex="T=5">T=5</span> 时，第 5 天结束只花 5。第 6 天一来立刻购买，还要再花 5。之后滑多久费用都不再增加。最容易算错的是把“租满五天后买”当成“第五天一开始买”。</p>
+<h5>核对刚才那一步</h5>
+<p>按先租满五天的规则，前者花 5，后者花 10，离线都只花 5。第六天应买而不再交当天租金。</p>
+<div class="written" id="q1103-exam"><h5>卷面参考答案</h5><p><span class="math" data-tex="L\le T">L\le T</span> 时花 <span class="math" data-tex="L">L</span>，与最优相同。<span class="math" data-tex="L&gt;T">L&gt;T</span> 时花 <span class="math" data-tex="T+T=2T">T+T=2T</span>，离线直接买只花 <span class="math" data-tex="T">T</span>，故最坏比为 <strong>2</strong>。例如 <span class="math" data-tex="T=5">T=5</span>，滑 4 天花 4，滑 6 天花 10，离线分别花 4、5。</p>
+<p>第 <span class="math" data-tex="T">T</span> 天就买是另一种阈值，先租 <span class="math" data-tex="T-1">T-1</span> 天再买，最坏成本 <span class="math" data-tex="2T-1">2T-1</span>，比值 <span class="math" data-tex="2-1/T">2-1/T</span>。答题时把买入日和证明对应起来。每天 <span class="math" data-tex="O(1)">O(1)</span> 时间与空间。</p></div></section>
+<details class="answer" id="q1103-program"><summary>完整 C++17 程序与运行结果</summary><p>实际天数 <span class="math" data-tex="L">L</span> 仅用来模拟停止时刻。返回 (策略成本,离线最优成本)，买入发生在第 <span class="math" data-tex="T+1">T+1</span> 天。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>auto [online, offline] = skiRental(6, 5);
+    cout &lt;&lt; online &lt;&lt; " " &lt;&lt; offline &lt;&lt; endl;</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;algorithm&gt;
+#include &lt;iostream&gt;
+#include &lt;utility&gt;
+
+using namespace std;
+using ll = long long;
+
+pair&lt;ll, ll&gt; skiRental(ll L, ll T) { return {L &lt;= T ? L : 2 * T, min(L, T)}; }
+
+int main() {
+    auto [online, offline] = skiRental(6, 5);
+    cout &lt;&lt; online &lt;&lt; " " &lt;&lt; offline &lt;&lt; endl;
+    return 0;
+}
+</code></pre><h5>运行结果</h5><pre>10 5
+</pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>skiRental(6, 5) == make_pair(10LL, 5LL)</pre></details>
+<details class="transfer" id="q1103-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>每天租金 1，买价 5。规定先租足 5 天，还要使用才买。只用 5 天共付多少？</strong><div class="line"><button data-choice="1">5</button><button data-choice="0">10</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>第 5 天结束时没有第 6 次需求，尚未触发购买。若多用一天，费用才会从 5 跳到 10。</p>
+</div></div></details>
+</div></article><article class="problem" id="q1104" data-q="1104">
+<div class="q-src">原题 11-04　·　课件练习　·　课件 11 第 23 页</div><div class="task statement" id="q1104-task"><h3><span>题目 04</span>多家商店的租买策略</h3><p>各店租价和买价不同，怎样决定去哪家、何时买？</p></div><div class="think task"><b>先想一步</b><p>一家租得便宜、另一家买得便宜，两笔最低价总能自由拼起来吗？</p>
+</div>
+<div class="workings">
+<section class="analysis" id="q1104-analysis"><h4>题目分析</h4><p>多商店租买增加了一个约束问题，租赁和购买能否分别在不同商店完成。只有允许自由切换时，两次最低价选择才可以独立进行。</p><p>若换店免费，任何更贵的租赁日都可换成最低日租，购买也可换成最低买价。</p><p>若换店免费，任何更贵的租赁日都可换成最低日租，购买也可换成最低买价。将最低买价除以最低日租并向下取整，就得到租满多少天后再买的策略。</p></section>
+<section class="solution" id="q1104-solution"><h4>解答</h4><div id="q1104-try"></div><p>两店日租分别 2、5，买价 20、9。先在第一店租四天花 8，第五天仍有需要就去第二店买，总计 17。若规定必须同店交易，<span class="math" data-tex="8+9">8+9</span> 这个方案就不合法，不能直接套用。</p>
+<h5>核对刚才那一步</h5>
+<p>若开始即固定商店就不能混用。先确定是否允许转店，再单独写长短两种输入下的离线下界和策略成本。</p>
+<div class="written" id="q1104-exam"><h5>卷面参考答案</h5><p>原页将此作为开放问题。若每天可自由换店且无手续费，就分别找最低日租金 <span class="math" data-tex="a">a</span> 和最低购买价 <span class="math" data-tex="b">b</span>。先租 <span class="math" data-tex="\lfloor b/a\rfloor ">\lfloor b/a\rfloor </span> 天，再向买价最低的店买。早停时付 La，继续时花费不超过 <span class="math" data-tex="2b">2b</span>，而离线成本为 <span class="math" data-tex="\min (La,b)">\min (La,b)</span>。找两种价格 O(店数)。若必须从开始固定同一家店，两种最低价不能混用，需把选店也作为决策。</p></div></section>
+<details class="answer" id="q1104-program"><summary>完整 C++17 程序与运行结果</summary><p>允许无手续费换店，所有价格均为正整数。返回 (租赁店下标,购买店下标,购买日)，若该日未到就结束则不买。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>auto [rent, buy, day] = shops({2, 5}, {20, 9});
+    cout &lt;&lt; rent &lt;&lt; " " &lt;&lt; buy &lt;&lt; " " &lt;&lt; day &lt;&lt; endl;</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;algorithm&gt;
+#include &lt;iostream&gt;
+#include &lt;iterator&gt;
+#include &lt;tuple&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+using ll = long long;
+using vl = vector&lt;ll&gt;;
+
+tuple&lt;int, int, ll&gt; shops(const vl&amp; rent, const vl&amp; buy) {
+    int x = min_element(rent.begin(), rent.end()) - rent.begin(),
+        y = min_element(buy.begin(), buy.end()) - buy.begin();
+    return {x, y, buy[y] / rent[x] + 1};
+}
+
+int main() {
+    auto [rent, buy, day] = shops({2, 5}, {20, 9});
+    cout &lt;&lt; rent &lt;&lt; " " &lt;&lt; buy &lt;&lt; " " &lt;&lt; day &lt;&lt; endl;
+    return 0;
+}
+</code></pre><h5>运行结果</h5><pre>0 1 5
+</pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>get&lt;2&gt;(shops({2, 5}, {20, 9})) == 5</pre></details>
+<details class="transfer" id="q1104-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>甲店租金低，乙店买价低。签约后不得换店，能直接采用甲的租金和乙的买价算总费用吗？</strong><div class="line"><button data-choice="0">能</button><button data-choice="1">不能</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>这个组合需要中途换店。先列出允许的操作，再比较固定在各家店内的可行策略，否则纸面的低价可能无法实现。</p>
+</div></div></details>
+</div></article><article class="problem" id="q1105" data-q="1105">
+<div class="q-src">原题 11-05　·　课件练习　·　课件 11 第 24–26 页 · MSC 第 1 段 20:00–39:00</div><div class="task statement" id="q1105-task"><h3><span>题目 05</span>从地铁站回宿舍该等车还是走路</h3><p>接驳车车程 <span class="math" data-tex="B=10">B=10</span> 分钟，步行 <span class="math" data-tex="F=30">F=30</span> 分钟。车到站时间未知。分析最多等 20 分钟的策略。</p></div><div class="think task"><b>先想一步</b><p>车在第 21 分钟才到，最多等 20 分钟的人何时到达？</p>
+</div>
+<div class="workings">
+<section class="analysis" id="q1105-analysis"><h4>题目分析</h4><p>等车问题比较的是从现在起到达宿舍的总时间。即使最后决定步行，已经等待的时间仍然计入成本。</p><p>到车等待时间加车程等于步行时间时，恰好达到离线分界。</p><p>若预先知道到车时间 <span class="math" data-tex="t">t</span>，坐车需 <span class="math" data-tex="t+B">t+B</span>，步行需 <span class="math" data-tex="F">F</span>。令两者相等可得分界时刻 <span class="math" data-tex="F-B">F-B</span>。在线策略只要看表，到了分界还没车就离开。计算竞争比时按到车是否超过阈值分别讨论。</p></section>
+<section class="solution" id="q1105-solution"><h4>解答</h4><div id="q1105-try"></div><p>恰好第 20 分钟来车，等车再坐总计 30 分钟。晚一分钟来，策略已开始步行，实际是先等 20 再走 30。离线的人知道会迟到，出站就走，只花 30。这两例能核对等号和最坏比。</p>
+<h5>核对刚才那一步</h5>
+<p>已等 20 再走 30，共 50 分钟。事后立刻走只需 30。把等过的时间删掉会错误地把这次决策当成最优。</p>
+<div class="written" id="q1105-exam"><h5>卷面参考答案</h5><p>设到车时间为 <span class="math" data-tex="t">t</span>。知道 <span class="math" data-tex="t">t</span> 的人会花 <span class="math" data-tex="\min (t+10,30)">\min (t+10,30)</span>。当 <span class="math" data-tex="t\le 20">t\le 20</span> 时等到车再坐，总用时 <span class="math" data-tex="t+10">t+10</span>，正好最优。当 <span class="math" data-tex="t&gt;20">t&gt;20</span> 时已等 20 分钟再走 30 分钟，花 <strong>50</strong>，离线只花 30。故最坏竞争比为 <strong><span class="math" data-tex="5/3">5/3</span></strong>。</p>
+<p>一般 <span class="math" data-tex="B&lt;F">B&lt;F</span> 时等待阈值 <span class="math" data-tex="F-B">F-B</span> 对应最坏比 <span class="math" data-tex="\frac{2F-B}{F}">\frac{2F-B}{F}</span>。若第 21 分钟车才来，在线仍需 50 分钟，不能忽略已经花去的等待时间。决策只需 <span class="math" data-tex="O(1)">O(1)</span> 空间。</p></div></section>
+<details class="answer" id="q1105-program"><summary>完整 C++17 程序与运行结果</summary><p>前提是步行耗时 <span class="math" data-tex="F">F</span> 大于车程 <span class="math" data-tex="B">B</span>。到车时间 <span class="math" data-tex="t">t</span> 用于复盘，在线时只需等到 <span class="math" data-tex="F-B">F-B</span>。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>for (double t : {20., 21.}) {
+        auto [online, offline] = waitBus(t);
+        cout &lt;&lt; online &lt;&lt; " " &lt;&lt; offline &lt;&lt; endl;
+    }</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;algorithm&gt;
+#include &lt;iostream&gt;
+#include &lt;utility&gt;
+
+using namespace std;
+
+pair&lt;double, double&gt; waitBus(double t, double B = 10, double F = 30) {
+    double threshold = F - B;
+    return {t &lt;= threshold ? t + B : threshold + F, min(t + B, F)};
+}
+
+int main() {
+    for (double t : {20., 21.}) {
+        auto [online, offline] = waitBus(t);
+        cout &lt;&lt; online &lt;&lt; " " &lt;&lt; offline &lt;&lt; endl;
+    }
+    return 0;
+}
+</code></pre><h5>运行结果</h5><pre>30 30
+50 30
+</pre></details>
+<details class="transfer" id="q1105-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>最多等待 20 分钟，没等到就步行 30 分钟。车在第 21 分钟到，已经出发步行且不能折返。实际总用时是多少？</strong><div class="line"><button data-choice="1">50 分钟</button><button data-choice="0">31 分钟</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>前 20 分钟是已经花掉的时间，再步行 30 分钟才到。31 分钟是假设继续等待并坐车 10 分钟的另一种做法。</p>
+</div></div></details>
 </div></article><article class="problem" id="q1106" data-q="1106">
-<div class="q-src">原题 11-06　·　课件练习　·　课件 11 第 27–31 页 · MSC 第 1 段 39:00–58:00</div><div class="task statement" id="q1106-task"><h3><span>题目 6</span>容量 3 手推 LRU</h3><p>缓存最初为空，容量 <span class="math" data-tex="k=3">k=3</span>，访问序列 4、3、4、2、3、1、4、2。列出每步结果和缺页次数，说明竞争界。</p></div><div class="think task"><b>先想一步</b><p>访问前三项 4、3、4 后，哪一页最久未用？</p>
+<div class="q-src">原题 11-06　·　课件练习　·　课件 11 第 27–31 页 · MSC 第 1 段 39:00–58:00</div><div class="task statement" id="q1106-task"><h3><span>题目 06</span>容量 3 手推 LRU</h3><p>缓存最初为空，容量 <span class="math" data-tex="k=3">k=3</span>，访问序列 4、3、4、2、3、1、4、2。列出每步结果和缺页次数，说明竞争界。</p></div><div class="think task"><b>先想一步</b><p>访问前三项 4、3、4 后，哪一页最久未用？</p>
 </div>
 <div class="workings">
 <section class="analysis" id="q1106-analysis"><h4>题目分析</h4><p>LRU 根据上一次访问的时间淘汰页面。页面已在缓存中叫命中，缺页时才需要把它从外面调入。</p><p>命中也要刷新最近使用顺序，缺页时才考虑淘汰。</p><p>把缓存写成从最久未访问到最近访问的一行。命中时先把原位置删掉再移到末尾。缺页时若还有空位就直接追加，否则删去最左边一个再追加。只有缺页才增加计数。</p></section>
@@ -555,7 +555,7 @@ int main() {
 <details class="transfer" id="q1106-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>容量为 2，依次访问 <span class="math" data-tex="A">A</span>、<span class="math" data-tex="B">B</span>、<span class="math" data-tex="A">A</span>、<span class="math" data-tex="C">C</span>。按最近最少使用策略，<span class="math" data-tex="C">C</span> 到来时应淘汰谁？</strong><div class="line"><button data-choice="0"><span class="math" data-tex="A">A</span></button><button data-choice="1"><span class="math" data-tex="B">B</span></button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>第 3 次访问使 <span class="math" data-tex="A">A</span> 成为最近使用的页。<span class="math" data-tex="B">B</span> 最后一次使用更早。只看首次装入的顺序会误删 <span class="math" data-tex="A">A</span>。</p>
 </div></div></details>
 </div></article><article class="problem" id="q1107" data-q="1107">
-<div class="q-src">原题 11-07　·　课件练习　·　课件 11 第 28–29 页</div><div class="task statement" id="q1107-task"><h3><span>题目 7</span>构造 LIFO 与 LFU 反例</h3><p>为什么最近装入者先出、驻留期使用次数最少者先出都可能连续缺页？</p></div><div class="think task"><b>先想一步</b><p>让一个已过时页面在前段被频繁访问，之后只访问其他页面，旧页会怎样？</p>
+<div class="q-src">原题 11-07　·　课件练习　·　课件 11 第 28–29 页</div><div class="task statement" id="q1107-task"><h3><span>题目 07</span>构造 LIFO 与 LFU 反例</h3><p>为什么最近装入者先出、驻留期使用次数最少者先出都可能连续缺页？</p></div><div class="think task"><b>先想一步</b><p>让一个已过时页面在前段被频繁访问，之后只访问其他页面，旧页会怎样？</p>
 </div>
 <div class="workings">
 <section class="analysis" id="q1107-analysis"><h4>题目分析</h4><p>LIFO 优先淘汰最后装入的页面，LFU 优先淘汰计数最小的页面。这里 LFU 的次数只从本次装入开始累计。</p><p>构造反例时先让若干过时页面占住缓存，再让两个新热点轮番出现。</p><p>构造反例时先让若干过时页面占住缓存，再让两个新热点轮番出现。若策略一直只肯腾出一个槽，新热点会互相赶走。离线策略可一次腾出两个槽，此后不再需要换入。</p></section>
