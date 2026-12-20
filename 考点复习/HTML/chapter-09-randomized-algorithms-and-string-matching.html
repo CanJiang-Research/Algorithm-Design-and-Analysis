@@ -330,8 +330,17 @@ int main() {
 <section class="solution" id="q0902-solution"><h4>解答</h4><div id="q0902-try"></div><p>随机选主元的快速排序走过的划分过程可以不同，最终仍需给出正确排序。确定性的双机调度也可能只承诺近似比。要回答能否得到最优解，可举随机排列后枚举所有可行方案、保留最好者这一直接例子。</p>
 <h5>核对刚才那一步</h5>
 <p>一次命中只说明可能性。随机算法要分别说明结果是否必对和运行时间如何变化；近似算法还需给出与最优目标值的比较。</p>
-<h5>卷面参考答案</h5><p><strong>判断为真</strong>。两者都常用于降低计算代价，都需要说明可以给出什么保证。随机算法在运行中使用随机选择，可分析出错概率或期望时间，例如随机 Select 返回的秩是准确的。近似算法针对优化问题，关心可行解与最优值的最坏比例，比如双机列表调度的 <span class="math" data-tex="3/2">3/2</span>。近似算法可以完全确定，也可能随机化，两类可以重叠。</p>
-<p><strong>答题要点</strong>　随机性描述做选择的方式，近似比描述结果质量。既随机又近似的算法也存在。</p></div></section>
+<div class="written" id="q0902-exam"><h5>卷面参考答案</h5>
+<p><strong>2015 秋 Q1（7 分）</strong></p>
+<ol>
+<li><strong>定义。</strong> 随机算法在运行中使用随机数决定主元、样本或分支。固定输入后，运行路径、输出或时间成为随机变量；应说明正确性保证以及概率或期望界。近似算法用于优化问题，必须输出可行解，并给出解值与最优值之间的可证明界。</li>
+<li><strong>保证。</strong> Las Vegas 型算法输出总正确、分析期望时间；Monte Carlo 型算法运行时间受控，但可能以限定概率出错。近似算法通常用最坏情况下的解质量界。最优值为正时，最小化取 <code>A / OPT</code>，最大化取 <code>OPT / A</code>；按此约定比值至少为 1。</li>
+<li><strong>相同点。</strong> 两者都可以控制计算代价，都需要写清适用条件和保证。随机算法要交代错误概率或期望开销；近似算法要交代对所有输入成立的质量界。</li>
+<li><strong>不同点与交叉。</strong> “随机”说明算法怎样作选择，“近似”说明输出离最优解多远，二者是不同维度。确定性的双机列表调度是 <span class="math" data-tex="3/2">3/2</span> 近似；随机 Select 的主元虽随机，但返回第 <span class="math" data-tex="k">k</span> 小元素始终精确，期望时间 <span class="math" data-tex="O(n)">O(n)</span>、最坏时间 <span class="math" data-tex="O(n^2)">O(n^2)</span>。随机舍入等方法也可能同时带有随机性和近似保证。</li>
+<li><strong>“随机算法可能得到最优解”：真。</strong> 有限可行解可按随机顺序枚举、逐一计算目标值并保留最好解，最终必得到最优解（可能需要指数时间）。若只抽查部分候选，可能碰巧抽中最优解，却不能保证每次都最优。</li>
+</ol>
+<p><strong>2019 南京 Q1e（2 分）</strong>　<strong>真。</strong> 随机性描述内部选择，不限制解只能近似。随机算法可以精确求最优；若只抽样部分候选，则不能保证每次都得到最优。</p>
+<p><strong>答题要点</strong>　把随机选择、正确性/运行时间保证、优化解质量分开定义；“可能最优”不等于“必然最优”。</p></div></section>
 
 <details class="transfer" id="q0902-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>某算法每次都按固定顺序计算，保证答案代价不超过最优代价的两倍。它一定是随机算法吗？</strong><div class="line"><button data-choice="1">不一定</button><button data-choice="0">一定</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>两倍的承诺描述输出质量。有没有用随机数描述的是算法如何作选择。确定性的算法也可以有近似保证。</p>
 </div></div></details>
