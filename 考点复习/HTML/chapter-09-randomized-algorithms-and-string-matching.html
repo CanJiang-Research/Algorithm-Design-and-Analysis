@@ -231,121 +231,8 @@
 <p>Read the course concepts first. Move from a short warm-up to the core method, then try the proof-heavy and extension problems. Attempt each question before opening its analysis.</p>
 <div class="route-grid"><article class="route-stage"><h3>Foundation / 入门</h3><ul><li><a href="#q0901">01 四类随机算法与随机 Select</a></li><li><a href="#q0902">02 随机算法和近似算法有什么异同</a></li><li><a href="#q0903">03 等概率抽两个物体</a></li></ul></article><article class="route-stage"><h3>Core practice / 核心</h3><ul><li><a href="#q0904">04 估计 π 和定积分</a></li><li><a href="#q0906">06 用快速模幂检验 561 的素性</a></li><li><a href="#q0907">07 手算 KMP 的 next 表</a></li></ul></article><article class="route-stage"><h3>Advanced / 提高</h3><ul><li><a href="#q0905">05 随机点能证明函数恒为零吗</a></li><li><a href="#q0908">08 用随机指纹比较长串并寻找子串</a></li></ul></article><article class="route-stage"><h3>Extension / 拓展</h3><ul><li><a href="#q0909">09 用随机化加速平面最近点对</a></li></ul></article></div>
 </section>
-<section class="part problems"><h2 class="major" id="practice"><span>03</span>习题详解</h2><div class="problem-options noPrint"><span>共 9 题，按知识点排列</span><button id="test-mode" type="button" aria-pressed="false">只看题目</button></div><article class="problem" id="q0902" data-q="0902">
-<div class="q-src">原题 09-02　·　历年试题 · 按原意重述　·　2015 秋 Q1 · 7 分 · 2019 南京 Q1e · 2 分</div><div class="task statement" id="q0902-task"><h3><span>题目 1</span>随机算法和近似算法有什么异同</h3><p>比较随机算法和近似算法，并判断“随机算法可能得到最优解”。</p>
-<p><strong>原题要求</strong>　2015 秋问相同点与不同点，2019 南京判断随机算法能否得到最优解。</p></div><div class="think task"><b>先想一步</b><p>一次随机运行恰好返回最优解，能证明算法每次都最优吗？</p>
-</div>
-<div class="workings">
-<section class="analysis" id="q0902-analysis"><h4>题目分析</h4><p>随机性描述算法如何作出选择。近似保证衡量可行解离最优值有多远。两者是独立的分析维度。</p><p>分开问两个问题。</p><p>分开问两个问题。一是固定输入反复执行时，路径或结果是否会随随机选择变化。二是输出必须精确，还是只需满足某个与最优值相关的界。前者用概率和期望描述，后者用近似比描述。</p></section>
-<section class="solution" id="q0902-solution"><h4>解答</h4><div id="q0902-try"></div><p>随机选主元的快速排序走过的划分过程可以不同，最终仍需给出正确排序。确定性的双机调度也可能只承诺近似比。要回答能否得到最优解，可举随机排列后枚举所有可行方案、保留最好者这一直接例子。</p>
-<h5>核对刚才那一步</h5>
-<p>一次命中只说明可能性。随机算法要分别说明结果是否必对和运行时间如何变化；近似算法还需给出与最优目标值的比较。</p>
-<div class="written" id="q0902-exam"><h5>卷面参考答案</h5><p><strong>判断为真</strong>。两者都常用于降低计算代价，都需要说明可以给出什么保证。随机算法在运行中使用随机选择，可分析出错概率或期望时间，例如随机 Select 返回的秩是准确的。近似算法针对优化问题，关心可行解与最优值的最坏比例，比如双机列表调度的 <span class="math" data-tex="3/2">3/2</span>。近似算法可以完全确定，也可能随机化，两类可以重叠。</p>
-<p><strong>答题要点</strong>　随机性描述做选择的方式，近似比描述结果质量。既随机又近似的算法也存在。</p></div></section>
-
-<details class="transfer" id="q0902-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>某算法每次都按固定顺序计算，保证答案代价不超过最优代价的两倍。它一定是随机算法吗？</strong><div class="line"><button data-choice="1">不一定</button><button data-choice="0">一定</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>两倍的承诺描述输出质量。有没有用随机数描述的是算法如何作选择。确定性的算法也可以有近似保证。</p>
-</div></div></details>
-</div></article><article class="problem" id="q0903" data-q="0903">
-<div class="q-src">原题 09-03　·　历年试题 · 按原意重述　·　2019 南京 Q8 · 10 分 · 课件 07 第 9 页</div><div class="task statement" id="q0903-task"><h3><span>题目 2</span>等概率抽两个物体</h3><p>给 <span class="math" data-tex="n">n</span> 个不同物体，计算抽到指定两个物体的概率，给出等概率选出两个不同物体的思路和伪代码。</p>
-<p><strong>原题要求</strong>　明确要求概率分析、算法思想和伪代码。卷面保留下面的伪代码与均匀性证明。</p></div><div class="think task"><b>先想一步</b><p>把三个物品写成甲乙丙，枚举不放回的两个抽取位置。</p>
-</div>
-<div class="workings">
-<section class="analysis" id="q0903-analysis"><h4>题目分析</h4><p>无放回抽样在第一次选定后排除该物体。指定的两个物体如果不分先后，可由两个不同的有序结果产生。</p><p>第二次在剩下的 <span class="math" data-tex="n-1">n-1</span> 个位置中等概率取一个。</p><p>第一次从 <span class="math" data-tex="n">n</span> 个下标均匀抽一个。第二次只从 <span class="math" data-tex="n-1">n-1</span> 个编号中抽，把不小于第一个下标的编号整体后移一位。这个映射无重复、无遗漏，每个剩余物体得到相同概率。</p></section>
-<section class="solution" id="q0903-solution"><h4>解答</h4><div id="q0903-try"></div><p>取四个物体 <span class="math" data-tex="A">A</span>、<span class="math" data-tex="B">B</span>、<span class="math" data-tex="C">C</span>、<span class="math" data-tex="D">D</span>。第一次抽到 <span class="math" data-tex="B">B</span> 时，第二次的三个编号要分别映射到 <span class="math" data-tex="A">A</span>、<span class="math" data-tex="C">C</span>、<span class="math" data-tex="D">D</span>。抽到 <span class="math" data-tex="B">B</span> 再 <span class="math" data-tex="C">C</span> 的概率是 <span class="math" data-tex="1/12">1/12</span>，先 <span class="math" data-tex="C">C</span> 后 <span class="math" data-tex="B">B</span> 也有 <span class="math" data-tex="1/12">1/12</span>。问无序组合时把两项加起来。</p>
-<h5>核对刚才那一步</h5>
-<p>有序的六项中，甲乙与乙甲是同一个无序对。若只计算一个顺序，答案会少一半。抽第二次要排除首次位置。</p>
-<div class="written" id="q0903-exam"><h5>卷面参考答案</h5><p>假设 <span class="math" data-tex="n\ge 2">n\ge 2</span>，随机整数接口在闭区间上均匀且两次调用独立。数组从 1 开始。</p>
-<pre>i = UniformInt(1,n)
-j = UniformInt(1,n−1)
-if j ≥ i: j += 1
-return {A[i],A[j]}</pre>
-<p>映射 <span class="math" data-tex="j">j</span> 跳过 <span class="math" data-tex="i">i</span>，剩余每个位置恰有一个原像。给定有序对的概率是 <span class="math" data-tex="\frac{1}{n(n-1)}">\frac{1}{n(n-1)}</span>，指定无序对有两种次序，故概率为 <strong><span class="math" data-tex="\frac{2}{n(n-1)}">\frac{2}{n(n-1)}</span></strong>。例如 <span class="math" data-tex="n=4">n=4</span> 时 6 对各为 <span class="math" data-tex="1/6">1/6</span>。单个指定物体入选的概率为 <span class="math" data-tex="2/n">2/n</span>。时间、额外空间均 <span class="math" data-tex="O(1)">O(1)</span>。</p></div></section>
-<details class="answer" id="q0903-program"><summary>完整 C++17 程序与运行结果</summary><p>函数返回两个不同下标。生成器从外部传入，多次抽样沿用同一个生成器。</p>
-<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
-<pre>mt19937 rng(42);
-    auto [i, j] = drawTwo(4, rng);
-    cout &lt;&lt; i &lt;&lt; " " &lt;&lt; j &lt;&lt; endl;</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;iostream&gt;
-#include &lt;random&gt;
-#include &lt;stdexcept&gt;
-#include &lt;utility&gt;
-
-using namespace std;
-using pii = pair&lt;int, int&gt;;
-
-pii drawTwo(int n, mt19937&amp; rng) {
-    if (n &lt; 2) throw invalid_argument("n");
-    int i = uniform_int_distribution&lt;int&gt;(0, n - 1)(rng);
-    int j = uniform_int_distribution&lt;int&gt;(0, n - 2)(rng);
-    if (j &gt;= i) ++j;
-    return {i, j};
-}
-
-int main() {
-    mt19937 rng(42);
-    auto [i, j] = drawTwo(4, rng);
-    cout &lt;&lt; i &lt;&lt; " " &lt;&lt; j &lt;&lt; endl;
-    return 0;
-}
-</code></pre><h5>运行结果</h5><pre>2 0
-</pre><div class="note"><p>若示例涉及随机抽取，换种子或标准库后具体样本可能变化。核对样本是否满足范围、数量和不重复等题设条件。</p>
-</div></details>
-<details class="transfer" id="q0903-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>从 4 个人中均匀、不放回地抽 2 人，不计顺序。指定的甲和乙恰好被选中的概率是多少？</strong><div class="line"><button data-choice="0"><span class="math" data-tex="1/12">1/12</span></button><button data-choice="1"><span class="math" data-tex="1/6">1/6</span></button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>先甲后乙的概率为 <span class="math" data-tex="1/12">1/12</span>，先乙后甲同样为 <span class="math" data-tex="1/12">1/12</span>。两种顺序互斥，相加得到 <span class="math" data-tex="1/6">1/6</span>。</p>
-</div></div></details>
-</div></article><article class="problem" id="q0905" data-q="0905">
-<div class="q-src">原题 09-05　·　课件练习　·　课件 07 第 3 页</div><div class="task statement" id="q0905-task"><h3><span>题目 3</span>随机点能证明函数恒为零吗</h3><p>在区域 <span class="math" data-tex="D">D</span> 中抽若干个点，检查复杂函数 <span class="math" data-tex="f">f</span> 是否恒为零。结论有多可靠？</p></div><div class="think task"><b>先想一步</b><p>若非零区域只占百分之一，一次随机抽到零说明什么？</p>
-</div>
-<div class="workings">
-<section class="analysis" id="q0905-analysis"><h4>题目分析</h4><p>恒等于零是对所有输入的断言。一个非零值足以推翻它，有限次零值通常只能说明还没有发现反例。</p><p>若每次独立抽样发现反例的概率至少为 <span class="math" data-tex="p">p</span>，单次漏检概率至多 <span class="math" data-tex="1-p">1-p</span>。</p><p>若每次独立抽样发现反例的概率至少为 <span class="math" data-tex="p">p</span>，单次漏检概率至多 <span class="math" data-tex="1-p">1-p</span>。只有每次都漏掉才会错过非零区域，所以把各次概率相乘。这里 <span class="math" data-tex="p">p</span> 由函数和抽样分布共同决定。</p></section>
-<section class="solution" id="q0905-solution"><h4>解答</h4><div id="q0905-try"></div><p>若非零区域占均匀抽样范围的一成，连续 30 次没发现它的概率至多 <span class="math" data-tex="0.9^{30}">0.9^{30}</span>，约 <span class="math" data-tex="4.24\%">4.24\%</span>。若函数只在某一个点非零，连续均匀分布命中该点的概率为零，重复再多次也无法给出同样保证。</p>
-<h5>核对刚才那一步</h5>
-<p>不能证明恒零。独立抽十次仍有约 0.904 的概率全部漏掉。若异常只在一个孤立点，连续均匀抽样几乎必然看不到。</p>
-<div class="written" id="q0905-exam"><h5>卷面参考答案</h5><p>只要一次取值非零，就已找到反例。若非零区域在抽样分布下的概率至少为 <span class="math" data-tex="p&gt;0">p&gt;0</span>，独立抽 <span class="math" data-tex="n">n</span> 次都没碰到的概率至多 <span class="math" data-tex="(1-p)^{n}">(1-p)^{n}</span>。若没有这个前提，单靠全零样本不能保证恒等，尤其非零集合可能只有一个点。</p>
-<p>函数遇到绝对值超过 eps 的样本就返回它。若 <span class="math" data-tex="\mathrm{eps}&gt;0">\mathrm{eps}&gt;0</span>，检验的事件也相应改成 <span class="math" data-tex="|f(x)|&gt;\mathrm{eps}">|f(x)|&gt;\mathrm{eps}</span>。</p></div></section>
-<details class="answer" id="q0905-program"><summary>完整 C++17 程序与运行结果</summary><p>由 sample 负责按要求在区域中独立取样。找到反例时返回该点，否则返回 nullopt，含义仅为本次未检出。</p>
-<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
-<pre>mt19937 rng(42);
-    uniform_int_distribution&lt;int&gt; draw(-5, 5);
-    auto x =
-        nonzeroWitness(10, [&amp;]() { return draw(rng); }, [](int v) { return v * v; });
-    if (x)
-        cout &lt;&lt; "x = " &lt;&lt; *x &lt;&lt; ", f(x) = " &lt;&lt; *x * *x &lt;&lt; endl;
-    else
-        cout &lt;&lt; "未找到反例" &lt;&lt; endl;</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;cmath&gt;
-#include &lt;cstdlib&gt;
-#include &lt;iostream&gt;
-#include &lt;optional&gt;
-#include &lt;random&gt;
-
-using namespace std;
-
-template &lt;class Sample, class Function&gt;
-auto nonzeroWitness(int n, Sample sample, Function f, double eps = 0)
-    -&gt; optional&lt;decltype(sample())&gt; {
-    for (int i = 0; i &lt; n; i++) {
-        auto x = sample();
-        if (abs(f(x)) &gt; eps) return x;
-    }
-    return nullopt;
-}
-
-int main() {
-    mt19937 rng(42);
-    uniform_int_distribution&lt;int&gt; draw(-5, 5);
-    auto x =
-        nonzeroWitness(10, [&amp;]() { return draw(rng); }, [](int v) { return v * v; });
-    if (x)
-        cout &lt;&lt; "x = " &lt;&lt; *x &lt;&lt; ", f(x) = " &lt;&lt; *x * *x &lt;&lt; endl;
-    else
-        cout &lt;&lt; "未找到反例" &lt;&lt; endl;
-    return 0;
-}
-</code></pre><h5>运行结果</h5><pre>x = 1, f(x) = 1
-</pre><div class="note"><p>若示例涉及随机抽取，换种子或标准库后具体样本可能变化。核对样本是否满足范围、数量和不重复等题设条件。</p>
-</div></details>
-<details class="transfer" id="q0905-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>只知道函数在随机检查的 10 个点都等于零，且没有给出函数类别或次数限制。能断言它处处为零吗？</strong><div class="line"><button data-choice="0">能</button><button data-choice="1">不能</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>可以构造一个多项式，把每个被检查的点都作为根。它通过这 10 次检查，却能在其他点取非零值。</p>
-</div></div></details>
-</div></article><article class="problem" id="q0901" data-q="0901">
-<div class="q-src">原题 09-01　·　历年试题 · 按原意重述　·　2022 人工智能应用 Q6 · 10 分 · 课件 07 第 5–9 页 · 课件 07 第 15–20 页</div><div class="task statement" id="q0901-task"><h3><span>题目 4</span>四类随机算法与随机 Select</h3><p>简述课程中随机算法的分类及特点（4 分），设计找第 <span class="math" data-tex="k">k</span> 小元素的随机算法并分析代价（6 分）。</p>
+<section class="part problems"><h2 class="major" id="practice"><span>03</span>习题详解</h2><div class="problem-options noPrint"><span>共 9 题，按知识点排列</span><button id="test-mode" type="button" aria-pressed="false">只看题目</button></div><article class="problem" id="q0901" data-q="0901">
+<div class="q-src">原题 09-01　·　历年试题 · 按原意重述　·　2022 人工智能应用 Q6 · 10 分 · 课件 07 第 5–9 页 · 课件 07 第 15–20 页</div><div class="task statement" id="q0901-task"><h3><span>题目 01</span>四类随机算法与随机 Select</h3><p>简述课程中随机算法的分类及特点（4 分），设计找第 <span class="math" data-tex="k">k</span> 小元素的随机算法并分析代价（6 分）。</p>
 <p><strong>原题要求</strong>　随机算法分类 4 分。随机选择第 <span class="math" data-tex="k">k</span> 小占 6 分，明确要求用自然语言简述并分析时间。</p></div><div class="think task"><b>先想一步</b><p>长度 5 的数组把主元分出 2 个较小、2 个较大，求第 4 小应递归哪一侧、找第几小？</p>
 </div>
 <div class="workings">
@@ -434,8 +321,68 @@ int main() {
 </div></details>
 <details class="transfer" id="q0901-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>随机选主元寻找第 <span class="math" data-tex="k">k</span> 小，每次都按真实排名保留目标所在的一段。运气差时会发生什么？</strong><div class="line"><button data-choice="0">运行时间固定，答案可能出错</button><button data-choice="1">运行时间可能很长，答案仍正确</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>随机性改变每次保留的区间大小，划分和排名判断仍然准确。如果总选到极端值，区间可能每次只缩小一格。</p>
 </div></div></details>
+</div></article><article class="problem" id="q0902" data-q="0902">
+<div class="q-src">原题 09-02　·　历年试题 · 按原意重述　·　2015 秋 Q1 · 7 分 · 2019 南京 Q1e · 2 分</div><div class="task statement" id="q0902-task"><h3><span>题目 02</span>随机算法和近似算法有什么异同</h3><p>比较随机算法和近似算法，并判断“随机算法可能得到最优解”。</p>
+<p><strong>原题要求</strong>　2015 秋问相同点与不同点，2019 南京判断随机算法能否得到最优解。</p></div><div class="think task"><b>先想一步</b><p>一次随机运行恰好返回最优解，能证明算法每次都最优吗？</p>
+</div>
+<div class="workings">
+<section class="analysis" id="q0902-analysis"><h4>题目分析</h4><p>随机性描述算法如何作出选择。近似保证衡量可行解离最优值有多远。两者是独立的分析维度。</p><p>分开问两个问题。</p><p>分开问两个问题。一是固定输入反复执行时，路径或结果是否会随随机选择变化。二是输出必须精确，还是只需满足某个与最优值相关的界。前者用概率和期望描述，后者用近似比描述。</p></section>
+<section class="solution" id="q0902-solution"><h4>解答</h4><div id="q0902-try"></div><p>随机选主元的快速排序走过的划分过程可以不同，最终仍需给出正确排序。确定性的双机调度也可能只承诺近似比。要回答能否得到最优解，可举随机排列后枚举所有可行方案、保留最好者这一直接例子。</p>
+<h5>核对刚才那一步</h5>
+<p>一次命中只说明可能性。随机算法要分别说明结果是否必对和运行时间如何变化；近似算法还需给出与最优目标值的比较。</p>
+<div class="written" id="q0902-exam"><h5>卷面参考答案</h5><p><strong>判断为真</strong>。两者都常用于降低计算代价，都需要说明可以给出什么保证。随机算法在运行中使用随机选择，可分析出错概率或期望时间，例如随机 Select 返回的秩是准确的。近似算法针对优化问题，关心可行解与最优值的最坏比例，比如双机列表调度的 <span class="math" data-tex="3/2">3/2</span>。近似算法可以完全确定，也可能随机化，两类可以重叠。</p>
+<p><strong>答题要点</strong>　随机性描述做选择的方式，近似比描述结果质量。既随机又近似的算法也存在。</p></div></section>
+
+<details class="transfer" id="q0902-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>某算法每次都按固定顺序计算，保证答案代价不超过最优代价的两倍。它一定是随机算法吗？</strong><div class="line"><button data-choice="1">不一定</button><button data-choice="0">一定</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>两倍的承诺描述输出质量。有没有用随机数描述的是算法如何作选择。确定性的算法也可以有近似保证。</p>
+</div></div></details>
+</div></article><article class="problem" id="q0903" data-q="0903">
+<div class="q-src">原题 09-03　·　历年试题 · 按原意重述　·　2019 南京 Q8 · 10 分 · 课件 07 第 9 页</div><div class="task statement" id="q0903-task"><h3><span>题目 03</span>等概率抽两个物体</h3><p>给 <span class="math" data-tex="n">n</span> 个不同物体，计算抽到指定两个物体的概率，给出等概率选出两个不同物体的思路和伪代码。</p>
+<p><strong>原题要求</strong>　明确要求概率分析、算法思想和伪代码。卷面保留下面的伪代码与均匀性证明。</p></div><div class="think task"><b>先想一步</b><p>把三个物品写成甲乙丙，枚举不放回的两个抽取位置。</p>
+</div>
+<div class="workings">
+<section class="analysis" id="q0903-analysis"><h4>题目分析</h4><p>无放回抽样在第一次选定后排除该物体。指定的两个物体如果不分先后，可由两个不同的有序结果产生。</p><p>第二次在剩下的 <span class="math" data-tex="n-1">n-1</span> 个位置中等概率取一个。</p><p>第一次从 <span class="math" data-tex="n">n</span> 个下标均匀抽一个。第二次只从 <span class="math" data-tex="n-1">n-1</span> 个编号中抽，把不小于第一个下标的编号整体后移一位。这个映射无重复、无遗漏，每个剩余物体得到相同概率。</p></section>
+<section class="solution" id="q0903-solution"><h4>解答</h4><div id="q0903-try"></div><p>取四个物体 <span class="math" data-tex="A">A</span>、<span class="math" data-tex="B">B</span>、<span class="math" data-tex="C">C</span>、<span class="math" data-tex="D">D</span>。第一次抽到 <span class="math" data-tex="B">B</span> 时，第二次的三个编号要分别映射到 <span class="math" data-tex="A">A</span>、<span class="math" data-tex="C">C</span>、<span class="math" data-tex="D">D</span>。抽到 <span class="math" data-tex="B">B</span> 再 <span class="math" data-tex="C">C</span> 的概率是 <span class="math" data-tex="1/12">1/12</span>，先 <span class="math" data-tex="C">C</span> 后 <span class="math" data-tex="B">B</span> 也有 <span class="math" data-tex="1/12">1/12</span>。问无序组合时把两项加起来。</p>
+<h5>核对刚才那一步</h5>
+<p>有序的六项中，甲乙与乙甲是同一个无序对。若只计算一个顺序，答案会少一半。抽第二次要排除首次位置。</p>
+<div class="written" id="q0903-exam"><h5>卷面参考答案</h5><p>假设 <span class="math" data-tex="n\ge 2">n\ge 2</span>，随机整数接口在闭区间上均匀且两次调用独立。数组从 1 开始。</p>
+<pre>i = UniformInt(1,n)
+j = UniformInt(1,n−1)
+if j ≥ i: j += 1
+return {A[i],A[j]}</pre>
+<p>映射 <span class="math" data-tex="j">j</span> 跳过 <span class="math" data-tex="i">i</span>，剩余每个位置恰有一个原像。给定有序对的概率是 <span class="math" data-tex="\frac{1}{n(n-1)}">\frac{1}{n(n-1)}</span>，指定无序对有两种次序，故概率为 <strong><span class="math" data-tex="\frac{2}{n(n-1)}">\frac{2}{n(n-1)}</span></strong>。例如 <span class="math" data-tex="n=4">n=4</span> 时 6 对各为 <span class="math" data-tex="1/6">1/6</span>。单个指定物体入选的概率为 <span class="math" data-tex="2/n">2/n</span>。时间、额外空间均 <span class="math" data-tex="O(1)">O(1)</span>。</p></div></section>
+<details class="answer" id="q0903-program"><summary>完整 C++17 程序与运行结果</summary><p>函数返回两个不同下标。生成器从外部传入，多次抽样沿用同一个生成器。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>mt19937 rng(42);
+    auto [i, j] = drawTwo(4, rng);
+    cout &lt;&lt; i &lt;&lt; " " &lt;&lt; j &lt;&lt; endl;</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;iostream&gt;
+#include &lt;random&gt;
+#include &lt;stdexcept&gt;
+#include &lt;utility&gt;
+
+using namespace std;
+using pii = pair&lt;int, int&gt;;
+
+pii drawTwo(int n, mt19937&amp; rng) {
+    if (n &lt; 2) throw invalid_argument("n");
+    int i = uniform_int_distribution&lt;int&gt;(0, n - 1)(rng);
+    int j = uniform_int_distribution&lt;int&gt;(0, n - 2)(rng);
+    if (j &gt;= i) ++j;
+    return {i, j};
+}
+
+int main() {
+    mt19937 rng(42);
+    auto [i, j] = drawTwo(4, rng);
+    cout &lt;&lt; i &lt;&lt; " " &lt;&lt; j &lt;&lt; endl;
+    return 0;
+}
+</code></pre><h5>运行结果</h5><pre>2 0
+</pre><div class="note"><p>若示例涉及随机抽取，换种子或标准库后具体样本可能变化。核对样本是否满足范围、数量和不重复等题设条件。</p>
+</div></details>
+<details class="transfer" id="q0903-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>从 4 个人中均匀、不放回地抽 2 人，不计顺序。指定的甲和乙恰好被选中的概率是多少？</strong><div class="line"><button data-choice="0"><span class="math" data-tex="1/12">1/12</span></button><button data-choice="1"><span class="math" data-tex="1/6">1/6</span></button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>先甲后乙的概率为 <span class="math" data-tex="1/12">1/12</span>，先乙后甲同样为 <span class="math" data-tex="1/12">1/12</span>。两种顺序互斥，相加得到 <span class="math" data-tex="1/6">1/6</span>。</p>
+</div></div></details>
 </div></article><article class="problem" id="q0904" data-q="0904">
-<div class="q-src">原题 09-04　·　课件练习　·　课件 07 第 10–14 页</div><div class="task statement" id="q0904-task"><h3><span>题目 5</span>估计 π 和定积分</h3><p>如何用均匀随机点估计 <span class="math" data-tex="π">π</span>？如何计算 <span class="math" data-tex="a">a</span> 到 <span class="math" data-tex="b">b</span> 上函数 <span class="math" data-tex="g">g</span> 的积分？</p></div><div class="think task"><b>先想一步</b><p>在区间 <span class="math" data-tex="[2,5]">[2,5]</span> 上积分常数函数 2，样本平均是多少？</p>
+<div class="q-src">原题 09-04　·　课件练习　·　课件 07 第 10–14 页</div><div class="task statement" id="q0904-task"><h3><span>题目 04</span>估计 π 和定积分</h3><p>如何用均匀随机点估计 <span class="math" data-tex="π">π</span>？如何计算 <span class="math" data-tex="a">a</span> 到 <span class="math" data-tex="b">b</span> 上函数 <span class="math" data-tex="g">g</span> 的积分？</p></div><div class="think task"><b>先想一步</b><p>在区间 <span class="math" data-tex="[2,5]">[2,5]</span> 上积分常数函数 2，样本平均是多少？</p>
 </div>
 <div class="workings">
 <section class="analysis" id="q0904-analysis"><h4>题目分析</h4><p>蒙特卡洛积分用样本平均近似期望。若抽样在区域内均匀，落入某个子区域的概率等于二者面积之比。</p><p>把待求面积写成容易采样的平均值。</p><p>把“是否落在圆内”编码成 0 或 1，它的样本平均就是命中频率。一般函数可直接对函数值求平均，再乘区间长度。这样即使函数值有负数，也能自然得到带符号的积分。</p></section>
@@ -484,9 +431,118 @@ int main() {
 </div></details>
 <details class="transfer" id="q0904-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>在单位正方形中均匀撒下 100 个点，其中 78 个落在单位圆的四分之一内。按面积估计圆周率是多少？</strong><div class="line"><button data-choice="1">3.12</button><button data-choice="0">0.78</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>样本比例 0.78 估计的是四分之一圆的面积。半径为 1，所以再乘 4 得到 3.12。换一批样本可能得到别的估计值。</p>
 </div></div></details>
-</div></article><article class="problem" id="q0907" data-q="0907">
-<div class="q-src">原题 09-07　·　历年试题 · 按原意重述　·　2018 秋 Q1b · 2 分 · 课件 07 第 29–39 页 · 扫描资料第 3 页</div><div class="task statement" id="q0907-task"><h3><span>题目 6</span>手算 KMP 的 next 表</h3><p>判断长度 <span class="math" data-tex="m">m</span> 的模式串能否用 <span class="math" data-tex="O(\log  m)">O(\log  m)</span> 时间显式算完 next 表。说明如何求表并匹配长 <span class="math" data-tex="n">n</span> 的文本。试算模式 ababcababax，再将倒数第二个字符改为 <span class="math" data-tex="e">e</span>。</p></div><p><strong>作答提示</strong>　2018 年判断题只考 next 表的构造时间。手算和匹配属于课件练习。</p><div class="think task"><b>先想一步</b><p>把模式的前五位 ababc 单独摘出，找每段最长相同真前后缀。</p>
+</div></article><article class="problem" id="q0905" data-q="0905">
+<div class="q-src">原题 09-05　·　课件练习　·　课件 07 第 3 页</div><div class="task statement" id="q0905-task"><h3><span>题目 05</span>随机点能证明函数恒为零吗</h3><p>在区域 <span class="math" data-tex="D">D</span> 中抽若干个点，检查复杂函数 <span class="math" data-tex="f">f</span> 是否恒为零。结论有多可靠？</p></div><div class="think task"><b>先想一步</b><p>若非零区域只占百分之一，一次随机抽到零说明什么？</p>
 </div>
+<div class="workings">
+<section class="analysis" id="q0905-analysis"><h4>题目分析</h4><p>恒等于零是对所有输入的断言。一个非零值足以推翻它，有限次零值通常只能说明还没有发现反例。</p><p>若每次独立抽样发现反例的概率至少为 <span class="math" data-tex="p">p</span>，单次漏检概率至多 <span class="math" data-tex="1-p">1-p</span>。</p><p>若每次独立抽样发现反例的概率至少为 <span class="math" data-tex="p">p</span>，单次漏检概率至多 <span class="math" data-tex="1-p">1-p</span>。只有每次都漏掉才会错过非零区域，所以把各次概率相乘。这里 <span class="math" data-tex="p">p</span> 由函数和抽样分布共同决定。</p></section>
+<section class="solution" id="q0905-solution"><h4>解答</h4><div id="q0905-try"></div><p>若非零区域占均匀抽样范围的一成，连续 30 次没发现它的概率至多 <span class="math" data-tex="0.9^{30}">0.9^{30}</span>，约 <span class="math" data-tex="4.24\%">4.24\%</span>。若函数只在某一个点非零，连续均匀分布命中该点的概率为零，重复再多次也无法给出同样保证。</p>
+<h5>核对刚才那一步</h5>
+<p>不能证明恒零。独立抽十次仍有约 0.904 的概率全部漏掉。若异常只在一个孤立点，连续均匀抽样几乎必然看不到。</p>
+<div class="written" id="q0905-exam"><h5>卷面参考答案</h5><p>只要一次取值非零，就已找到反例。若非零区域在抽样分布下的概率至少为 <span class="math" data-tex="p&gt;0">p&gt;0</span>，独立抽 <span class="math" data-tex="n">n</span> 次都没碰到的概率至多 <span class="math" data-tex="(1-p)^{n}">(1-p)^{n}</span>。若没有这个前提，单靠全零样本不能保证恒等，尤其非零集合可能只有一个点。</p>
+<p>函数遇到绝对值超过 eps 的样本就返回它。若 <span class="math" data-tex="\mathrm{eps}&gt;0">\mathrm{eps}&gt;0</span>，检验的事件也相应改成 <span class="math" data-tex="|f(x)|&gt;\mathrm{eps}">|f(x)|&gt;\mathrm{eps}</span>。</p></div></section>
+<details class="answer" id="q0905-program"><summary>完整 C++17 程序与运行结果</summary><p>由 sample 负责按要求在区域中独立取样。找到反例时返回该点，否则返回 nullopt，含义仅为本次未检出。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>mt19937 rng(42);
+    uniform_int_distribution&lt;int&gt; draw(-5, 5);
+    auto x =
+        nonzeroWitness(10, [&amp;]() { return draw(rng); }, [](int v) { return v * v; });
+    if (x)
+        cout &lt;&lt; "x = " &lt;&lt; *x &lt;&lt; ", f(x) = " &lt;&lt; *x * *x &lt;&lt; endl;
+    else
+        cout &lt;&lt; "未找到反例" &lt;&lt; endl;</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;cmath&gt;
+#include &lt;cstdlib&gt;
+#include &lt;iostream&gt;
+#include &lt;optional&gt;
+#include &lt;random&gt;
+
+using namespace std;
+
+template &lt;class Sample, class Function&gt;
+auto nonzeroWitness(int n, Sample sample, Function f, double eps = 0)
+    -&gt; optional&lt;decltype(sample())&gt; {
+    for (int i = 0; i &lt; n; i++) {
+        auto x = sample();
+        if (abs(f(x)) &gt; eps) return x;
+    }
+    return nullopt;
+}
+
+int main() {
+    mt19937 rng(42);
+    uniform_int_distribution&lt;int&gt; draw(-5, 5);
+    auto x =
+        nonzeroWitness(10, [&amp;]() { return draw(rng); }, [](int v) { return v * v; });
+    if (x)
+        cout &lt;&lt; "x = " &lt;&lt; *x &lt;&lt; ", f(x) = " &lt;&lt; *x * *x &lt;&lt; endl;
+    else
+        cout &lt;&lt; "未找到反例" &lt;&lt; endl;
+    return 0;
+}
+</code></pre><h5>运行结果</h5><pre>x = 1, f(x) = 1
+</pre><div class="note"><p>若示例涉及随机抽取，换种子或标准库后具体样本可能变化。核对样本是否满足范围、数量和不重复等题设条件。</p>
+</div></details>
+<details class="transfer" id="q0905-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>只知道函数在随机检查的 10 个点都等于零，且没有给出函数类别或次数限制。能断言它处处为零吗？</strong><div class="line"><button data-choice="0">能</button><button data-choice="1">不能</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>可以构造一个多项式，把每个被检查的点都作为根。它通过这 10 次检查，却能在其他点取非零值。</p>
+</div></div></details>
+</div></article><article class="problem" id="q0906" data-q="0906">
+<div class="q-src">原题 09-06　·　课件练习　·　课件 07 第 47–56 页</div><div class="task statement" id="q0906-task"><h3><span>题目 06</span>用快速模幂检验 561 的素性</h3><p>先说明怎样算 <span class="math" data-tex="a^{41} \mod  n">a^{41} \mod  n</span>。再用底数 7 检验 561，解释为何只看费马等式不够。</p></div><div class="think task"><b>先想一步</b><p>先把 41 拆成互不相同的二次幂之和。</p>
+</div>
+<div class="workings">
+<section class="analysis" id="q0906-analysis"><h4>题目分析</h4><p>快速模幂用平方和乘法构造指数。素性检验还会观察逐次平方得到的中间余数，检查是否出现素数模下不可能的情形。</p><p>遇到非平凡的 1 的平方根，就已证明是合数。</p><p>指数每多读一个二进制位，就相当于把旧指数乘二再加这一位。对应到幂值，先平方，若新位为 1 再乘底数。每步取余不会改变最终余数，同时能控制中间整数大小。</p></section>
+<section class="solution" id="q0906-solution"><h4>解答</h4><div id="q0906-try"></div><p>41 可以写成 <span class="math" data-tex="32+8+1">32+8+1</span>。对 561，先把 560 中的 2 全部提出，得到奇数 35。观察 7 的 35、70、140、280 次幂，若某个余数既非 1 也非 <span class="math" data-tex="-1">-1</span>，平方却得到 1，就找到了合数证据。</p>
+<h5>核对刚才那一步</h5>
+<p>32、8、1 三个幂相乘即可。每次平方就取余。561 等于 <span class="math" data-tex="3\times 11\times 17">3\times 11\times 17</span>，是合数，最后余数为 1 仍不足以确认素数。</p>
+<div class="written" id="q0906-exam"><h5>卷面参考答案</h5><p>41 的二进制为 101001。结果从 1 开始，每读一位先平方，遇 1 再乘 <span class="math" data-tex="a">a</span>，每步取模。指数依次为 1、2、5、10、20、41，共 <span class="math" data-tex="O(\log  41)">O(\log  41)</span> 次量级的模乘。一般指数 <span class="math" data-tex="m">m</span> 需 <span class="math" data-tex="O(\log  m)">O(\log  m)</span> 次。</p>
+<p>对奇数 <span class="math" data-tex="n&gt;3">n&gt;3</span> 写 <span class="math" data-tex="n-1=2^s\cdot d">n-1=2^s\cdot d</span>，<span class="math" data-tex="d">d</span> 为奇数。先算 <span class="math" data-tex="x=a^d \mod  n">x=a^d \mod  n</span>。若 <span class="math" data-tex="x=1">x=1</span> 或 <span class="math" data-tex="n-1">n-1</span>，本轮通过。否则再平方至多 <span class="math" data-tex="s-1">s-1</span> 次，见 <span class="math" data-tex="n-1">n-1</span> 则通过，始终未见则判合数。</p>
+<p><span class="math" data-tex="561-1=2^{4}\times 35">561-1=2^{4}\times 35</span>。底数 7 的余数依次为 <strong>241、298、166、67</strong>，都不是 560，首项也不是 1，故 561 是合数。再平方 67 得 1，说明仅检查 <span class="math" data-tex="7^{560}">7^{560}</span>≡1 会漏掉。素数模下 <span class="math" data-tex="x^{2}=1">x^{2}=1</span> 只有 ±1 两根。每轮 <span class="math" data-tex="O(\log  n)">O(\log  n)</span> 次模乘，多轮通过只表示可能为素数。</p></div></section>
+<details class="answer" id="q0906-program"><summary>完整 C++17 程序与运行结果</summary><p>模数为正的 32 位整数，乘法使用 64 位。对奇数 <span class="math" data-tex="n&gt;3">n&gt;3</span> 选 <span class="math" data-tex="2\le a\le n-2">2\le a\le n-2</span>，返回 true 只表示通过这一轮。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>cout &lt;&lt; modPow(7, 560, 561) &lt;&lt; endl &lt;&lt; boolalpha &lt;&lt; passesRound(561, 7) &lt;&lt; endl;</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;iostream&gt;
+
+using namespace std;
+using ll = long long;
+
+ll modPow(int a, int e, int n) {
+    ll result = 1 % n, x = a % n;
+    while (e) {
+        if (e &amp; 1) result = result * x % n;
+        x = x * x % n;
+        e &gt;&gt;= 1;
+    }
+    return result;
+}
+
+bool passesRound(int n, int a) {
+    if (n &lt; 4) return n &gt;= 2;
+    if (n % 2 == 0) return false;
+    int d = n - 1, s = 0;
+    while (!(d &amp; 1)) {
+        d /= 2;
+        s++;
+    }
+    ll x = modPow(a, d, n);
+    if (x == 1 || x == n - 1) return true;
+    for (int i = 1; i &lt; s; i++) {
+        x = x * x % n;
+        if (x == n - 1) return true;
+    }
+    return false;
+}
+
+int main() {
+    cout &lt;&lt; modPow(7, 560, 561) &lt;&lt; endl &lt;&lt; boolalpha &lt;&lt; passesRound(561, 7) &lt;&lt; endl;
+    return 0;
+}
+</code></pre><h5>运行结果</h5><pre>1
+false
+</pre><div class="note"><p>若示例涉及随机抽取，换种子或标准库后具体样本可能变化。核对样本是否满足范围、数量和不重复等题设条件。</p>
+</div></details>
+<details class="transfer" id="q0906-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>计算 7 的 41 次方对 561 的余数，已有指数为 1、2、4、8、16、32 的幂的余数。应选哪三个相乘？</strong><div class="line"><button data-choice="1">32、8、1</button><button data-choice="0">32、4、1</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>同底数幂相乘，指数相加。<span class="math" data-tex="41=32+8+1">41=32+8+1</span>。每一步乘完都能对 561 取余，避免直接写出巨大的幂。</p>
+</div></div></details>
+</div></article><article class="problem" id="q0907" data-q="0907">
+<div class="q-src">原题 09-07　·　历年试题 · 按原意重述　·　2018 秋 Q1b · 2 分 · 课件 07 第 29–39 页 · 扫描资料第 3 页</div><div class="task statement" id="q0907-task"><h3><span>题目 07</span>手算 KMP 的 next 表</h3><p>判断长度 <span class="math" data-tex="m">m</span> 的模式串能否用 <span class="math" data-tex="O(\log  m)">O(\log  m)</span> 时间显式算完 next 表。说明如何求表并匹配长 <span class="math" data-tex="n">n</span> 的文本。试算模式 ababcababax，再将倒数第二个字符改为 <span class="math" data-tex="e">e</span>。</p></div><p><strong>作答提示</strong>　2018 年判断题只考 next 表的构造时间。手算和匹配属于课件练习。</p><div class="think task"><b>先想一步</b><p>把模式的前五位 ababc 单独摘出，找每段最长相同真前后缀。</p>
+</div>
+<figure class="teaching-figure" aria-labelledby="q0907-kmp-caption"><svg viewBox="0 0 720 280" role="img" aria-labelledby="q0907-kmp-title q0907-kmp-desc"><title id="q0907-kmp-title">KMP 在失配时回退前缀状态</title><desc id="q0907-kmp-desc">文本末尾 x 与模式中的 c 失配。已匹配 abab 的状态从 4 回退到 2，复用后缀 ab 与前缀 ab。</desc><defs><marker id="q0907-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#111"/></marker></defs><text x="65" y="63" font-size="15" fill="#111">文本</text><text x="65" y="128" font-size="15" fill="#111">模式</text><g font-size="16" text-anchor="middle" dominant-baseline="central" fill="#111" stroke="#111"><g><rect x="125" y="38" width="54" height="42" fill="#eee"/><text x="152" y="59" stroke="none">a</text><rect x="179" y="38" width="54" height="42" fill="#eee"/><text x="206" y="59" stroke="none">b</text><rect x="233" y="38" width="54" height="42" fill="#eee"/><text x="260" y="59" stroke="none">a</text><rect x="287" y="38" width="54" height="42" fill="#eee"/><text x="314" y="59" stroke="none">b</text><rect x="341" y="38" width="54" height="42" fill="#fff" stroke-dasharray="4 3" stroke-width="2"/><text x="368" y="59" stroke="none">x</text></g><g><rect x="125" y="103" width="54" height="42" fill="#eee"/><text x="152" y="124" stroke="none">a</text><rect x="179" y="103" width="54" height="42" fill="#eee"/><text x="206" y="124" stroke="none">b</text><rect x="233" y="103" width="54" height="42" fill="#eee"/><text x="260" y="124" stroke="none">a</text><rect x="287" y="103" width="54" height="42" fill="#eee"/><text x="314" y="124" stroke="none">b</text><rect x="341" y="103" width="54" height="42" fill="#fff" stroke-dasharray="4 3" stroke-width="2"/><text x="368" y="124" stroke="none">c</text></g></g><text x="420" y="62" font-size="13" fill="#111">失配</text><line x1="368" y1="82" x2="368" y2="101" stroke="#111" stroke-width="1.5" stroke-dasharray="3 3"/><text x="260" y="185" text-anchor="middle" font-size="15" fill="#111">已匹配后缀 ab = 模式前缀 ab</text><path d="M314 175 C285 205, 225 205, 179 175" fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#q0907-arrow)"/><text x="360" y="231" text-anchor="middle" font-size="17" fill="#111">j = 4 → π[3] = 2</text><text x="360" y="258" text-anchor="middle" font-size="13" fill="#444">文本指针留在 x；接着比较 x 与 P[2]，不退回文本</text></svg><figcaption id="q0907-kmp-caption">abab 的最长真前后缀是 ab。c 失配后保留后缀 ab 作为模式前缀，当前文本字符仍未消费。</figcaption></figure>
 <div class="workings">
 <section class="analysis" id="q0907-analysis"><h4>题目分析</h4><p>KMP 的失配表利用模式串内部的重复结构。真前缀和真后缀都比原串短，相等时已匹配的末尾一段能直接充当下一次匹配的开头。</p><p>失配时文本指针不后退，只把模式缩短到可复用的前后缀。</p><p>例如 abab 的最长相同真前后缀是 ab。若匹配完 abab 后下一字符失配，末尾 ab 已经吻合，可以把已匹配长度从 4 降到 2，再用当前文本字符试一次。文本指针无需退回。</p></section>
 <section class="solution" id="q0907-solution"><h4>解答</h4><div id="q0907-try"></div><p>先区分以结尾位置编号的前缀函数和以失配位置编号的 next。求 <span class="math" data-tex="\mathrm{next}[10]">\mathrm{next}[10]</span> 只看前十个字符，最后的 <span class="math" data-tex="x">x</span> 还没参与。将倒数第二个字符改成 <span class="math" data-tex="e">e</span> 会破坏原来的公共后缀，因此最后一格需要重算。</p>
@@ -569,7 +625,7 @@ int main() {
 <details class="transfer" id="q0907-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>按最长相同真前缀和真后缀的长度记录前缀函数。模式串 ababa 最后一格是多少？</strong><div class="line"><button data-choice="0">5</button><button data-choice="1">3</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>长度 3 的 aba 同时出现在开头和末尾。长度 4 的 abab 和 baba 不同。整个串不属于真前缀，因此不能用 5。</p>
 </div></div></details>
 </div></article><article class="problem" id="q0908" data-q="0908">
-<div class="q-src">原题 09-08　·　课件练习　·　课件 07 第 21–28 页 · 扫描资料第 4 页</div><div class="task statement" id="q0908-task"><h3><span>题目 7</span>用随机指纹比较长串并寻找子串</h3><p>两个长二进制串如何用短消息检验相等？将这一思想用于长 <span class="math" data-tex="n">n</span> 文本中查找长 <span class="math" data-tex="m">m</span> 的模式。</p></div><div class="think task"><b>先想一步</b><p>用模 7 比较 3 和 10，观察余数相同能否反推原数相同。</p>
+<div class="q-src">原题 09-08　·　课件练习　·　课件 07 第 21–28 页 · 扫描资料第 4 页</div><div class="task statement" id="q0908-task"><h3><span>题目 08</span>用随机指纹比较长串并寻找子串</h3><p>两个长二进制串如何用短消息检验相等？将这一思想用于长 <span class="math" data-tex="n">n</span> 文本中查找长 <span class="math" data-tex="m">m</span> 的模式。</p></div><div class="think task"><b>先想一步</b><p>用模 7 比较 3 和 10，观察余数相同能否反推原数相同。</p>
 </div>
 <div class="workings">
 <section class="analysis" id="q0908-analysis"><h4>题目分析</h4><p>指纹把长串映射成短余数。原串相同一定有相同指纹，反过来可能因为取模发生碰撞。</p><p>指纹不同一定不同，指纹相同仍可能碰撞。</p><p>逐位读二进制串时，旧数乘 2 再加新位即可。滑动固定宽度的窗口时先减掉最高位贡献，再乘 2 并补入新位。对碰撞敏感的任务可以在余数相同时逐字符复核。</p></section>
@@ -629,63 +685,8 @@ int main() {
 </div><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>bitMatches("010101", "010", 3) == vi({0, 2})</pre></details>
 <details class="transfer" id="q0908-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>两个字符串的哈希指纹相同。若答案必须完全准确，应怎么做？</strong><div class="line"><button data-choice="1">继续核对原字符</button><button data-choice="0">立即宣布相等</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>指纹把很大的输入范围映到有限的值，可能发生碰撞。指纹相等只筛出候选，逐字符核对才排除误判。</p>
 </div></div></details>
-</div></article><article class="problem" id="q0906" data-q="0906">
-<div class="q-src">原题 09-06　·　课件练习　·　课件 07 第 47–56 页</div><div class="task statement" id="q0906-task"><h3><span>题目 8</span>用快速模幂检验 561 的素性</h3><p>先说明怎样算 <span class="math" data-tex="a^{41} \mod  n">a^{41} \mod  n</span>。再用底数 7 检验 561，解释为何只看费马等式不够。</p></div><div class="think task"><b>先想一步</b><p>先把 41 拆成互不相同的二次幂之和。</p>
-</div>
-<div class="workings">
-<section class="analysis" id="q0906-analysis"><h4>题目分析</h4><p>快速模幂用平方和乘法构造指数。素性检验还会观察逐次平方得到的中间余数，检查是否出现素数模下不可能的情形。</p><p>遇到非平凡的 1 的平方根，就已证明是合数。</p><p>指数每多读一个二进制位，就相当于把旧指数乘二再加这一位。对应到幂值，先平方，若新位为 1 再乘底数。每步取余不会改变最终余数，同时能控制中间整数大小。</p></section>
-<section class="solution" id="q0906-solution"><h4>解答</h4><div id="q0906-try"></div><p>41 可以写成 <span class="math" data-tex="32+8+1">32+8+1</span>。对 561，先把 560 中的 2 全部提出，得到奇数 35。观察 7 的 35、70、140、280 次幂，若某个余数既非 1 也非 <span class="math" data-tex="-1">-1</span>，平方却得到 1，就找到了合数证据。</p>
-<h5>核对刚才那一步</h5>
-<p>32、8、1 三个幂相乘即可。每次平方就取余。561 等于 <span class="math" data-tex="3\times 11\times 17">3\times 11\times 17</span>，是合数，最后余数为 1 仍不足以确认素数。</p>
-<div class="written" id="q0906-exam"><h5>卷面参考答案</h5><p>41 的二进制为 101001。结果从 1 开始，每读一位先平方，遇 1 再乘 <span class="math" data-tex="a">a</span>，每步取模。指数依次为 1、2、5、10、20、41，共 <span class="math" data-tex="O(\log  41)">O(\log  41)</span> 次量级的模乘。一般指数 <span class="math" data-tex="m">m</span> 需 <span class="math" data-tex="O(\log  m)">O(\log  m)</span> 次。</p>
-<p>对奇数 <span class="math" data-tex="n&gt;3">n&gt;3</span> 写 <span class="math" data-tex="n-1=2^s\cdot d">n-1=2^s\cdot d</span>，<span class="math" data-tex="d">d</span> 为奇数。先算 <span class="math" data-tex="x=a^d \mod  n">x=a^d \mod  n</span>。若 <span class="math" data-tex="x=1">x=1</span> 或 <span class="math" data-tex="n-1">n-1</span>，本轮通过。否则再平方至多 <span class="math" data-tex="s-1">s-1</span> 次，见 <span class="math" data-tex="n-1">n-1</span> 则通过，始终未见则判合数。</p>
-<p><span class="math" data-tex="561-1=2^{4}\times 35">561-1=2^{4}\times 35</span>。底数 7 的余数依次为 <strong>241、298、166、67</strong>，都不是 560，首项也不是 1，故 561 是合数。再平方 67 得 1，说明仅检查 <span class="math" data-tex="7^{560}">7^{560}</span>≡1 会漏掉。素数模下 <span class="math" data-tex="x^{2}=1">x^{2}=1</span> 只有 ±1 两根。每轮 <span class="math" data-tex="O(\log  n)">O(\log  n)</span> 次模乘，多轮通过只表示可能为素数。</p></div></section>
-<details class="answer" id="q0906-program"><summary>完整 C++17 程序与运行结果</summary><p>模数为正的 32 位整数，乘法使用 64 位。对奇数 <span class="math" data-tex="n&gt;3">n&gt;3</span> 选 <span class="math" data-tex="2\le a\le n-2">2\le a\le n-2</span>，返回 true 只表示通过这一轮。</p>
-<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
-<pre>cout &lt;&lt; modPow(7, 560, 561) &lt;&lt; endl &lt;&lt; boolalpha &lt;&lt; passesRound(561, 7) &lt;&lt; endl;</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;iostream&gt;
-
-using namespace std;
-using ll = long long;
-
-ll modPow(int a, int e, int n) {
-    ll result = 1 % n, x = a % n;
-    while (e) {
-        if (e &amp; 1) result = result * x % n;
-        x = x * x % n;
-        e &gt;&gt;= 1;
-    }
-    return result;
-}
-
-bool passesRound(int n, int a) {
-    if (n &lt; 4) return n &gt;= 2;
-    if (n % 2 == 0) return false;
-    int d = n - 1, s = 0;
-    while (!(d &amp; 1)) {
-        d /= 2;
-        s++;
-    }
-    ll x = modPow(a, d, n);
-    if (x == 1 || x == n - 1) return true;
-    for (int i = 1; i &lt; s; i++) {
-        x = x * x % n;
-        if (x == n - 1) return true;
-    }
-    return false;
-}
-
-int main() {
-    cout &lt;&lt; modPow(7, 560, 561) &lt;&lt; endl &lt;&lt; boolalpha &lt;&lt; passesRound(561, 7) &lt;&lt; endl;
-    return 0;
-}
-</code></pre><h5>运行结果</h5><pre>1
-false
-</pre><div class="note"><p>若示例涉及随机抽取，换种子或标准库后具体样本可能变化。核对样本是否满足范围、数量和不重复等题设条件。</p>
-</div></details>
-<details class="transfer" id="q0906-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>计算 7 的 41 次方对 561 的余数，已有指数为 1、2、4、8、16、32 的幂的余数。应选哪三个相乘？</strong><div class="line"><button data-choice="1">32、8、1</button><button data-choice="0">32、4、1</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>同底数幂相乘，指数相加。<span class="math" data-tex="41=32+8+1">41=32+8+1</span>。每一步乘完都能对 561 取余，避免直接写出巨大的幂。</p>
-</div></div></details>
 </div></article><article class="problem" id="q0909" data-q="0909">
-<div class="q-src">原题 09-09　·　课件练习　·　课件 07 第 40–44 页</div><div class="task statement" id="q0909-task"><h3><span>题目 9</span>用随机化加速平面最近点对</h3><p>课件从样本求距离 <span class="math" data-tex="δ">δ</span>，再按 <span class="math" data-tex="δ">δ</span> 划网格。为什么不会漏掉最近点对？怎样得到期望线性的一种实现？</p></div><div class="think task"><b>先想一步</b><p>新点落在网格边界附近，最近旧点一定在同一格吗？</p>
+<div class="q-src">原题 09-09　·　课件练习　·　课件 07 第 40–44 页</div><div class="task statement" id="q0909-task"><h3><span>题目 09</span>用随机化加速平面最近点对</h3><p>课件从样本求距离 <span class="math" data-tex="δ">δ</span>，再按 <span class="math" data-tex="δ">δ</span> 划网格。为什么不会漏掉最近点对？怎样得到期望线性的一种实现？</p></div><div class="think task"><b>先想一步</b><p>新点落在网格边界附近，最近旧点一定在同一格吗？</p>
 </div>
 <div class="workings">
 <section class="analysis" id="q0909-analysis"><h4>题目分析</h4><p>随机增量法按随机顺序加入点，维护已处理点的最近距离。规则网格负责缩小每次要比较的邻居范围。</p><p>已知的最近距离给出网格尺度，只需检查附近格子。</p><p>以已知最近距离 <span class="math" data-tex="δ">δ</span> 为格宽。若两个点的距离小于 <span class="math" data-tex="δ">δ</span>，横纵方向相差都小于 <span class="math" data-tex="δ">δ</span>，因此格号在两个方向上最多各差一格。新点只需检查自身和周围八格。若最短距离变小，旧网格才需要重建。</p></section>
