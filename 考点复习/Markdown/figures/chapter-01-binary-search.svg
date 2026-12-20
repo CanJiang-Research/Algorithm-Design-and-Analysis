@@ -7,5 +7,5 @@
 <text x="345" y="194">30</text><text x="455" y="194">40</text><text x="565" y="194">50</text><text x="455" y="280">40</text></g>
 <g font-size="15" text-anchor="middle" fill="#555"><text x="125" y="145">discard</text><text x="235" y="145">discard</text><text x="345" y="145">m=2</text><text x="455" y="145">index 3</text><text x="565" y="145">index 4</text><text x="675" y="145">discard</text>
 <text x="345" y="231">discard</text><text x="455" y="231">index 3</text><text x="565" y="231">m=4: too large</text><text x="455" y="316">hit at index 3</text></g>
-<path d="M455 132V156M455 218V242" stroke="#111" stroke-width="2" fill="none"/>
+
 <text x="735" y="190" font-size="17">Keep only</text><text x="735" y="214" font-size="17">the feasible</text><text x="735" y="238" font-size="17">interval.</text></g></svg>
