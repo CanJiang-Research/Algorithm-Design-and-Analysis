@@ -6,44 +6,38 @@
 <div class="search"><input type="search" placeholder="搜索题号、算法或年份" aria-label="搜索整本讲义" autocomplete="off" id="find"><div id="results" hidden></div></div>
 <details class="print-menu"><summary aria-label="打印选项" title="打印"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM16 11.5h2"/></svg></summary><div><button data-print="full">打印本章讲义</button><button data-print="exercise">打印本章练习</button></div></details></div></header>
 <dialog id="toc" aria-label="本章目录"><div class="toc-title"><b>Divide-and-Conquer and Sorting</b><button id="dismiss" aria-label="关闭目录">×</button></div><nav><h3>本章内容</h3><a href="#intro" class="">概念</a><a href="#f01" class="">公式导读</a><a href="#l011" class="">1.1　先跟完一次归并，再把它改成计数</a><a href="#l012" class="">1.2　用递归树看出成本花在哪里</a><a href="#l013" class="">1.3　二分时到底在找哪个位置</a><a href="#l014" class="">1.4　比较快排、选择与堆排序</a><a href="#l015" class="">1.5　几何题怎样处理分界线</a><a href="#l016" class="">1.6　数值分治怎样少做一次乘法</a><a href="#recall" class="">考前速记</a><h3>习题详解</h3><a href="#q0106" class="">1　归并排序手算</a><a href="#q0107" class="">2　实数序列的逆序对</a><a href="#q0108" class="">3　电路板导线交叉</a><a href="#q0109" class="">4　用最小堆归并多个有序数组</a><a href="#q0101" class="">5　在有序表中二分查找</a><a href="#q0102" class="">6　循环右移了多少位</a><a href="#q0103" class="">7　两个等长有序数组的中位数</a><a href="#q0104" class="">8　两个不等长有序数组的中位数</a><a href="#q0105" class="">9　有序数组加入两个数后的中位数</a><a href="#q0110" class="">10　最右主元与逆序数组</a><a href="#q0111" class="">11　换成首元素主元或先洗牌</a><a href="#q0112" class="">12　最坏线性时间找第 k 小</a><a href="#q0113" class="">13　堆排序的建堆与出堆</a><a href="#q0114" class="">14　天际线的关键点</a><a href="#q0115" class="">15　凸包的平分与合并</a><a href="#q0116" class="">16　按最远点递归一定平衡吗</a><a href="#q0117" class="">17　用 Graham 扫描求凸包</a><a href="#q0118" class="">18　平面中最近的两个点</a><a href="#q0119" class="">19　用 Karatsuba 算法乘大整数</a><a href="#q0120" class="">20　用 Strassen 算法减少矩阵乘法次数</a><a href="#q0121" class="">21　快速傅里叶变换</a></nav></dialog>
-<main><div class="chapter-top"><div class="eyebrow">CHAPTER 01　/　6 lessons · 21 worked problems</div><h1>Divide-and-Conquer and Sorting</h1><p class="chapter-title-zh">分治与排序</p><p>把一叠试卷分成两半，怎样合出总排名？</p></div>
+<main><div class="chapter-top"><div class="eyebrow">CHAPTER 01　/　6 lessons · 21 worked problems</div><h1>Divide-and-Conquer and Sorting</h1><p class="chapter-title-zh">分治与排序</p><p>通过明确子问题、合并条件与递推式构造分治算法。</p></div>
 <nav class="chapter-nav" aria-label="本章分区"><a href="#intro" class="">概念</a><a href="#lessons" class="">知识学习</a><a href="#difficulty">Difficulty route</a><a href="#practice" class="">习题详解</a><button type="button" data-menu>本章目录 <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M7 5h10M7 10h10M7 15h10M3 5h.2M3 10h.2M3 15h.2"/></svg></button></nav>
-<section class="part concept"><h2 class="major" id="intro"><span>01</span>概念</h2><p class="definition">分治法把问题拆成几个更小的同类问题。先分别求解，再合成原问题的答案。规模小到能直接判断时，递归就停止。</p><p>一叠试卷分给两个人，各自找出自己那一半的最高分。收回的两个数再比一次，就能知道全班最高分。如果改成求全班的分数排名，每人只交一个最高分就远远不够。两个人各交一张排好序的名单，才能从头到尾把名单合成一张。</p>
-<p>这就是分治设计的核心。<strong>先想清楚父问题需要什么信息，再决定子问题返回什么。</strong> 分治法把问题分成规模更小的同类问题，递归求解，最后由各部分的结果恢复原问题的解。课件把这三步称为划分、求解、合并。还要为递归写明停止条件，例如一个数已经有序，空区间没有逆序对。</p>
-<div class="scroll"><table>
-<thead>
-<tr>
-<th>要求</th>
-<th>一半算完后交回什么</th>
-<th>合起来还缺什么</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>找最大值</td>
-<td>一个局部最大值</td>
-<td>两个结果做一次比较</td>
-</tr>
-<tr>
-<td>归并排序</td>
-<td>一段有序序列</td>
-<td>两段有序序列的归并</td>
-</tr>
-<tr>
-<td>统计逆序对</td>
-<td>有序序列和内部逆序数</td>
-<td>左右各取一个形成的跨段逆序数</td>
-</tr>
-<tr>
-<td>画天际线</td>
-<td>按横坐标递增的高度变化点</td>
-<td>两条轮廓同时存在时的可见高度</td>
-</tr>
-</tbody>
-</table></div>
-<p>判断分治是否正确，可以暂时假定左右子问题的答案都正确，然后追问“原问题中的每个候选，是否一定会在某一步被检查到”。例如数对只有左左、右右、左右三种位置关系。前两类交给递归，第三类是合并阶段的责任。若题目还要求计数，就要说明三类互不重叠。</p>
-<div class="note"><p>课件 03 第 3–67 页，MSC 第 3 段的中位数、建筑轮廓线与跨区间配对，期末考试分析第 5.1 节。</p>
-</div></section>
+<section class="part concept"><h2 class="major" id="intro"><span>01</span>概念</h2>
+<p class="definition">分治法将问题拆成规模更小的子问题，分别求解，再把子问题结果合成为原问题的答案。完整设计必须说明如何划分、子问题代表什么、子问题返回哪些信息，以及如何合并这些信息。</p>
+<h3>划分与合并的设计要求</h3>
+<div class="scroll"><table><thead><tr><th>设计项</th><th>需要明确的内容</th><th>正确性检查</th></tr></thead><tbody>
+<tr><td>子问题</td><td>每个递归调用对应原输入的哪一部分</td><td>规模严格变小，递归会终止</td></tr>
+<tr><td>覆盖关系</td><td>原问题候选解如何分布在子问题之间</td><td>每种候选都被递归或合并阶段处理</td></tr>
+<tr><td>返回信息</td><td>子问题答案及上层合并所需的摘要</td><td>摘要足够，不能丢掉影响答案的信息</td></tr>
+<tr><td>合并过程</td><td>怎样从子问题结果恢复原问题答案</td><td>跨子问题候选不漏算、不重复计数</td></tr>
+<tr><td>基本情形</td><td>小规模输入如何直接返回</td><td>空输入、单元素、重复值边界明确</td></tr>
+</tbody></table></div>
+<p>分治适合具有可划分结构、子问题规模较小且结果可有效合并的问题。子问题不一定完全独立；若存在重叠且重复求解昂贵，通常应考虑记忆化或动态规划。每次划分也不必严格均分，但长期偏斜会增加递归深度和总工作量。</p>
+<h3>递推式与运行时间</h3>
+<p>若一次调用产生 <span class="math" data-tex="a">a</span> 个规模分别为 <span class="math" data-tex="n_1,\ldots,n_a">n₁,…,nₐ</span> 的子问题，划分与合并共用时 <span class="math" data-tex="g(n)">g(n)</span>，先写实际递推：</p>
+<div class="formula" data-tex="T(n)=\sum_{i=1}^{a}T(n_i)+g(n)">T(n)=Σᵢ₌₁ᵃT(nᵢ)+g(n)</div>
+<p>各子问题规模近似相同、约为 <span class="math" data-tex="n/b">n/b</span> 时，才可简化为：</p>
+<div class="formula" data-tex="T(n)=aT(n/b)+g(n)">T(n)=aT(n/b)+g(n)</div>
+<p>主定理适用于相应的均匀递推；子问题不等大时应按实际递推分析。基本情形也要给出，例如 <span class="math" data-tex="T(1)=\Theta(1)">T(1)=Θ(1)</span>。</p>
+<div class="scroll"><table><thead><tr><th>任务</th><th>子问题结果</th><th>合并工作</th><th>典型时间</th></tr></thead><tbody>
+<tr><td>求最大值</td><td>每段最大值</td><td>比较各段最大值</td><td><span class="math" data-tex="T(n)=2T(n/2)+\Theta(1)=\Theta(n)">T(n)=2T(n/2)+Θ(1)=Θ(n)</span></td></tr>
+<tr><td>归并排序</td><td>有序子序列</td><td>线性归并</td><td><span class="math" data-tex="T(n)=2T(n/2)+\Theta(n)=\Theta(n\log n)">T(n)=2T(n/2)+Θ(n)=Θ(n log n)</span></td></tr>
+<tr><td>二分查找</td><td>保留可能含目标的一段</td><td>常数次比较</td><td><span class="math" data-tex="T(n)=T(n/2)+\Theta(1)=\Theta(\log n)">T(n)=T(n/2)+Θ(1)=Θ(log n)</span></td></tr>
+<tr><td>逆序对计数</td><td>有序段与内部计数</td><td>归并时计跨段逆序</td><td><span class="math" data-tex="T(n)=2T(n/2)+\Theta(n)=\Theta(n\log n)">T(n)=2T(n/2)+Θ(n)=Θ(n log n)</span></td></tr>
+</tbody></table></div>
+<p>同一种划分可产生不同复杂度，因为合并工作量不同。不能只凭“规模减半”判断答案。</p>
+<h3>正确性证明框架</h3>
+<ol><li><strong>基本情形：</strong>小规模输入直接返回正确答案。</li><li><strong>归纳假设：</strong>假定所有更小子问题都已正确求解。</li><li><strong>覆盖与合并：</strong>原问题的解要么属于子问题，要么由合并阶段处理；合并规则能恢复所需答案。</li><li><strong>结论：</strong>子问题正确且合并正确，因此当前调用正确。</li></ol>
+<p>计数问题还要证明分类互斥。按左右位置关系分出的左侧内部、右侧内部和跨界三类，必须覆盖全部候选且互不重叠。</p>
+<h3>例：归并时统计逆序对</h3>
+<p>逆序对定义为 <span class="math" data-tex="i&lt;j">i&lt;j</span> 且 <span class="math" data-tex="A[i]&gt;A[j]">A[i]&gt;A[j]</span> 的下标对。对 <span class="math" data-tex="[4,1,3,2]">[4,1,3,2]</span>，左右递归分别统计 <span class="math" data-tex="(4,1)">(4,1)</span> 与 <span class="math" data-tex="(3,2)">(3,2)</span>；归并阶段再统计 <span class="math" data-tex="(4,3)">(4,3)</span> 与 <span class="math" data-tex="(4,2)">(4,2)</span>，总数为 4。合并时若右值小于左段首个未取值，它小于左段剩余全部元素，可以一次增加剩余长度；相等时先取左值。</p>
+<div class="note"><p>课程 PPT 03 第 3–67 页；MSC 第 3 段的中位数、建筑轮廓线与跨区间配对；期末考试分析第 5.1 节。</p></div></section>
 <section class="part study"><h2 class="major" id="lessons"><span>02</span>知识学习</h2><article class="lesson formula-guide" id="f01"><h3><span>公式导读</span>递推式 · 两个 T 为什么不等于两次比较</h3>
 <div class="task"><strong>试着先算</strong><p>用归并排序处理 8 个数。把它们分成两组，每组 4 个数，然后各自排好序，最后合并。工作由哪几部分构成？</p>
 </div>
@@ -257,7 +251,7 @@ k 在左段就只递归左段，在中段就返回主元
 <div class="route-grid"><article class="route-stage"><h3>Foundation / 入门</h3><ul><li><a href="#q0101">01 在有序表中二分查找</a></li><li><a href="#q0106">06 归并排序手算</a></li></ul></article><article class="route-stage"><h3>Core practice / 核心</h3><ul><li><a href="#q0103">03 两个等长有序数组的中位数</a></li><li><a href="#q0107">07 实数序列的逆序对</a></li><li><a href="#q0109">09 用最小堆归并多个有序数组</a></li></ul></article><article class="route-stage"><h3>Advanced / 提高</h3><ul><li><a href="#q0114">14 天际线的关键点</a></li><li><a href="#q0118">18 平面中最近的两个点</a></li></ul></article><article class="route-stage"><h3>Extension / 拓展</h3><ul><li><a href="#q0119">19 用 Karatsuba 算法乘大整数</a></li><li><a href="#q0120">20 用 Strassen 算法减少矩阵乘法次数</a></li><li><a href="#q0121">21 快速傅里叶变换</a></li></ul></article></div>
 </section>
 <section class="part problems"><h2 class="major" id="practice"><span>03</span>习题详解</h2><div class="problem-options noPrint"><span>共 21 题，按知识点排列</span><button id="test-mode" type="button" aria-pressed="false">只看题目</button></div><article class="problem" id="q0106" data-q="0106">
-<div class="q-src">原题 01-06　·　课件练习　·　课件 03 第 5 页 · 扫描资料第 1 页</div><div class="task statement" id="q0106-task"><h3><span>题目 1</span>归并排序手算</h3><p>将 <span class="math" data-tex="[21,25,49,25',16,8,31,41]">[21,25,49,25',16,8,31,41]</span> 升序排列，两个 25 用撇号区分原始位置。</p></div><div class="think task"><b>先想一步</b><p>给相同的 25 加不同记号，写出第一次相遇时谁先出列。</p>
+<div class="q-src">原题 01-06　·　课件练习　·　课件 03 第 5 页 · 扫描资料第 1 页</div><div class="task statement" id="q0106-task"><h3><span>题目 1</span>归并排序手算</h3><p>对数组 <span class="math" data-tex="[21,25,49,25',16,8,31,41]">[21,25,49,25',16,8,31,41]</span> 执行归并排序并按升序输出。两个值为 25 的元素带有不同原始标记，要求在每次合并时保留相等元素的原始先后顺序。请画出递归划分和各层合并结果，指出算法是否稳定，并给出时间和辅助空间复杂度。</p></div><div class="think task"><b>先想一步</b><p>给相同的 25 加不同记号，写出第一次相遇时谁先出列。</p>
 </div>
 <div class="workings">
 <section class="analysis" id="q0106-analysis"><h4>题目分析</h4><p>归并排序先递归排好两个短序列，再把它们合成一条有序序列。稳定性指原先排在前面的相等元素仍在前。</p><p>右半先出队一次，可能一次贡献多个逆序对。</p><p>用两个下标分别指向尚未取出的第一个元素。两段剩下的最小值必在这两个位置中。取走较小者时只移动该段下标。若相等先取左段，因为左段元素在原数组里先出现。</p></section>
@@ -309,7 +303,7 @@ int main() {
 <details class="transfer" id="q0106-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>合并两个有序段，左右指针都指向数值 4。要保持相等元素的原顺序，应先取哪个？</strong><div class="line"><button data-choice="1">先取左段的 4</button><button data-choice="0">先取右段的 4</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>切分前，左段的 4 出现得更早。值相等时先取左段，合并后两个 4 的先后顺序就能保留。这叫稳定性。</p>
 </div></div></details>
 </div></article><article class="problem" id="q0107" data-q="0107">
-<div class="q-src">原题 01-07　·　历年试题 · 按原意重述　·　2015 秋 Q5 · 20 分 · 课件 03 第 67 页</div><div class="task statement" id="q0107-task"><h3><span>题目 2</span>实数序列的逆序对</h3><p>统计 <span class="math" data-tex="i&lt;j">i&lt;j</span> 且 <span class="math" data-tex="a[i]&gt;a[j]">a[i]&gt;a[j]</span> 的下标对，要求分治并分析复杂度。原例 <span class="math" data-tex="[4,3,2]">[4,3,2]</span>。</p>
+<div class="q-src">原题 01-07　·　历年试题 · 按原意重述　·　2015 秋 Q5 · 20 分 · 课件 03 第 67 页</div><div class="task statement" id="q0107-task"><h3><span>题目 2</span>实数序列的逆序对</h3><p>给定实数序列 <span class="math" data-tex="A[0..n-1]">A[0..n-1]</span>，统计所有满足 <span class="math" data-tex="i&lt;j">i&lt;j</span> 且 <span class="math" data-tex="A[i]&gt;A[j]">A[i]&gt;A[j]</span> 的下标对数目；相等元素不构成逆序对。用分治算法解决，并以 <span class="math" data-tex="[4,3,2]">[4,3,2]</span> 为例列出全部逆序对及总数。说明递归阶段和合并阶段分别统计哪些对，证明不会漏算或重复计算，并分析时间和辅助空间。</p>
 <p><strong>原题要求</strong>　须使用分治法，并分析时间复杂度。</p></div><div class="think task"><b>先想一步</b><p>只数 <span class="math" data-tex="[3,4]">[3,4]</span> 和 <span class="math" data-tex="[1,2]">[1,2]</span> 合并时出现的跨段逆序。</p>
 </div>
 <div class="workings">
@@ -368,7 +362,7 @@ int main() {
 <details class="transfer" id="q0107-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>合并 <span class="math" data-tex="[2,4,4]">[2,4,4]</span> 与 <span class="math" data-tex="[4,5]">[4,5]</span>，跨段严格逆序对有几对？</strong><div class="line"><button data-choice="0">2 对</button><button data-choice="1">0 对</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>严格逆序要求左值大于右值。左边两个 4 都等于右边的 4，不能计入。把比较符号写成大于等于会多算两对。</p>
 </div></div></details>
 </div></article><article class="problem" id="q0108" data-q="0108">
-<div class="q-src">原题 01-08　·　历年试题 · 按原意重述　·　2019 南京 Q5 · 15 分</div><div class="task statement" id="q0108-task"><h3><span>题目 3</span>电路板导线交叉</h3><p>上排焊点 <span class="math" data-tex="i">i</span> 接下排 <span class="math" data-tex="π(i)">π(i)</span>，要求分治求交叉对数，时间不超过 <span class="math" data-tex="O(n \log  n)">O(n \log  n)</span>。按上排编号依次连接 <span class="math" data-tex="[3,1,6,8,2,5,4,7]">[3,1,6,8,2,5,4,7]</span>。</p>
+<div class="q-src">原题 01-08　·　历年试题 · 按原意重述　·　2019 南京 Q5 · 15 分</div><div class="task statement" id="q0108-task"><h3><span>题目 3</span>电路板导线交叉</h3><p>上下两排各有 <span class="math" data-tex="n">n</span> 个焊点，按从左到右编号为 <span class="math" data-tex="1,2,\ldots,n">1,2,\ldots,n</span>。上排第 <span class="math" data-tex="i">i</span> 个焊点连接到下排第 <span class="math" data-tex="\pi(i)">\pi(i)</span> 个焊点，其中 <span class="math" data-tex="\pi">\pi</span> 是排列。两条导线端点不同且在电路板内部相交，当且仅当它们在上下两排的相对次序相反。对排列 <span class="math" data-tex="[3,1,6,8,2,5,4,7]">[3,1,6,8,2,5,4,7]</span> 求交叉总数，并设计最坏时间 <span class="math" data-tex="O(n\log n)">O(n\log n)</span> 的分治算法，解释其与逆序对计数的对应关系。</p>
 <p><strong>原题要求</strong>　须使用分治法，时间不能超过 <span class="math" data-tex="O(n \log  n)">O(n \log  n)</span>。</p></div><div class="think task"><b>先想一步</b><p>在下排编号 6 后面，圈出所有比 6 小的编号。</p>
 </div>
 <div class="workings">
@@ -422,7 +416,7 @@ int main() {
 <details class="transfer" id="q0108-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>上排依次连到下排 <span class="math" data-tex="[3,2,1]">[3,2,1]</span>。三条线在同一点相交时，按相交的线对计多少？</strong><div class="line"><button data-choice="1">3 对</button><button data-choice="0">1 对</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>分别检查第一条与第二条、第一条与第三条、第二条与第三条。每一对的相对次序都颠倒了。几何交点数和相交线对数可能不同。</p>
 </div></div></details>
 </div></article><article class="problem" id="q0109" data-q="0109">
-<div class="q-src">原题 01-09　·　历年试题 · 按原意重述　·　2021 秋 Q2 · 14 分</div><div class="task statement" id="q0109-task"><h3><span>题目 4</span>用最小堆归并多个有序数组</h3><p>第 <span class="math" data-tex="k">k</span> 个有序数组含 <span class="math" data-tex="n_{k}">n_{k}</span> 个元素。将全部 <span class="math" data-tex="N=\sum n_{k}">N=\sum n_{k}</span> 个数按非递减顺序输出，给出过程和复杂度。</p>
+<div class="q-src">原题 01-09　·　历年试题 · 按原意重述　·　2021 秋 Q2 · 14 分</div><div class="task statement" id="q0109-task"><h3><span>题目 4</span>用最小堆归并多个有序数组</h3><p>给定 <span class="math" data-tex="K">K</span> 个已经按非递减顺序排列的数组 <span class="math" data-tex="A_1,\ldots,A_K">A_1,\ldots,A_K</span>，第 <span class="math" data-tex="j">j</span> 个数组长度为 <span class="math" data-tex="n_j">n_j</span>，总元素数为 <span class="math" data-tex="N=\sum_{j=1}^{K}n_j">N=\sum_{j=1}^{K}n_j</span>。用最小堆将所有元素按非递减顺序输出；重复值需保留。写出堆中每项所需保存的信息，说明初始化及每次输出后的更新，并分析总时间和额外空间。</p>
 <p><strong>原题要求</strong>　写出有序输出过程，分析时间复杂度。原题未指定必须使用堆。</p></div><div class="think task"><b>先想一步</b><p>三个序列首项为 2、5、1，取走 1 后谁有资格新入堆？</p>
 </div>
 <div class="workings">
@@ -478,7 +472,7 @@ int main() {
 <details class="transfer" id="q0109-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>三路归并的当前队首是 1、4、7。弹出 1 后，第一路下一项为 6，下次会弹出谁？</strong><div class="line"><button data-choice="0">6</button><button data-choice="1">4</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>补进 6 后，三个候选是 6、4、7。堆顶重新取最小值。只从刚刚弹出的那一路补一个候选，其他路不动。</p>
 </div></div></details>
 </div></article><article class="problem" id="q0101" data-q="0101">
-<div class="q-src">原题 01-01　·　课件练习　·　课件 03 第 7–9 页 · 扫描资料第 1 页</div><div class="task statement" id="q0101-task"><h3><span>题目 5</span>在有序表中二分查找</h3><p>在 <span class="math" data-tex="[10,20,30,40,50,60]">[10,20,30,40,50,60]</span> 中查找 40，给出比较过程与最坏时间。</p></div><div class="think task"><b>先想一步</b><p>写出第一次比较后剩余的下标范围。</p>
+<div class="q-src">原题 01-01　·　课件练习　·　课件 03 第 7–9 页 · 扫描资料第 1 页</div><div class="task statement" id="q0101-task"><h3><span>题目 5</span>在有序表中二分查找</h3><p>给定非递减数组 <span class="math" data-tex="A=[10,20,30,40,50,60]">A=[10,20,30,40,50,60]</span> 和目标值 <span class="math" data-tex="x=40">x=40</span>。使用闭区间二分查找，规定中点为 <span class="math" data-tex="m=\lfloor(l+r)/2\rfloor">m=\lfloor(l+r)/2\rfloor</span>。列出每轮比较的下标和值、更新后的候选区间，给出命中下标（从 0 开始），并说明长度为 <span class="math" data-tex="n">n</span> 时的最坏时间和额外空间。</p></div><div class="think task"><b>先想一步</b><p>写出第一次比较后剩余的下标范围。</p>
 </div>
 <div class="workings">
 <section class="analysis" id="q0101-analysis"><h4>题目分析</h4><p>有序表把“比较大小”变成了“排除一整段”。二分查找的候选区间始终包含所有还可能命中的位置。</p><p>每次比较都必须排除一段不可能含答案的区间。</p><p>先约定两端是否可取。闭区间 <span class="math" data-tex="[l,r]">[l,r]</span> 长度是 <span class="math" data-tex="r-l+1">r-l+1</span>，<span class="math" data-tex="l=r">l=r</span> 时还剩一次比较。若中点值偏小，它左边只会更小，下一轮从 <span class="math" data-tex="m+1">m+1</span> 开始。偏大时同理，右端改成 <span class="math" data-tex="m-1">m-1</span>。</p></section>
@@ -518,7 +512,7 @@ int main() {
 <details class="transfer" id="q0101-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>升序表 <span class="math" data-tex="[2,5,8,11]">[2,5,8,11]</span> 中查 7。闭区间只剩下标 2 时还要比较吗？</strong><div class="line"><button data-choice="0">左右端重合就能退出</button><button data-choice="1">还要比较 8 和 7</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>闭区间 <span class="math" data-tex="[2,2]">[2,2]</span> 还包含一个元素。8 偏大，右端退到 1，这时左端 2 超过右端，才确定没找到。</p>
 </div></div></details>
 </div></article><article class="problem" id="q0102" data-q="0102">
-<div class="q-src">原题 01-02　·　课件练习　·　课件 03 第 66 页 · 课件 03e 第 65 页</div><div class="task statement" id="q0102-task"><h3><span>题目 6</span>循环右移了多少位</h3><p>升序数组向右循环移动若干位。只给移动后数组，求移动量。</p></div><div class="think task"><b>先想一步</b><p>试把 <span class="math" data-tex="[4,5,1,2,3]">[4,5,1,2,3]</span> 在下降处切开。</p>
+<div class="q-src">原题 01-02　·　课件练习　·　课件 03 第 66 页 · 课件 03e 第 65 页</div><div class="task statement" id="q0102-task"><h3><span>题目 6</span>循环右移了多少位</h3><p>给定由互异元素组成的非递减数组经过向右循环移动后的数组 <span class="math" data-tex="A">A</span>，移动量 <span class="math" data-tex="r">r</span> 满足 <span class="math" data-tex="0\le r&lt;n">0\le r&lt;n</span>。例如原数组 <span class="math" data-tex="[1,2,3,4,5]">[1,2,3,4,5]</span> 向右移动 2 位后得到 <span class="math" data-tex="[4,5,1,2,3]">[4,5,1,2,3]</span>。设计时间为 <span class="math" data-tex="O(\log n)">O(\log n)</span> 的算法，返回 <span class="math" data-tex="r">r</span>，并说明允许重复元素时哪些输入会使移动量无法唯一确定。</p></div><div class="think task"><b>先想一步</b><p>试把 <span class="math" data-tex="[4,5,1,2,3]">[4,5,1,2,3]</span> 在下降处切开。</p>
 </div>
 <div class="workings">
 <section class="analysis" id="q0102-analysis"><h4>题目分析</h4><p>循环右移会把原数组切成两段，各段内部仍然有序。移位量按数组长度取余，正好等于原来第一个元素的新位置。</p><p>把右端元素看作参照。</p><p>把右端元素看作参照。中点值比它大，说明从中点走向右端必有一次下降。中点值更小时，最小值还可能在中点本身。遇到相等时，单次比较就未必能判断断点的方向。</p></section>
@@ -563,7 +557,7 @@ int main() {
 <details class="transfer" id="q0102-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>数组 <span class="math" data-tex="[1,1,1,2,1]">[1,1,1,2,1]</span> 是有序数组循环右移得到的。第一个最小值下标 0 能代表实际右移量吗？</strong><div class="line"><button data-choice="1">不能，下降发生在下标 3 和 4 之间</button><button data-choice="0">能，首项最小就没有移位</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>下标从 0 开始。把末尾的 1 移到最前面没有消除下降。原序列 <span class="math" data-tex="[1,1,1,1,2]">[1,1,1,1,2]</span> 右移 4 位才得到题中排列。遇到重复值，不能只找任意一个最小值。</p>
 </div></div></details>
 </div></article><article class="problem" id="q0103" data-q="0103">
-<div class="q-src">原题 01-03　·　历年试题 · 按原意重述　·　2015 春 Q4 · 15 分 · 课件 03 第 64 页 · MSC 第 3 段 00:00–13:00</div><div class="task statement" id="q0103-task"><h3><span>题目 7</span>两个等长有序数组的中位数</h3><p>两个非递减数组 <span class="math" data-tex="X">X</span>、<span class="math" data-tex="Y">Y</span> 各有 <span class="math" data-tex="n">n</span> 个数，要求用 <span class="math" data-tex="O(\log  n)">O(\log  n)</span> 的分治算法求合并后的中位数，并证明时间界。偶数个数取中间两数的均值。</p></div><p><strong>作答提示</strong>　用分治求中位数，并证明运行时间为 <span class="math" data-tex="O(\log  n)">O(\log  n)</span>。二分切口是满足这两个条件的一种做法。</p><div class="think task"><b>先想一步</b><p>两边各有 4 项，左半合计为何只能取 4 项？</p>
+<div class="q-src">原题 01-03　·　历年试题 · 按原意重述　·　2015 春 Q4 · 15 分 · 课件 03 第 64 页 · MSC 第 3 段 00:00–13:00</div><div class="task statement" id="q0103-task"><h3><span>题目 7</span>两个等长有序数组的中位数</h3><p>给定两个长度均为 <span class="math" data-tex="n">n</span> 的非递减数组 <span class="math" data-tex="X">X</span>、<span class="math" data-tex="Y">Y</span>。不实际合并数组，设计最坏时间 <span class="math" data-tex="O(\log n)">O(\log n)</span> 的算法求这 <span class="math" data-tex="2n">2n</span> 个数的中位数；偶数个元素的中位数定义为第 <span class="math" data-tex="n">n</span> 小与第 <span class="math" data-tex="n+1">n+1</span> 小元素的算术平均。说明二分对象、边界处理、正确性理由和时间复杂度。</p></div><p><strong>作答提示</strong>　用分治求中位数，并证明运行时间为 <span class="math" data-tex="O(\log  n)">O(\log  n)</span>。二分切口是满足这两个条件的一种做法。</p><div class="think task"><b>先想一步</b><p>两边各有 4 项，左半合计为何只能取 4 项？</p>
 </div>
 <div class="workings">
 <section class="analysis" id="q0103-analysis"><h4>题目分析</h4><p>中位数由排名决定。合并后有 <span class="math" data-tex="2n">2n</span> 个数，只要知道第 <span class="math" data-tex="n">n</span> 小与第 <span class="math" data-tex="n+1">n+1</span> 小，就能得到答案。</p><p>先数左边应有几个数，再检查两条交叉不等式。</p><p>在两行有序数上各画一条竖线。线左边总共放 <span class="math" data-tex="n">n</span> 个，右边也有 <span class="math" data-tex="n">n</span> 个。每行内部已满足左小右大，所以只剩两项交叉比较。通过后，左侧两行末尾的较大值和右侧两行开头的较小值恰好夹住中线。</p></section>
@@ -618,7 +612,7 @@ int main() {
 <details class="transfer" id="q0103-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>两行分别是 <span class="math" data-tex="[1,8]">[1,8]</span> 和 <span class="math" data-tex="[2,7]">[2,7]</span>。每行各取一个到左边，中间两数取哪两个？</strong><div class="line"><button data-choice="0">左半最小 1，右半最大 8</button><button data-choice="1">左半最大 2，右半最小 7</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>左边恰放两项且都不大于右边。按排名，第 2 项在左边最末，第 3 项在右边最前。两数的均值是 4.5。</p>
 </div></div></details>
 </div></article><article class="problem" id="q0104" data-q="0104">
-<div class="q-src">原题 01-04　·　课件练习　·　课件 03 第 64 页</div><div class="task statement" id="q0104-task"><h3><span>题目 8</span>两个不等长有序数组的中位数</h3><p>两个非递减数组 <span class="math" data-tex="X">X</span>、<span class="math" data-tex="Y">Y</span> 的长度分别为 <span class="math" data-tex="m">m</span>、<span class="math" data-tex="n">n</span>，且总长非零。如何在 <span class="math" data-tex="O(\log (m+n))">O(\log (m+n))</span> 时间内求中位数？</p></div><div class="think task"><b>先想一步</b><p>短表为空时，两条切线各放在哪里？</p>
+<div class="q-src">原题 01-04　·　课件练习　·　课件 03 第 64 页</div><div class="task statement" id="q0104-task"><h3><span>题目 8</span>两个不等长有序数组的中位数</h3><p>给定长度分别为 <span class="math" data-tex="m">m</span>、<span class="math" data-tex="n">n</span> 的非递减数组 <span class="math" data-tex="X">X</span>、<span class="math" data-tex="Y">Y</span>，其中 <span class="math" data-tex="m+n&gt;0">m+n&gt;0</span>，允许其中一个数组为空。要求在最坏时间 <span class="math" data-tex="O(\log(m+n))">O(\log(m+n))</span> 内求两数组合并后的中位数，不生成完整合并数组；总长度为偶数时取中间两个元素的平均值。请说明切分位置的选择范围、空边界处理、奇偶两种返回方式和复杂度。</p></div><div class="think task"><b>先想一步</b><p>短表为空时，两条切线各放在哪里？</p>
 </div>
 <div class="workings">
 <section class="analysis" id="q0104-analysis"><h4>题目分析</h4><p>两个数组长短不同时，分割仍按合并后的排名进行。总长为奇数时，约定让左半多拿一个元素。</p><p>先算左边需要的总数 <span class="math" data-tex="H">H</span>，再决定两边各拿多少。</p><p>先算左边需要的总数 <span class="math" data-tex="H">H</span>，再决定两边各拿多少。若短数组一个都不拿，其左边没有最大值，用负无穷代替。若全拿完，右边没有最小值，用正无穷代替。这两个哨兵只参与比较。</p></section>
@@ -668,7 +662,7 @@ int main() {
 <details class="transfer" id="q0104-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>两行共 7 个元素，约定左侧比右侧多一个。第一行左侧已取 1 个，第二行应取几个？</strong><div class="line"><button data-choice="1">3 个</button><button data-choice="0">2 个</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>中位数排名第 4。左侧应放 4 项，已经放了 1 项，还缺 3 项。切分合法后读左侧最大值。</p>
 </div></div></details>
 </div></article><article class="problem" id="q0105" data-q="0105">
-<div class="q-src">原题 01-05　·　历年试题 · 按原意重述　·　2020 南京 Q2 · 15 分</div><div class="task statement" id="q0105-task"><h3><span>题目 9</span>有序数组加入两个数后的中位数</h3><p>非递减正整数数组 <span class="math" data-tex="A">A</span> 长 <span class="math" data-tex="n">n</span>，另给 <span class="math" data-tex="x">x</span>、<span class="math" data-tex="y">y</span>。求这 <span class="math" data-tex="n+2">n+2</span> 个数的中位数，区分奇偶并分析时间。</p></div><p><strong>作答提示</strong>　分奇偶求中位数并分析时间。未限定必须二分，利用只有两个新数可做到常数时间。</p><div class="think task"><b>先想一步</b><p>在纸上列出左半包含新数的所有可能数量。</p>
+<div class="q-src">原题 01-05　·　历年试题 · 按原意重述　·　2020 南京 Q2 · 15 分</div><div class="task statement" id="q0105-task"><h3><span>题目 9</span>有序数组加入两个数后的中位数</h3><p>给定长度为 <span class="math" data-tex="n">n</span> 的非递减正整数数组 <span class="math" data-tex="A">A</span>，以及两个正整数 <span class="math" data-tex="x">x</span>、<span class="math" data-tex="y">y</span>（它们可以与数组中的值相同）。求集合 <span class="math" data-tex="A\cup\{x,y\}">A\cup\{x,y\}</span> 按多重集计数后的中位数；总元素数为偶数时取中间两项的平均。请分别说明 <span class="math" data-tex="n">n</span> 为奇数和偶数时需要的秩，并给出不完整排序的算法及时间、空间复杂度。</p></div><p><strong>作答提示</strong>　分奇偶求中位数并分析时间。未限定必须二分，利用只有两个新数可做到常数时间。</p><div class="think task"><b>先想一步</b><p>在纸上列出左半包含新数的所有可能数量。</p>
 </div>
 <div class="workings">
 <section class="analysis" id="q0105-analysis"><h4>题目分析</h4><p>向有序数组加入常数个新数后求中位数，本质是从两个有序序列中选指定排名。</p><p>插入一个元素只会把原元素的排名向后推至多一位。</p><p>插入一个元素只会把原元素的排名向后推至多一位。加入两个元素，中央排名在原数组中最多偏两位。把新增元素先排序，左半若拿一个，就一定拿两者中较小的那个。</p></section>
@@ -722,7 +716,7 @@ int main() {
 <details class="transfer" id="q0105-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong><span class="math" data-tex="[10,20,30]">[10,20,30]</span> 加入 1 和 2。旧中位数 20 还能直接当答案吗？</strong><div class="line"><button data-choice="0">能，两端只是多了两个位置</button><button data-choice="1">不能，新中位数是 10</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>新序列是 <span class="math" data-tex="[1,2,10,20,30]">[1,2,10,20,30]</span>。两个新增值都落在旧中位数左边，原有元素的排名变了，应该重新找第 3 项。</p>
 </div></div></details>
 </div></article><article class="problem" id="q0110" data-q="0110">
-<div class="q-src">原题 01-10　·　历年试题 · 按原意重述　·　2022 人工智能应用 Q1 · 12 分 · 课件 03 第 18–20 页</div><div class="task statement" id="q0110-task"><h3><span>题目 10</span>最右主元与逆序数组</h3><p>说明划分的作用。以最右元素为主元，对 <span class="math" data-tex="[600,500,400,300,200,100]">[600,500,400,300,200,100]</span> 升序快排，列出过程并解释分治中的平衡。 三个小问各 4 分。</p>
+<div class="q-src">原题 01-10　·　历年试题 · 按原意重述　·　2022 人工智能应用 Q1 · 12 分 · 课件 03 第 18–20 页</div><div class="task statement" id="q0110-task"><h3><span>题目 10</span>最右主元与逆序数组</h3><p>对数组 <span class="math" data-tex="[600,500,400,300,200,100]">[600,500,400,300,200,100]</span> 升序排序。快速排序每次选当前子数组的最右元素为主元，并采用 Lomuto 划分：从左向右扫描，将严格小于主元的元素放到前缀，扫描结束后把主元交换到分界位置。列出每次划分后的数组和两个递归区间，说明主元归位的含义，并判断该输入上递归规模是否平衡以及最坏时间复杂度。</p>
 <p><strong>原题要求</strong>　指定快速排序和最右主元。写出执行过程，还要解释划分的作用与平衡性。</p></div><div class="think task"><b>先想一步</b><p>先圈出 100 的最终位置，再看下一轮会选谁。</p>
 </div>
 <div class="workings">
@@ -823,7 +817,7 @@ int main() {
 <details class="transfer" id="q0110-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>把逆序数组改成升序数组，仍固定用最右元素作主元且元素互异。第一次切分会平衡吗？</strong><div class="line"><button data-choice="1">仍是一边空，另一边有其余所有值</button><button data-choice="0">左右两边长度会接近</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>最右端是最大值，比它小的全部落在同一侧。每层只少一个元素，总比较次数仍按平方增长。</p>
 </div></div></details>
 </div></article><article class="problem" id="q0111" data-q="0111">
-<div class="q-src">原题 01-11　·　课件练习　·　课件 03 第 19 页 · 课件 07 第 20 页</div><div class="task statement" id="q0111-task"><h3><span>题目 11</span>换成首元素主元或先洗牌</h3><p>课件取 21 为首主元，划分 <span class="math" data-tex="[21,25,49,25',16,8]">[21,25,49,25',16,8]</span>。怎样减弱输入顺序对快排的影响？</p></div><div class="think task"><b>先想一步</b><p>找出所有严格小于首主元 21 的项。</p>
+<div class="q-src">原题 01-11　·　课件练习　·　课件 03 第 19 页 · 课件 07 第 20 页</div><div class="task statement" id="q0111-task"><h3><span>题目 11</span>换成首元素主元或先洗牌</h3><p>给定数组 <span class="math" data-tex="[21,25,49,25',16,8]">[21,25,49,25',16,8]</span>，两个 25 用标记区分。先以首元素 21 为主元完成一次划分，说明哪些元素落在主元左右及其依据；随后讨论如何降低快速排序对输入次序的敏感性，至少比较随机选主元与先均匀随机洗牌两种做法，并说明期望复杂度结论及其假设。</p></div><div class="think task"><b>先想一步</b><p>找出所有严格小于首主元 21 的项。</p>
 </div>
 <div class="workings">
 <section class="analysis" id="q0111-analysis"><h4>题目分析</h4><p>快排对主元排名很敏感。随机打乱输入后，固定位置的主元在互异元素中等可能取得任一排名。</p><p>首元素作主元时先把它留在原位，只在后面维护“小于主元”的连续区域。</p><p>首元素作主元时先把它留在原位，只在后面维护“小于主元”的连续区域。最后把主元与这段的末元素交换。洗牌要从剩下的全部位置中均匀抽取，逐次固定一个位置。</p></section>
@@ -904,7 +898,7 @@ int main() {
 <details class="transfer" id="q0111-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>先随机洗牌再快排，连续选到极端主元这件事还能发生吗？</strong><div class="line"><button data-choice="0">不可能，洗牌保证左右等长</button><button data-choice="1">可以，概率降低但仍存在</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>洗牌后仍可能得到升序排列。随机化改善的是平均表现，不能排除某次执行出现最坏切分。</p>
 </div></div></details>
 </div></article><article class="problem" id="q0112" data-q="0112">
-<div class="q-src">原题 01-12　·　课件练习　·　课件 03 第 21–24 页</div><div class="task statement" id="q0112-task"><h3><span>题目 12</span>最坏线性时间找第 k 小</h3><p>无序数组长 <span class="math" data-tex="n">n</span>，<span class="math" data-tex="1\le k\le n">1\le k\le n</span>，要求无论输入怎样都能在线性时间内选出第 <span class="math" data-tex="k">k</span> 小。</p></div><div class="think task"><b>先想一步</b><p>先给 15 个互异数分三组，每组五个。中位数的中位数保证哪些数不会被保留？</p>
+<div class="q-src">原题 01-12　·　课件练习　·　课件 03 第 21–24 页</div><div class="task statement" id="q0112-task"><h3><span>题目 12</span>最坏线性时间找第 k 小</h3><p>给定含 <span class="math" data-tex="n">n</span> 个元素的无序数组和整数 <span class="math" data-tex="k">k</span>，其中 <span class="math" data-tex="1\le k\le n">1\le k\le n</span>；若元素重复，排名按多重集顺序计数。设计一个对所有输入都保证最坏时间 <span class="math" data-tex="O(n)">O(n)</span> 的算法，返回第 <span class="math" data-tex="k">k</span> 小元素。描述选主元、划分和递归方向，证明每轮能排除常数比例的元素，并写出时间递推式。</p></div><div class="think task"><b>先想一步</b><p>先给 15 个互异数分三组，每组五个。中位数的中位数保证哪些数不会被保留？</p>
 </div>
 <div class="workings">
 <section class="analysis" id="q0112-analysis"><h4>题目分析</h4><p>选择问题只求一个排名。五元组中位数法通过给主元两侧的元素数量设下界，控制最坏情况下的递归规模。</p><p>五个一组挑主元，保证每次排除固定比例的元素。</p><p>每个完整五元组的中位数两侧各至少有两个数。再取各组中位数的中位数 <span class="math" data-tex="p">p</span>，至少约一半完整组能保证三个元素不大于 <span class="math" data-tex="p">p</span>，另一方向同理。除去不完整组等常数项，每轮可排除约三成。</p></section>
@@ -961,7 +955,7 @@ int main() {
 <details class="transfer" id="q0112-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>在互异元素中找第 5 小。划分后主元左边有 3 个元素，应去哪里找？</strong><div class="line"><button data-choice="1">右边第 1 小</button><button data-choice="0">右边第 2 小</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>主元自己也占一个排名，排在第 4。进入右侧时要减掉左段 3 个和主元 1 个，剩下的目标排名为 1。</p>
 </div></div></details>
 </div></article><article class="problem" id="q0113" data-q="0113">
-<div class="q-src">原题 01-13　·　课件练习　·　课件 03 第 25–28 页 · 扫描资料第 4 页</div><div class="task statement" id="q0113-task"><h3><span>题目 13</span>堆排序的建堆与出堆</h3><p>对 <span class="math" data-tex="[21,25,49,25',16,8]">[21,25,49,25',16,8]</span> 建最大堆，再原地升序排列。</p></div><div class="think task"><b>先想一步</b><p>长度为 6 且下标从 0 起，最后一个有孩子的位置是几？</p>
+<div class="q-src">原题 01-13　·　课件练习　·　课件 03 第 25–28 页 · 扫描资料第 4 页</div><div class="task statement" id="q0113-task"><h3><span>题目 13</span>堆排序的建堆与出堆</h3><p>对数组 <span class="math" data-tex="[21,25,49,25',16,8]">[21,25,49,25',16,8]</span>（两个 25 标记不同原始位置）先自底向上建最大堆，再通过反复交换堆顶与未排序区末端完成原地升序排序。给出初始建堆后的数组以及每次取出最大值后的有效堆区间，说明最大堆性质、是否稳定，并分析建堆、排序时间和额外空间。</p></div><div class="think task"><b>先想一步</b><p>长度为 6 且下标从 0 起，最后一个有孩子的位置是几？</p>
 </div>
 <div class="workings">
 <section class="analysis" id="q0113-analysis"><h4>题目分析</h4><p>最大堆只要求每个父节点不小于孩子，堆顶因而是全局最大值。用数组存储时，下标 <span class="math" data-tex="i">i</span> 的孩子是 <span class="math" data-tex="2i+1">2i+1</span> 和 <span class="math" data-tex="2i+2">2i+2</span>。</p><p>最大堆反复把当前最大数移到未排序区末尾。</p><p>叶子本来就是合法的小堆。从最后一个非叶节点逆序处理，每次和较大孩子交换，能同时满足两个孩子的大小要求。取出最大值时将它换到末端，缩小有效长度，只修复新的堆顶。</p></section>
@@ -1021,7 +1015,7 @@ int main() {
 <details class="transfer" id="q0113-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>用大根堆做升序排序，交换堆顶和当前末项后，恢复堆的范围包括这个末项吗？</strong><div class="line"><button data-choice="0">包括，要对整个数组重新建堆</button><button data-choice="1">不包括，先缩小堆</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>最大元素已经在最终位置。如果它仍参与调整，就可能重新上浮。把有效范围缩短一格，再从根向下调整。</p>
 </div></div></details>
 </div></article><article class="problem" id="q0114" data-q="0114">
-<div class="q-src">原题 01-14　·　历年试题 · 按原意重述　·　2016 秋 Q6 · 15 分 · 课件 03 第 65 页 · MSC 第 3 段 13:00–24:00</div><div class="task statement" id="q0114-task"><h3><span>题目 14</span>天际线的关键点</h3><p>每栋楼以 (左端,右端,高) 表示。用 <span class="math" data-tex="O(n \log  n)">O(n \log  n)</span> 时间输出高度发生变化时的 (横坐标,新高度)。原例为 <span class="math" data-tex="(1,5,11),(2,7,6),(3,9,13),(12,16,7),(14,25,3),(19,22,18),(23,29,13),(24,28,4)">(1,5,11),(2,7,6),(3,9,13),(12,16,7),(14,25,3),(19,22,18),(23,29,13),(24,28,4)</span>。</p></div><p><strong>作答提示</strong>　要求 <span class="math" data-tex="O(n \log  n)">O(n \log  n)</span> 时间。分治归并能达到这一界。</p><div class="think task"><b>先想一步</b><p>横坐标 3 处哪几栋楼同时存在？</p>
+<div class="q-src">原题 01-14　·　历年试题 · 按原意重述　·　2016 秋 Q6 · 15 分 · 课件 03 第 65 页 · MSC 第 3 段 13:00–24:00</div><div class="task statement" id="q0114-task"><h3><span>题目 14</span>天际线的关键点</h3><p>给定 <span class="math" data-tex="n">n</span> 栋建筑，每栋表示为 <span class="math" data-tex="(L,R,H)">(L,R,H)</span>，覆盖左闭右开区间 <span class="math" data-tex="[L,R)">[L,R)</span>，高度为 <span class="math" data-tex="H&gt;0">H&gt;0</span>。地面高度为 0。输出按横坐标递增排列的关键点 <span class="math" data-tex="(x,h)">(x,h)</span>，且仅当所有建筑的最高可见高度在 <span class="math" data-tex="x">x</span> 处发生变化时输出；最右侧建筑结束后应输出高度回到 0 的点。对输入 (1,5,11),(2,7,6),(3,9,13),(12,16,7),(14,25,3),(19,22,18),(23,29,13),(24,28,4) 求关键点，并设计 <span class="math" data-tex="O(n\log n)">O(n\log n)</span> 时间算法。</p></div><p><strong>作答提示</strong>　要求 <span class="math" data-tex="O(n \log  n)">O(n \log  n)</span> 时间。分治归并能达到这一界。</p><div class="think task"><b>先想一步</b><p>横坐标 3 处哪几栋楼同时存在？</p>
 </div>
 <div class="workings">
 <section class="analysis" id="q0114-analysis"><h4>题目分析</h4><p>天际线是所有建筑高度函数在每个横坐标上的最大值。关键点只记录高度改变的位置。</p><p>每个横坐标只更新一次，输出两侧轮廓的较高值。</p><p>把建筑视为左闭右开的区间，在左端升高、右端退出。合并两条轮廓时，即使某条轮廓在当前位置没有事件，它上一次记录的高度仍然有效。若左右同时发生事件，要读完再取最大值。</p></section>
@@ -1108,7 +1102,7 @@ int main() {
 <details class="transfer" id="q0114-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>两栋等高建筑分别覆盖 <span class="math" data-tex="[1,3)">[1,3)</span> 和 <span class="math" data-tex="[3,5)">[3,5)</span>，高度都是 4。在横坐标 3 应新增关键点吗？</strong><div class="line"><button data-choice="1">不用，高度一直是 4</button><button data-choice="0">要，先降到 0 再升到 4</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>同一横坐标的开始和结束事件应一起处理。比较左右两边轮廓，高度没有变化，所以只需保留起点和终点。</p>
 </div></div></details>
 </div></article><article class="problem" id="q0115" data-q="0115">
-<div class="q-src">原题 01-15　·　历年试题 · 按原意重述　·　2018 秋 Q3 · 10 分 · 课件 03 第 46–60 页</div><div class="task statement" id="q0115-task"><h3><span>题目 15</span>凸包的平分与合并</h3><p>给 <span class="math" data-tex="n">n</span> 个平面点。分成点数相差至多 1 的两组（4 分），合并两个子凸包（4 分），分析代价（2 分）。</p>
+<div class="q-src">原题 01-15　·　历年试题 · 按原意重述　·　2018 秋 Q3 · 10 分 · 课件 03 第 46–60 页</div><div class="task statement" id="q0115-task"><h3><span>题目 15</span>凸包的平分与合并</h3><p>给定 <span class="math" data-tex="n">n</span> 个平面点。先按 <span class="math" data-tex="(x,y)">(x,y)</span> 字典序排序，再按排名将点分成数量相差至多 1 的左右两组；分别递归求两组凸包。合并时只使用两个子凸包的边界点，按字典序线性归并，并用叉积维护上、下两条凸链、删除内部点。请说明分组、链合并和转向判定，证明合并结果正确，并分析预排序、递归与合并的总时间复杂度。</p>
 <p><strong>原题要求</strong>　分别交代均分、合并和代价。只给出另一种凸包算法会遗漏前两问。</p></div><div class="think task"><b>先想一步</b><p>画一条竖线穿过多个横坐标相同的点，怎样仍按人数平分？</p>
 </div>
 <div class="workings">
@@ -1182,7 +1176,7 @@ int main() {
 <details class="transfer" id="q0115-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>按横坐标排序后，8 个点中有 6 个横坐标相同。想确保子问题规模接近，该怎么切？</strong><div class="line"><button data-choice="0">把所有等于中线横坐标的点都交给左边</button><button data-choice="1">用排序后的中间下标划分，并约定平局顺序</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>按坐标值一刀切可能造成 7 比 1。按排名可以得到 4 比 4。合并凸包时还要处理共线与重合点。</p>
 </div></div></details>
 </div></article><article class="problem" id="q0116" data-q="0116">
-<div class="q-src">原题 01-16　·　课件练习　·　课件 03 第 58–60 页</div><div class="task statement" id="q0116-task"><h3><span>题目 16</span>按最远点递归一定平衡吗</h3><p>取两个极端点为基线，怎样递归求一侧凸包？能否保证按点数平分时的 <span class="math" data-tex="O(n \log  n)">O(n \log  n)</span> 时间界？</p></div><div class="think task"><b>先想一步</b><p>让每次最远点都靠近基线一端，估计剩下的大分支有多大。</p>
+<div class="q-src">原题 01-16　·　课件练习　·　课件 03 第 58–60 页</div><div class="task statement" id="q0116-task"><h3><span>题目 16</span>按最远点递归一定平衡吗</h3><p>给定一组平面点，选取最左和最右极点连成基线，并考虑基线一侧的点。每一步选出到当前有向基线距离最大的点，将其作为外凸边界顶点，再按新边把剩余点分到递归子集。请写出递归划分规则，说明点到直线距离如何用叉积比较，并判断这种“最远点递归”是否保证子问题按点数平分；据此分析最坏时间界，并与按横坐标人数均分的分治方案比较。</p></div><div class="think task"><b>先想一步</b><p>让每次最远点都靠近基线一端，估计剩下的大分支有多大。</p>
 </div>
 <div class="workings">
 <section class="analysis" id="q0116-analysis"><h4>题目分析</h4><p>按最远点划分的凸包算法借助一条基线，把同侧最外面的点确定为边界候选，再分别求两条更短的边界链。</p><p>同一条基线长度固定，点到直线的距离与叉积绝对值成正比。</p><p>同一条基线长度固定，点到直线的距离与叉积绝对值成正比。选择最远点 <span class="math" data-tex="P">P</span> 后，三角形内部点已被包住。余下的点只需按它们在两条新有向边的哪一侧分类。</p></section>
@@ -1243,7 +1237,7 @@ int main() {
 <details class="transfer" id="q0116-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>每次只剥离一个点，其余点全部进入同一子问题，每层还要扫描所有剩余点。总代价如何增长？</strong><div class="line"><button data-choice="1">平方级</button><button data-choice="0">线性对数级</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>第一层扫描 <span class="math" data-tex="n">n</span> 个，下一层扫描 <span class="math" data-tex="n-1">n-1</span> 个，直到 1。首尾配对求和得到 <span class="math" data-tex="n(n+1)/2">n(n+1)/2</span>。递归本身并不保证层数只有对数级。</p>
 </div></div></details>
 </div></article><article class="problem" id="q0117" data-q="0117">
-<div class="q-src">原题 01-17　·　课件练习　·　课件 03 第 47–57 页</div><div class="task statement" id="q0117-task"><h3><span>题目 17</span>用 Graham 扫描求凸包</h3><p>给平面上的有限点集，要求按逆时针顺序输出凸包极点，边上中间点可以省略。</p></div><div class="think task"><b>先想一步</b><p>三个点在同一直线上，只需极点时中间点是否保留？</p>
+<div class="q-src">原题 01-17　·　课件练习　·　课件 03 第 47–57 页</div><div class="task statement" id="q0117-task"><h3><span>题目 17</span>用 Graham 扫描求凸包</h3><p>给定有限平面点集 <span class="math" data-tex="P">P</span>，先删除重复点。使用 Graham 扫描按逆时针顺序输出凸包的极点；位于凸包边内部的共线点可以省略。请说明基准点选择、极角排序、共线点处理、扫描时的转向判定，并分析时间和空间复杂度；还需说明点数少于 3 或所有点共线时的返回约定。</p></div><div class="think task"><b>先想一步</b><p>三个点在同一直线上，只需极点时中间点是否保留？</p>
 </div>
 <div class="workings">
 <section class="analysis" id="q0117-analysis"><h4>题目分析</h4><p>Graham 扫描把二维凸包化为按方向有序的一次遍历，栈中保存当前仍可能成为边界的点。</p><p>按极角安排顺序，遇到向内凹的转弯就回退。</p><p>选最低靠左的点作原点，其他向量处在同一个半平面内，可以用叉积符号比较极角。角度相同时按距离从近到远处理，弹出共线的中间点。每次弹栈后需重新检查新栈顶。</p></section>
@@ -1306,7 +1300,7 @@ int main() {
 <details class="transfer" id="q0117-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>扫描凸包时连续遇到同一直线上的三个点，只要求保留最外端点，中间点怎么办？</strong><div class="line"><button data-choice="0">保留所有点才能形成凸包</button><button data-choice="1">删除中间点</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>线段两端已能表示整条边。若要求输出所有边界点，处理共线点的规则才要改变。先读清输出要求。</p>
 </div></div></details>
 </div></article><article class="problem" id="q0118" data-q="0118">
-<div class="q-src">原题 01-18　·　课件练习　·　课件 03 第 29–35 页</div><div class="task statement" id="q0118-task"><h3><span>题目 18</span>平面中最近的两个点</h3><p>给 <span class="math" data-tex="n">n</span> 个二维点，求欧氏距离最小的一对，目标 <span class="math" data-tex="O(n \log  n)">O(n \log  n)</span>。</p></div><div class="think task"><b>先想一步</b><p>假设两半目前最短都是 2，跨界候选横向最多离分界线多远？</p>
+<div class="q-src">原题 01-18　·　课件练习　·　课件 03 第 29–35 页</div><div class="task statement" id="q0118-task"><h3><span>题目 18</span>平面中最近的两个点</h3><p>给定 <span class="math" data-tex="n\ge2">n\ge2</span> 个平面点 <span class="math" data-tex="P_i=(x_i,y_i)">P_i=(x_i,y_i)</span>，求欧氏距离最小的一对点及其距离。要求设计最坏时间 <span class="math" data-tex="O(n\log n)">O(n\log n)</span> 的分治算法，说明如何按横坐标划分、合并时如何检查跨分界线的候选点，并解释按纵坐标维护次序为何能避免额外对数因子。若存在重复坐标，算法应允许返回距离为 0 的点对。</p></div><div class="think task"><b>先想一步</b><p>假设两半目前最短都是 2，跨界候选横向最多离分界线多远？</p>
 </div>
 <div class="workings">
 <section class="analysis" id="q0118-analysis"><h4>题目分析</h4><p>最近点对是使欧氏距离最小的两点。分治后，最优对可能完全落在某一半，也可能分居中线两侧。</p><p>跨分界线的更近点对一定在窄带里。</p><p>设左右最短距离的较小值为 <span class="math" data-tex="d">d</span>。跨线的两点若能更优，各自到中线的水平距离和彼此的竖直距离都小于 <span class="math" data-tex="d">d</span>。把宽 <span class="math" data-tex="2d">2d</span>、高 <span class="math" data-tex="d">d</span> 的局部区域按两侧各分成四个小格，同侧每格至多一点，否则与 <span class="math" data-tex="d">d</span> 的定义矛盾。</p></section>
@@ -1382,7 +1376,7 @@ int main() {
 <details class="transfer" id="q0118-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>左右两半的内部最近距离都为 5。分界线两侧各有一点，横向相距 1，纵坐标相同。能直接报告 5 吗？</strong><div class="line"><button data-choice="1">不能，跨界这一对距离只有 1</button><button data-choice="0">能，递归已经覆盖全部点</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>每次递归只比较同一半内部的点。跨界的两点从未一起参加比较，所以还要检查分界线附近的窄带。</p>
 </div></div></details>
 </div></article><article class="problem" id="q0119" data-q="0119">
-<div class="q-src">原题 01-19　·　课件练习　·　课件 03 第 10–12 页 · 扫描资料第 1 页</div><div class="task statement" id="q0119-task"><h3><span>题目 19</span>用 Karatsuba 算法乘大整数</h3><p>将大整数拆成高低两半，能否把 4 次半长乘法降为 3 次？给出式子与代价。</p></div><div class="think task"><b>先想一步</b><p>先把 <span class="math" data-tex="(a+b)(c+d)">(a+b)(c+d)</span> 展开，划掉已经算过的两项。</p>
+<div class="q-src">原题 01-19　·　课件练习　·　课件 03 第 10–12 页 · 扫描资料第 1 页</div><div class="task statement" id="q0119-task"><h3><span>题目 19</span>用 Karatsuba 算法乘大整数</h3><p>给定两个非负整数 <span class="math" data-tex="X,Y">X,Y</span>，将它们按相同位数拆成 <span class="math" data-tex="X=aB+b">X=aB+b</span>、<span class="math" data-tex="Y=cB+d">Y=cB+d</span>，其中 <span class="math" data-tex="B=10^m">B=10^m</span>，<span class="math" data-tex="a,c">a,c</span> 为高位部分，<span class="math" data-tex="b,d">b,d</span> 为低位部分。普通展开需要计算 <span class="math" data-tex="ac,ad,bc,bd">ac,ad,bc,bd</span> 四个乘积。请推导只递归计算三个约半长度乘积即可得到 <span class="math" data-tex="XY">XY</span> 的公式，给出递推式并用位数 <span class="math" data-tex="n">n</span> 分析渐近时间复杂度。</p></div><div class="think task"><b>先想一步</b><p>先把 <span class="math" data-tex="(a+b)(c+d)">(a+b)(c+d)</span> 展开，划掉已经算过的两项。</p>
 </div>
 <div class="workings">
 <section class="analysis" id="q0119-analysis"><h4>题目分析</h4><p>Karatsuba 的关键是中间项只需要两个交叉乘积的和。大整数乘法昂贵，按位加减和补零只需线性扫描。</p><p>用一次和的乘法替代两个交叉乘积。</p><p>把高位和低位看成某个大进制 <span class="math" data-tex="B">B</span> 下的两位数。相乘的三个系数依次对应 <span class="math" data-tex="B^{2}">B^{2}</span>、<span class="math" data-tex="B">B</span> 和常数。先算高高、低低两个乘积，再用两组和的乘积一次取得剩下的系数。</p></section>
@@ -1448,7 +1442,7 @@ int main() {
 <details class="transfer" id="q0119-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>算 <span class="math" data-tex="12\times 34">12\times 34</span>，按十位和个位拆分。已算出 <span class="math" data-tex="1\times 3=3">1\times 3=3</span>、<span class="math" data-tex="2\times 4=8">2\times 4=8</span>、<span class="math" data-tex="(1+2)\times (3+4)=21">(1+2)\times (3+4)=21</span>。十位交叉项系数是多少？</strong><div class="line"><button data-choice="0">21</button><button data-choice="1">10</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>展开 21 会包含高位积 3 和低位积 8，减去这两项才剩 10。合并为 <span class="math" data-tex="3\times 100+10\times 10+8=408">3\times 100+10\times 10+8=408</span>。</p>
 </div></div></details>
 </div></article><article class="problem" id="q0120" data-q="0120">
-<div class="q-src">原题 01-20　·　课件练习　·　课件 03 第 13–17 页</div><div class="task statement" id="q0120-task"><h3><span>题目 20</span>用 Strassen 算法减少矩阵乘法次数</h3><p>计算 <span class="math" data-tex="n">n</span> 阶方阵乘积。按行把左矩阵四块记为 <span class="math" data-tex="a,b,c,d">a,b,c,d</span>，右矩阵记为 <span class="math" data-tex="e,f,g,h">e,f,g,h</span>，写出七个乘积和结果。</p></div><div class="think task"><b>先想一步</b><p>先写普通分块乘法的左上角应该是什么。</p>
+<div class="q-src">原题 01-20　·　课件练习　·　课件 03 第 13–17 页</div><div class="task statement" id="q0120-task"><h3><span>题目 20</span>用 Strassen 算法减少矩阵乘法次数</h3><p>给定两个 <span class="math" data-tex="n\times n">n\times n</span> 方阵 <span class="math" data-tex="A,B">A,B</span>，为简化递推先假设 <span class="math" data-tex="n">n</span> 为 2 的幂。按行将左矩阵的四个 <span class="math" data-tex="n/2\times n/2">n/2\times n/2</span> 分块记为 <span class="math" data-tex="a,b,c,d">a,b,c,d</span>，右矩阵的四个分块记为 <span class="math" data-tex="e,f,g,h">e,f,g,h</span>。写出 Strassen 的七个递归乘积，说明如何由它们恢复 <span class="math" data-tex="AB">AB</span> 的四个分块，并推出时间递推式和渐近复杂度。非 2 的幂规模如何通过补零处理，也需说明。</p></div><div class="think task"><b>先想一步</b><p>先写普通分块乘法的左上角应该是什么。</p>
 </div>
 <div class="workings">
 <section class="analysis" id="q0120-analysis"><h4>题目分析</h4><p>Strassen 利用分块矩阵乘法的分配律，把八次半阶矩阵乘法改成七次，同时增加若干次矩阵加减。</p><p>分块后用七次递归乘法换取若干次矩阵加减。</p><p>先写普通结果的四块 <span class="math" data-tex="ae+bg">ae+bg</span>、<span class="math" data-tex="af+bh">af+bh</span>、<span class="math" data-tex="ce+dg">ce+dg</span>、<span class="math" data-tex="cf+dh">cf+dh</span>。检查七个乘积时按原顺序展开，用加减消去多余项。矩阵乘法通常不可交换，任何一步都不能把 ae 改写成 ea。</p></section>
@@ -1537,7 +1531,7 @@ int main() {
 <details class="transfer" id="q0120-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>Strassen 将一次矩阵乘法拆成 7 次半规模乘法。继续拆两层后，有多少个四分之一边长的乘法？</strong><div class="line"><button data-choice="1">49 个</button><button data-choice="0">14 个</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>第一层的 7 个子问题各自产生 7 个更小的问题，数量相乘。另需计算矩阵加减的代价。</p>
 </div></div></details>
 </div></article><article class="problem" id="q0121" data-q="0121">
-<div class="q-src">原题 01-21　·　课件练习　·　课件 03 第 36–45 页</div><div class="task statement" id="q0121-task"><h3><span>题目 21</span>快速傅里叶变换</h3><p>给长 <span class="math" data-tex="n">n</span> 的系数向量 <span class="math" data-tex="a">a</span>，<span class="math" data-tex="n">n</span> 为 2 的幂，取 <span class="math" data-tex="ω=\exp (2πi/n)">ω=\exp (2πi/n)</span>。求多项式在 <span class="math" data-tex="1,ω,\ldots ,ω^{n-1}">1,ω,\ldots ,ω^{n-1}</span> 上的值，并说明如何做卷积。</p></div><div class="think task"><b>先想一步</b><p>将四项多项式按幂的奇偶分两组。</p>
+<div class="q-src">原题 01-21　·　课件练习　·　课件 03 第 36–45 页</div><div class="task statement" id="q0121-task"><h3><span>题目 21</span>快速傅里叶变换</h3><p>给定长度为 <span class="math" data-tex="n">n</span> 的系数向量 <span class="math" data-tex="(a_0,\ldots,a_{n-1})">(a_0,\ldots,a_{n-1})</span>，其中 <span class="math" data-tex="n">n</span> 为 2 的幂，对应多项式 <span class="math" data-tex="A(x)=\sum_{j=0}^{n-1}a_jx^j">A(x)=\sum_{j=0}^{n-1}a_jx^j</span>。令 <span class="math" data-tex="\omega=e^{2\pi i/n}">\omega=e^{2\pi i/n}</span>，计算 <span class="math" data-tex="A(1),A(\omega),\ldots,A(\omega^{n-1})">A(1),A(\omega),\ldots,A(\omega^{n-1})</span>，并用偶次项/奇次项分解推导 <span class="math" data-tex="O(n\log n)">O(n\log n)</span> 的 FFT。随后说明怎样将长度分别为 <span class="math" data-tex="m">m</span>、<span class="math" data-tex="q">q</span> 的两个系数序列卷积，指出所需零填充长度、逐点相乘与逆变换步骤。</p></div><div class="think task"><b>先想一步</b><p>将四项多项式按幂的奇偶分两组。</p>
 </div>
 <div class="workings">
 <section class="analysis" id="q0121-analysis"><h4>题目分析</h4><p>离散傅里叶变换把系数表示变成在一组单位根上的取值表示。在同一组点上，多项式相乘只需逐点相乘。</p><p>偶次与奇次系数分开递归，同一对子结果可合出两个频点。</p><p>拆开偶次和奇次项后，两个子多项式都以 <span class="math" data-tex="x^{2}">x^{2}</span> 为自变量。<span class="math" data-tex="x">x</span> 和 <span class="math" data-tex="-x">-x</span> 的平方相同，所以算出一组子问题就能同时生成两个取值。逆变换把根取共轭并按长度归一化。</p></section>
