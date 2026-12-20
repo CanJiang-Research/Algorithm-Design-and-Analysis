@@ -1682,7 +1682,7 @@ int main() {
     cout &lt;&lt; unboundedBag({2}, {3}, 6) &lt;&lt; endl;
     return 0;
 }
-</code></pre><h5>运行结果</h5><pre>9</pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>unboundedBag({2}, {3}, 6) == 6</pre></details>
+</code></pre><h5>运行结果</h5><p>容量 6 能放三件体积为 2 的物品，总价值为 9。</p><pre>9</pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>unboundedBag({2}, {3}, 6) == 9</pre></details>
 <details class="transfer" id="q0219-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>只有一种重 2 值 3 的物品，数量不限，容量为 5。最大价值是多少？</strong><div class="line"><button data-choice="1">6</button><button data-choice="0">7.5</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>可以拿两件，占重 4，剩余 1 放不下整件。数量不限依然要求每件完整拿取。</p>
 </div></div></details>
 </div></article>
@@ -2510,7 +2510,7 @@ int main() {
 <h5>核对刚才那一步</h5>
 <p>下一列已有两格被占用，不能重复覆盖。逐列转移时，旧横牌和新横牌不能重叠，余下空段长度还必须为偶数。</p>
 <div class="written" id="q0234-exam"><h5>卷面参考答案</h5><p>令 <span class="math" data-tex="D[j,b]">D[j,b]</span> 为处理完前 <span class="math" data-tex="j">j</span> 列、向第 <span class="math" data-tex="j+1">j+1</span> 列伸出的占用掩码为 <span class="math" data-tex="b">b</span> 的方案数。<span class="math" data-tex="D[0,0]=1">D[0,0]=1</span>，其他为 0。上一列带来的掩码为 <span class="math" data-tex="a">a</span>，新的为 <span class="math" data-tex="b">b</span>。两者不能重叠，且 <span class="math" data-tex="a">a</span> 或 <span class="math" data-tex="b">b</span> 均未占的每一段连续空行长度必须是偶数。</p>
-<p>满足条件时 <span class="math" data-tex="D[j,b]+=D[j-1,a]">D[j,b]+=D[j-1,a]</span>。因为剩余空行只能竖着两两铺，偶数段恰有一种铺法。所有列遍历后返回 <span class="math" data-tex="D[m,0]">D[m,0]</span>，禁止伸出最后一列。<span class="math" data-tex="2\times 3">2\times 3</span> 有 <strong>3</strong> 种，面积为奇数必为 0。预处理掩码对 <span class="math" data-tex="O(n\cdot 4^{n})">O(n\cdot 4^{n})</span>，逐列 <span class="math" data-tex="O(m\cdot 4^{n})">O(m\cdot 4^{n})</span>，滚动数组 <span class="math" data-tex="O(2^{n})">O(2^{n})</span>，若缓存所有转移另占 <span class="math" data-tex="O(4^{n})">O(4^{n})</span>。</p></div></section>
+<p>满足条件时 <span class="math" data-tex="D[j,b]+=D[j-1,a]">D[j,b]+=D[j-1,a]</span>。因为剩余空行只能竖着两两铺，偶数段恰有一种铺法。所有列遍历后返回 <span class="math" data-tex="D[m,0]">D[m,0]</span>，禁止伸出最后一列。<span class="math" data-tex="2\times 3">2\times 3</span> 有 <strong>3</strong> 种，面积为奇数必为 0。预处理每个掩码的合法性需 <span class="math" data-tex="O(n\cdot2^{n})">O(n\cdot2^{n})</span>；逐列枚举最多 <span class="math" data-tex="4^{n}">4^{n}</span> 个 (a,b) 对，总时间 <span class="math" data-tex="O(n\cdot2^{n}+m\cdot4^{n})">O(n\cdot2^{n}+m\cdot4^{n})</span>，滚动数组 <span class="math" data-tex="O(2^{n})">O(2^{n})</span>。若缓存所有转移，另占 <span class="math" data-tex="O(4^{n})">O(4^{n})</span>。</p></div></section>
 <details class="answer" id="q0234-program"><summary>完整 C++17 程序与运行结果</summary><p>令较短的边作掩码宽度。预先判断每个合并掩码的空段是否全为偶数。</p>
 <p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
 <pre>cout &lt;&lt; dominoCount(2, 3) &lt;&lt; endl;</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;iostream&gt;
