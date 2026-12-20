@@ -559,6 +559,9 @@ flowchart TB
   B --> C["回退到 j = π[3] = 2"]
   C --> D["复用后缀 ab，它也是模式前缀 ab"]
   D --> E["文本指针不后退；继续比较当前字符与 P[2]"]
+  classDef mono fill:#fff,stroke:#111,color:#111,stroke-width:2px;
+  class A,B,C,D,E mono;
+  linkStyle default stroke:#111,stroke-width:2px;
 ~~~
 
 失配时保留已经读到的文本字符，只把模式状态从 4 缩到 2。
