@@ -5,7 +5,7 @@
 <a class="brand" href="index.html" aria-label="算法设计与分析首页"><svg viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#3d3d3d"/><path d="M16 25Q11 22 5 23V8Q11 7 16 10Q21 7 27 8V23Q21 22 16 25ZM16 10V25" stroke="white" stroke-width="1.9" stroke-linejoin="round"/><path d="M9 13L12 14M9 17L12 18" stroke="#d7d7d7" stroke-linecap="round" stroke-width="2"/></svg><span>算法设计与分析</span></a><span class="ch-name">02　Dynamic Programming</span>
 <div class="search"><input type="search" placeholder="搜索题号、算法或年份" aria-label="搜索整本讲义" autocomplete="off" id="find"><div id="results" hidden></div></div>
 <details class="print-menu"><summary aria-label="打印选项" title="打印"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM16 11.5h2"/></svg></summary><div><button data-print="full">打印本章讲义</button><button data-print="exercise">打印本章练习</button></div></details></div></header>
-<dialog id="toc" aria-label="本章目录"><div class="toc-title"><b>Dynamic Programming</b><button id="dismiss" aria-label="关闭目录">×</button></div><nav><h3>本章内容</h3><a href="#intro" class="">概念</a><a href="#f02" class="">公式导读</a><a href="#l021" class="">2.1　从一张五格的表推导转移</a><a href="#l022" class="">2.2　把最后一次选择画在前缀上</a><a href="#l023" class="">2.3　两个序列怎样决定读上格还是左上格</a><a href="#l024" class="">2.4　区间内为何要枚举最后一个切口</a><a href="#l025" class="">2.5　背包的初始化和扫描方向</a><a href="#bag" class="">演示　从零填完一张背包表</a><a href="#l026" class="">2.6　最大子段为何要分清局部答案与全局答案</a><a href="#l027" class="">2.7　树、路径和棋盘怎样安排计算次序</a><a href="#recall" class="">考前速记</a><h3>习题详解</h3><a href="#q0201" class="">1　钢条怎样切割才能获得最大收益</a><a href="#q0202" class="">2　连续划分使各段最大值之和最小</a><a href="#q0203" class="">3　最优分词的质量总和</a><a href="#q0223" class="">4　总权重最大的不冲突活动</a><a href="#q0224" class="">5　连续三个数最多选一个</a><a href="#q0225" class="">6　相邻不能同选且总和有上限</a><a href="#q0226" class="">7　环形仓库中有些房间不能使用</a><a href="#q0227" class="">8　用最少修改构造一段或两段滑雪道</a><a href="#q0204" class="">9　最长公共子序列与回溯</a><a href="#q0205" class="">10　阈值相似的实数子序列</a><a href="#q0206" class="">11　求两个字符串的最长公共子串</a><a href="#q0207" class="">12　最长非降子序列与严格上升子序列</a><a href="#q0208" class="">13　两个字符串的最短编辑距离</a><a href="#q0209" class="">14　矩阵连乘怎样加括号</a><a href="#q0210" class="">15　固定乘号数量使表达式最大</a><a href="#q0211" class="">16　最少插入多少字符能得到回文串</a><a href="#q0212" class="">17　相邻石堆合并的最小费用</a><a href="#q0213" class="">18　最优二叉搜索树的平均比较次数</a><a href="#q0214" class="">19　零一背包的最大价值</a><a href="#q0215" class="">20　零一背包恰好装满</a><a href="#q0216" class="">21　动态规划一定是多项式时间吗</a><a href="#q0217" class="">22　三个不同容量的零一背包</a><a href="#q0218" class="">23　整数集合能否凑出 B</a><a href="#q0219" class="">24　完全背包中每种物品不限件数</a><a href="#q0220" class="">25　多重背包中每种物品有数量上限</a><a href="#q0221" class="">26　分组背包中每组最多取一件</a><a href="#q0222" class="">27　整数划分方案数</a><a href="#q0228" class="">28　最大子数组和的两种算法</a><a href="#q0229" class="">29　有多少个最大和子段</a><a href="#q0230" class="">30　最大子矩阵的和与行列范围</a><a href="#q0231" class="">31　数字三角形的最大路径和</a><a href="#q0232" class="">32　树上黑点不能相邻但白点可以相邻</a><a href="#q0233" class="">33　天然气管网中最安全的路径</a><a href="#q0234" class="">34　蒙德里安的梦想与骨牌铺法计数</a><a href="#q0235" class="">35　用状态压缩求最短哈密顿路径</a></nav></dialog>
+<dialog id="toc" aria-label="本章目录"><div class="toc-title"><b>Dynamic Programming</b><button id="dismiss" aria-label="关闭目录">×</button></div><nav><h3>本章内容</h3><a href="#intro" class="">概念</a><a href="#f02" class="">公式导读</a><a href="#l021" class="">2.1　从一张五格的表推导转移</a><a href="#l022" class="">2.2　把最后一次选择画在前缀上</a><a href="#l023" class="">2.3　两个序列怎样决定读上格还是左上格</a><a href="#l024" class="">2.4　区间内为何要枚举最后一个切口</a><a href="#l025" class="">2.5　背包的初始化和扫描方向</a><a href="#bag" class="">演示　从零填完一张背包表</a><a href="#l026" class="">2.6　最大子段为何要分清局部答案与全局答案</a><a href="#l027" class="">2.7　树、路径和棋盘怎样安排计算次序</a><a href="#recall" class="">考前速记</a><h3>习题详解</h3><a href="#q0201" class="">01　钢条怎样切割才能获得最大收益</a><a href="#q0202" class="">02　连续划分使各段最大值之和最小</a><a href="#q0203" class="">03　最优分词的质量总和</a><a href="#q0204" class="">04　最长公共子序列与回溯</a><a href="#q0205" class="">05　阈值相似的实数子序列</a><a href="#q0206" class="">06　求两个字符串的最长公共子串</a><a href="#q0207" class="">07　最长非降子序列与严格上升子序列</a><a href="#q0208" class="">08　两个字符串的最短编辑距离</a><a href="#q0209" class="">09　矩阵连乘怎样加括号</a><a href="#q0210" class="">10　固定乘号数量使表达式最大</a><a href="#q0211" class="">11　最少插入多少字符能得到回文串</a><a href="#q0212" class="">12　相邻石堆合并的最小费用</a><a href="#q0213" class="">13　最优二叉搜索树的平均比较次数</a><a href="#q0214" class="">14　零一背包的最大价值</a><a href="#q0215" class="">15　零一背包恰好装满</a><a href="#q0216" class="">16　动态规划一定是多项式时间吗</a><a href="#q0217" class="">17　三个不同容量的零一背包</a><a href="#q0218" class="">18　整数集合能否凑出 B</a><a href="#q0219" class="">19　完全背包中每种物品不限件数</a><a href="#q0220" class="">20　多重背包中每种物品有数量上限</a><a href="#q0221" class="">21　分组背包中每组最多取一件</a><a href="#q0222" class="">22　整数划分方案数</a><a href="#q0223" class="">23　总权重最大的不冲突活动</a><a href="#q0224" class="">24　连续三个数最多选一个</a><a href="#q0225" class="">25　相邻不能同选且总和有上限</a><a href="#q0226" class="">26　环形仓库中有些房间不能使用</a><a href="#q0227" class="">27　用最少修改构造一段或两段滑雪道</a><a href="#q0228" class="">28　最大子数组和的两种算法</a><a href="#q0229" class="">29　有多少个最大和子段</a><a href="#q0230" class="">30　最大子矩阵的和与行列范围</a><a href="#q0231" class="">31　数字三角形的最大路径和</a><a href="#q0232" class="">32　树上黑点不能相邻但白点可以相邻</a><a href="#q0233" class="">33　天然气管网中最安全的路径</a><a href="#q0234" class="">34　蒙德里安的梦想与骨牌铺法计数</a><a href="#q0235" class="">35　用状态压缩求最短哈密顿路径</a></nav></dialog>
 <main><div class="chapter-top"><div class="eyebrow">CHAPTER 02　/　7 lessons · 35 worked problems</div><h1>Dynamic Programming</h1><p class="chapter-title-zh">动态规划</p><p>面对有限的背包容量，怎样选出最值钱的一组物品？</p></div>
 <nav class="chapter-nav" aria-label="本章分区"><a href="#intro" class="">概念</a><a href="#lessons" class="">知识学习</a><a href="#difficulty">Difficulty route</a><a href="#practice" class="">习题详解</a><button type="button" data-menu>本章目录 <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M7 5h10M7 10h10M7 15h10M3 5h.2M3 10h.2M3 15h.2"/></svg></button></nav>
 <section class="part concept"><h2 class="major" id="intro"><span>01</span>概念</h2><p class="definition">动态规划把大问题变成一批会重复出现的小问题。给每个小问题取一个名字，记下它的答案，后面再次用到时直接查表。这个名字和它代表的条件就叫状态。</p><p>一根长 4 的钢条可以先切下 1 再切下 1，也可以直接切下 2。两条路都走到了“还剩长度 2”。如果售价只取决于长度，余下 2 怎么卖最合算，和之前怎样切无关。把长度 2 的最佳收益算一次、保存好，所有需要它的地方就可以共用。</p>
@@ -486,7 +486,7 @@
 <div class="route-grid"><article class="route-stage"><h3>Foundation / 入门</h3><ul><li><a href="#q0201">01 钢条怎样切割才能获得最大收益</a></li><li><a href="#q0214">14 零一背包的最大价值</a></li><li><a href="#q0218">18 整数集合能否凑出 B</a></li></ul></article><article class="route-stage"><h3>Core practice / 核心</h3><ul><li><a href="#q0204">04 最长公共子序列与回溯</a></li><li><a href="#q0209">09 矩阵连乘怎样加括号</a></li><li><a href="#q0223">23 总权重最大的不冲突活动</a></li></ul></article><article class="route-stage"><h3>Advanced / 提高</h3><ul><li><a href="#q0210">10 固定乘号数量使表达式最大</a></li><li><a href="#q0230">30 最大子矩阵的和与行列范围</a></li></ul></article><article class="route-stage"><h3>Extension / 拓展</h3><ul><li><a href="#q0234">34 蒙德里安的梦想与骨牌铺法计数</a></li><li><a href="#q0235">35 用状态压缩求最短哈密顿路径</a></li></ul></article></div>
 </section>
 <section class="part problems"><h2 class="major" id="practice"><span>03</span>习题详解</h2><div class="problem-options noPrint"><span>共 35 题，按知识点排列</span><button id="test-mode" type="button" aria-pressed="false">只看题目</button></div><article class="problem" id="q0201" data-q="0201">
-<div class="q-src">原题 02-01　·　课件练习　·　课件 04 第 14–19 页</div><div class="task statement" id="q0201-task"><h3><span>题目 1</span>钢条怎样切割才能获得最大收益</h3><p>一根长 <span class="math" data-tex="n">n</span> 的钢条切成整数长度出售，长度 1、2、3、4 的售价依次为 1、5、8、9。长 4 时求最大收益及切法。</p></div><figure class="study-figure" role="img" aria-label="长度四的钢条切割候选收益比较">
+<div class="q-src">原题 02-01　·　课件练习　·　课件 04 第 14–19 页</div><div class="task statement" id="q0201-task"><h3><span>题目 01</span>钢条怎样切割才能获得最大收益</h3><p>一根长 <span class="math" data-tex="n">n</span> 的钢条切成整数长度出售，长度 1、2、3、4 的售价依次为 1、5、8、9。长 4 时求最大收益及切法。</p></div><figure class="study-figure" role="img" aria-label="长度四的钢条切割候选收益比较">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" width="760" height="250" aria-labelledby="q0201-fig-title">
 <title id="q0201-fig-title">长度四的首段选择与收益</title>
 <defs><marker id="q0201-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#111"/></marker></defs>
@@ -602,8 +602,9 @@ int main() {
 </pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>cutRod({1, 5, 8, 9}).first == 10</pre></details>
 <details class="transfer" id="q0201-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>长度 1、2、3 的钢条售价依次为 2、5、6。长度 3 必须卖完，最高能卖多少？</strong><div class="line"><button data-choice="1">7</button><button data-choice="0">6</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>整根卖得 6，拆成 1 和 2 得 <span class="math" data-tex="2+5=7">2+5=7</span>，拆成三个 1 只得 6。枚举第一段时也要保留整根不切的选择。</p>
 </div></div></details>
-</div></article><article class="problem" id="q0202" data-q="0202">
-<div class="q-src">原题 02-02　·　历年试题 · 按原意重述　·　2015 秋 Q6 · 20 分 · 课件 04 第 69 页</div><div class="task statement" id="q0202-task"><h3><span>题目 2</span>连续划分使各段最大值之和最小</h3><p>把整数序列分成若干个非空连续段，每段的和 <span class="math" data-tex="\le B">\le B</span>。求各段最大值之和的最小值，说明最优子结构与重叠性。原例 <span class="math" data-tex="[2,2,2,8,1,8,2,1]">[2,2,2,8,1,8,2,1]</span>，<span class="math" data-tex="B=17">B=17</span>。</p></div><p><strong>作答提示</strong>　求最小代价，说明最优子结构和重叠子问题。下文按原例的连续分段解释。</p><div class="think task"><b>先想一步</b><p>画出原序列里能以最后一项收尾的几条切线。</p>
+</div></article>
+<article class="problem" id="q0202" data-q="0202">
+<div class="q-src">原题 02-02　·　历年试题 · 按原意重述　·　2015 秋 Q6 · 20 分 · 课件 04 第 69 页</div><div class="task statement" id="q0202-task"><h3><span>题目 02</span>连续划分使各段最大值之和最小</h3><p>把整数序列分成若干个非空连续段，每段的和 <span class="math" data-tex="\le B">\le B</span>。求各段最大值之和的最小值，说明最优子结构与重叠性。原例 <span class="math" data-tex="[2,2,2,8,1,8,2,1]">[2,2,2,8,1,8,2,1]</span>，<span class="math" data-tex="B=17">B=17</span>。</p></div><p><strong>作答提示</strong>　求最小代价，说明最优子结构和重叠子问题。下文按原例的连续分段解释。</p><div class="think task"><b>先想一步</b><p>画出原序列里能以最后一项收尾的几条切线。</p>
 </div>
 <div class="workings">
 <section class="analysis" id="q0202-analysis"><h4>题目分析</h4><p>连续划分要求每个元素恰好属于一段且保持原顺序。段和约束可行性，段内最大值决定这一段的代价。</p><p>最后一段的和决定能不能切，最大值决定切了要付多少。</p><p>先画出最后一道分隔线。线右的代价已经确定，线左仍是同类前缀问题。固定右端向左延长时，段和只需加上新元素，段最大值只需与新元素取一次较大值。</p></section>
@@ -684,8 +685,9 @@ int main() {
 </pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>splitCost({2, 2, 2, 8, 1, 8, 2, 1}, 17)-&gt;first == 12</pre></details>
 <details class="transfer" id="q0202-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>上限 5，从右向左看 <span class="math" data-tex="[-3,7]">[-3,7]</span>。刚看到 7 已超限，能立刻结束枚举吗？</strong><div class="line"><button data-choice="0">可以，段越长和一定越大</button><button data-choice="1">不能，加入 <span class="math" data-tex="-3">-3</span> 后段和降为 4</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>允许负数时，扩展可能让总和变小。还要注意这段的最大元素仍然是 7。段和用于判定可行，段内最大值用于计算代价。</p>
 </div></div></details>
-</div></article><article class="problem" id="q0203" data-q="0203">
-<div class="q-src">原题 02-03　·　课件练习　·　课件 04 第 70 页 · 课件 04e 第 68–69 页</div><div class="task statement" id="q0203-task"><h3><span>题目 3</span>最优分词的质量总和</h3><p>将 <span class="math" data-tex="y[1..n]">y[1..n]</span> 切成若干连续词，任意词的 quality 可在 <span class="math" data-tex="O(1)">O(1)</span> 时间取得。求质量和最高的切法。例如“确实在理”可分成“确实 / 在理”或“确 / 实在 / 理”。</p></div><div class="think task"><b>先想一步</b><p>给“确实在理”画出所有可能的末词起点。</p>
+</div></article>
+<article class="problem" id="q0203" data-q="0203">
+<div class="q-src">原题 02-03　·　课件练习　·　课件 04 第 70 页 · 课件 04e 第 68–69 页</div><div class="task statement" id="q0203-task"><h3><span>题目 03</span>最优分词的质量总和</h3><p>将 <span class="math" data-tex="y[1..n]">y[1..n]</span> 切成若干连续词，任意词的 quality 可在 <span class="math" data-tex="O(1)">O(1)</span> 时间取得。求质量和最高的切法。例如“确实在理”可分成“确实 / 在理”或“确 / 实在 / 理”。</p></div><div class="think task"><b>先想一步</b><p>给“确实在理”画出所有可能的末词起点。</p>
 </div>
 <div class="workings">
 <section class="analysis" id="q0203-analysis"><h4>题目分析</h4><p>最优分词把字符序列切成不重叠、无空隙的连续词，目标是整句的词分数之和最大。</p><p>枚举最后一个词从哪里开始。</p><p>在字符之间以及首尾画出 <span class="math" data-tex="n+1">n+1</span> 个边界。词从边界 <span class="math" data-tex="l">l</span> 延伸到 <span class="math" data-tex="r">r</span>，就相当于从 <span class="math" data-tex="l">l</span> 走向 <span class="math" data-tex="r">r</span>，所得分值是该词的质量。到达 <span class="math" data-tex="r">r</span> 的最后一步可能来自任何更小的 <span class="math" data-tex="l">l</span>，因此逐个比较。</p></section>
@@ -752,312 +754,9 @@ int main() {
 </pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>wordBreakBest(3, [](int i, int j){return (j-i)*(j-i);}).first == 9</pre></details>
 <details class="transfer" id="q0203-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>给 AB 的整体得分 6，<span class="math" data-tex="A">A</span> 和 <span class="math" data-tex="B">B</span> 各得 4，分词分数相加。只选最长词能最优吗？</strong><div class="line"><button data-choice="1">不能，拆开可得 8</button><button data-choice="0">能，长词总分最高</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>最后一个词可以是 AB，也可以是 <span class="math" data-tex="B">B</span>。前者加空前缀得 6，后者加前缀 <span class="math" data-tex="A">A</span> 的 4，得到 8。比较的是整条方案。</p>
 </div></div></details>
-</div></article><article class="problem" id="q0223" data-q="0223">
-<div class="q-src">原题 02-23　·　历年试题 · 按原意重述　·　2016 秋 Q7 · 15 分 · 课件 04 第 70 页 · 课件 04e 第 70 页</div><div class="task statement" id="q0223-task"><h3><span>题目 4</span>总权重最大的不冲突活动</h3><p>活动 <span class="math" data-tex="i">i</span> 有开始时间 <span class="math" data-tex="s_{i}">s_{i}</span>、结束时间 <span class="math" data-tex="f_{i}">f_{i}</span>、权重 <span class="math" data-tex="v_{i}">v_{i}</span>。选若干互不重叠的活动使总权重最大，证明正确性。 卷面把区间写成闭区间。请说明端点相接是否算重叠。</p></div><p><strong>作答提示</strong>　求带权最优方案并证明正确性。题面写闭区间，作答先说明同一时刻能否交接。</p><div class="think task"><b>先想一步</b><p>用一场长活动权重 10 和两场相接短活动各权重 3 做测试。</p>
-</div>
-<div class="workings">
-<section class="analysis" id="q0223-analysis"><h4>题目分析</h4><p>带权活动选择的目标是收益总和最大。活动按结束时间排序后，每个活动能接上的全部前驱构成一个前缀。</p><p>按结束时间排好序，选当前活动时跳到最后一个相容前缀。</p><p>用二分查找找到最后一个不与当前活动冲突的下标 <span class="math" data-tex="p">p</span>。若选当前活动，前面的方案只能在这个前缀内挑选。若放弃，就让此前所有活动自由竞争。是否允许首尾相接决定二分比较用等号还是严格小于。</p></section>
-<section class="solution" id="q0223-solution"><h4>解答</h4><div id="q0223-try"></div><p>两场短活动 <span class="math" data-tex="(1,3)">(1,3)</span>、<span class="math" data-tex="(3,5)">(3,5)</span> 各值 3，长活动 <span class="math" data-tex="(1,6)">(1,6)</span> 值 10。按最早结束选能排两场，却只得 6。考虑最后一场时比较 6 与 10，就能看到为什么需要记前缀最优权重。</p>
-<h5>核对刚才那一步</h5>
-<p>最早结束能拿两场但只值 6。选长场时必须加上它开始前的最佳总权重，不能只加最近那一场。</p>
-<div class="written" id="q0223-exam"><h5>卷面参考答案</h5><p>沿用贪心课件允许首尾相接的约定。按结束时间升序，对 <span class="math" data-tex="i">i</span> 在前 <span class="math" data-tex="i-1">i-1</span> 项中二分最后一个 <span class="math" data-tex="f_{j}\le s_{i}">f_{j}\le s_{i}</span> 的下标 <span class="math" data-tex="p(i)">p(i)</span>，不存在记 0。若严格按闭区间不相交，把 ≤ 改为 &lt;。</p>
-<p><span class="math" data-tex="D[0]=0">D[0]=0</span>，<span class="math" data-tex="D[i]=\max (D[i-1],v_{i}+D[p(i)])">D[i]=\max (D[i-1],v_{i}+D[p(i)])</span>。不取 <span class="math" data-tex="i">i</span> 时最多为前一项的最优值。取 <span class="math" data-tex="i">i</span> 时其余全部落在兼容前缀中，换成该前缀的最优解不会冲突。归纳得 <span class="math" data-tex="D[n]">D[n]</span> 最优。回溯时取 <span class="math" data-tex="i">i</span> 就跳到 <span class="math" data-tex="p(i)">p(i)</span>，否则退一格。</p>
-<p>例 <span class="math" data-tex="(1,3,3)">(1,3,3)</span>、<span class="math" data-tex="(3,5,3)">(3,5,3)</span>、<span class="math" data-tex="(1,6,10)">(1,6,10)</span>。<span class="math" data-tex="D">D</span> 依次为 0、3、6、10。选最早结束能拿两场，却不及最后一场的 <strong>10</strong>。时间 <span class="math" data-tex="O(n \log  n)">O(n \log  n)</span>，空间 <span class="math" data-tex="O(n)">O(n)</span>。</p></div></section>
-<details class="answer" id="q0223-program"><summary>完整 C++17 程序与运行结果</summary><p>输入 (开始,结束,权重)。返回最大总权重和按执行顺序排列的原下标。若按闭区间判冲突，传入 false。</p>
-<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
-<pre>auto [weight, ids] = weightedSchedule({{1, 3, 3}, {3, 5, 3}, {1, 6, 10}});
-    cout &lt;&lt; weight &lt;&lt; endl;
-    show(ids);</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;algorithm&gt;
-#include &lt;iostream&gt;
-#include &lt;iterator&gt;
-#include &lt;numeric&gt;
-#include &lt;tuple&gt;
-#include &lt;utility&gt;
-#include &lt;vector&gt;
-
-using namespace std;
-using ll = long long;
-using vi = vector&lt;int&gt;;
-using vl = vector&lt;ll&gt;;
-
-pair&lt;ll, vi&gt; weightedSchedule(const vector&lt;tuple&lt;int, int, ll&gt;&gt;&amp; a, bool touch = true) {
-    int n = a.size();
-    vi order(n), ends(n), prev(n), ans;
-    vl d(n + 1);
-    iota(order.begin(), order.end(), 0);
-    sort(order.begin(), order.end(),
-         [&amp;](int i, int j) { return get&lt;1&gt;(a[i]) &lt; get&lt;1&gt;(a[j]); });
-    for (int i = 0; i &lt; n; i++) {
-        auto [s, f, v] = a[order[i]];
-        ends[i] = f;
-        auto l = ends.begin(), r = l + i;
-        prev[i] = (touch ? upper_bound(l, r, s) : lower_bound(l, r, s)) - l;
-        d[i + 1] = max(d[i], d[prev[i]] + v);
-    }
-    for (int i = n; i &gt; 0;)
-        if (d[i] == d[i - 1])
-            --i;
-        else {
-            ans.push_back(order[i - 1]);
-            i = prev[i - 1];
-        }
-    reverse(ans.begin(), ans.end());
-    return {d[n], ans};
-}
-
-template &lt;class Range&gt; void show(const Range&amp; row) {
-    bool first = true;
-    for (const auto&amp; x : row) {
-        if (!first) cout &lt;&lt; ' ';
-        cout &lt;&lt; x;
-        first = false;
-    }
-    cout &lt;&lt; '\n';
-}
-
-int main() {
-    auto [weight, ids] = weightedSchedule({{1, 3, 3}, {3, 5, 3}, {1, 6, 10}});
-    cout &lt;&lt; weight &lt;&lt; endl;
-    show(ids);
-    return 0;
-}
-</code></pre><h5>运行结果</h5><pre>10
-2
-</pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>weightedSchedule({{1, 3, 3}, {3, 5, 3}, {1, 6, 10}}).first == 10</pre></details>
-<details class="transfer" id="q0223-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>短活动 <span class="math" data-tex="[0,1)">[0,1)</span>、<span class="math" data-tex="[1,2)">[1,2)</span> 权重各 2，长活动 <span class="math" data-tex="[0,2)">[0,2)</span> 权重 5。目标是最大总权重，选哪种？</strong><div class="line"><button data-choice="1">长活动一场</button><button data-choice="0">短活动两场</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>两场短活动可以衔接，但总权重为 4。长活动独占时段却能得 5。按最早结束选出的场数多，总价值未必最大。</p>
-</div></div></details>
-</div></article><article class="problem" id="q0224" data-q="0224">
-<div class="q-src">原题 02-24　·　历年试题 · 按原意重述　·　2019 南京 Q3 · 10 分</div><div class="task statement" id="q0224-task"><h3><span>题目 5</span>连续三个数最多选一个</h3><p>正整数数组中任意连续三个位置至多选一个，求所选数的最大总和。</p>
-<p><strong>原题要求</strong>　求最大和，原题未指定具体算法。要明确连续三项的约束如何限制前驱。</p></div><div class="think task"><b>先想一步</b><p>位置 5 已选，前面离它最近还能选哪个位置？</p>
-</div>
-<div class="workings">
-<section class="analysis" id="q0224-analysis"><h4>题目分析</h4><p>选择位置间有最小距离时，动态规划可以直接跳过与当前位置冲突的一段前缀末尾。</p><p>选第 <span class="math" data-tex="i">i</span> 项时，明确最近还能接到哪个前缀。</p><p>把选择写成 0、1 串。若第 <span class="math" data-tex="i">i</span> 位为 1，它左边相邻两位都必须是 0，所以能自由选择的部分到 <span class="math" data-tex="i-3">i-3</span> 截止。若第 <span class="math" data-tex="i">i</span> 位为 0，前 <span class="math" data-tex="i-1">i-1</span> 位只需满足原约束。</p></section>
-<section class="solution" id="q0224-solution"><h4>解答</h4><div id="q0224-try"></div><p>看 <span class="math" data-tex="[5,6,2,8,1]">[5,6,2,8,1]</span> 的第 4 项。前 3 项的最优值是 6，但其中的 6 离第 4 项太近。若选 8，能接上的最优前缀只有第一项 5。需要比较 <span class="math" data-tex="5+8">5+8</span> 与放弃 8 后的 6。</p>
-<h5>核对刚才那一步</h5>
-<p>最多到 2。选 3 和 5 仍落在同一段连续三格里。用隔一格的规则会误收这对。</p>
-<div class="written" id="q0224-exam"><h5>卷面参考答案</h5><p>按两次选择至少相隔 3 个下标理解。令 <span class="math" data-tex="D[i]">D[i]</span> 为前 <span class="math" data-tex="i">i</span> 项的最优和，<span class="math" data-tex="i\le 0">i\le 0</span> 时为 0。<span class="math" data-tex="D[i]=\max (D[i-1],a[i]+D[i-3])">D[i]=\max (D[i-1],a[i]+D[i-3])</span>。选 <span class="math" data-tex="i">i</span> 就必须跳过紧邻的两个位置，反之能接上任意前 <span class="math" data-tex="i-3">i-3</span> 项的合法方案。</p>
-<p>例如 <span class="math" data-tex="[5,6,2,8,1]">[5,6,2,8,1]</span> 的 <span class="math" data-tex="D">D</span> 为 5、6、6、13、13，选第 1 和 4 项得 <strong>13</strong>。时间 <span class="math" data-tex="O(n)">O(n)</span>，滚动三个值空间 <span class="math" data-tex="O(1)">O(1)</span>。若严格只禁止完整三元组，<span class="math" data-tex="n&lt;3">n&lt;3</span> 时没有三元组，特判全选。</p></div></section>
-<details class="answer" id="q0224-program"><summary>完整 C++17 程序与运行结果</summary><p>三个滚动变量依次存放 <span class="math" data-tex="D[i-3]">D[i-3]</span>、<span class="math" data-tex="D[i-2]">D[i-2]</span>、<span class="math" data-tex="D[i-1]">D[i-1]</span>。按两次选择至少间隔三个下标计算。</p>
-<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
-<pre>cout &lt;&lt; spacedSum({5, 6, 2, 8, 1}) &lt;&lt; endl;</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;algorithm&gt;
-#include &lt;iostream&gt;
-#include &lt;vector&gt;
-
-using namespace std;
-using ll = long long;
-using vi = vector&lt;int&gt;;
-
-ll spacedSum(const vi&amp; a) {
-    ll x = 0, y = 0, z = 0;
-    for (int v : a) {
-        ll best = max(z, x + v);
-        x = y;
-        y = z;
-        z = best;
-    }
-    return z;
-}
-
-int main() {
-    cout &lt;&lt; spacedSum({5, 6, 2, 8, 1}) &lt;&lt; endl;
-    return 0;
-}
-</code></pre><h5>运行结果</h5><pre>13
-</pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>spacedSum({5, 6, 2, 8, 1}) == 13</pre></details>
-<details class="transfer" id="q0224-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>一排有 5 个位置，连续三个位置中至多选一个。已选第 2 个，最早还能选哪个？</strong><div class="line"><button data-choice="0">第 4 个</button><button data-choice="1">第 5 个</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>位置 2、3、4 是同一组三连。选择位置 4 会使这一组出现两个选中点，因此下一个至少相隔 3。</p>
-</div></div></details>
-</div></article><article class="problem" id="q0225" data-q="0225">
-<div class="q-src">原题 02-25　·　历年试题 · 按原意重述　·　2020 南京 Q5 · 15 分</div><div class="task statement" id="q0225-task"><h3><span>题目 6</span>相邻不能同选且总和有上限</h3><p>给正整数序列与上限 <span class="math" data-tex="B">B</span>，选出的下标不能相邻，和不得超过 <span class="math" data-tex="B">B</span>，要求和最大，使用动态规划。</p>
-<p><strong>原题要求</strong>　明确指定动态规划，求出满足两项约束的最优子序列。</p></div><div class="think task"><b>先想一步</b><p>用 <span class="math" data-tex="[4,5,4]">[4,5,4]</span>、上限 8 检验只挑单个最大值的做法。</p>
-</div>
-<div class="workings">
-<section class="analysis" id="q0225-analysis"><h4>题目分析</h4><p>不相邻约束限制下一步可用的位置，总和上限限制还能用多少预算。两种信息缺一不可。</p><p>固定前缀长度后，为每一种剩余预算准备一个最优值。</p><p>固定前缀长度后，为每一种剩余预算准备一个最优值。选了当前数，就向前跳两行并扣除它的数值。若只记每个前缀最大的和，一个较小但能为后续留出预算的方案就会被丢掉。</p></section>
-<section class="solution" id="q0225-solution"><h4>解答</h4><div id="q0225-try"></div><p><span class="math" data-tex="[4,5,3]">[4,5,3]</span> 的上限为 8。单看预算，<span class="math" data-tex="5+3">5+3</span> 刚好用完，但它们相邻。选最后的 3 时只能在第一项中用剩下的 5，得到 <span class="math" data-tex="4+3">4+3</span>。再同不选 3 的结果比较。</p>
-<h5>核对刚才那一步</h5>
-<p>挑 5 会挡住两边，取两个 4 正好 8。选末项时要同时跳过相邻位置并扣除可用额度。</p>
-<div class="written" id="q0225-exam"><h5>卷面参考答案</h5><p>记 <span class="math" data-tex="D[i,b]">D[i,b]</span> 为前 <span class="math" data-tex="i">i</span> 个位置、上限 <span class="math" data-tex="b">b</span> 下的最大和。<span class="math" data-tex="i\le 0">i\le 0</span> 或 <span class="math" data-tex="b=0">b=0</span> 时为 0。先沿用 <span class="math" data-tex="D[i-1,b]">D[i-1,b]</span>。若 <span class="math" data-tex="a[i]\le b">a[i]\le b</span>，再取它与 <span class="math" data-tex="a[i]+D[i-2,b-a[i]]">a[i]+D[i-2,b-a[i]]</span> 的较大者。输出 <span class="math" data-tex="D[n,B]">D[n,B]</span>。</p>
-<p>选中 <span class="math" data-tex="i">i</span> 同时扣掉容量和一个相邻位置，所以不能从 <span class="math" data-tex="i-1">i-1</span> 行拿值。例如 <span class="math" data-tex="[4,5,3]">[4,5,3]</span>，<span class="math" data-tex="B=8">B=8</span>，5 和 3 相邻不能选，4 和 3 得到 <strong>7</strong>。时间 <span class="math" data-tex="O(nB)">O(nB)</span>，保留最近两行及当前行，空间 <span class="math" data-tex="O(B)">O(B)</span>。</p>
-<p>还原时从 <span class="math" data-tex="(n,B)">(n,B)</span> 倒推。若本行与上一行同值，跳过第 <span class="math" data-tex="i">i</span> 项。否则记录它，扣掉它的值并将 <span class="math" data-tex="i">i</span> 减 2。最后逆序输出。</p></div></section>
-<details class="answer" id="q0225-program"><summary>完整 C++17 程序与运行结果</summary><p>此处保留整表以还原子序列，空间 <span class="math" data-tex="O(nB)">O(nB)</span>。返回最大和与选中的数。</p>
-<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
-<pre>auto [sum, ids] = cappedSum({4, 5, 3}, 8);
-    cout &lt;&lt; sum &lt;&lt; endl;
-    show(ids);</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;algorithm&gt;
-#include &lt;iostream&gt;
-#include &lt;iterator&gt;
-#include &lt;utility&gt;
-#include &lt;vector&gt;
-
-using namespace std;
-using vi = vector&lt;int&gt;;
-
-pair&lt;int, vi&gt; cappedSum(const vi&amp; a, int B) {
-    int n = a.size();
-    vector&lt;vi&gt; d(n + 1, vi(B + 1));
-    for (int i = 1; i &lt;= n; i++)
-        for (int b = 0; b &lt;= B; b++) {
-            d[i][b] = d[i - 1][b];
-            int x = a[i - 1];
-            if (b &gt;= x) d[i][b] = max(d[i][b], x + d[max(0, i - 2)][b - x]);
-        }
-    vi seq;
-    for (int i = n, b = B; i &gt; 0;) {
-        if (d[i][b] == d[i - 1][b])
-            --i;
-        else {
-            seq.push_back(a[i - 1]);
-            b -= a[i - 1];
-            i -= 2;
-        }
-    }
-    reverse(seq.begin(), seq.end());
-    return {d[n][B], seq};
-}
-
-template &lt;class Range&gt; void show(const Range&amp; row) {
-    bool first = true;
-    for (const auto&amp; x : row) {
-        if (!first) cout &lt;&lt; ' ';
-        cout &lt;&lt; x;
-        first = false;
-    }
-    cout &lt;&lt; '\n';
-}
-
-int main() {
-    auto [sum, ids] = cappedSum({4, 5, 3}, 8);
-    cout &lt;&lt; sum &lt;&lt; endl;
-    show(ids);
-    return 0;
-}
-</code></pre><h5>运行结果</h5><pre>7
-4 3
-</pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>cappedSum({4, 5, 3}, 8).first == 7</pre></details>
-<details class="transfer" id="q0225-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>序列 <span class="math" data-tex="[4,5,4]">[4,5,4]</span> 中相邻项不能同选，所选值之和最多为 7。最大可达和是多少？</strong><div class="line"><button data-choice="1">5</button><button data-choice="0">8</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>两个 4 不相邻，但总和 8 超过上限。单选中间的 5 最好。既要保留相邻限制，又要记录剩余容量。</p>
-</div></div></details>
-</div></article><article class="problem" id="q0226" data-q="0226">
-<div class="q-src">原题 02-26　·　历年试题 · 按原意重述　·　2021 秋 Q5 · 15 分</div><div class="task statement" id="q0226-task"><h3><span>题目 7</span>环形仓库中有些房间不能使用</h3><p>房间 <span class="math" data-tex="r_{1}\ldots r_{n}">r_{1}\ldots r_{n}</span> 围成环，容量 <span class="math" data-tex="c_{i}">c_{i}</span>。杂物间不能放化学品，允许紧邻化学品间。两个相邻房间不可同时放化学品。求最大存量。</p>
-<p><strong>原题要求</strong>　给出算法思路、过程和时间复杂度。需要处理首尾相邻和杂物间。</p></div><div class="think task"><b>先想一步</b><p>在四间房组成的环上标出第一间的两个邻居。</p>
-</div>
-<div class="workings">
-<section class="analysis" id="q0226-analysis"><h4>题目分析</h4><p>环上相邻互斥与链上相邻互斥的区别在首尾这条边。禁用房间仍然占据一个物理位置。</p><p>首尾相邻，任何合法方案至少排除其中一端。</p><p>任何合法方案至少有一个端点没选。分别禁止第一个和最后一个房间，剩下的两条链就能套用选或不选的转移。禁用房间只能跳过，不能把房间从数组中删掉再重新连接邻居。</p></section>
-<section class="solution" id="q0226-solution"><h4>解答</h4><div id="q0226-try"></div><p>容量 <span class="math" data-tex="[5,2,6,1]">[5,2,6,1]</span> 的第二间禁用。第一和第三间隔着它，允许一起选到 11。若直接删除第二间，这两间会被错误地当成邻居。只有一间房时要单独检查它能否使用。</p>
-<h5>核对刚才那一步</h5>
-<p>第 2 间和第 4 间都与它相邻。把环直接拉直会漏掉末尾冲突。禁用杂物间不用连带禁用它的邻居。</p>
-<div class="written" id="q0226-exam"><h5>卷面参考答案</h5><p>定义 <span class="math" data-tex="\mathrm{line}(l,r)">\mathrm{line}(l,r)</span> 求一条直线上的答案。维护前两步的最优值 <span class="math" data-tex="u">u</span>、<span class="math" data-tex="v">v</span>，初始均为 0。按顺序处理 <span class="math" data-tex="i">i</span>。若是杂物间，<span class="math" data-tex="w=v">w=v</span>。否则 <span class="math" data-tex="w=\max (v,u+c_{i})">w=\max (v,u+c_{i})</span>。随后同时令 <span class="math" data-tex="(u,v)=(v,w)">(u,v)=(v,w)</span>，最终返回 <span class="math" data-tex="v">v</span>。</p>
-<p><span class="math" data-tex="n\ge 2">n\ge 2</span> 时取 <span class="math" data-tex="\max (\mathrm{line}(1,n-1),\mathrm{line}(2,n))">\max (\mathrm{line}(1,n-1),\mathrm{line}(2,n))</span>。首尾不可兼得，这两种线性问题覆盖全部合法方案，且各自结果在环上也合法。<span class="math" data-tex="n=1">n=1</span> 看该间能否使用，空集返回 0。</p>
-<p>例如 <span class="math" data-tex="[8,3,6,10]">[8,3,6,10]</span> 且第 2 间已满，排末可取 <span class="math" data-tex="8+6=14">8+6=14</span>，排首至多 10，答案 <strong>14</strong>。不能把 8 和 10 同选。时间 <span class="math" data-tex="O(n)">O(n)</span>，空间 <span class="math" data-tex="O(1)">O(1)</span>。</p></div></section>
-<details class="answer" id="q0226-program"><summary>完整 C++17 程序与运行结果</summary><p><span class="math" data-tex="\mathrm{blocked}[i]">\mathrm{blocked}[i]</span> 为真表示该房间不可用。分别去掉首、尾房间后求链上最优值。</p>
-<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
-<pre>cout &lt;&lt; warehouse({5, 2, 6, 1}, {false, true, false, false}) &lt;&lt; endl;</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;algorithm&gt;
-#include &lt;iostream&gt;
-#include &lt;vector&gt;
-
-using namespace std;
-using ll = long long;
-using vl = vector&lt;ll&gt;;
-
-ll warehouse(const vl&amp; c, const vector&lt;bool&gt;&amp; blocked) {
-    int n = c.size();
-    if (!n) return 0;
-    if (n == 1) return blocked[0] ? 0 : max(0LL, c[0]);
-    auto line = [&amp;](int l, int r) {
-        ll x = 0, y = 0;
-        for (int i = l; i &lt; r; i++) {
-            ll best = blocked[i] ? y : max(y, x + c[i]);
-            x = y;
-            y = best;
-        }
-        return y;
-    };
-    return max(line(0, n - 1), line(1, n));
-}
-
-int main() {
-    cout &lt;&lt; warehouse({5, 2, 6, 1}, {false, true, false, false}) &lt;&lt; endl;
-    return 0;
-}
-</code></pre><h5>运行结果</h5><pre>11
-</pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>warehouse({5, 2, 6, 1}, {false, true, false, false}) == 11</pre></details>
-<details class="transfer" id="q0226-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>环形仓库的价值是 <span class="math" data-tex="[5,1,5]">[5,1,5]</span>，相邻不能同取。最高能取多少？</strong><div class="line"><button data-choice="0">10</button><button data-choice="1">5</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>首尾在环上直接相邻。排成直线会漏掉这条冲突边。分别禁首、禁尾，两条链的最优值都是 5。</p>
-</div></div></details>
-</div></article><article class="problem" id="q0227" data-q="0227">
-<div class="q-src">原题 02-27　·　历年试题 · 按原意重述　·　2017 秋 Q4 · 15 分</div><div class="task statement" id="q0227-task"><h3><span>题目 8</span>用最少修改构造一段或两段滑雪道</h3><p>给 <span class="math" data-tex="n">n</span> 个整数高度 <span class="math" data-tex="a[0..n-1]">a[0..n-1]</span>，只能降低一些位置。使最终高度严格递增或递减，或由两段这样的坡道拼成。求最少改动的位置数。例如 <span class="math" data-tex="[1,100,2]">[1,100,2]</span> 已经是先升后降的两段坡，若限定只能形成一段坡，就至少要改两处，例如改为 <span class="math" data-tex="[0,1,2]">[0,1,2]</span>。</p></div><p><strong>作答提示</strong>　目标是最少修改的位置数。原题没有指定必须用动态规划。</p><div class="think task"><b>先想一步</b><p>对整数高度 <span class="math" data-tex="[1,1,2]">[1,1,2]</span> 试着只降低某项让它严格上升。</p>
-</div>
-<div class="workings">
-<section class="analysis" id="q0227-analysis"><h4>题目分析</h4><p>单调坡道要求相邻高度严格变化。目标按改动的位置数计费，降低一格和降低一百格均只计一次。</p><p>只能降低整数高度，先保证相邻位置之间确实有空间。</p><p>相隔 <span class="math" data-tex="d">d</span> 个位置的两个保留点若在同一上坡，后者至少高 <span class="math" data-tex="d">d</span>，否则中间没有足够的不同整数。除末高度外，还要知道最近向上还是向下，以及是否已经换过方向，才能判断下一步是否合法。</p></section>
-<section class="solution" id="q0227-solution"><h4>解答</h4><div id="q0227-try"></div><p>在 <span class="math" data-tex="[1,100,2]">[1,100,2]</span> 中，若只降低中间的 100，严格上升要求新值同时大于 1 且小于 2，不存在这样的整数。若允许中间作峰顶，原数组已符合要求。这说明普通最长上升子序列长度不能直接换算为修改数。</p>
-<h5>核对刚才那一步</h5>
-<p>可把第一项降到 0（允许任意整数时）。两个保留点之间还要放得下所需的整数阶梯，只看端点高低会漏掉间距限制。</p>
-<div class="written" id="q0227-exam"><h5>卷面参考答案</h5><p>这里采用严格单调、允许峰或谷、至多转向一次。代价按改过几个位置算。普通最长递增子序列会漏掉整数间隙。例如 <span class="math" data-tex="[1,100,2]">[1,100,2]</span> 的 1 和 2 之间插不进第三个严格居中的整数。</p>
-<p><strong>第一步，有限化高度。</strong> 设 <span class="math" data-tex="L=\min (a)-n">L=\min (a)-n</span>，<span class="math" data-tex="H=\max (a)">H=\max (a)</span>。保留任意可行解中未改的点，按最终每对相邻点从矮到高连边，形成无环图。把其余点的下界设为 <span class="math" data-tex="L">L</span>，未改点下界为原值，按拓扑序让每点至少比前驱高 1。来自保留点的约束不会超过原可行解，来自 <span class="math" data-tex="L">L</span> 的链长至多 <span class="math" data-tex="n-1">n-1</span>，因而也不超过各点原高度。所以只需考虑 <span class="math" data-tex="L\ldots H">L\ldots H</span>。若规定非负则改取 <span class="math" data-tex="L=0">L=0</span>，并检测无解。</p>
-<p><strong>第二步，转移。</strong> <span class="math" data-tex="U">U</span>、<span class="math" data-tex="D">D</span> 表示一直上升、一直下降，<span class="math" data-tex="P">P</span>、<span class="math" data-tex="V">V</span> 表示已由升转降、由降转升。每个状态记录处理到 <span class="math" data-tex="i">i</span> 且末高度为 <span class="math" data-tex="h">h</span> 的最小改动数。只允许 <span class="math" data-tex="h\le a[i]">h\le a[i]</span>。令 <span class="math" data-tex="c">c</span> 为 <span class="math" data-tex="h\ne a[i]">h\ne a[i]</span> 时的 1，否则为 0。旧行记为小写。</p>
-<div class="formula" data-tex="\begin{aligned}U[h]&amp;=c+\min_{g&lt;h}u[g]\\D[h]&amp;=c+\min_{g&gt;h}d[g]\\P[h]&amp;=c+\min_{g&gt;h}\min(u[g],p[g])\\V[h]&amp;=c+\min_{g&lt;h}\min(d[g],v[g])\end{aligned}">\begin{aligned}U[h]&amp;=c+\min_{g&lt;h}u[g]\\D[h]&amp;=c+\min_{g&gt;h}d[g]\\P[h]&amp;=c+\min_{g&gt;h}\min(u[g],p[g])\\V[h]&amp;=c+\min_{g&lt;h}\min(d[g],v[g])\end{aligned}</div>
-<p>首点 <span class="math" data-tex="U">U</span>、<span class="math" data-tex="D">D</span> 取 <span class="math" data-tex="c">c</span>，<span class="math" data-tex="P">P</span>、<span class="math" data-tex="V">V</span> 为 <span class="math" data-tex="+\infty ">+\infty </span>。空范围也取 <span class="math" data-tex="+\infty ">+\infty </span>。最终对高度与四态取最小值。单坡只取前两态。每条合法折线按最后方向和是否转过向唯一落入相应转移，反过来每次转移均满足约束。</p>
-<p><strong>代价</strong>　用前缀、后缀最小值使每次查询 <span class="math" data-tex="O(1)">O(1)</span>。设 <span class="math" data-tex="R=H-L+1">R=H-L+1</span>，时间 <span class="math" data-tex="O(nR)">O(nR)</span>，空间 <span class="math" data-tex="O(R)">O(R)</span>，这是伪多项式算法。高度跨度很大时，用上述拓扑构造可知必要候选只含 <span class="math" data-tex="L">L</span> 或某个原高度再加 <span class="math" data-tex="0\ldots n-1">0\ldots n-1</span>。将这些数排序去重后按值比较，至多 <span class="math" data-tex="O(n^{2})">O(n^{2})</span> 个，时间 <span class="math" data-tex="O(n^{3})">O(n^{3})</span>。若允许平坡，把严格比较改为非严格。</p></div></section>
-<details class="answer" id="q0227-program"><summary>完整 C++17 程序与运行结果</summary><p>高度跨度适中时用四个滚动状态，按升、降、峰、谷排列。two 为 false 时只允许单坡。</p>
-<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
-<pre>vi a{1, 100, 2};
-    cout &lt;&lt; skiChanges(a, false) &lt;&lt; " " &lt;&lt; skiChanges(a, true) &lt;&lt; endl;</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;algorithm&gt;
-#include &lt;array&gt;
-#include &lt;iostream&gt;
-#include &lt;iterator&gt;
-#include &lt;utility&gt;
-#include &lt;vector&gt;
-
-using namespace std;
-using vi = vector&lt;int&gt;;
-
-int skiChanges(const vi&amp; a, bool two = true) {
-    if (a.empty()) return 0;
-    int n = a.size(), L = *min_element(a.begin(), a.end()) - n,
-        R = *max_element(a.begin(), a.end()) - L + 1;
-    int bad = n + 1;
-    using Row = array&lt;int, 4&gt;;
-    Row blank{bad, bad, bad, bad};
-    vector&lt;Row&gt; d(R, blank);
-    for (int h = 0; h &lt;= a[0] - L; h++) d[h][0] = d[h][1] = (h + L != a[0]);
-    for (int i = 1; i &lt; n; i++) {
-        vector&lt;Row&gt; next(R, blank);
-        int up = bad, valley = bad;
-        for (int h = 0; h &lt; R; h++) {
-            int cost = h + L != a[i];
-            if (h + L &lt;= a[i]) {
-                next[h][0] = up + cost;
-                next[h][3] = valley + cost;
-            }
-            up = min(up, d[h][0]);
-            valley = min({valley, d[h][1], d[h][3]});
-        }
-        int down = bad, peak = bad;
-        for (int h = R - 1; h &gt;= 0; --h) {
-            int cost = h + L != a[i];
-            if (h + L &lt;= a[i]) {
-                next[h][1] = down + cost;
-                next[h][2] = peak + cost;
-            }
-            down = min(down, d[h][1]);
-            peak = min({peak, d[h][0], d[h][2]});
-        }
-        d.swap(next);
-    }
-    int ans = bad;
-    for (auto row : d)
-        for (int k = 0; k &lt; (two ? 4 : 2); k++) ans = min(ans, row[k]);
-    return ans;
-}
-
-int main() {
-    vi a{1, 100, 2};
-    cout &lt;&lt; skiChanges(a, false) &lt;&lt; " " &lt;&lt; skiChanges(a, true) &lt;&lt; endl;
-    return 0;
-}
-</code></pre><h5>运行结果</h5><pre>2 0
-</pre></details>
-<details class="transfer" id="q0227-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>只允许降低为整数高度。若 <span class="math" data-tex="[1,100,2]">[1,100,2]</span> 必须严格递增，保持两端不动能只改中间吗？</strong><div class="line"><button data-choice="1">不能</button><button data-choice="0">能，把 100 降到 1.5</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>中间必须严格大于 1 且严格小于 2。这个区间没有整数。允许实数与只允许整数会给出不同结果。</p>
-</div></div></details>
-</div></article><article class="problem" id="q0204" data-q="0204">
-<div class="q-src">原题 02-04　·　课件练习　·　课件 04 第 20–30 页 · 扫描资料第 16 页</div><div class="task statement" id="q0204-task"><h3><span>题目 9</span>最长公共子序列与回溯</h3><p>求 <span class="math" data-tex="X=\mathrm{ABCBDAB}">X=\mathrm{ABCBDAB}</span> 与 <span class="math" data-tex="Y=\mathrm{BDCABA}">Y=\mathrm{BDCABA}</span> 的最长公共子序列，给出长度与一个具体序列。</p></div><div class="think task"><b>先想一步</b><p>试从两串中分别按顺序划出 <span class="math" data-tex="B">B</span>、<span class="math" data-tex="C">C</span>、<span class="math" data-tex="B">B</span>、<span class="math" data-tex="A">A</span>。</p>
+</div></article>
+<article class="problem" id="q0204" data-q="0204">
+<div class="q-src">原题 02-04　·　课件练习　·　课件 04 第 20–30 页 · 扫描资料第 16 页</div><div class="task statement" id="q0204-task"><h3><span>题目 04</span>最长公共子序列与回溯</h3><p>求 <span class="math" data-tex="X=\mathrm{ABCBDAB}">X=\mathrm{ABCBDAB}</span> 与 <span class="math" data-tex="Y=\mathrm{BDCABA}">Y=\mathrm{BDCABA}</span> 的最长公共子序列，给出长度与一个具体序列。</p></div><div class="think task"><b>先想一步</b><p>试从两串中分别按顺序划出 <span class="math" data-tex="B">B</span>、<span class="math" data-tex="C">C</span>、<span class="math" data-tex="B">B</span>、<span class="math" data-tex="A">A</span>。</p>
 </div>
 <div class="workings">
 <section class="analysis" id="q0204-analysis"><h4>题目分析</h4><p>子序列允许跳过字符，但保留顺序。公共子序列在两串中可以对应不同下标，最长的也可能有多条。</p><p>允许跳过字符，状态表示两个前缀中能匹配多少对。</p><p>让表的行列分别代表两串前缀长度，空前缀所在行列全为 0。末字符相同可用左上角加一，末字符不同时至少跳过一边。回溯时只有真正配对的斜向移动会输出字符。</p></section>
@@ -1108,8 +807,9 @@ int main() {
 </pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>lcs("ABCBDAB", "BDCABA").size() == 4</pre></details>
 <details class="transfer" id="q0204-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>ABC 与 AC 的最长公共子序列有多长？</strong><div class="line"><button data-choice="0">1</button><button data-choice="1">2</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>允许跳过 <span class="math" data-tex="B">B</span>，留下 <span class="math" data-tex="A">A</span>、<span class="math" data-tex="C">C</span>，顺序不变。第二个串只有两个字符，所以长度 2 已不可能再增加。</p>
 </div></div></details>
-</div></article><article class="problem" id="q0205" data-q="0205">
-<div class="q-src">原题 02-05　·　历年试题 · 按原意重述　·　2020 南京 Q6 · 15 分</div><div class="task statement" id="q0205-task"><h3><span>题目 10</span>阈值相似的实数子序列</h3><p>给两个长 <span class="math" data-tex="n">n</span> 的实数序列和 <span class="math" data-tex="T">T</span>，若 <span class="math" data-tex="|A[i]-B[j]|\le T">|A[i]-B[j]|\le T</span> 就算相似。各选一个等长子序列，要求对应元素相似，求最大长度 <span class="math" data-tex="m">m</span> 及时间。</p></div><p><strong>作答提示</strong>　求最大长度并分析时间。用严格递增的下标表示真正的子序列。</p><div class="think task"><b>先想一步</b><p>设两串都只有一个值且差恰为 <span class="math" data-tex="T">T</span>，判断是否应当配对。</p>
+</div></article>
+<article class="problem" id="q0205" data-q="0205">
+<div class="q-src">原题 02-05　·　历年试题 · 按原意重述　·　2020 南京 Q6 · 15 分</div><div class="task statement" id="q0205-task"><h3><span>题目 05</span>阈值相似的实数子序列</h3><p>给两个长 <span class="math" data-tex="n">n</span> 的实数序列和 <span class="math" data-tex="T">T</span>，若 <span class="math" data-tex="|A[i]-B[j]|\le T">|A[i]-B[j]|\le T</span> 就算相似。各选一个等长子序列，要求对应元素相似，求最大长度 <span class="math" data-tex="m">m</span> 及时间。</p></div><p><strong>作答提示</strong>　求最大长度并分析时间。用严格递增的下标表示真正的子序列。</p><div class="think task"><b>先想一步</b><p>设两串都只有一个值且差恰为 <span class="math" data-tex="T">T</span>，判断是否应当配对。</p>
 </div>
 <div class="workings">
 <section class="analysis" id="q0205-analysis"><h4>题目分析</h4><p>阈值匹配允许数值有误差。合法配对的两个下标序列都要严格递增，同一位置不能重复使用。</p><p>把每对满足阈值的元素画成一个格子。</p><p>把每对满足阈值的元素画成一个格子。向右或向下走表示跳过元素，斜向走到可匹配的格子才贡献一次匹配。这样只改变匹配条件，仍可沿用两个前缀的状态。</p></section>
@@ -1154,8 +854,9 @@ int main() {
 </pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>similarLength({1, 4, 8}, {2, 5, 6}, 1) == 2</pre></details>
 <details class="transfer" id="q0205-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>阈值为 1，<span class="math" data-tex="[2]">[2]</span> 与 <span class="math" data-tex="[1,3]">[1,3]</span> 中，2 与两个数都相似。一个 2 能贡献两次匹配吗？</strong><div class="line"><button data-choice="1">不能，最多匹配一次</button><button data-choice="0">能，差值都没有超过 1</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>相似性只决定能否配成一对。子序列下标严格增加，用过的下标不能重复，所以答案受较短序列的长度限制。</p>
 </div></div></details>
-</div></article><article class="problem" id="q0206" data-q="0206">
-<div class="q-src">原题 02-06　·　历年试题 · 按原意重述　·　2018 秋 Q2 · 10 分</div><div class="task statement" id="q0206-task"><h3><span>题目 11</span>求两个字符串的最长公共子串</h3><p>给 <span class="math" data-tex="A[1..m]">A[1..m]</span> 和 <span class="math" data-tex="B[1..n]">B[1..n]</span>，找出一段在两串中都连续出现、长度最大的字符串。</p>
+</div></article>
+<article class="problem" id="q0206" data-q="0206">
+<div class="q-src">原题 02-06　·　历年试题 · 按原意重述　·　2018 秋 Q2 · 10 分</div><div class="task statement" id="q0206-task"><h3><span>题目 06</span>求两个字符串的最长公共子串</h3><p>给 <span class="math" data-tex="A[1..m]">A[1..m]</span> 和 <span class="math" data-tex="B[1..n]">B[1..n]</span>，找出一段在两串中都连续出现、长度最大的字符串。</p>
 <p><strong>原题要求</strong>　题目要求的是连续子串。原题未指定具体算法。</p></div><div class="think task"><b>先想一步</b><p>对 ABC 与 AC 手填比较 <span class="math" data-tex="B">B</span> 和 <span class="math" data-tex="C">C</span> 的格子。</p>
 </div>
 <div class="workings">
@@ -1199,8 +900,9 @@ int main() {
 </pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>commonBlock("abxc", "abc") == "ab"</pre></details>
 <details class="transfer" id="q0206-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>ABC 与 AC 的最长公共子串是多长？</strong><div class="line"><button data-choice="0">2</button><button data-choice="1">1</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>子串必须连续。第一个串中 <span class="math" data-tex="A">A</span> 与 <span class="math" data-tex="C">C</span> 之间隔着 <span class="math" data-tex="B">B</span>，连续匹配在 <span class="math" data-tex="B">B</span> 处中断。可选 <span class="math" data-tex="A">A</span> 或 <span class="math" data-tex="C">C</span>，长度都是 1。</p>
 </div></div></details>
-</div></article><article class="problem" id="q0207" data-q="0207">
-<div class="q-src">原题 02-07　·　课件练习　·　课件 04 第 71 页 · 课件 04e 第 74 页 · 扫描资料第 15 页</div><div class="task statement" id="q0207-task"><h3><span>题目 12</span>最长非降子序列与严格上升子序列</h3><p>给长度 <span class="math" data-tex="N">N</span> 的数组，求最长非降子序列长度。扫描资料中的严格上升版本要改哪里？</p></div><div class="think task"><b>先想一步</b><p>用 <span class="math" data-tex="[2,2]">[2,2]</span> 区分非降和严格递增。</p>
+</div></article>
+<article class="problem" id="q0207" data-q="0207">
+<div class="q-src">原题 02-07　·　课件练习　·　课件 04 第 71 页 · 课件 04e 第 74 页 · 扫描资料第 15 页</div><div class="task statement" id="q0207-task"><h3><span>题目 07</span>最长非降子序列与严格上升子序列</h3><p>给长度 <span class="math" data-tex="N">N</span> 的数组，求最长非降子序列长度。扫描资料中的严格上升版本要改哪里？</p></div><div class="think task"><b>先想一步</b><p>用 <span class="math" data-tex="[2,2]">[2,2]</span> 区分非降和严格递增。</p>
 </div>
 <div class="workings">
 <section class="analysis" id="q0207-analysis"><h4>题目分析</h4><p>最长非降序列允许相邻选中值相等，严格上升则要求后一个更大。两者均允许跳过原数组中的元素。</p><p>相等能接在后面时，二分找第一个严格大于当前值的位置。</p><p>给每种已达到的长度只记最小末值。同长度下更小的末值能接上至少同样多的后续元素。这些末值有序，可用二分找到当前数可替换的第一个位置。表长即答案，表本身未必是合法子序列。</p></section>
@@ -1242,8 +944,9 @@ int main() {
 </pre></details>
 <details class="transfer" id="q0207-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>序列 <span class="math" data-tex="[2,2,3]">[2,2,3]</span> 从严格上升改为非降，最长长度如何变化？</strong><div class="line"><button data-choice="1">由 2 变成 3</button><button data-choice="0">仍然是 2</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>严格上升不能连用两个 2，非降允许相等。用二分维护末尾值时，相等元素能否延长序列正是两种写法的分界。</p>
 </div></div></details>
-</div></article><article class="problem" id="q0208" data-q="0208">
-<div class="q-src">原题 02-08　·　补充练习　·　扫描资料第 16 页</div><div class="task statement" id="q0208-task"><h3><span>题目 13</span>两个字符串的最短编辑距离</h3><p>允许插入、删除、替换一个字符，每次成本 1，求两个字符串之间的最少操作数。</p></div><div class="think task"><b>先想一步</b><p>空串变成 abc 要做几次操作？</p>
+</div></article>
+<article class="problem" id="q0208" data-q="0208">
+<div class="q-src">原题 02-08　·　补充练习　·　扫描资料第 16 页</div><div class="task statement" id="q0208-task"><h3><span>题目 08</span>两个字符串的最短编辑距离</h3><p>允许插入、删除、替换一个字符，每次成本 1，求两个字符串之间的最少操作数。</p></div><div class="think task"><b>先想一步</b><p>空串变成 abc 要做几次操作？</p>
 </div>
 <div class="workings">
 <section class="analysis" id="q0208-analysis"><h4>题目分析</h4><p>编辑距离是把源串变成目标串所需的最小操作代价。一次替换同时消耗两边一个字符，一次插入或删除只消耗一边。</p><p>把最后一步按删除、插入和对齐末字符分开。</p><p>给二维表边界赋值。空串变成 <span class="math" data-tex="j">j</span> 个字符需 <span class="math" data-tex="j">j</span> 次插入，<span class="math" data-tex="i">i</span> 个字符变为空串需 <span class="math" data-tex="i">i</span> 次删除。最后一步若为替换或匹配，看左上格，若为删除看上格，若为插入看左格。</p></section>
@@ -1289,8 +992,9 @@ int main() {
 </pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>editCost("kitten", "sitting") == 3</pre></details>
 <details class="transfer" id="q0208-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>插入、删除、替换的代价均为 1。空串变成 CAT 要多少次？</strong><div class="line"><button data-choice="0">0 次</button><button data-choice="1">3 次</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>即使一个字符都还没有读，目标串仍要求插入 <span class="math" data-tex="C">C</span>、<span class="math" data-tex="A">A</span>、<span class="math" data-tex="T">T</span>。编辑距离表的第一行要填写 0、1、2、3。</p>
 </div></div></details>
-</div></article><article class="problem" id="q0209" data-q="0209">
-<div class="q-src">原题 02-09　·　课件练习　·　课件 04 第 5–13 页</div><div class="task statement" id="q0209-task"><h3><span>题目 14</span>矩阵连乘怎样加括号</h3><p>矩阵 <span class="math" data-tex="A">A</span>、<span class="math" data-tex="B">B</span>、<span class="math" data-tex="C">C</span> 的维数为 <span class="math" data-tex="10\times 100">10\times 100</span>、<span class="math" data-tex="100\times 5">100\times 5</span>、<span class="math" data-tex="5\times 50">5\times 50</span>。两种括号各用多少次标量乘法？推广到 <span class="math" data-tex="n">n</span> 个矩阵。</p></div><figure class="study-figure" role="img" aria-label="矩阵链两种括号顺序的标量乘法代价">
+</div></article>
+<article class="problem" id="q0209" data-q="0209">
+<div class="q-src">原题 02-09　·　课件练习　·　课件 04 第 5–13 页</div><div class="task statement" id="q0209-task"><h3><span>题目 09</span>矩阵连乘怎样加括号</h3><p>矩阵 <span class="math" data-tex="A">A</span>、<span class="math" data-tex="B">B</span>、<span class="math" data-tex="C">C</span> 的维数为 <span class="math" data-tex="10\times 100">10\times 100</span>、<span class="math" data-tex="100\times 5">100\times 5</span>、<span class="math" data-tex="5\times 50">5\times 50</span>。两种括号各用多少次标量乘法？推广到 <span class="math" data-tex="n">n</span> 个矩阵。</p></div><figure class="study-figure" role="img" aria-label="矩阵链两种括号顺序的标量乘法代价">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 230" width="780" height="230" aria-labelledby="q0209-fig-title">
 <title id="q0209-fig-title">矩阵链两种相乘顺序</title>
 <defs><marker id="q0209-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#111"/></marker></defs>
@@ -1380,8 +1084,9 @@ int main() {
 </pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>matrixChain({10, 100, 5, 50}).first == 7500</pre></details>
 <details class="transfer" id="q0209-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>三个矩阵依次是 <span class="math" data-tex="10\times 2">10\times 2</span>、<span class="math" data-tex="2\times 20">2\times 20</span>、<span class="math" data-tex="20\times 3">20\times 3</span>。先算左边还是右边便宜？</strong><div class="line"><button data-choice="1">先算右边，共 180 次标量乘法</button><button data-choice="0">先算左边，共 1000 次标量乘法</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>右边先算得到 <span class="math" data-tex="2\times 3">2\times 3</span>，成本为 <span class="math" data-tex="2\times 20\times 3+10\times 2\times 3=180">2\times 20\times 3+10\times 2\times 3=180</span>。左边先算得到 <span class="math" data-tex="10\times 20">10\times 20</span>，成本为 <span class="math" data-tex="400+600=1000">400+600=1000</span>。括号同时影响第二步的尺寸。</p>
 </div></div></details>
-</div></article><article class="problem" id="q0210" data-q="0210">
-<div class="q-src">原题 02-10　·　历年试题 · 按原意重述　·　2015 春 Q5 · 20 分 · 课件 04 第 69 页 · MSC 第 3 段 33:25–35:08</div><div class="task statement" id="q0210-task"><h3><span>题目 15</span>固定乘号数量使表达式最大</h3><p><span class="math" data-tex="N">N</span> 个 1 至 9 的数字保持顺序，每两个相邻数字间放一个符号。恰用 <span class="math" data-tex="K">K</span> 个乘号和 <span class="math" data-tex="N-1-K">N-1-K</span> 个加号，括号任意。求最大值，说明最优子结构和重叠子问题。原例 <span class="math" data-tex="[1,2,3,4,5]">[1,2,3,4,5]</span>，<span class="math" data-tex="K=2">K=2</span>。</p>
+</div></article>
+<article class="problem" id="q0210" data-q="0210">
+<div class="q-src">原题 02-10　·　历年试题 · 按原意重述　·　2015 春 Q5 · 20 分 · 课件 04 第 69 页 · MSC 第 3 段 33:25–35:08</div><div class="task statement" id="q0210-task"><h3><span>题目 10</span>固定乘号数量使表达式最大</h3><p><span class="math" data-tex="N">N</span> 个 1 至 9 的数字保持顺序，每两个相邻数字间放一个符号。恰用 <span class="math" data-tex="K">K</span> 个乘号和 <span class="math" data-tex="N-1-K">N-1-K</span> 个加号，括号任意。求最大值，说明最优子结构和重叠子问题。原例 <span class="math" data-tex="[1,2,3,4,5]">[1,2,3,4,5]</span>，<span class="math" data-tex="K=2">K=2</span>。</p>
 <p><strong>原题要求</strong>　固定符号数量、保持顺序、允许加括号。还要说明最优子结构和子问题重叠。</p></div><div class="think task"><b>先想一步</b><p>把最后一个运算符暂定为乘号，左右子式合计还应使用几个乘号？</p>
 </div>
 <div class="workings">
@@ -1505,8 +1210,9 @@ int main() {
 </pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>bestFormula({1, 2, 3, 4, 5}, 2)-&gt;first == 120</pre></details>
 <details class="transfer" id="q0210-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>一个区间恰好用 2 个乘号，最后连接左右子式的符号已经选了乘号。子式合计还可用几个乘号？</strong><div class="line"><button data-choice="0">2 个</button><button data-choice="1">1 个</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>先为最外层保留 1 个，剩下 1 个只能分成左 0 右 1，或左 1 右 0。还要检查各子区间是否有足够的符号位置。</p>
 </div></div></details>
-</div></article><article class="problem" id="q0211" data-q="0211">
-<div class="q-src">原题 02-11　·　历年试题 · 按原意重述　·　2024–2025-2 Q2 · 14 分</div><div class="task statement" id="q0211-task"><h3><span>题目 16</span>最少插入多少字符能得到回文串</h3><p>给定字符串 str，允许在任意位置插入字符，使其成为回文串。求最少插入次数，原例为 abcd。</p>
+</div></article>
+<article class="problem" id="q0211" data-q="0211">
+<div class="q-src">原题 02-11　·　历年试题 · 按原意重述　·　2024–2025-2 Q2 · 14 分</div><div class="task statement" id="q0211-task"><h3><span>题目 11</span>最少插入多少字符能得到回文串</h3><p>给定字符串 str，允许在任意位置插入字符，使其成为回文串。求最少插入次数，原例为 abcd。</p>
 <p><strong>原题要求</strong>　求最少插入数并分析时间，允许在任意位置插入。</p></div><div class="think task"><b>先想一步</b><p>在 abcd 两端分别补与另一端相同的字符，哪一段还没处理？</p>
 </div>
 <div class="workings">
@@ -1549,8 +1255,9 @@ int main() {
 </pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>palindromeInsert("abcd") == 3</pre></details>
 <details class="transfer" id="q0211-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>字符串 abca 的首尾都是 <span class="math" data-tex="a">a</span>。只允许插入字符，最少插入几次能得到回文串？</strong><div class="line"><button data-choice="1">1 次</button><button data-choice="0">2 次</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>首尾已经配好，剩下 bc。给 bc 补一个 <span class="math" data-tex="b">b</span> 可变成 bcb，整串得到 abcba。原串并非回文，所以 1 次就是最少。</p>
 </div></div></details>
-</div></article><article class="problem" id="q0212" data-q="0212">
-<div class="q-src">原题 02-12　·　补充练习　·　扫描资料第 16 页</div><div class="task statement" id="q0212-task"><h3><span>题目 17</span>相邻石堆合并的最小费用</h3><p>一行 <span class="math" data-tex="n">n</span> 堆石子，每次只能合并相邻两堆，代价为两堆重量之和，合为一堆的最少总代价是多少？</p></div><figure class="study-figure" role="img" aria-label="三堆相邻石子最后一次合并的两种切口和费用">
+</div></article>
+<article class="problem" id="q0212" data-q="0212">
+<div class="q-src">原题 02-12　·　补充练习　·　扫描资料第 16 页</div><div class="task statement" id="q0212-task"><h3><span>题目 12</span>相邻石堆合并的最小费用</h3><p>一行 <span class="math" data-tex="n">n</span> 堆石子，每次只能合并相邻两堆，代价为两堆重量之和，合为一堆的最少总代价是多少？</p></div><figure class="study-figure" role="img" aria-label="三堆相邻石子最后一次合并的两种切口和费用">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 190" width="760" height="190" aria-labelledby="q0212-fig-title">
 <title id="q0212-fig-title">相邻石堆最后一次合并</title>
 <defs><marker id="q0212-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#111"/></marker></defs>
@@ -1616,8 +1323,9 @@ int main() {
 </pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>mergeStones({1, 2, 3}) == 9</pre></details>
 <details class="transfer" id="q0212-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>石堆 <span class="math" data-tex="[1,100,1]">[1,100,1]</span> 每次只能合并相邻两堆，代价为合并后的重量。能先合并两端的 1 吗？</strong><div class="line"><button data-choice="0">能，最小总代价为 104</button><button data-choice="1">不能，最小总代价为 203</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>两个 1 被 100 隔开。无论先选哪一对相邻堆，都付 101，最后再付 102。忽略相邻限制会换成另一道题。</p>
 </div></div></details>
-</div></article><article class="problem" id="q0213" data-q="0213">
-<div class="q-src">原题 02-13　·　课件练习　·　课件 04 第 31–48 页</div><div class="task statement" id="q0213-task"><h3><span>题目 18</span>最优二叉搜索树的平均比较次数</h3><p>键为 10、20、30，成功概率 <span class="math" data-tex="p=(0.5,0.1,0.05)">p=(0.5,0.1,0.05)</span>，四个间隙失败概率 <span class="math" data-tex="q=(0.15,0.1,0.05,0.05)">q=(0.15,0.1,0.05,0.05)</span>。构造平均比较次数最小的二叉搜索树。</p></div><div class="think task"><b>先想一步</b><p>把三个成功概率和四个失败概率加起来。</p>
+</div></article>
+<article class="problem" id="q0213" data-q="0213">
+<div class="q-src">原题 02-13　·　课件练习　·　课件 04 第 31–48 页</div><div class="task statement" id="q0213-task"><h3><span>题目 13</span>最优二叉搜索树的平均比较次数</h3><p>键为 10、20、30，成功概率 <span class="math" data-tex="p=(0.5,0.1,0.05)">p=(0.5,0.1,0.05)</span>，四个间隙失败概率 <span class="math" data-tex="q=(0.15,0.1,0.05,0.05)">q=(0.15,0.1,0.05,0.05)</span>。构造平均比较次数最小的二叉搜索树。</p></div><div class="think task"><b>先想一步</b><p>把三个成功概率和四个失败概率加起来。</p>
 </div>
 <div class="workings">
 <section class="analysis" id="q0213-analysis"><h4>题目分析</h4><p>最优二叉搜索树在保持键有序的约束下，使查询比较次数的期望最小。查不到键也要付出沿途比较的代价。</p><p>根的选择决定左右区间，每向下一层要多比较一次。</p><p>把每个失败间隙放在相邻两个键之间。只有一个键时，查这个键和落入左右间隙都要比较一次。多一个根时，进入该区间的所有查询都会多付一次，增量等于区间内成功概率和失败概率之和。</p></section>
@@ -1672,8 +1380,9 @@ int main() {
 </pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>abs(optimalBST({.5, .1, .05}, {.15, .1, .05, .05}).first-1.5)&lt;1e-8</pre></details>
 <details class="transfer" id="q0213-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>二叉搜索树只存 10、20。查找 15 未命中，应该把这次查询概率放在哪里？</strong><div class="line"><button data-choice="1">10 与 20 之间的失败间隙</button><button data-choice="0">从概率表删除</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>比较到空位置之前仍花费了查询代价。两个有序键把数轴分为三个间隙，15 落在中间那个间隙。</p>
 </div></div></details>
-</div></article><article class="problem" id="q0214" data-q="0214">
-<div class="q-src">原题 02-14　·　课件练习　·　课件 04 第 61–67 页 · 扫描资料第 14 页</div><div class="task statement" id="q0214-task"><h3><span>题目 19</span>零一背包的最大价值</h3><p>物品 <span class="math" data-tex="i">i</span> 重 <span class="math" data-tex="w_{i}">w_{i}</span>，价值 <span class="math" data-tex="v_{i}">v_{i}</span>，容量 <span class="math" data-tex="C">C</span> 为非负整数，每件只能整取一次或不取。求最大价值并还原所选物品。 手算另用容量 4，<span class="math" data-tex="A">A</span> 重 3 值 5、<span class="math" data-tex="B">B</span> 重 2 值 3、<span class="math" data-tex="C">C</span> 重 2 值 3，<span class="math" data-tex="B">B</span>、<span class="math" data-tex="C">C</span> 是不同物品。</p></div><div class="think task"><b>先想一步</b><p>只看 <span class="math" data-tex="A">A</span> 和 <span class="math" data-tex="B">B</span>，容量 2 时先划掉放不下的物品。</p>
+</div></article>
+<article class="problem" id="q0214" data-q="0214">
+<div class="q-src">原题 02-14　·　课件练习　·　课件 04 第 61–67 页 · 扫描资料第 14 页</div><div class="task statement" id="q0214-task"><h3><span>题目 14</span>零一背包的最大价值</h3><p>物品 <span class="math" data-tex="i">i</span> 重 <span class="math" data-tex="w_{i}">w_{i}</span>，价值 <span class="math" data-tex="v_{i}">v_{i}</span>，容量 <span class="math" data-tex="C">C</span> 为非负整数，每件只能整取一次或不取。求最大价值并还原所选物品。 手算另用容量 4，<span class="math" data-tex="A">A</span> 重 3 值 5、<span class="math" data-tex="B">B</span> 重 2 值 3、<span class="math" data-tex="C">C</span> 重 2 值 3，<span class="math" data-tex="B">B</span>、<span class="math" data-tex="C">C</span> 是不同物品。</p></div><div class="think task"><b>先想一步</b><p>只看 <span class="math" data-tex="A">A</span> 和 <span class="math" data-tex="B">B</span>，容量 2 时先划掉放不下的物品。</p>
 </div>
 <div class="workings">
 <section class="analysis" id="q0214-analysis"><h4>题目分析</h4><p>零一背包中每件物品只有取与不取两种决定。状态的容量表示可用上限，允许留空。</p><p>每件最多拿一次，选它时必须从上一行转移。</p><p>令一行代表新增一种物品。当前容量不够，只能抄上一行。够用时比较直接抄和“上一行剩余容量的值加本件价值”。还原方案要留表或记录决定。若只求值，可把行压成一维并从大容量往小更新。</p></section>
@@ -1739,8 +1448,9 @@ int main() {
 </pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>bag01({2, 3}, {3, 4}, 4).first == 4</pre></details>
 <details class="transfer" id="q0214-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong><span class="math" data-tex="A">A</span> 重 3 值 5，<span class="math" data-tex="B">B</span>、<span class="math" data-tex="C">C</span> 各重 2 值 3，容量 4。只处理完 <span class="math" data-tex="A">A</span>、<span class="math" data-tex="B">B</span> 就得到 6，这个数合法吗？</strong><div class="line"><button data-choice="0">合法，容量可以放两件重 2 的物品</button><button data-choice="1">不合法，此时最多为 5</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>此时只见过一件重 2 的物品。得到 6 意味着重复使用 <span class="math" data-tex="B">B</span>。处理到 <span class="math" data-tex="C">C</span> 后，<span class="math" data-tex="B">B</span> 和 <span class="math" data-tex="C">C</span> 是两件不同的物品，这时 6 才合法。</p>
 </div></div></details>
-</div></article><article class="problem" id="q0215" data-q="0215">
-<div class="q-src">原题 02-15　·　课件练习　·　课件 04 第 71 页 · 课件 04e 第 72 页</div><div class="task statement" id="q0215-task"><h3><span>题目 20</span>零一背包恰好装满</h3><p>每件物品有大小 <span class="math" data-tex="s_{i}">s_{i}</span> 和价值 <span class="math" data-tex="v_{i}">v_{i}</span>，要求恰好填满 <span class="math" data-tex="C">C</span>。写出迭代式。</p></div><div class="think task"><b>先想一步</b><p>只有一件重 3 的物品，要求恰好填 2，应该返回 0 吗？</p>
+</div></article>
+<article class="problem" id="q0215" data-q="0215">
+<div class="q-src">原题 02-15　·　课件练习　·　课件 04 第 71 页 · 课件 04e 第 72 页</div><div class="task statement" id="q0215-task"><h3><span>题目 15</span>零一背包恰好装满</h3><p>每件物品有大小 <span class="math" data-tex="s_{i}">s_{i}</span> 和价值 <span class="math" data-tex="v_{i}">v_{i}</span>，要求恰好填满 <span class="math" data-tex="C">C</span>。写出迭代式。</p></div><div class="think task"><b>先想一步</b><p>只有一件重 3 的物品，要求恰好填 2，应该返回 0 吗？</p>
 </div>
 <div class="workings">
 <section class="analysis" id="q0215-analysis"><h4>题目分析</h4><p>恰好装满把容量改成精确重量。重量不可达和重量可达但价值为零需要两个不同的状态。</p><p>没有物品时，只有重量 0 对应空集合。</p><p>没有物品时，只有重量 0 对应空集合。其余位置记为不可达，只有前驱可达时才允许加上当前价值。保留上一行的值表示放弃该物品，更新时仍需遵守一次使用的限制。</p></section>
@@ -1793,8 +1503,9 @@ int main() {
 </pre></details>
 <details class="transfer" id="q0215-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>只有一件重 2 值 5 的物品，要求恰好装满容量 3。答案是什么？</strong><div class="line"><button data-choice="1">没有可行方案</button><button data-choice="0">最大价值为 5</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>可达重量只有 0 和 2。价值 5 对应剩余容量 1，违反恰好装满的限制。表中要区分不可达和价值为零。</p>
 </div></div></details>
-</div></article><article class="problem" id="q0216" data-q="0216">
-<div class="q-src">原题 02-16　·　历年试题 · 按原意重述　·　2018 秋 Q1e · 2 分 · 2020 南京 Q1d · 2 分</div><div class="task statement" id="q0216-task"><h3><span>题目 21</span>动态规划一定是多项式时间吗</h3><p>判断“动态规划都能在多项式时间内求解”。</p>
+</div></article>
+<article class="problem" id="q0216" data-q="0216">
+<div class="q-src">原题 02-16　·　历年试题 · 按原意重述　·　2018 秋 Q1e · 2 分 · 2020 南京 Q1d · 2 分</div><div class="task statement" id="q0216-task"><h3><span>题目 16</span>动态规划一定是多项式时间吗</h3><p>判断“动态规划都能在多项式时间内求解”。</p>
 <p><strong>原题要求</strong>　判断全称命题。给出一个反例即可。</p></div><div class="think task"><b>先想一步</b><p>将容量 8 和容量 16 写成二进制，比一比长度。</p>
 </div>
 <div class="workings">
@@ -1812,8 +1523,9 @@ int main() {
 
 <details class="transfer" id="q0216-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>容量从 7 增至 15，二进制长度只多一位。若把容量逐个列成表，包含 0 的列数如何变化？</strong><div class="line"><button data-choice="0">从 8 列变成 9 列</button><button data-choice="1">从 8 列变成 16 列</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>二进制从 111 变为 1111。容量数值近乎翻倍，表格列数恰好翻倍。这解释了为什么按容量数值计时需要说明伪多项式复杂度。</p>
 </div></div></details>
-</div></article><article class="problem" id="q0217" data-q="0217">
-<div class="q-src">原题 02-17　·　历年试题 · 按原意重述　·　2019 南京 Q7 · 15 分</div><div class="task statement" id="q0217-task"><h3><span>题目 22</span>三个不同容量的零一背包</h3><p>给 <span class="math" data-tex="n">n</span> 件物品 (价值 <span class="math" data-tex="v_{i}">v_{i}</span>,重量 wᵢ)，分别装进容量 <span class="math" data-tex="C_{1}">C_{1}</span>、<span class="math" data-tex="C_{2}">C_{2}</span>、<span class="math" data-tex="C_{3}">C_{3}</span> 的三个包。每件至多进一个包。求总价值最大值。</p>
+</div></article>
+<article class="problem" id="q0217" data-q="0217">
+<div class="q-src">原题 02-17　·　历年试题 · 按原意重述　·　2019 南京 Q7 · 15 分</div><div class="task statement" id="q0217-task"><h3><span>题目 17</span>三个不同容量的零一背包</h3><p>给 <span class="math" data-tex="n">n</span> 件物品 (价值 <span class="math" data-tex="v_{i}">v_{i}</span>,重量 wᵢ)，分别装进容量 <span class="math" data-tex="C_{1}">C_{1}</span>、<span class="math" data-tex="C_{2}">C_{2}</span>、<span class="math" data-tex="C_{3}">C_{3}</span> 的三个包。每件至多进一个包。求总价值最大值。</p>
 <p><strong>原题要求</strong>　原题明确指定动态规划，须体现三个独立的容量约束。</p></div><div class="think task"><b>先想一步</b><p>只给一件价值 7 的物品，三个包都能装，它最多贡献多少？</p>
 </div>
 <div class="workings">
@@ -1861,8 +1573,9 @@ int main() {
 </pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>tripleBag({1, 1}, {2, 3}, 1, 1, 1) == 5</pre></details>
 <details class="transfer" id="q0217-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>三个背包各可装 2，物品只有一件重 3 且不可拆。总容量为 6，能装吗？</strong><div class="line"><button data-choice="1">不能</button><button data-choice="0">能</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>每一件必须放进同一个背包，任何单包都放不下。只记录总容量会丢失各包的剩余空间。</p>
 </div></div></details>
-</div></article><article class="problem" id="q0218" data-q="0218">
-<div class="q-src">原题 02-18　·　历年试题 · 按原意重述　·　2018 秋 Q5 · 10 分</div><div class="task statement" id="q0218-task"><h3><span>题目 23</span>整数集合能否凑出 B</h3><p>给 <span class="math" data-tex="n">n</span> 个整数和整数 <span class="math" data-tex="B">B</span>，找一个和恰为 <span class="math" data-tex="B">B</span> 的子集。写伪多项式动态规划转移（6 分）并特别讨论初始化（4 分）。</p>
+</div></article>
+<article class="problem" id="q0218" data-q="0218">
+<div class="q-src">原题 02-18　·　历年试题 · 按原意重述　·　2018 秋 Q5 · 10 分</div><div class="task statement" id="q0218-task"><h3><span>题目 18</span>整数集合能否凑出 B</h3><p>给 <span class="math" data-tex="n">n</span> 个整数和整数 <span class="math" data-tex="B">B</span>，找一个和恰为 <span class="math" data-tex="B">B</span> 的子集。写伪多项式动态规划转移（6 分）并特别讨论初始化（4 分）。</p>
 <p><strong>原题要求</strong>　明确要求用动态规划。伪多项式迭代公式占 6 分，初始化占 4 分。</p></div><div class="think task"><b>先想一步</b><p>空集合能凑出哪些和？再加一项 <span class="math" data-tex="-2">-2</span> 会怎样？</p>
 </div>
 <div class="workings">
@@ -1935,8 +1648,9 @@ int main() {
 </pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>subsetTarget({-5, 3}, -2)-&gt;size() == 2</pre></details>
 <details class="transfer" id="q0218-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>集合只有一个数 3，目标为 6。一维布尔表正序更新会有什么风险？</strong><div class="line"><button data-choice="0">遗漏数字 3 本身</button><button data-choice="1">把刚变为可达的 3 再用一次</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>先由 0 到达 3，再由 3 到达 6，两步使用的是同一个元素。倒序计算时，检查 6 的那一刻，旧的 3 仍不可达。</p>
 </div></div></details>
-</div></article><article class="problem" id="q0219" data-q="0219">
-<div class="q-src">原题 02-19　·　补充练习　·　扫描资料第 14 页 · 扫描资料第 15 页</div><div class="task statement" id="q0219-task"><h3><span>题目 24</span>完全背包中每种物品不限件数</h3><p>给 <span class="math" data-tex="n">n</span> 种物品，正整数体积 <span class="math" data-tex="v_{i}">v_{i}</span>、价值 <span class="math" data-tex="w_{i}">w_{i}</span>，每种无限件。容量 <span class="math" data-tex="C">C</span> 内最大价值是多少？</p></div><div class="think task"><b>先想一步</b><p>一种体积 2、价值 3 的物品，容量 4 能放多少件？</p>
+</div></article>
+<article class="problem" id="q0219" data-q="0219">
+<div class="q-src">原题 02-19　·　补充练习　·　扫描资料第 14 页 · 扫描资料第 15 页</div><div class="task statement" id="q0219-task"><h3><span>题目 19</span>完全背包中每种物品不限件数</h3><p>给 <span class="math" data-tex="n">n</span> 种物品，正整数体积 <span class="math" data-tex="v_{i}">v_{i}</span>、价值 <span class="math" data-tex="w_{i}">w_{i}</span>，每种无限件。容量 <span class="math" data-tex="C">C</span> 内最大价值是多少？</p></div><div class="think task"><b>先想一步</b><p>一种体积 2、价值 3 的物品，容量 4 能放多少件？</p>
 </div>
 <div class="workings">
 <section class="analysis" id="q0219-analysis"><h4>题目分析</h4><p>完全背包允许同一种物品反复拿。只要体积为正，每取一次可用容量都会减少，转移可以在同一行内完成。</p><p>同一种物品可无限次取，容量要从小到大更新。</p><p>把容量按从小到大扫描。当前容量减去一件体积后，对应位置可能已经取过同种物品，接着再取正好符合无限供应。若倒序扫描，该位置仍是上一种物品处理完的结果。</p></section>
@@ -1971,8 +1685,9 @@ int main() {
 </code></pre><h5>运行结果</h5><pre>9</pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>unboundedBag({2}, {3}, 6) == 6</pre></details>
 <details class="transfer" id="q0219-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>只有一种重 2 值 3 的物品，数量不限，容量为 5。最大价值是多少？</strong><div class="line"><button data-choice="1">6</button><button data-choice="0">7.5</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>可以拿两件，占重 4，剩余 1 放不下整件。数量不限依然要求每件完整拿取。</p>
 </div></div></details>
-</div></article><article class="problem" id="q0220" data-q="0220">
-<div class="q-src">原题 02-20　·　补充练习　·　扫描资料第 15 页</div><div class="task statement" id="q0220-task"><h3><span>题目 25</span>多重背包中每种物品有数量上限</h3><p>容量 <span class="math" data-tex="C">C</span>，物品 <span class="math" data-tex="i">i</span> 有 <span class="math" data-tex="s_{i}">s_{i}</span> 件，每件体积 <span class="math" data-tex="v_{i}">v_{i}</span>、价值 <span class="math" data-tex="w_{i}">w_{i}</span>，求最高价值。如何比逐件展开更快？</p></div><div class="think task"><b>先想一步</b><p>一种物品上限 5，如何用少量整包表示 0 到 5 的任意数量？</p>
+</div></article>
+<article class="problem" id="q0220" data-q="0220">
+<div class="q-src">原题 02-20　·　补充练习　·　扫描资料第 15 页</div><div class="task statement" id="q0220-task"><h3><span>题目 20</span>多重背包中每种物品有数量上限</h3><p>容量 <span class="math" data-tex="C">C</span>，物品 <span class="math" data-tex="i">i</span> 有 <span class="math" data-tex="s_{i}">s_{i}</span> 件，每件体积 <span class="math" data-tex="v_{i}">v_{i}</span>、价值 <span class="math" data-tex="w_{i}">w_{i}</span>，求最高价值。如何比逐件展开更快？</p></div><div class="think task"><b>先想一步</b><p>一种物品上限 5，如何用少量整包表示 0 到 5 的任意数量？</p>
 </div>
 <div class="workings">
 <section class="analysis" id="q0220-analysis"><h4>题目分析</h4><p>多重背包对每种物品规定使用上限。二进制拆分把同一种的若干件打成一组，每组按一件零一物品处理。</p><p>先把有限件数拆成若干包，再按整包只能拿一次处理。</p><p>例如 13 件拆成 1、2、4、6。前三组可拼出 0 到 7，再取最后一组能覆盖 6 到 13。最后一组允许小于下一个二次幂。各组总数恰为上限，任何组合都不会超额。</p></section>
@@ -2014,8 +1729,9 @@ int main() {
 </pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>boundedBag({2}, {3}, {3}, 12) == 9</pre></details>
 <details class="transfer" id="q0220-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>把 13 件相同物品分成 1、2、4、6 四组，每组最多取一次。能表示取 11 件吗？</strong><div class="line"><button data-choice="0">不能，最后一组必须是 8</button><button data-choice="1">能，选 1、4、6</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>前三组能组成 0 至 7。额外选择 6 这一组又能组成 6 至 13。两段接起来没有空缺。</p>
 </div></div></details>
-</div></article><article class="problem" id="q0221" data-q="0221">
-<div class="q-src">原题 02-21　·　补充练习　·　扫描资料第 15 页</div><div class="task statement" id="q0221-task"><h3><span>题目 26</span>分组背包中每组最多取一件</h3><p>物品被分成若干组，组内最多选一件，各件有体积和价值。求总容量 <span class="math" data-tex="C">C</span> 内的最高价值。</p></div><div class="think task"><b>先想一步</b><p>一组两件各重 1，容量 2，能一起取吗？</p>
+</div></article>
+<article class="problem" id="q0221" data-q="0221">
+<div class="q-src">原题 02-21　·　补充练习　·　扫描资料第 15 页</div><div class="task statement" id="q0221-task"><h3><span>题目 21</span>分组背包中每组最多取一件</h3><p>物品被分成若干组，组内最多选一件，各件有体积和价值。求总容量 <span class="math" data-tex="C">C</span> 内的最高价值。</p></div><div class="think task"><b>先想一步</b><p>一组两件各重 1，容量 2，能一起取吗？</p>
 </div>
 <div class="workings">
 <section class="analysis" id="q0221-analysis"><h4>题目分析</h4><p>分组背包中，每组的全部选项互斥。处理完一组，当前状态才可以交给下一组使用。</p><p>同组候选都从处理这一组之前的数组取值。</p><p>固定一组和一个容量，先把整组不选的结果作为基准，再试每个单独选项。所有选项都从处理本组之前的表读值，这保证任何候选方案只加了一件本组物品。</p></section>
@@ -2056,8 +1772,9 @@ int main() {
 </pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>groupBag({{{1, 2}, {1, 5}}, {{1, 3}}}, 3) == 8</pre></details>
 <details class="transfer" id="q0221-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>同一组有两件重 1 的物品，价值分别为 2 和 3。每组至多选一件，容量为 2，最多得多少？</strong><div class="line"><button data-choice="1">3</button><button data-choice="0">5</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>即使容量足够，组内也只能二选一。两个选择都应读取进入这组之前的表，否则可能把同组物品叠加。</p>
 </div></div></details>
-</div></article><article class="problem" id="q0222" data-q="0222">
-<div class="q-src">原题 02-22　·　补充练习　·　扫描资料第 16 页</div><div class="task statement" id="q0222-task"><h3><span>题目 27</span>整数划分方案数</h3><p>把正整数 <span class="math" data-tex="n">n</span> 写成若干正整数之和，调换顺序视为同一种，问有多少种拆法。</p></div><div class="think task"><b>先想一步</b><p>把 4 的所有拆法写出来，看看 <span class="math" data-tex="1+3">1+3</span> 与 <span class="math" data-tex="3+1">3+1</span> 是否重复。</p>
+</div></article>
+<article class="problem" id="q0222" data-q="0222">
+<div class="q-src">原题 02-22　·　补充练习　·　扫描资料第 16 页</div><div class="task statement" id="q0222-task"><h3><span>题目 22</span>整数划分方案数</h3><p>把正整数 <span class="math" data-tex="n">n</span> 写成若干正整数之和，调换顺序视为同一种，问有多少种拆法。</p></div><div class="think task"><b>先想一步</b><p>把 4 的所有拆法写出来，看看 <span class="math" data-tex="1+3">1+3</span> 与 <span class="math" data-tex="3+1">3+1</span> 是否重复。</p>
 </div>
 <div class="workings">
 <section class="analysis" id="q0222-analysis"><h4>题目分析</h4><p>整数划分按每个加数使用了几次区分方案，调整加数先后顺序不会产生新方案。</p><p>外层按可用数值递增，每个拆分只会按一种顺序产生。</p><p>把正整数 1 到 <span class="math" data-tex="n">n</span> 当作无限供应的物品。容量代表目标和，表中存的是方案数。空和有一种凑法，为加入第一个加数提供起点。固定最大允许加数后，正序更新让它可以重复使用。</p></section>
@@ -2091,7 +1808,317 @@ int main() {
 </pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>partitionCount(5) == 7</pre></details>
 <details class="transfer" id="q0222-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>把 4 拆成若干正整数之和，不区分顺序。<span class="math" data-tex="1+3">1+3</span> 和 <span class="math" data-tex="3+1">3+1</span> 算几种？</strong><div class="line"><button data-choice="0">2 种</button><button data-choice="1">1 种</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>两式使用的数字和次数完全相同。固定加数从小到大处理，就只生成一种顺序，避免把排列重复计入。</p>
 </div></div></details>
-</div></article><article class="problem" id="q0228" data-q="0228">
+</div></article>
+<article class="problem" id="q0223" data-q="0223">
+<div class="q-src">原题 02-23　·　历年试题 · 按原意重述　·　2016 秋 Q7 · 15 分 · 课件 04 第 70 页 · 课件 04e 第 70 页</div><div class="task statement" id="q0223-task"><h3><span>题目 23</span>总权重最大的不冲突活动</h3><p>活动 <span class="math" data-tex="i">i</span> 有开始时间 <span class="math" data-tex="s_{i}">s_{i}</span>、结束时间 <span class="math" data-tex="f_{i}">f_{i}</span>、权重 <span class="math" data-tex="v_{i}">v_{i}</span>。选若干互不重叠的活动使总权重最大，证明正确性。 卷面把区间写成闭区间。请说明端点相接是否算重叠。</p></div><p><strong>作答提示</strong>　求带权最优方案并证明正确性。题面写闭区间，作答先说明同一时刻能否交接。</p><div class="think task"><b>先想一步</b><p>用一场长活动权重 10 和两场相接短活动各权重 3 做测试。</p>
+</div>
+<div class="workings">
+<section class="analysis" id="q0223-analysis"><h4>题目分析</h4><p>带权活动选择的目标是收益总和最大。活动按结束时间排序后，每个活动能接上的全部前驱构成一个前缀。</p><p>按结束时间排好序，选当前活动时跳到最后一个相容前缀。</p><p>用二分查找找到最后一个不与当前活动冲突的下标 <span class="math" data-tex="p">p</span>。若选当前活动，前面的方案只能在这个前缀内挑选。若放弃，就让此前所有活动自由竞争。是否允许首尾相接决定二分比较用等号还是严格小于。</p></section>
+<section class="solution" id="q0223-solution"><h4>解答</h4><div id="q0223-try"></div><p>两场短活动 <span class="math" data-tex="(1,3)">(1,3)</span>、<span class="math" data-tex="(3,5)">(3,5)</span> 各值 3，长活动 <span class="math" data-tex="(1,6)">(1,6)</span> 值 10。按最早结束选能排两场，却只得 6。考虑最后一场时比较 6 与 10，就能看到为什么需要记前缀最优权重。</p>
+<h5>核对刚才那一步</h5>
+<p>最早结束能拿两场但只值 6。选长场时必须加上它开始前的最佳总权重，不能只加最近那一场。</p>
+<div class="written" id="q0223-exam"><h5>卷面参考答案</h5><p>沿用贪心课件允许首尾相接的约定。按结束时间升序，对 <span class="math" data-tex="i">i</span> 在前 <span class="math" data-tex="i-1">i-1</span> 项中二分最后一个 <span class="math" data-tex="f_{j}\le s_{i}">f_{j}\le s_{i}</span> 的下标 <span class="math" data-tex="p(i)">p(i)</span>，不存在记 0。若严格按闭区间不相交，把 ≤ 改为 &lt;。</p>
+<p><span class="math" data-tex="D[0]=0">D[0]=0</span>，<span class="math" data-tex="D[i]=\max (D[i-1],v_{i}+D[p(i)])">D[i]=\max (D[i-1],v_{i}+D[p(i)])</span>。不取 <span class="math" data-tex="i">i</span> 时最多为前一项的最优值。取 <span class="math" data-tex="i">i</span> 时其余全部落在兼容前缀中，换成该前缀的最优解不会冲突。归纳得 <span class="math" data-tex="D[n]">D[n]</span> 最优。回溯时取 <span class="math" data-tex="i">i</span> 就跳到 <span class="math" data-tex="p(i)">p(i)</span>，否则退一格。</p>
+<p>例 <span class="math" data-tex="(1,3,3)">(1,3,3)</span>、<span class="math" data-tex="(3,5,3)">(3,5,3)</span>、<span class="math" data-tex="(1,6,10)">(1,6,10)</span>。<span class="math" data-tex="D">D</span> 依次为 0、3、6、10。选最早结束能拿两场，却不及最后一场的 <strong>10</strong>。时间 <span class="math" data-tex="O(n \log  n)">O(n \log  n)</span>，空间 <span class="math" data-tex="O(n)">O(n)</span>。</p></div></section>
+<details class="answer" id="q0223-program"><summary>完整 C++17 程序与运行结果</summary><p>输入 (开始,结束,权重)。返回最大总权重和按执行顺序排列的原下标。若按闭区间判冲突，传入 false。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>auto [weight, ids] = weightedSchedule({{1, 3, 3}, {3, 5, 3}, {1, 6, 10}});
+    cout &lt;&lt; weight &lt;&lt; endl;
+    show(ids);</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;algorithm&gt;
+#include &lt;iostream&gt;
+#include &lt;iterator&gt;
+#include &lt;numeric&gt;
+#include &lt;tuple&gt;
+#include &lt;utility&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+using ll = long long;
+using vi = vector&lt;int&gt;;
+using vl = vector&lt;ll&gt;;
+
+pair&lt;ll, vi&gt; weightedSchedule(const vector&lt;tuple&lt;int, int, ll&gt;&gt;&amp; a, bool touch = true) {
+    int n = a.size();
+    vi order(n), ends(n), prev(n), ans;
+    vl d(n + 1);
+    iota(order.begin(), order.end(), 0);
+    sort(order.begin(), order.end(),
+         [&amp;](int i, int j) { return get&lt;1&gt;(a[i]) &lt; get&lt;1&gt;(a[j]); });
+    for (int i = 0; i &lt; n; i++) {
+        auto [s, f, v] = a[order[i]];
+        ends[i] = f;
+        auto l = ends.begin(), r = l + i;
+        prev[i] = (touch ? upper_bound(l, r, s) : lower_bound(l, r, s)) - l;
+        d[i + 1] = max(d[i], d[prev[i]] + v);
+    }
+    for (int i = n; i &gt; 0;)
+        if (d[i] == d[i - 1])
+            --i;
+        else {
+            ans.push_back(order[i - 1]);
+            i = prev[i - 1];
+        }
+    reverse(ans.begin(), ans.end());
+    return {d[n], ans};
+}
+
+template &lt;class Range&gt; void show(const Range&amp; row) {
+    bool first = true;
+    for (const auto&amp; x : row) {
+        if (!first) cout &lt;&lt; ' ';
+        cout &lt;&lt; x;
+        first = false;
+    }
+    cout &lt;&lt; '\n';
+}
+
+int main() {
+    auto [weight, ids] = weightedSchedule({{1, 3, 3}, {3, 5, 3}, {1, 6, 10}});
+    cout &lt;&lt; weight &lt;&lt; endl;
+    show(ids);
+    return 0;
+}
+</code></pre><h5>运行结果</h5><pre>10
+2
+</pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>weightedSchedule({{1, 3, 3}, {3, 5, 3}, {1, 6, 10}}).first == 10</pre></details>
+<details class="transfer" id="q0223-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>短活动 <span class="math" data-tex="[0,1)">[0,1)</span>、<span class="math" data-tex="[1,2)">[1,2)</span> 权重各 2，长活动 <span class="math" data-tex="[0,2)">[0,2)</span> 权重 5。目标是最大总权重，选哪种？</strong><div class="line"><button data-choice="1">长活动一场</button><button data-choice="0">短活动两场</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>两场短活动可以衔接，但总权重为 4。长活动独占时段却能得 5。按最早结束选出的场数多，总价值未必最大。</p>
+</div></div></details>
+</div></article>
+<article class="problem" id="q0224" data-q="0224">
+<div class="q-src">原题 02-24　·　历年试题 · 按原意重述　·　2019 南京 Q3 · 10 分</div><div class="task statement" id="q0224-task"><h3><span>题目 24</span>连续三个数最多选一个</h3><p>正整数数组中任意连续三个位置至多选一个，求所选数的最大总和。</p>
+<p><strong>原题要求</strong>　求最大和，原题未指定具体算法。要明确连续三项的约束如何限制前驱。</p></div><div class="think task"><b>先想一步</b><p>位置 5 已选，前面离它最近还能选哪个位置？</p>
+</div>
+<div class="workings">
+<section class="analysis" id="q0224-analysis"><h4>题目分析</h4><p>选择位置间有最小距离时，动态规划可以直接跳过与当前位置冲突的一段前缀末尾。</p><p>选第 <span class="math" data-tex="i">i</span> 项时，明确最近还能接到哪个前缀。</p><p>把选择写成 0、1 串。若第 <span class="math" data-tex="i">i</span> 位为 1，它左边相邻两位都必须是 0，所以能自由选择的部分到 <span class="math" data-tex="i-3">i-3</span> 截止。若第 <span class="math" data-tex="i">i</span> 位为 0，前 <span class="math" data-tex="i-1">i-1</span> 位只需满足原约束。</p></section>
+<section class="solution" id="q0224-solution"><h4>解答</h4><div id="q0224-try"></div><p>看 <span class="math" data-tex="[5,6,2,8,1]">[5,6,2,8,1]</span> 的第 4 项。前 3 项的最优值是 6，但其中的 6 离第 4 项太近。若选 8，能接上的最优前缀只有第一项 5。需要比较 <span class="math" data-tex="5+8">5+8</span> 与放弃 8 后的 6。</p>
+<h5>核对刚才那一步</h5>
+<p>最多到 2。选 3 和 5 仍落在同一段连续三格里。用隔一格的规则会误收这对。</p>
+<div class="written" id="q0224-exam"><h5>卷面参考答案</h5><p>按两次选择至少相隔 3 个下标理解。令 <span class="math" data-tex="D[i]">D[i]</span> 为前 <span class="math" data-tex="i">i</span> 项的最优和，<span class="math" data-tex="i\le 0">i\le 0</span> 时为 0。<span class="math" data-tex="D[i]=\max (D[i-1],a[i]+D[i-3])">D[i]=\max (D[i-1],a[i]+D[i-3])</span>。选 <span class="math" data-tex="i">i</span> 就必须跳过紧邻的两个位置，反之能接上任意前 <span class="math" data-tex="i-3">i-3</span> 项的合法方案。</p>
+<p>例如 <span class="math" data-tex="[5,6,2,8,1]">[5,6,2,8,1]</span> 的 <span class="math" data-tex="D">D</span> 为 5、6、6、13、13，选第 1 和 4 项得 <strong>13</strong>。时间 <span class="math" data-tex="O(n)">O(n)</span>，滚动三个值空间 <span class="math" data-tex="O(1)">O(1)</span>。若严格只禁止完整三元组，<span class="math" data-tex="n&lt;3">n&lt;3</span> 时没有三元组，特判全选。</p></div></section>
+<details class="answer" id="q0224-program"><summary>完整 C++17 程序与运行结果</summary><p>三个滚动变量依次存放 <span class="math" data-tex="D[i-3]">D[i-3]</span>、<span class="math" data-tex="D[i-2]">D[i-2]</span>、<span class="math" data-tex="D[i-1]">D[i-1]</span>。按两次选择至少间隔三个下标计算。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>cout &lt;&lt; spacedSum({5, 6, 2, 8, 1}) &lt;&lt; endl;</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;algorithm&gt;
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+using ll = long long;
+using vi = vector&lt;int&gt;;
+
+ll spacedSum(const vi&amp; a) {
+    ll x = 0, y = 0, z = 0;
+    for (int v : a) {
+        ll best = max(z, x + v);
+        x = y;
+        y = z;
+        z = best;
+    }
+    return z;
+}
+
+int main() {
+    cout &lt;&lt; spacedSum({5, 6, 2, 8, 1}) &lt;&lt; endl;
+    return 0;
+}
+</code></pre><h5>运行结果</h5><pre>13
+</pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>spacedSum({5, 6, 2, 8, 1}) == 13</pre></details>
+<details class="transfer" id="q0224-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>一排有 5 个位置，连续三个位置中至多选一个。已选第 2 个，最早还能选哪个？</strong><div class="line"><button data-choice="0">第 4 个</button><button data-choice="1">第 5 个</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>位置 2、3、4 是同一组三连。选择位置 4 会使这一组出现两个选中点，因此下一个至少相隔 3。</p>
+</div></div></details>
+</div></article>
+<article class="problem" id="q0225" data-q="0225">
+<div class="q-src">原题 02-25　·　历年试题 · 按原意重述　·　2020 南京 Q5 · 15 分</div><div class="task statement" id="q0225-task"><h3><span>题目 25</span>相邻不能同选且总和有上限</h3><p>给正整数序列与上限 <span class="math" data-tex="B">B</span>，选出的下标不能相邻，和不得超过 <span class="math" data-tex="B">B</span>，要求和最大，使用动态规划。</p>
+<p><strong>原题要求</strong>　明确指定动态规划，求出满足两项约束的最优子序列。</p></div><div class="think task"><b>先想一步</b><p>用 <span class="math" data-tex="[4,5,4]">[4,5,4]</span>、上限 8 检验只挑单个最大值的做法。</p>
+</div>
+<div class="workings">
+<section class="analysis" id="q0225-analysis"><h4>题目分析</h4><p>不相邻约束限制下一步可用的位置，总和上限限制还能用多少预算。两种信息缺一不可。</p><p>固定前缀长度后，为每一种剩余预算准备一个最优值。</p><p>固定前缀长度后，为每一种剩余预算准备一个最优值。选了当前数，就向前跳两行并扣除它的数值。若只记每个前缀最大的和，一个较小但能为后续留出预算的方案就会被丢掉。</p></section>
+<section class="solution" id="q0225-solution"><h4>解答</h4><div id="q0225-try"></div><p><span class="math" data-tex="[4,5,3]">[4,5,3]</span> 的上限为 8。单看预算，<span class="math" data-tex="5+3">5+3</span> 刚好用完，但它们相邻。选最后的 3 时只能在第一项中用剩下的 5，得到 <span class="math" data-tex="4+3">4+3</span>。再同不选 3 的结果比较。</p>
+<h5>核对刚才那一步</h5>
+<p>挑 5 会挡住两边，取两个 4 正好 8。选末项时要同时跳过相邻位置并扣除可用额度。</p>
+<div class="written" id="q0225-exam"><h5>卷面参考答案</h5><p>记 <span class="math" data-tex="D[i,b]">D[i,b]</span> 为前 <span class="math" data-tex="i">i</span> 个位置、上限 <span class="math" data-tex="b">b</span> 下的最大和。<span class="math" data-tex="i\le 0">i\le 0</span> 或 <span class="math" data-tex="b=0">b=0</span> 时为 0。先沿用 <span class="math" data-tex="D[i-1,b]">D[i-1,b]</span>。若 <span class="math" data-tex="a[i]\le b">a[i]\le b</span>，再取它与 <span class="math" data-tex="a[i]+D[i-2,b-a[i]]">a[i]+D[i-2,b-a[i]]</span> 的较大者。输出 <span class="math" data-tex="D[n,B]">D[n,B]</span>。</p>
+<p>选中 <span class="math" data-tex="i">i</span> 同时扣掉容量和一个相邻位置，所以不能从 <span class="math" data-tex="i-1">i-1</span> 行拿值。例如 <span class="math" data-tex="[4,5,3]">[4,5,3]</span>，<span class="math" data-tex="B=8">B=8</span>，5 和 3 相邻不能选，4 和 3 得到 <strong>7</strong>。时间 <span class="math" data-tex="O(nB)">O(nB)</span>，保留最近两行及当前行，空间 <span class="math" data-tex="O(B)">O(B)</span>。</p>
+<p>还原时从 <span class="math" data-tex="(n,B)">(n,B)</span> 倒推。若本行与上一行同值，跳过第 <span class="math" data-tex="i">i</span> 项。否则记录它，扣掉它的值并将 <span class="math" data-tex="i">i</span> 减 2。最后逆序输出。</p></div></section>
+<details class="answer" id="q0225-program"><summary>完整 C++17 程序与运行结果</summary><p>此处保留整表以还原子序列，空间 <span class="math" data-tex="O(nB)">O(nB)</span>。返回最大和与选中的数。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>auto [sum, ids] = cappedSum({4, 5, 3}, 8);
+    cout &lt;&lt; sum &lt;&lt; endl;
+    show(ids);</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;algorithm&gt;
+#include &lt;iostream&gt;
+#include &lt;iterator&gt;
+#include &lt;utility&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+using vi = vector&lt;int&gt;;
+
+pair&lt;int, vi&gt; cappedSum(const vi&amp; a, int B) {
+    int n = a.size();
+    vector&lt;vi&gt; d(n + 1, vi(B + 1));
+    for (int i = 1; i &lt;= n; i++)
+        for (int b = 0; b &lt;= B; b++) {
+            d[i][b] = d[i - 1][b];
+            int x = a[i - 1];
+            if (b &gt;= x) d[i][b] = max(d[i][b], x + d[max(0, i - 2)][b - x]);
+        }
+    vi seq;
+    for (int i = n, b = B; i &gt; 0;) {
+        if (d[i][b] == d[i - 1][b])
+            --i;
+        else {
+            seq.push_back(a[i - 1]);
+            b -= a[i - 1];
+            i -= 2;
+        }
+    }
+    reverse(seq.begin(), seq.end());
+    return {d[n][B], seq};
+}
+
+template &lt;class Range&gt; void show(const Range&amp; row) {
+    bool first = true;
+    for (const auto&amp; x : row) {
+        if (!first) cout &lt;&lt; ' ';
+        cout &lt;&lt; x;
+        first = false;
+    }
+    cout &lt;&lt; '\n';
+}
+
+int main() {
+    auto [sum, ids] = cappedSum({4, 5, 3}, 8);
+    cout &lt;&lt; sum &lt;&lt; endl;
+    show(ids);
+    return 0;
+}
+</code></pre><h5>运行结果</h5><pre>7
+4 3
+</pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>cappedSum({4, 5, 3}, 8).first == 7</pre></details>
+<details class="transfer" id="q0225-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>序列 <span class="math" data-tex="[4,5,4]">[4,5,4]</span> 中相邻项不能同选，所选值之和最多为 7。最大可达和是多少？</strong><div class="line"><button data-choice="1">5</button><button data-choice="0">8</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>两个 4 不相邻，但总和 8 超过上限。单选中间的 5 最好。既要保留相邻限制，又要记录剩余容量。</p>
+</div></div></details>
+</div></article>
+<article class="problem" id="q0226" data-q="0226">
+<div class="q-src">原题 02-26　·　历年试题 · 按原意重述　·　2021 秋 Q5 · 15 分</div><div class="task statement" id="q0226-task"><h3><span>题目 26</span>环形仓库中有些房间不能使用</h3><p>房间 <span class="math" data-tex="r_{1}\ldots r_{n}">r_{1}\ldots r_{n}</span> 围成环，容量 <span class="math" data-tex="c_{i}">c_{i}</span>。杂物间不能放化学品，允许紧邻化学品间。两个相邻房间不可同时放化学品。求最大存量。</p>
+<p><strong>原题要求</strong>　给出算法思路、过程和时间复杂度。需要处理首尾相邻和杂物间。</p></div><div class="think task"><b>先想一步</b><p>在四间房组成的环上标出第一间的两个邻居。</p>
+</div>
+<div class="workings">
+<section class="analysis" id="q0226-analysis"><h4>题目分析</h4><p>环上相邻互斥与链上相邻互斥的区别在首尾这条边。禁用房间仍然占据一个物理位置。</p><p>首尾相邻，任何合法方案至少排除其中一端。</p><p>任何合法方案至少有一个端点没选。分别禁止第一个和最后一个房间，剩下的两条链就能套用选或不选的转移。禁用房间只能跳过，不能把房间从数组中删掉再重新连接邻居。</p></section>
+<section class="solution" id="q0226-solution"><h4>解答</h4><div id="q0226-try"></div><p>容量 <span class="math" data-tex="[5,2,6,1]">[5,2,6,1]</span> 的第二间禁用。第一和第三间隔着它，允许一起选到 11。若直接删除第二间，这两间会被错误地当成邻居。只有一间房时要单独检查它能否使用。</p>
+<h5>核对刚才那一步</h5>
+<p>第 2 间和第 4 间都与它相邻。把环直接拉直会漏掉末尾冲突。禁用杂物间不用连带禁用它的邻居。</p>
+<div class="written" id="q0226-exam"><h5>卷面参考答案</h5><p>定义 <span class="math" data-tex="\mathrm{line}(l,r)">\mathrm{line}(l,r)</span> 求一条直线上的答案。维护前两步的最优值 <span class="math" data-tex="u">u</span>、<span class="math" data-tex="v">v</span>，初始均为 0。按顺序处理 <span class="math" data-tex="i">i</span>。若是杂物间，<span class="math" data-tex="w=v">w=v</span>。否则 <span class="math" data-tex="w=\max (v,u+c_{i})">w=\max (v,u+c_{i})</span>。随后同时令 <span class="math" data-tex="(u,v)=(v,w)">(u,v)=(v,w)</span>，最终返回 <span class="math" data-tex="v">v</span>。</p>
+<p><span class="math" data-tex="n\ge 2">n\ge 2</span> 时取 <span class="math" data-tex="\max (\mathrm{line}(1,n-1),\mathrm{line}(2,n))">\max (\mathrm{line}(1,n-1),\mathrm{line}(2,n))</span>。首尾不可兼得，这两种线性问题覆盖全部合法方案，且各自结果在环上也合法。<span class="math" data-tex="n=1">n=1</span> 看该间能否使用，空集返回 0。</p>
+<p>例如 <span class="math" data-tex="[8,3,6,10]">[8,3,6,10]</span> 且第 2 间已满，排末可取 <span class="math" data-tex="8+6=14">8+6=14</span>，排首至多 10，答案 <strong>14</strong>。不能把 8 和 10 同选。时间 <span class="math" data-tex="O(n)">O(n)</span>，空间 <span class="math" data-tex="O(1)">O(1)</span>。</p></div></section>
+<details class="answer" id="q0226-program"><summary>完整 C++17 程序与运行结果</summary><p><span class="math" data-tex="\mathrm{blocked}[i]">\mathrm{blocked}[i]</span> 为真表示该房间不可用。分别去掉首、尾房间后求链上最优值。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>cout &lt;&lt; warehouse({5, 2, 6, 1}, {false, true, false, false}) &lt;&lt; endl;</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;algorithm&gt;
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+using ll = long long;
+using vl = vector&lt;ll&gt;;
+
+ll warehouse(const vl&amp; c, const vector&lt;bool&gt;&amp; blocked) {
+    int n = c.size();
+    if (!n) return 0;
+    if (n == 1) return blocked[0] ? 0 : max(0LL, c[0]);
+    auto line = [&amp;](int l, int r) {
+        ll x = 0, y = 0;
+        for (int i = l; i &lt; r; i++) {
+            ll best = blocked[i] ? y : max(y, x + c[i]);
+            x = y;
+            y = best;
+        }
+        return y;
+    };
+    return max(line(0, n - 1), line(1, n));
+}
+
+int main() {
+    cout &lt;&lt; warehouse({5, 2, 6, 1}, {false, true, false, false}) &lt;&lt; endl;
+    return 0;
+}
+</code></pre><h5>运行结果</h5><pre>11
+</pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>warehouse({5, 2, 6, 1}, {false, true, false, false}) == 11</pre></details>
+<details class="transfer" id="q0226-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>环形仓库的价值是 <span class="math" data-tex="[5,1,5]">[5,1,5]</span>，相邻不能同取。最高能取多少？</strong><div class="line"><button data-choice="0">10</button><button data-choice="1">5</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>首尾在环上直接相邻。排成直线会漏掉这条冲突边。分别禁首、禁尾，两条链的最优值都是 5。</p>
+</div></div></details>
+</div></article>
+<article class="problem" id="q0227" data-q="0227">
+<div class="q-src">原题 02-27　·　历年试题 · 按原意重述　·　2017 秋 Q4 · 15 分</div><div class="task statement" id="q0227-task"><h3><span>题目 27</span>用最少修改构造一段或两段滑雪道</h3><p>给 <span class="math" data-tex="n">n</span> 个整数高度 <span class="math" data-tex="a[0..n-1]">a[0..n-1]</span>，只能降低一些位置。使最终高度严格递增或递减，或由两段这样的坡道拼成。求最少改动的位置数。例如 <span class="math" data-tex="[1,100,2]">[1,100,2]</span> 已经是先升后降的两段坡，若限定只能形成一段坡，就至少要改两处，例如改为 <span class="math" data-tex="[0,1,2]">[0,1,2]</span>。</p></div><p><strong>作答提示</strong>　目标是最少修改的位置数。原题没有指定必须用动态规划。</p><div class="think task"><b>先想一步</b><p>对整数高度 <span class="math" data-tex="[1,1,2]">[1,1,2]</span> 试着只降低某项让它严格上升。</p>
+</div>
+<div class="workings">
+<section class="analysis" id="q0227-analysis"><h4>题目分析</h4><p>单调坡道要求相邻高度严格变化。目标按改动的位置数计费，降低一格和降低一百格均只计一次。</p><p>只能降低整数高度，先保证相邻位置之间确实有空间。</p><p>相隔 <span class="math" data-tex="d">d</span> 个位置的两个保留点若在同一上坡，后者至少高 <span class="math" data-tex="d">d</span>，否则中间没有足够的不同整数。除末高度外，还要知道最近向上还是向下，以及是否已经换过方向，才能判断下一步是否合法。</p></section>
+<section class="solution" id="q0227-solution"><h4>解答</h4><div id="q0227-try"></div><p>在 <span class="math" data-tex="[1,100,2]">[1,100,2]</span> 中，若只降低中间的 100，严格上升要求新值同时大于 1 且小于 2，不存在这样的整数。若允许中间作峰顶，原数组已符合要求。这说明普通最长上升子序列长度不能直接换算为修改数。</p>
+<h5>核对刚才那一步</h5>
+<p>可把第一项降到 0（允许任意整数时）。两个保留点之间还要放得下所需的整数阶梯，只看端点高低会漏掉间距限制。</p>
+<div class="written" id="q0227-exam"><h5>卷面参考答案</h5><p>这里采用严格单调、允许峰或谷、至多转向一次。代价按改过几个位置算。普通最长递增子序列会漏掉整数间隙。例如 <span class="math" data-tex="[1,100,2]">[1,100,2]</span> 的 1 和 2 之间插不进第三个严格居中的整数。</p>
+<p><strong>第一步，有限化高度。</strong> 设 <span class="math" data-tex="L=\min (a)-n">L=\min (a)-n</span>，<span class="math" data-tex="H=\max (a)">H=\max (a)</span>。保留任意可行解中未改的点，按最终每对相邻点从矮到高连边，形成无环图。把其余点的下界设为 <span class="math" data-tex="L">L</span>，未改点下界为原值，按拓扑序让每点至少比前驱高 1。来自保留点的约束不会超过原可行解，来自 <span class="math" data-tex="L">L</span> 的链长至多 <span class="math" data-tex="n-1">n-1</span>，因而也不超过各点原高度。所以只需考虑 <span class="math" data-tex="L\ldots H">L\ldots H</span>。若规定非负则改取 <span class="math" data-tex="L=0">L=0</span>，并检测无解。</p>
+<p><strong>第二步，转移。</strong> <span class="math" data-tex="U">U</span>、<span class="math" data-tex="D">D</span> 表示一直上升、一直下降，<span class="math" data-tex="P">P</span>、<span class="math" data-tex="V">V</span> 表示已由升转降、由降转升。每个状态记录处理到 <span class="math" data-tex="i">i</span> 且末高度为 <span class="math" data-tex="h">h</span> 的最小改动数。只允许 <span class="math" data-tex="h\le a[i]">h\le a[i]</span>。令 <span class="math" data-tex="c">c</span> 为 <span class="math" data-tex="h\ne a[i]">h\ne a[i]</span> 时的 1，否则为 0。旧行记为小写。</p>
+<div class="formula" data-tex="\begin{aligned}U[h]&amp;=c+\min_{g&lt;h}u[g]\\D[h]&amp;=c+\min_{g&gt;h}d[g]\\P[h]&amp;=c+\min_{g&gt;h}\min(u[g],p[g])\\V[h]&amp;=c+\min_{g&lt;h}\min(d[g],v[g])\end{aligned}">\begin{aligned}U[h]&amp;=c+\min_{g&lt;h}u[g]\\D[h]&amp;=c+\min_{g&gt;h}d[g]\\P[h]&amp;=c+\min_{g&gt;h}\min(u[g],p[g])\\V[h]&amp;=c+\min_{g&lt;h}\min(d[g],v[g])\end{aligned}</div>
+<p>首点 <span class="math" data-tex="U">U</span>、<span class="math" data-tex="D">D</span> 取 <span class="math" data-tex="c">c</span>，<span class="math" data-tex="P">P</span>、<span class="math" data-tex="V">V</span> 为 <span class="math" data-tex="+\infty ">+\infty </span>。空范围也取 <span class="math" data-tex="+\infty ">+\infty </span>。最终对高度与四态取最小值。单坡只取前两态。每条合法折线按最后方向和是否转过向唯一落入相应转移，反过来每次转移均满足约束。</p>
+<p><strong>代价</strong>　用前缀、后缀最小值使每次查询 <span class="math" data-tex="O(1)">O(1)</span>。设 <span class="math" data-tex="R=H-L+1">R=H-L+1</span>，时间 <span class="math" data-tex="O(nR)">O(nR)</span>，空间 <span class="math" data-tex="O(R)">O(R)</span>，这是伪多项式算法。高度跨度很大时，用上述拓扑构造可知必要候选只含 <span class="math" data-tex="L">L</span> 或某个原高度再加 <span class="math" data-tex="0\ldots n-1">0\ldots n-1</span>。将这些数排序去重后按值比较，至多 <span class="math" data-tex="O(n^{2})">O(n^{2})</span> 个，时间 <span class="math" data-tex="O(n^{3})">O(n^{3})</span>。若允许平坡，把严格比较改为非严格。</p></div></section>
+<details class="answer" id="q0227-program"><summary>完整 C++17 程序与运行结果</summary><p>高度跨度适中时用四个滚动状态，按升、降、峰、谷排列。two 为 false 时只允许单坡。</p>
+<p><strong>输入与调用</strong>　示例把数据直接传给函数。数组下标从 0 开始，若题目从 1 编号，留意程序中的编号转换或空出的第 0 项。</p>
+<pre>vi a{1, 100, 2};
+    cout &lt;&lt; skiChanges(a, false) &lt;&lt; " " &lt;&lt; skiChanges(a, true) &lt;&lt; endl;</pre><button data-copy>复制完整 C++17</button><pre><code>#include &lt;algorithm&gt;
+#include &lt;array&gt;
+#include &lt;iostream&gt;
+#include &lt;iterator&gt;
+#include &lt;utility&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+using vi = vector&lt;int&gt;;
+
+int skiChanges(const vi&amp; a, bool two = true) {
+    if (a.empty()) return 0;
+    int n = a.size(), L = *min_element(a.begin(), a.end()) - n,
+        R = *max_element(a.begin(), a.end()) - L + 1;
+    int bad = n + 1;
+    using Row = array&lt;int, 4&gt;;
+    Row blank{bad, bad, bad, bad};
+    vector&lt;Row&gt; d(R, blank);
+    for (int h = 0; h &lt;= a[0] - L; h++) d[h][0] = d[h][1] = (h + L != a[0]);
+    for (int i = 1; i &lt; n; i++) {
+        vector&lt;Row&gt; next(R, blank);
+        int up = bad, valley = bad;
+        for (int h = 0; h &lt; R; h++) {
+            int cost = h + L != a[i];
+            if (h + L &lt;= a[i]) {
+                next[h][0] = up + cost;
+                next[h][3] = valley + cost;
+            }
+            up = min(up, d[h][0]);
+            valley = min({valley, d[h][1], d[h][3]});
+        }
+        int down = bad, peak = bad;
+        for (int h = R - 1; h &gt;= 0; --h) {
+            int cost = h + L != a[i];
+            if (h + L &lt;= a[i]) {
+                next[h][1] = down + cost;
+                next[h][2] = peak + cost;
+            }
+            down = min(down, d[h][1]);
+            peak = min({peak, d[h][0], d[h][2]});
+        }
+        d.swap(next);
+    }
+    int ans = bad;
+    for (auto row : d)
+        for (int k = 0; k &lt; (two ? 4 : 2); k++) ans = min(ans, row[k]);
+    return ans;
+}
+
+int main() {
+    vi a{1, 100, 2};
+    cout &lt;&lt; skiChanges(a, false) &lt;&lt; " " &lt;&lt; skiChanges(a, true) &lt;&lt; endl;
+    return 0;
+}
+</code></pre><h5>运行结果</h5><pre>2 0
+</pre></details>
+<details class="transfer" id="q0227-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>只允许降低为整数高度。若 <span class="math" data-tex="[1,100,2]">[1,100,2]</span> 必须严格递增，保持两端不动能只改中间吗？</strong><div class="line"><button data-choice="1">不能</button><button data-choice="0">能，把 100 降到 1.5</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>中间必须严格大于 1 且严格小于 2。这个区间没有整数。允许实数与只允许整数会给出不同结果。</p>
+</div></div></details>
+</div></article>
+<article class="problem" id="q0228" data-q="0228">
 <div class="q-src">原题 02-28　·　课件练习　·　课件 03 第 66 页 · 课件 04 第 71 页</div><div class="task statement" id="q0228-task"><h3><span>题目 28</span>最大子数组和的两种算法</h3><p>含正负整数的数组中找和最大的非空连续段。先给 <span class="math" data-tex="O(n \log  n)">O(n \log  n)</span> 分治法，再给 <span class="math" data-tex="O(n)">O(n)</span> 算法。原例 <span class="math" data-tex="[0,-2,3,5,-1,2]">[0,-2,3,5,-1,2]</span> 与 <span class="math" data-tex="[-9,-2,-3,-5,-3]">[-9,-2,-3,-5,-3]</span>。</p></div><div class="think task"><b>先想一步</b><p>在 <span class="math" data-tex="[-5,-2]">[-5,-2]</span> 里，若要求非空，能把最大和初始化为 0 吗？</p>
 </div>
 <div class="workings">
@@ -2153,7 +2180,8 @@ int main() {
 </pre></details>
 <details class="transfer" id="q0228-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>要求选择非空连续段，数组全为负数 <span class="math" data-tex="[-5,-2,-4]">[-5,-2,-4]</span>。最大和是多少？</strong><div class="line"><button data-choice="0">0</button><button data-choice="1"><span class="math" data-tex="-2">-2</span></button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>选中间一项就得到 <span class="math" data-tex="-2">-2</span>，增加负数只会变小。用 0 作为可选的全局初值会误把空段算进去。</p>
 </div></div></details>
-</div></article><article class="problem" id="q0229" data-q="0229">
+</div></article>
+<article class="problem" id="q0229" data-q="0229">
 <div class="q-src">原题 02-29　·　历年试题 · 按原意重述　·　2022 人工智能应用 Q4 · 10 分</div><div class="task statement" id="q0229-task"><h3><span>题目 29</span>有多少个最大和子段</h3><p>长 <span class="math" data-tex="n">n</span> 的整数数组 <span class="math" data-tex="A">A</span> 允许相同元素。子段 <span class="math" data-tex="(a,b)">(a,b)</span> 满足 <span class="math" data-tex="1\le a\le b\le n">1\le a\le b\le n</span>。求和达到全局最大的子段个数，要求最坏 <span class="math" data-tex="O(n)">O(n)</span>。</p>
 <p><strong>原题要求</strong>　最坏时间须为 <span class="math" data-tex="O(n)">O(n)</span>，输出达到最大和的子段个数。</p></div><div class="think task"><b>先想一步</b><p>枚举 <span class="math" data-tex="[0,0]">[0,0]</span> 的全部非空连续段。</p>
 </div>
@@ -2214,7 +2242,8 @@ int main() {
 </pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>countBest({0, 0, 0}).second == 6</pre></details>
 <details class="transfer" id="q0229-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong><span class="math" data-tex="[0,0]">[0,0]</span> 中有几个最大和非空连续段？</strong><div class="line"><button data-choice="1">3 个</button><button data-choice="0">2 个</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>两个单元素区间和整个区间的和都是 0。第二个位置作右端时，可以从第一个或第二个位置开始，所以贡献两个答案。</p>
 </div></div></details>
-</div></article><article class="problem" id="q0230" data-q="0230">
+</div></article>
+<article class="problem" id="q0230" data-q="0230">
 <div class="q-src">原题 02-30　·　历年试题 · 按原意重述　·　2024–2025-2 Q5 · 14 分 · 课件 04 第 69 页</div><div class="task statement" id="q0230-task"><h3><span>题目 30</span>最大子矩阵的和与行列范围</h3><p>给 <span class="math" data-tex="n\times m">n\times m</span> 的矩阵 <span class="math" data-tex="A">A</span>，元素可正可负可为零。找连续行、连续列围出的非空子矩阵，使总和最大。还要输出它的行列范围。</p>
 <p><strong>原题要求</strong>　输出最大矩形和及对应的行、列范围，分析时间。</p></div><div class="think task"><b>先想一步</b><p>固定矩阵的上边和下边，把每列压成一个数后，原矩形还缺哪些边？</p>
 </div>
@@ -2285,7 +2314,8 @@ int main() {
 </pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>get&lt;0&gt;(bestRectangle({{-4, -1}, {-5, -3}, {-2, -6}})) == -1</pre></details>
 <details class="transfer" id="q0230-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>矩阵两行分别为 <span class="math" data-tex="[2,-5,3]">[2,-5,3]</span> 和 <span class="math" data-tex="[1,1,1]">[1,1,1]</span>。固定上下边界包含两行，压缩后应该得到什么？</strong><div class="line"><button data-choice="0"><span class="math" data-tex="[0,3]">[0,3]</span></button><button data-choice="1"><span class="math" data-tex="[3,-4,4]">[3,-4,4]</span></button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>上下边界已经固定，要逐列求和才能继续选左右边界。把每行求和会丢掉列的位置。</p>
 </div></div></details>
-</div></article><article class="problem" id="q0231" data-q="0231">
+</div></article>
+<article class="problem" id="q0231" data-q="0231">
 <div class="q-src">原题 02-31　·　补充练习　·　扫描资料第 15 页</div><div class="task statement" id="q0231-task"><h3><span>题目 31</span>数字三角形的最大路径和</h3><p>三角形中，从一个数只能走到下一行正下方或右下方。求从顶到底的最大和。扫描讲义的五行依次为 <span class="math" data-tex="[7]">[7]</span>、<span class="math" data-tex="[3,8]">[3,8]</span>、<span class="math" data-tex="[8,1,0]">[8,1,0]</span>、<span class="math" data-tex="[2,7,4,4]">[2,7,4,4]</span>、<span class="math" data-tex="[4,5,2,6,5]">[4,5,2,6,5]</span>。</p></div><div class="think task"><b>先想一步</b><p>顶端走向第二行只有两个落点，走到最左边时有几个父亲？</p>
 </div>
 <div class="workings">
@@ -2324,7 +2354,8 @@ int main() {
 </pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>triangleBest({{7}, {3, 8}, {8, 1, 0}, {2, 7, 4, 4}, {4, 5, 2, 6, 5}}) == 30</pre></details>
 <details class="transfer" id="q0231-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>数字三角形三层依次是 1、<span class="math" data-tex="[9,8]">[9,8]</span>、<span class="math" data-tex="[1,1,100]">[1,1,100]</span>，每步只能走到正下方相邻的两个位置。第二层选谁最好？</strong><div class="line"><button data-choice="1">8</button><button data-choice="0">9</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>9 下面只有两个 1，最多得 11。8 可以通向 100，得到 <span class="math" data-tex="1+8+100=109">1+8+100=109</span>。先看后续路径，再决定当前选谁。</p>
 </div></div></details>
-</div></article><article class="problem" id="q0232" data-q="0232">
+</div></article>
+<article class="problem" id="q0232" data-q="0232">
 <div class="q-src">原题 02-32　·　课件练习　·　课件 04 第 70 页 · 课件 04e 第 67 页 · 扫描资料第 17 页</div><div class="task statement" id="q0232-task"><h3><span>题目 32</span>树上黑点不能相邻但白点可以相邻</h3><p>根为 <span class="math" data-tex="r">r</span> 的树着黑白色，不能有相邻黑点，允许相邻白点。求最多黑点数。扫描资料“没有上司的舞会”对应带权版，上下级不能同时参加。</p></div><div class="think task"><b>先想一步</b><p>父节点是白色时，两个孩子的颜色是否已被确定？</p>
 </div>
 <div class="workings">
@@ -2372,7 +2403,8 @@ int main() {
 </pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>treeIndependent({{1, 2}, {0}, {0}}, {1, 1, 1}, 0) == 2</pre></details>
 <details class="transfer" id="q0232-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>一条有 6 个顶点的链，只限制黑点不能相邻。颜色序列“黑白白黑白黑”合法吗？</strong><div class="line"><button data-choice="0">不合法，连续两个白点违反条件</button><button data-choice="1">合法</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>检查每条边，两端同时为黑的情况一次也没有。若题目改为相邻点不能同色，第二和第三个白点才会冲突。</p>
 </div></div></details>
-</div></article><article class="problem" id="q0233" data-q="0233">
+</div></article>
+<article class="problem" id="q0233" data-q="0233">
 <div class="q-src">原题 02-33　·　历年试题 · 按原意重述　·　2021 秋 Q4 · 15 分</div><div class="task statement" id="q0233-task"><h3><span>题目 33</span>天然气管网中最安全的路径</h3><p>有向无环图中给起点 <span class="math" data-tex="s">s</span>、终点 <span class="math" data-tex="t">t</span>。管道 <span class="math" data-tex="e">e</span> 的事故概率为 <span class="math" data-tex="p_{e}">p_{e}</span>，路径安全性定义为沿途各 <span class="math" data-tex="(1-p_{e})">(1-p_{e})</span> 的乘积。求最安全的实际路径。</p>
 <p><strong>原题要求</strong>　给出最安全的实际路径、算法过程和时间复杂度。</p></div><div class="think task"><b>先想一步</b><p>两条边的事故率分别为 0.1 和 0.2，算出这条路的安全性。</p>
 </div>
@@ -2445,7 +2477,8 @@ int main() {
 </pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>safestPath({{{1, .1}, {2, .2}}, {{2, .1}}, {}}, 0, 2).second == vi({0, 1, 2})</pre></details>
 <details class="transfer" id="q0233-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>两条路线，一条只有一段，安全率 0.8。另一条有两段，安全率都是 0.9。按沿途乘积评价，哪条更安全？</strong><div class="line"><button data-choice="1">两段路线</button><button data-choice="0">一段路线</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>两段路线的安全率为 <span class="math" data-tex="0.9\times 0.9=0.81">0.9\times 0.9=0.81</span>，略高于 0.8。比较的是整条路线的乘积，不能只数边数。</p>
 </div></div></details>
-</div></article><article class="problem" id="q0234" data-q="0234">
+</div></article>
+<article class="problem" id="q0234" data-q="0234">
 <div class="q-src">原题 02-34　·　补充练习　·　扫描资料第 17 页</div><div class="task statement" id="q0234-task"><h3><span>题目 34</span>蒙德里安的梦想与骨牌铺法计数</h3><p>用无限张 <span class="math" data-tex="1\times 2">1\times 2</span> 或 <span class="math" data-tex="2\times 1">2\times 1</span> 的骨牌恰好铺满 <span class="math" data-tex="n">n</span> 行 <span class="math" data-tex="m">m</span> 列的矩形，问铺法数。这里骨牌没有点数和编号。</p></div><figure class="study-figure" role="img" aria-label="两行三列骨牌铺法中的列边界掩码">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" width="720" height="280" aria-labelledby="q0234-fig-title">
 <title id="q0234-fig-title">两行三列棋盘和列边界掩码</title>
@@ -2525,7 +2558,8 @@ int main() {
 </pre><h5>单文件版的自测</h5><p>下面是一个布尔表达式。保留上面的函数，在主函数内计算它，结果应为真。它与原讲义中的示例一起核验过。</p><pre>dominoCount(2, 3) == 3</pre></details>
 <details class="transfer" id="q0234-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>用 <span class="math" data-tex="1\times 2">1\times 2</span> 骨牌完全铺满 <span class="math" data-tex="3\times 3">3\times 3</span> 棋盘，允许旋转，有多少种铺法？</strong><div class="line"><button data-choice="0">至少 1 种</button><button data-choice="1">0 种</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>每块骨牌覆盖两个格子，任意数量的骨牌总面积都是偶数。9 是奇数，进入状态压缩之前就能排除。</p>
 </div></div></details>
-</div></article><article class="problem" id="q0235" data-q="0235">
+</div></article>
+<article class="problem" id="q0235" data-q="0235">
 <div class="q-src">原题 02-35　·　补充练习　·　扫描资料第 17 页</div><div class="task statement" id="q0235-task"><h3><span>题目 35</span>用状态压缩求最短哈密顿路径</h3><p>给 <span class="math" data-tex="n">n</span> 个顶点的距离矩阵，求从 0 出发、每个点恰访问一次、在 <span class="math" data-tex="n-1">n-1</span> 结束的最短路径。</p></div><div class="think task"><b>先想一步</b><p>只知道当前在 2，能否判断下一步可以去 1？</p>
 </div>
 <div class="workings">
