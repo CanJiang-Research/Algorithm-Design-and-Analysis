@@ -330,7 +330,7 @@ int main() {
 <section class="solution" id="q0902-solution"><h4>解答</h4><div id="q0902-try"></div><p>随机选主元的快速排序走过的划分过程可以不同，最终仍需给出正确排序。确定性的双机调度也可能只承诺近似比。要回答能否得到最优解，可举随机排列后枚举所有可行方案、保留最好者这一直接例子。</p>
 <h5>核对刚才那一步</h5>
 <p>一次命中只说明可能性。随机算法要分别说明结果是否必对和运行时间如何变化；近似算法还需给出与最优目标值的比较。</p>
-<div class="written" id="q0902-exam"><h5>卷面参考答案</h5><p><strong>判断为真</strong>。两者都常用于降低计算代价，都需要说明可以给出什么保证。随机算法在运行中使用随机选择，可分析出错概率或期望时间，例如随机 Select 返回的秩是准确的。近似算法针对优化问题，关心可行解与最优值的最坏比例，比如双机列表调度的 <span class="math" data-tex="3/2">3/2</span>。近似算法可以完全确定，也可能随机化，两类可以重叠。</p>
+<h5>卷面参考答案</h5><p><strong>判断为真</strong>。两者都常用于降低计算代价，都需要说明可以给出什么保证。随机算法在运行中使用随机选择，可分析出错概率或期望时间，例如随机 Select 返回的秩是准确的。近似算法针对优化问题，关心可行解与最优值的最坏比例，比如双机列表调度的 <span class="math" data-tex="3/2">3/2</span>。近似算法可以完全确定，也可能随机化，两类可以重叠。</p>
 <p><strong>答题要点</strong>　随机性描述做选择的方式，近似比描述结果质量。既随机又近似的算法也存在。</p></div></section>
 
 <details class="transfer" id="q0902-transfer"><summary>换个条件再练一次</summary><div class="quiz"><strong>某算法每次都按固定顺序计算，保证答案代价不超过最优代价的两倍。它一定是随机算法吗？</strong><div class="line"><button data-choice="1">不一定</button><button data-choice="0">一定</button></div><div class="reply" aria-live="polite"></div><div class="print answer"><p>两倍的承诺描述输出质量。有没有用随机数描述的是算法如何作选择。确定性的算法也可以有近似保证。</p>
