@@ -20,6 +20,8 @@ Word 和 PowerPoint 上传副本已清理核心属性中的创建人及最后修
 
 ## 2. 快速导航
 
+
+- [Progressive study guide](./考点复习/README.md)：PPT-first chapters with paired Markdown and black-and-white interactive HTML.
 - [详细期末考试分析](./期末考试分析.md)
 - [历年考试试卷](./历年试卷/)
 - [课程教学 PPT](./课程PPT/)

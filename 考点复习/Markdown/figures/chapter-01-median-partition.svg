@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" role="img" aria-labelledby="title desc"><title id="title">Median partition of two sorted arrays</title><desc id="desc">Median partition of two sorted arrays</desc><rect width="900" height="360" fill="#fff"/><g fill="#111" font-family="Arial,Helvetica,sans-serif">
+<text x="60" y="42" font-size="22" font-weight="bold">Example: X = [1, 4, 7, 10], Y = [2, 3, 8, 12], n = 4</text>
+<text x="92" y="118" font-size="21" font-weight="bold">X</text><text x="92" y="208" font-size="21" font-weight="bold">Y</text>
+<g stroke="#111" stroke-width="1.5" fill="#fff"><rect x="170" y="78" width="120" height="52"/><rect x="290" y="78" width="120" height="52"/><rect x="410" y="78" width="120" height="52"/><rect x="530" y="78" width="120" height="52"/><rect x="170" y="168" width="120" height="52"/><rect x="290" y="168" width="120" height="52"/><rect x="410" y="168" width="120" height="52"/><rect x="530" y="168" width="120" height="52"/></g>
+<g font-size="21" text-anchor="middle"><text x="230" y="111">1</text><text x="350" y="111">4</text><text x="470" y="111">7</text><text x="590" y="111">10</text><text x="230" y="201">2</text><text x="350" y="201">3</text><text x="470" y="201">8</text><text x="590" y="201">12</text></g>
+<path d="M410 65V235M410 154H675" stroke="#111" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="675" y="104" font-size="18">cut i = 2</text><text x="675" y="194" font-size="18">cut j = 2</text>
+<text x="80" y="270" font-size="18">Left: 1, 2, 3, 4    ·    Right: 7, 8, 10, 12</text>
+<text x="80" y="306" font-size="18">Lmax = max(4, 3) = 4    ≤    Rmin = min(7, 8) = 7</text>
+<text x="80" y="340" font-size="18">Median = (Lmax + Rmin) / 2 = 5.5</text></g></svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" role="img" aria-labelledby="title desc"><title id="title">Four-point FFT butterfly</title><desc id="desc">Four-point FFT butterfly</desc><rect width="900" height="360" fill="#fff"/><g fill="#111" font-family="Arial,Helvetica,sans-serif">
+<text x="40" y="38" font-size="22" font-weight="bold">For [1,2,3,4]: E(1)=4, E(−1)=−2, O(1)=6, O(−1)=−2</text>
+<g stroke="#111" stroke-width="2" fill="none"><path d="M185 105L385 95M185 105L385 155M185 205L385 95M185 205L385 155M515 95L715 100M515 95L715 170M515 155L715 100M515 155L715 170"/></g>
+<g fill="#fff" stroke="#111" stroke-width="2"><circle cx="185" cy="105" r="42"/><circle cx="185" cy="205" r="42"/><circle cx="385" cy="95" r="42"/><circle cx="385" cy="155" r="42"/><circle cx="515" cy="95" r="42"/><circle cx="515" cy="155" r="42"/><circle cx="715" cy="100" r="48"/><circle cx="715" cy="170" r="48"/></g>
+<g font-size="18" text-anchor="middle"><text x="185" y="111">E(1)=4</text><text x="185" y="211">E(−1)=−2</text><text x="385" y="101">O(1)=6</text><text x="385" y="161">O(−1)=−2</text><text x="515" y="101">ω⁰=1</text><text x="515" y="161">ω¹=i</text><text x="715" y="106">A(1)=10</text><text x="715" y="176">A(i)=−2−2i</text></g>
+<text x="70" y="285" font-size="18">A(ωᵏ) = E(ω²ᵏ) + ωᵏ O(ω²ᵏ)</text><text x="70" y="320" font-size="18">A(ωᵏ⁺ⁿ⁄²) = E(ω²ᵏ) − ωᵏ O(ω²ᵏ)</text>
+<text x="70" y="350" font-size="15" fill="#555">One even/odd transform pair produces two output values.</text></g></svg>

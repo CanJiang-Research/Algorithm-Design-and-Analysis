@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" role="img" aria-labelledby="title desc"><title id="title">Closest-pair divide-and-conquer strip</title><desc id="desc">Closest-pair divide-and-conquer strip</desc><rect width="900" height="360" fill="#fff"/><g fill="#111" font-family="Arial,Helvetica,sans-serif">
+<text x="45" y="38" font-size="22" font-weight="bold">After solving each half, let δ be the smaller within-half distance.</text>
+<rect x="340" y="75" width="220" height="220" fill="#eee" stroke="#111" stroke-width="2" stroke-dasharray="8 6"/>
+<path d="M450 62V310" stroke="#111" stroke-width="3"/>
+<text x="365" y="98" font-size="16">width 2δ</text><text x="458" y="325" font-size="16">split line</text>
+<g fill="#555"><circle cx="180" cy="120" r="7"/><circle cx="250" cy="210" r="7"/><circle cx="315" cy="270" r="7"/><circle cx="600" cy="115" r="7"/><circle cx="670" cy="205" r="7"/><circle cx="730" cy="270" r="7"/></g>
+<g fill="#111"><circle cx="405" cy="150" r="8"/><circle cx="485" cy="175" r="8"/><circle cx="390" cy="230" r="8"/><circle cx="510" cy="260" r="8"/></g>
+<path d="M405 150L485 175" stroke="#111" stroke-width="4"/>
+<text x="505" y="158" font-size="17">candidate cross-pair</text>
+<text x="65" y="95" font-size="16">left half</text><text x="665" y="95" font-size="16">right half</text>
+<text x="65" y="350" font-size="16" fill="#555">Sort strip points by y; only a constant number of following points can be closer than δ.</text></g></svg>

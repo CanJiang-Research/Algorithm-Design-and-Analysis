@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" role="img" aria-labelledby="title desc"><title id="title">Divide-and-conquer skyline merge</title><desc id="desc">Divide-and-conquer skyline merge</desc><rect width="900" height="360" fill="#fff"/><g fill="#111" font-family="Arial,Helvetica,sans-serif">
+<text x="45" y="35" font-size="22" font-weight="bold">Buildings: (1,5,11), (2,7,6), (3,9,13)</text>
+<g stroke="#777" stroke-width="2" fill="#fff"><rect x="120" y="135" width="210" height="165"/><rect x="190" y="210" width="210" height="90"/><rect x="260" y="105" width="420" height="195"/></g>
+<g stroke="#111" stroke-width="5" fill="none"><path d="M80 300H120V135H260V105H680V300H820"/></g>
+<g stroke="#111" stroke-width="1" fill="#111"><circle cx="120" cy="135" r="5"/><circle cx="260" cy="105" r="5"/><circle cx="680" cy="300" r="5"/></g>
+<g font-size="17"><text x="130" y="125">height 11</text><text x="200" y="200">height 6</text><text x="460" y="95">height 13</text>
+<text x="108" y="330">1</text><text x="250" y="330">3</text><text x="670" y="330">9</text><text x="815" y="330">x</text><text x="35" y="143">h</text></g>
+<text x="45" y="355" font-size="16" fill="#555">At each x, keep the maximum active height; emit a key point only when it changes.</text></g></svg>
