@@ -917,4 +917,4 @@ c++ -std=c++17 main.cpp -o main
 
 [↑ 回到题型导航](#题型导航)
 
-[上一章 · 复杂度与摊还分析](./chapter-complexity-and-amortized-analysis.md)　·　[返回总目录](./README.md)　·　[下一章 · NP完全性与近似算法](./chapter-np-completeness-and-approximation.md)
+[上一章 · 复杂度与摊还分析](./chapter-08-complexity-and-amortized-analysis.md)　·　[返回总目录](./README.md)　·　[下一章 · NP完全性与近似算法](./chapter-10-np-completeness-and-approximation.md)

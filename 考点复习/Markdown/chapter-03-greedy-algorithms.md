@@ -1716,4 +1716,4 @@ c++ -std=c++17 main.cpp -o main
 
 [↑ 回到题型导航](#题型导航)
 
-[上一章 · 动态规划](./chapter-dynamic-programming.md)　·　[返回总目录](./README.md)　·　[下一章 · 网络流与匹配](./chapter-network-flow-and-matching.md)
+[上一章 · 动态规划](./chapter-02-dynamic-programming.md)　·　[返回总目录](./README.md)　·　[下一章 · 网络流与匹配](./chapter-04-network-flow-and-matching.md)

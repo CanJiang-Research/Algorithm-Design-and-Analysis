@@ -1,4 +1,8 @@
-# Algorithm Design and Analysis · Study Guide
+# 考点复习
+
+[按 PPT 编号做无答案真题](./分章真题/README.md) · [按年份查题](./分章真题/逐卷索引.md) · [下载离线版](./HTML/离线讲义.zip)
+
+下方讲义按算法主题组织，含题解，编号与课件不同。
 
 This guide follows the course material from concepts to problems. Each chapter has a Markdown edition and an independent HTML edition with rendered equations and interactive demonstrations.
 

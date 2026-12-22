@@ -673,4 +673,4 @@ c++ -std=c++17 main.cpp -o main
 
 [↑ 回到题型导航](#题型导航)
 
-[上一章 · NP完全性与近似算法](./chapter-np-completeness-and-approximation.md)　·　[返回总目录](./README.md)　·　[下一章 · 数学算法与博弈](./chapter-mathematical-algorithms-and-games.md)
+[上一章 · NP完全性与近似算法](./chapter-10-np-completeness-and-approximation.md)　·　[返回总目录](./README.md)　·　[下一章 · 数学算法与博弈](./chapter-12-mathematical-algorithms-and-games.md)

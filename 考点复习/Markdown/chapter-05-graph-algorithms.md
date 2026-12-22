@@ -1287,4 +1287,4 @@ c++ -std=c++17 main.cpp -o main
 
 [↑ 回到题型导航](#题型导航)
 
-[上一章 · 网络流与匹配](./chapter-network-flow-and-matching.md)　·　[返回总目录](./README.md)　·　[下一章 · 搜索与分支限界](./chapter-search-and-branch-and-bound.md)
+[上一章 · 网络流与匹配](./chapter-04-network-flow-and-matching.md)　·　[返回总目录](./README.md)　·　[下一章 · 搜索与分支限界](./chapter-06-search-and-branch-and-bound.md)

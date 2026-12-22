@@ -1181,4 +1181,4 @@ c++ -std=c++17 main.cpp -o main
 
 [↑ 回到题型导航](#题型导航)
 
-[上一章 · 搜索与分支限界](./chapter-search-and-branch-and-bound.md)　·　[返回总目录](./README.md)　·　[下一章 · 复杂度与摊还分析](./chapter-complexity-and-amortized-analysis.md)
+[上一章 · 搜索与分支限界](./chapter-06-search-and-branch-and-bound.md)　·　[返回总目录](./README.md)　·　[下一章 · 复杂度与摊还分析](./chapter-08-complexity-and-amortized-analysis.md)

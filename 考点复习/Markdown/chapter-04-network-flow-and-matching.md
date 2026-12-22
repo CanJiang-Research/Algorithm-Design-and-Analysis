@@ -2365,4 +2365,4 @@ c++ -std=c++17 main.cpp -o main
 
 [↑ 回到题型导航](#题型导航)
 
-[上一章 · 贪心算法](./chapter-greedy-algorithms.md)　·　[返回总目录](./README.md)　·　[下一章 · 图算法](./chapter-graph-algorithms.md)
+[上一章 · 贪心算法](./chapter-03-greedy-algorithms.md)　·　[返回总目录](./README.md)　·　[下一章 · 图算法](./chapter-05-graph-algorithms.md)

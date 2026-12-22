@@ -3206,4 +3206,4 @@ c++ -std=c++17 main.cpp -o main
 
 [↑ 回到题型导航](#题型导航)
 
-[上一章 · 分治与排序](./chapter-divide-and-conquer-and-sorting.md)　·　[返回总目录](./README.md)　·　[下一章 · 贪心算法](./chapter-greedy-algorithms.md)
+[上一章 · 分治与排序](./chapter-01-divide-and-conquer-and-sorting.md)　·　[返回总目录](./README.md)　·　[下一章 · 贪心算法](./chapter-03-greedy-algorithms.md)
