@@ -1,9 +1,9 @@
 ﻿page,top,bottom,height_ratio,bottom_blank_ratio,text_spans,empty_text,front_matter
-1,201.1,394.3,0.2516,0.5413,5,False,True
+1,163.3,443.2,0.3645,0.4776,6,False,True
 2,46.3,791.9,0.9708,0.0236,2489,False,True
 3,49.2,321.7,0.3548,0.6358,902,False,True
-4,46.0,797.2,0.9782,0.0167,445,False,True
-5,50.1,711.6,0.8613,0.1281,408,False,True
+4,46.0,794.2,0.9743,0.0206,441,False,True
+5,50.1,727.2,0.8817,0.1078,412,False,True
 6,46.3,782.8,0.959,0.0354,460,False,False
 7,46.4,778.8,0.9535,0.0407,467,False,False
 8,49.6,769.1,0.9369,0.0532,486,False,False
